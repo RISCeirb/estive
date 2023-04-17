@@ -3,7 +3,7 @@
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2023-04-12 05:05:50 pm                                       *
+ * Last Modified: 2023-04-17 04:36:53 pm                                       *
  * Modified By: Mathieu Escouteloup                                            *
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
@@ -235,7 +235,7 @@ object CheeseP32AU1V000 extends App {
   (new chisel3.stage.ChiselStage).emitVerilog(new Cheese(new CheeseConfigP32AU1V000(
     debug = false,
     nBootByte = "00002000",
-    nRomByte = "00010000",
+    nRomByte = "00020000",
     nRamByte = "00010000"
   )), args)
 }
