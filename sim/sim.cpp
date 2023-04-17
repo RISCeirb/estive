@@ -3,7 +3,7 @@
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2023-04-12 11:49:22 am
+ * Last Modified: 2023-04-17 06:47:27 pm
  * Modified By: Mathieu Escouteloup
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
@@ -255,6 +255,16 @@ int main(int argc, char **argv) {
     } else {
       dut->reset = 0;
     }
+
+    // ------------------------------
+    //             GPIO
+    // ------------------------------
+    // if (clock > 25000) {
+    //   dut->io_b_gpio_0_in |= 0x00000010;
+    // }
+    // if (clock > 75000) {
+    //   dut->io_b_gpio_0_in &= ~0x00000010;
+    // }
 
     // ------------------------------
     //             UART
