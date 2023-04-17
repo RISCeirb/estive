@@ -3,7 +3,7 @@
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2023-04-12 11:37:09 am                                       *
+ * Last Modified: 2023-04-17 04:09:47 pm                                       *
  * Modified By: Mathieu Escouteloup                                            *
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
@@ -20,5 +20,10 @@ import chisel3.util._
 
 
 object CheeseSimP32SA1V000 extends App {
-  (new chisel3.stage.ChiselStage).emitVerilog(new CheeseSim(new CheeseConfigP32SA1V000(debug = true)), args)
+  (new chisel3.stage.ChiselStage).emitVerilog(new CheeseSim(new CheeseConfigP32SA1V000(
+    debug = true,
+    nBootByte = "00040000",
+    nRomByte = "00040000",
+    nRamByte = "00040000"
+  )), args)
 }

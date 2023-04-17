@@ -1,10 +1,10 @@
 /*
- * File: P32AB1V020.scala
+ * File: P32AB1V020.scala                                                      *
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2023-03-15 08:56:16 am
- * Modified By: Mathieu Escouteloup
+ * Last Modified: 2023-04-17 04:09:26 pm                                       *
+ * Modified By: Mathieu Escouteloup                                            *
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
  * Copyright (c) 2023 HerdWare                                                 *
@@ -20,5 +20,10 @@ import chisel3.util._
 
 
 object CheeseSimP32AB1V020 extends App {
-  (new chisel3.stage.ChiselStage).emitVerilog(new CheeseSim(new CheeseConfigP32AB1V020(debug = true)), args)
+  (new chisel3.stage.ChiselStage).emitVerilog(new CheeseSim(new CheeseConfigP32AB1V020(
+    debug = true,
+    nBootByte = "00040000",
+    nRomByte = "00040000",
+    nRamByte = "00040000"
+  )), args)
 }
