@@ -8,11 +8,11 @@ champ32-base-i-bge            318           939
 champ32-base-i-bgeu           319           937
 champ32-base-i-blt            319           936
 champ32-base-i-bltu           324           942
-champ32-base-i-lb             216           625 
-champ32-base-i-lh             227           641 
-champ32-base-i-lw             243           679 
-champ32-base-i-lbu            216           625 
-champ32-base-i-lhu            235           660
+champ32-base-i-lb             243           680 
+champ32-base-i-lbu            243           680 
+champ32-base-i-lh             254           702 
+champ32-base-i-lhu            262           717
+champ32-base-i-lw             270           738 
 champ32-base-i-sb             398           1051
 champ32-base-i-sh             444           1156
 champ32-base-i-sw             456           1194
@@ -36,8 +36,8 @@ champ32-base-i-sra            291           784
 champ32-base-i-or             331           881 
 champ32-base-i-and            327           881
 champ32-base-i-app-empty      10            86
-champ32-base-i-app-loop       414           1081   
-champ32-base-i-app-hcf        350           837  
+champ32-base-i-app-loop       414           868   
+champ32-base-i-app-hcf        356           895  
 champ32-base-i-app-br-now     58            213
 champ32-base-i-app-array      567           948  
 champ32-base-m-mul            299           806  

@@ -3,7 +3,7 @@
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2023-04-29 08:30:01 am
+ * Last Modified: 2023-04-29 03:11:27 pm
  * Modified By: Mathieu Escouteloup
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
@@ -39,7 +39,7 @@ trait CheeseParamsP32AU1V020 extends CheeseParams
     //            GLOBAL
     // ------------------------------
     debug = debug,
-    pcBoot = "00001000",
+    pcBoot = pcBoot,
     nAddrBit = 32,
     nDataBit = 32, 
 

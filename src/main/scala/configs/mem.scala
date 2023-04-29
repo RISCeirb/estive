@@ -3,7 +3,7 @@
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2023-04-29 08:32:27 am
+ * Last Modified: 2023-04-29 09:12:47 am
  * Modified By: Mathieu Escouteloup
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
@@ -21,10 +21,10 @@ import chisel3.util._
 
 trait MemMap0 extends MemMapParams {
   def nDebugAddrBase: String  = "00000000"
-  def pcBoot: String          = "00001000"
-  def nBootAddrBase: String   = "00000000"
-  def niRomAddrBase: String   = "04000000"
-  def niRamAddrBase: String   = "08000000"
+  def nBootAddrBase: String   = "04000000"
+  def pcBoot: String          = "04001000"
+  def niRomAddrBase: String   = "08000000"
+  def niRamAddrBase: String   = "0c000000"
   def nIOCoreAddrBase: String = "10000000"
   def nIOPltfAddrBase: String = "18000000"
   def nAxi4AddrBase: String   = "80000000"

@@ -8,11 +8,11 @@ riscv32-base-i-bge            318           409
 riscv32-base-i-bgeu           319           414
 riscv32-base-i-blt            319           405
 riscv32-base-i-bltu           324           401
-riscv32-base-i-lb             216           723
-riscv32-base-i-lh             227           644
-riscv32-base-i-lw             243           584
-riscv32-base-i-lbu            216           723
-riscv32-base-i-lhu            235           550
+riscv32-base-i-lb             243           752
+riscv32-base-i-lbu            243           752
+riscv32-base-i-lh             254           673
+riscv32-base-i-lhu            262           607
+riscv32-base-i-lw             270           579
 riscv32-base-i-sb             398           567
 riscv32-base-i-sh             444           566
 riscv32-base-i-sw             456           567
@@ -37,7 +37,7 @@ riscv32-base-i-or             331           349
 riscv32-base-i-and            327           341
 riscv32-base-i-app-empty      10            40
 riscv32-base-i-app-loop       414           677
-riscv32-base-i-app-hcf        350           589
+riscv32-base-i-app-hcf        356           599
 riscv32-base-i-app-br-now     58            104
 riscv32-base-i-app-array      567           903
 riscv32-base-m-mul            299           344
