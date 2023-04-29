@@ -1,10 +1,10 @@
 /*
- * File: cheese.scala                                                          *
+ * File: cheese.scala
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2023-04-12 11:43:36 am                                       *
- * Modified By: Mathieu Escouteloup                                            *
+ * Last Modified: 2023-04-29 08:11:01 am
+ * Modified By: Mathieu Escouteloup
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
  * Copyright (c) 2023 HerdWare                                                 *
@@ -71,7 +71,7 @@ class Cheese (p: CheeseParams) extends Module {
   val m_llcross = Module(new Mb4sCrossbar(p.pLLCross))
   val m_boot = Module(new Mb4sDataRam(p.pBoot))
   val m_rom = if (p.useRom) Some(Module(new Mb4sDataRam(p.pRom))) else None 
-  val m_ram = if (p.useRom) Some(Module(new Mb4sDataRam(p.pRam))) else None 
+  val m_ram = if (p.useRam) Some(Module(new Mb4sDataRam(p.pRam))) else None 
   val m_io = Module(new IOPltf(p.pIO))
   val m_pall = if (p.useField) Some(Module(new Part2Rsrc(1, p.nField, p.nPart, p.nPart))) else None
 

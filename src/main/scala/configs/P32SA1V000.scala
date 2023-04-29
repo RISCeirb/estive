@@ -1,10 +1,10 @@
 /*
- * File: P32SA1V000.scala                                                      *
+ * File: P32SA1V000.scala
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2023-04-17 04:11:10 pm                                       *
- * Modified By: Mathieu Escouteloup                                            *
+ * Last Modified: 2023-04-29 08:03:57 am
+ * Modified By: Mathieu Escouteloup
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
  * Copyright (c) 2023 HerdWare                                                 *
@@ -24,7 +24,8 @@ import herd.core.abondance.{AbondanceParams,AbondanceConfig}
 import herd.core.abondance.int.{IntUnitIntf}
 
 
-trait CheeseParamsP32SA1V000 extends CheeseParams {
+trait CheeseParamsP32SA1V000 extends CheeseParams
+                              with MemMap0 {
   // ******************************
   //            GLOBAL
   // ******************************
@@ -39,7 +40,7 @@ trait CheeseParamsP32SA1V000 extends CheeseParams {
     //            GLOBAL
     // ------------------------------
     debug = debug,
-    pcBoot = "00001000",
+    pcBoot = pcBoot,
     nAddrBit = 32,
     nDataBit = 32, 
 
@@ -97,13 +98,13 @@ trait CheeseParamsP32SA1V000 extends CheeseParams {
     // ------------------------------
     //              I/Os
     // ------------------------------
-    nIOAddrBase = "10000000",
+    nIOAddrBase = nIOCoreAddrBase,
     nScratch = 8,
     nCTimer = 2,
     isHpmAct = Array("ALL"),
     hasHpmMap = Array(),
 
-    nUnCacheBase = "18000000",
+    nUnCacheBase = nIOPltfAddrBase,
     nUnCacheByte = "08000000",
 
     // ------------------------------
@@ -182,7 +183,7 @@ trait CheeseParamsP32SA1V000 extends CheeseParams {
   // ******************************
   //              I/Os
   // ******************************
-  def nIOAddrBase: String = "18000000"
+  def nIOAddrBase: String = nIOPltfAddrBase
   def nPlicPrio: Int = 8
   def nGpio: Int = 64
   def nUart: Int = 1
@@ -204,7 +205,6 @@ trait CheeseParamsP32SA1V000 extends CheeseParams {
   //             AXI4
   // ------------------------------
   def useAxi4: Boolean = true
-  def nAxi4AddrBase: String = "08000000"
   def nAxi4Byte: String = "80000000"
 
   // ******************************
@@ -213,21 +213,18 @@ trait CheeseParamsP32SA1V000 extends CheeseParams {
   // ------------------------------
   //             BOOT
   // ------------------------------
-  def nBootAddrBase: String = "00000000"
   def nBootByte: String
 
   // ------------------------------
   //              ROM
   // ------------------------------
   def useRom: Boolean = true
-  def nRomAddrBase: String = "04000000"
   def nRomByte: String
 
   // ------------------------------
   //              RAM
   // ------------------------------
   def useRam: Boolean = true
-  def nRamAddrBase: String = "08000000"
   def nRamByte: String
 }
 

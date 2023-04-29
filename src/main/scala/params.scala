@@ -1,10 +1,10 @@
 /*
- * File: params.scala                                                          *
+ * File: params.scala
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2023-04-12 11:46:39 am                                       *
- * Modified By: Mathieu Escouteloup                                            *
+ * Last Modified: 2023-04-28 09:47:10 pm
+ * Modified By: Mathieu Escouteloup
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
  * Copyright (c) 2023 HerdWare                                                 *
@@ -393,3 +393,13 @@ case class CheeseConfig (
   nRamAddrBase: String,
   nRamByte: String
 ) extends CheeseParams
+
+trait MemMapParams {
+  def pcBoot: String
+  def nBootAddrBase: String
+  def nRomAddrBase: String
+  def nRamAddrBase: String
+  def nIOCoreAddrBase: String
+  def nIOPltfAddrBase: String
+  def nAxi4AddrBase: String
+}
