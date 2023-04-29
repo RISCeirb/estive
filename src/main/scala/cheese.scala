@@ -3,7 +3,7 @@
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2023-04-29 08:11:01 am
+ * Last Modified: 2023-04-29 08:36:30 am
  * Modified By: Mathieu Escouteloup
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
@@ -70,8 +70,8 @@ class Cheese (p: CheeseParams) extends Module {
   } 
   val m_llcross = Module(new Mb4sCrossbar(p.pLLCross))
   val m_boot = Module(new Mb4sDataRam(p.pBoot))
-  val m_rom = if (p.useRom) Some(Module(new Mb4sDataRam(p.pRom))) else None 
-  val m_ram = if (p.useRam) Some(Module(new Mb4sDataRam(p.pRam))) else None 
+  val m_irom = if (p.useiRom) Some(Module(new Mb4sDataRam(p.piRom))) else None 
+  val m_iram = if (p.useiRam) Some(Module(new Mb4sDataRam(p.piRam))) else None 
   val m_io = Module(new IOPltf(p.pIO))
   val m_pall = if (p.useField) Some(Module(new Part2Rsrc(1, p.nField, p.nPart, p.nPart))) else None
 
@@ -183,7 +183,7 @@ class Cheese (p: CheeseParams) extends Module {
   }
 
   // ******************************
-  //         ROM, RAM & I/Os
+  //        iROM, iRAM & I/Os
   // ******************************
   // ------------------------------
   //              BOOT
@@ -203,40 +203,40 @@ class Cheese (p: CheeseParams) extends Module {
   mem = mem + 2  
 
   // ------------------------------
-  //              ROM
+  //             iROM
   // ------------------------------
-  if (p.useRom) {
+  if (p.useiRom) {
     if (p.useField) {
       if (p.nAbondance > 0) {
-        m_rom.get.io.b_field.get <> m_abondance(0).io.b_field.get        
+        m_irom.get.io.b_field.get <> m_abondance(0).io.b_field.get        
       } else if (p.nSalers > 0) {
-        m_rom.get.io.b_field.get <> m_salers(0).io.b_field.get        
+        m_irom.get.io.b_field.get <> m_salers(0).io.b_field.get        
       } else {
-        m_rom.get.io.b_field.get <> m_aubrac(0).io.b_field.get        
+        m_irom.get.io.b_field.get <> m_aubrac(0).io.b_field.get        
       }
-      m_rom.get.io.i_slct.get := m_slct.get.io.o_slct
+      m_irom.get.io.i_slct.get := m_slct.get.io.o_slct
     }
-    m_rom.get.io.b_port(0) <> m_llcross.io.b_s(mem)
-    m_rom.get.io.b_port(1) <> m_llcross.io.b_s(mem + 1)
+    m_irom.get.io.b_port(0) <> m_llcross.io.b_s(mem)
+    m_irom.get.io.b_port(1) <> m_llcross.io.b_s(mem + 1)
     mem = mem + 2
   }
 
   // ------------------------------
-  //              RAM
+  //             iRAM
   // ------------------------------
-  if (p.useRam) {
+  if (p.useiRam) {
     if (p.useField) {
       if (p.nAbondance > 0) {
-        m_ram.get.io.b_field.get <> m_abondance(0).io.b_field.get
+        m_iram.get.io.b_field.get <> m_abondance(0).io.b_field.get
       } else if (p.nSalers > 0) {
-        m_ram.get.io.b_field.get <> m_salers(0).io.b_field.get
+        m_iram.get.io.b_field.get <> m_salers(0).io.b_field.get
       } else {
-        m_ram.get.io.b_field.get <> m_aubrac(0).io.b_field.get
+        m_iram.get.io.b_field.get <> m_aubrac(0).io.b_field.get
       }      
-      m_ram.get.io.i_slct.get := m_slct.get.io.o_slct
+      m_iram.get.io.i_slct.get := m_slct.get.io.o_slct
     }
-    m_ram.get.io.b_port(0) <> m_llcross.io.b_s(mem)
-    m_ram.get.io.b_port(1) <> m_llcross.io.b_s(mem + 1)
+    m_iram.get.io.b_port(0) <> m_llcross.io.b_s(mem)
+    m_iram.get.io.b_port(1) <> m_llcross.io.b_s(mem + 1)
     mem = mem + 2
   }
 
@@ -281,8 +281,8 @@ class Cheese (p: CheeseParams) extends Module {
     for (f <- 0 until p.nField) {
       val w_free = Wire(Vec(2, Bool()))
 
-      if (p.useRom) w_free(0) := m_rom.get.io.b_field.get(f).free else w_free(0) := true.B
-      if (p.useRam) w_free(1) := m_ram.get.io.b_field.get(f).free else w_free(1) := true.B
+      if (p.useiRom) w_free(0) := m_irom.get.io.b_field.get(f).free else w_free(0) := true.B
+      if (p.useiRam) w_free(1) := m_iram.get.io.b_field.get(f).free else w_free(1) := true.B
       
       if (p.nAbondance > 0) {
         m_abondance(0).io.b_field.get(f).free := m_llcross.io.b_field.get(f).free & m_io.io.b_field.get(f).free & w_free.asUInt.andR

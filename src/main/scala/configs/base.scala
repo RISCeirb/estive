@@ -209,16 +209,16 @@ trait CheeseParamsBase extends CheeseParams
   def nBootByte: String = "00040000"
 
   // ------------------------------
-  //              ROM
+  //             iROM
   // ------------------------------
-  def useRom: Boolean = true
-  def nRomByte: String = "00040000"
+  def useiRom: Boolean = true
+  def niRomByte: String = "00040000"
 
   // ------------------------------
-  //              RAM
+  //             iRAM
   // ------------------------------
-  def useRam: Boolean = true
-  def nRamByte: String = "00040000"
+  def useiRam: Boolean = true
+  def niRamByte: String = "00040000"
 }
 
 case class CheeseConfigBase (    

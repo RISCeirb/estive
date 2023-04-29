@@ -3,7 +3,7 @@
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2023-04-17 06:47:27 pm
+ * Last Modified: 2023-04-29 08:38:57 am
  * Modified By: Mathieu Escouteloup
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
@@ -45,7 +45,7 @@ int main(int argc, char **argv) {
   //             INPUTS
   // ******************************
   char* bootfile;       // .hex format
-  char* romfile;        // .hex format
+  char* iromfile;       // .hex format
   char* vcdfile;
   char* uartfile;
   char* etdfile;
@@ -55,7 +55,7 @@ int main(int argc, char **argv) {
   int nreset = 0;
   int ninst = 0;
 
-  bool use_rom = false;
+  bool use_irom = false;
   bool use_vcd = false;
   bool use_test = false;
   bool use_trigger = false;
@@ -72,9 +72,9 @@ int main(int argc, char **argv) {
       bootfile = argv[a + 1];
       a++;
     }
-    if (arg == "--rom") {
-      use_rom = true;
-      romfile = argv[a + 1];
+    if (arg == "--irom") {
+      use_irom = true;
+      iromfile = argv[a + 1];
       a++;
     }
     if (arg == "--vcd") {
@@ -162,12 +162,12 @@ int main(int argc, char **argv) {
   // Verilated::scopesDump();
   dut->ext_readmemh_byte(bootfile);
 
-  // ROM
-  if (use_rom) {
+  // iROM
+  if (use_irom) {
     // Call task to initialize memory
-    svSetScope(svGetScopeFromName("TOP.CheeseSim.m_cheese.m_rom.m_ram.m_ram"));
+    svSetScope(svGetScopeFromName("TOP.CheeseSim.m_cheese.m_irom.m_ram.m_ram"));
     // Verilated::scopesDump();
-    dut->ext_readmemh_byte(romfile);
+    dut->ext_readmemh_byte(iromfile);
   }
 
   // ------------------------------
@@ -379,8 +379,8 @@ int main(int argc, char **argv) {
   // ------------------------------
   //cout << "\033[1;37m";
   cout << "BOOT file: " << bootfile << endl;
-  if (use_rom) {
-    cout << "ROM file: " << romfile << endl;
+  if (use_irom) {
+    cout << "iROM file: " << iromfile << endl;
   }
   if (use_vcd) {
     cout << "VCD file: " << vcdfile << endl;

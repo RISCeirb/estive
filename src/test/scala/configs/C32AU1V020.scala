@@ -23,7 +23,7 @@ object CheeseSimC32AU1V020 extends App {
   (new chisel3.stage.ChiselStage).emitVerilog(new CheeseSim(new CheeseConfigC32AU1V020(
     debug = true,
     nBootByte = "00040000",
-    nRomByte = "00040000",
-    nRamByte = "00040000"
+    niRomByte = "00040000",
+    niRamByte = "00040000"
   )), args)
 }

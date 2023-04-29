@@ -3,7 +3,7 @@
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2023-04-28 09:47:10 pm
+ * Last Modified: 2023-04-29 08:37:42 am
  * Modified By: Mathieu Escouteloup
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
@@ -262,37 +262,37 @@ trait CheeseParams extends GenParams {
   ) 
 
   // ------------------------------
-  //              ROM
+  //             iROM
   // ------------------------------
-  def useRom: Boolean
-  def nRomAddrBase: String
-  def nRomByte: String
+  def useiRom: Boolean
+  def niRomAddrBase: String
+  def niRomByte: String
 
-  def pRom: Mb4sRamParams = new Mb4sRamConfig (
+  def piRom: Mb4sRamParams = new Mb4sRamConfig (
     pPort     = Array(pLLBus, pLLBus)   ,
     debug     = debug                   ,
-    initFile  = "rom.mem"               ,
+    initFile  = "irom.mem"              ,
     isRom     = true                    ,
-    nAddrBase = nRomAddrBase            ,
+    nAddrBase = niRomAddrBase           ,
     useReqReg = false                   ,
-    nByte     = nRomByte
+    nByte     = niRomByte
   )  
 
   // ------------------------------
-  //              RAM
+  //             iRAM
   // ------------------------------
-  def useRam: Boolean
-  def nRamAddrBase: String
-  def nRamByte: String
+  def useiRam: Boolean
+  def niRamAddrBase: String
+  def niRamByte: String
 
-  def pRam: Mb4sRamParams = new Mb4sRamConfig (
+  def piRam: Mb4sRamParams = new Mb4sRamConfig (
     pPort     = Array(pLLBus, pLLBus)   ,
     debug     = debug                   ,
     initFile  = ""                      ,
     isRom     = false                   ,
-    nAddrBase = nRamAddrBase            ,
+    nAddrBase = niRamAddrBase            ,
     useReqReg = false                   ,  
-    nByte     = nRamByte                ,
+    nByte     = niRamByte                ,
   )
 
   // ******************************
@@ -305,13 +305,13 @@ trait CheeseParams extends GenParams {
       var pmem = Array[Mb4sMemParams]()
       pmem = pmem :+ pBoot
       pmem = pmem :+ pBoot
-      if (useRom) {
-        pmem = pmem :+ pRom
-        pmem = pmem :+ pRom
+      if (useiRom) {
+        pmem = pmem :+ piRom
+        pmem = pmem :+ piRom
       }
-      if (useRam) {
-        pmem = pmem :+ pRam
-        pmem = pmem :+ pRam
+      if (useiRam) {
+        pmem = pmem :+ piRam
+        pmem = pmem :+ piRam
       }
       pmem = pmem :+ pIO
       if (useAxi4) {
@@ -380,25 +380,25 @@ case class CheeseConfig (
   nBootByte: String,
 
   // ------------------------------
-  //              ROM
+  //             iROM
   // ------------------------------
-  useRom: Boolean,
-  nRomAddrBase: String,
-  nRomByte: String,
+  useiRom: Boolean,
+  niRomAddrBase: String,
+  niRomByte: String,
 
   // ------------------------------
-  //              RAM
+  //             iRAM
   // ------------------------------
-  useRam: Boolean,
-  nRamAddrBase: String,
-  nRamByte: String
+  useiRam: Boolean,
+  niRamAddrBase: String,
+  niRamByte: String
 ) extends CheeseParams
 
 trait MemMapParams {
   def pcBoot: String
   def nBootAddrBase: String
-  def nRomAddrBase: String
-  def nRamAddrBase: String
+  def niRomAddrBase: String
+  def niRamAddrBase: String
   def nIOCoreAddrBase: String
   def nIOPltfAddrBase: String
   def nAxi4AddrBase: String

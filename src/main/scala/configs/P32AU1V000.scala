@@ -209,30 +209,30 @@ trait CheeseParamsP32AU1V000 extends CheeseParams
   def nBootByte: String
 
   // ------------------------------
-  //              ROM
+  //             iROM
   // ------------------------------
-  def useRom: Boolean = true
-  def nRomByte: String
+  def useiRom: Boolean = true
+  def niRomByte: String
 
   // ------------------------------
-  //              RAM
+  //             iRAM
   // ------------------------------
-  def useRam: Boolean = true
-  def nRamByte: String
+  def useiRam: Boolean = true
+  def niRamByte: String
 }
 
 case class CheeseConfigP32AU1V000 (    
   debug: Boolean,
   nBootByte: String,
-  nRomByte: String,
-  nRamByte: String
+  niRomByte: String,
+  niRamByte: String
 ) extends CheeseParamsP32AU1V000
 
 object CheeseP32AU1V000 extends App {
   (new chisel3.stage.ChiselStage).emitVerilog(new Cheese(new CheeseConfigP32AU1V000(
     debug = false,
     nBootByte = "00002000",
-    nRomByte = "00020000",
-    nRamByte = "00010000"
+    niRomByte = "00020000",
+    niRamByte = "00010000"
   )), args)
 }
