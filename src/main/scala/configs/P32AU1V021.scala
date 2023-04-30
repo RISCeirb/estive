@@ -1,10 +1,10 @@
 /*
- * File: P32AU1V021.scala
+ * File: P32AU1V021.scala                                                      *
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2023-04-29 08:03:47 am
- * Modified By: Mathieu Escouteloup
+ * Last Modified: 2023-04-30 10:53:27 am                                       *
+ * Modified By: Mathieu Escouteloup                                            *
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
  * Copyright (c) 2023 HerdWare                                                 *
@@ -179,6 +179,10 @@ trait CheeseParamsP32AU1V021 extends CheeseParams
   def nIOAddrBase: String = nIOPltfAddrBase
   def nPlicPrio: Int = 8
   def nGpio: Int = 64
+  def useDma: Boolean = true
+  def nDmaByte: Int = 8
+  def nDmaMb4sDepth: Int = 4
+  def nDmaBufferDepth: Int = 8
   def nUart: Int = 1
   def nUartDefCycle: Int = 50
   def nUartDepth: Int = 16

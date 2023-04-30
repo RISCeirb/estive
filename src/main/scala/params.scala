@@ -1,10 +1,10 @@
 /*
- * File: params.scala
+ * File: params.scala                                                          *
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2023-04-29 08:37:42 am
- * Modified By: Mathieu Escouteloup
+ * Last Modified: 2023-04-30 10:55:26 am                                       *
+ * Modified By: Mathieu Escouteloup                                            *
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
  * Copyright (c) 2023 HerdWare                                                 *
@@ -26,6 +26,7 @@ import herd.core.aubrac._
 import herd.core.salers._
 import herd.core.abondance._
 import herd.io.pltf._
+import herd.io.periph.dma._
 
 
 trait CheeseParams extends GenParams {    
@@ -134,10 +135,39 @@ trait CheeseParams extends GenParams {
   }
 
   // ******************************
+  //              DMA
+  // ******************************
+  def useDma: Boolean
+  def nDmaByte: Int
+  def nDmaMb4sDepth: Int
+  def nDmaBufferDepth: Int
+
+  def pDma: DmaParams = new DmaConfig (
+    debug = debug,
+    nHart = nHart,
+    nAddrBit = nAddrBit,
+    nDataByte = nDmaByte,
+
+    useField = useField,
+    nField = nField,
+    nPart = nPart,
+
+    useRegMem = true,
+    useSpiFlash = useSpiFlash,
+    nMb4sDepth = nDmaMb4sDepth,
+    nBufferDepth = nDmaBufferDepth
+  ) 
+
+  // ******************************
   //              BUS
   // ******************************
   def pLLArray: Array[Mb4sParams] = {
     var pbus = Array[Mb4sParams]()
+
+    if (useDma) {
+      pbus = pbus :+ pDma.pPort
+      pbus = pbus :+ pDma.pPort
+    }
 
     for (a <- 0 until nAbondance) {
       if (pAbondance(a).useL2) {
@@ -206,6 +236,7 @@ trait CheeseParams extends GenParams {
     useReqReg           = true                ,
     nPlicPrio           = nPlicPrio           ,
     nGpio               = nGpio               ,
+    useDma              = useDma              ,
     nUart               = nUart               ,
     nUartFifoDepth      = nUartDepth          ,
     nPTimer             = nPTimer             ,
@@ -348,6 +379,10 @@ case class CheeseConfig (
   nIOAddrBase: String,
   nPlicPrio: Int,
   nGpio: Int,
+  useDma: Boolean,
+  nDmaByte: Int,
+  nDmaMb4sDepth: Int,
+  nDmaBufferDepth: Int,
   nUart: Int,
   nUartDefCycle: Int,
   nUartDepth: Int,

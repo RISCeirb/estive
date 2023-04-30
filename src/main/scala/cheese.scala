@@ -1,10 +1,10 @@
 /*
- * File: cheese.scala
+ * File: cheese.scala                                                          *
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2023-04-29 08:36:30 am
- * Modified By: Mathieu Escouteloup
+ * Last Modified: 2023-04-30 08:46:55 am                                       *
+ * Modified By: Mathieu Escouteloup                                            *
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
  * Copyright (c) 2023 HerdWare                                                 *
@@ -27,6 +27,7 @@ import herd.core.aubrac._
 import herd.core.aubrac.common._
 import herd.core.salers.{Salers}
 import herd.core.abondance.{Abondance}
+import herd.io.periph.dma._
 import herd.io.periph.uart.{UartIO}
 import herd.io.periph.ps2.{Ps2IO}
 import herd.io.periph.spi.{SpiIO}
@@ -68,6 +69,7 @@ class Cheese (p: CheeseParams) extends Module {
     val m_abondance = Module(new Abondance(pa))
     m_abondance
   } 
+  val m_dma = if (p.useDma) Some(Module(new Dma(p.pDma))) else None
   val m_llcross = Module(new Mb4sCrossbar(p.pLLCross))
   val m_boot = Module(new Mb4sDataRam(p.pBoot))
   val m_irom = if (p.useiRom) Some(Module(new Mb4sDataRam(p.piRom))) else None 
@@ -142,6 +144,13 @@ class Cheese (p: CheeseParams) extends Module {
   }
 
   var v_mllcross: Int = 0
+
+  if (p.useDma) {
+    m_llcross.io.b_m(v_mllcross + 0) <> m_dma.get.io.b_mmb4s
+    m_llcross.io.b_m(v_mllcross + 1) <> m_dma.get.io.b_smb4s
+    v_mllcross = v_mllcross + 2
+  }
+
   for (a <- 0 until p.nAbondance) {
     if (p.pAbondance(a).useL2) {
       m_llcross.io.b_m(v_mllcross + 0) <> m_abondance(a).io.b_mem.get
@@ -258,6 +267,13 @@ class Cheese (p: CheeseParams) extends Module {
 
   // GPIO
   m_io.io.b_gpio <> io.b_gpio
+
+  // DMA
+  if (p.useDma) {
+    m_io.io.b_dma.get <> m_dma.get.io.b_regmem.get
+    if (p.useSpiFlash) m_io.io.b_dma_spi_flash.get <> m_dma.get.io.b_spi_flash.get
+    m_io.io.i_dma_irq.get := m_dma.get.io.o_irq
+  }
 
   // SPI FLash
   if (p.useSpiFlash) m_io.io.b_spi_flash.get <> io.b_spi_flash.get
