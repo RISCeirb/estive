@@ -3,7 +3,7 @@
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2023-05-31 08:52:49 am
+ * Last Modified: 2023-05-31 10:36:41 am
  * Modified By: Mathieu Escouteloup
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
@@ -173,16 +173,21 @@ trait CheeseParamsC32AU1V000 extends CheeseParams
   def pSalers: Array[SalersParams] = Array[SalersParams]()
   def pAbondance: Array[AbondanceParams] = Array[AbondanceParams]()
 
+
+  // ******************************
+  //              DMA
+  // ******************************
+  def useDma: Boolean = true
+  def nDmaByte: Int = 8
+  def nDmaMb4sDepth: Int = 4
+  def nDmaBufferDepth: Int = 8
+
   // ******************************
   //              I/Os
   // ******************************
   def nIOAddrBase: String = nIOPltfAddrBase
   def nPlicPrio: Int = 8
   def nGpio: Int = 64
-  def useDma: Boolean = true
-  def nDmaByte: Int = 8
-  def nDmaMb4sDepth: Int = 4
-  def nDmaBufferDepth: Int = 8
   def nUart: Int = 1
   def nUartDefCycle: Int = 50
   def nUartDepth: Int = 16

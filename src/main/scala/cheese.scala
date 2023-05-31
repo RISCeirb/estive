@@ -3,7 +3,7 @@
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2023-05-31 08:51:57 am
+ * Last Modified: 2023-05-31 11:03:01 am
  * Modified By: Mathieu Escouteloup
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
@@ -27,7 +27,7 @@ import herd.core.aubrac._
 import herd.core.aubrac.common._
 import herd.core.salers.{Salers}
 import herd.core.abondance.{Abondance}
-import herd.io.periph.dma._
+import herd.io.dma._
 import herd.io.periph.uart.{UartIO}
 import herd.io.periph.ps2.{Ps2IO}
 import herd.io.periph.spi.{SpiIO}
@@ -121,6 +121,22 @@ class Cheese (p: CheeseParams) extends Module {
     }
     for (f <- 0 until p.nField) {
       m_slct.get.io.i_weight(f) := m_pall.get.io.b_rsrc.weight(f)
+    }
+  }
+
+  // ******************************
+  //              DMA
+  // ******************************  
+  if (p.useDma) {
+    if (p.useField) {
+      if (p.nAbondance > 0) {
+        m_dma.get.io.b_field.get <> m_abondance(0).io.b_field.get        
+      } else if (p.nSalers > 0) {
+        m_dma.get.io.b_field.get <> m_salers(0).io.b_field.get        
+      } else {
+        m_dma.get.io.b_field.get <> m_aubrac(0).io.b_field.get        
+      }
+      m_dma.get.io.i_slct.get := m_slct.get.io.o_slct
     }
   }
   
@@ -269,8 +285,9 @@ class Cheese (p: CheeseParams) extends Module {
 
   // DMA
   if (p.useDma) {
-    m_io.io.b_dma.get <> m_dma.get.io.b_regmem.get
     m_io.io.i_dma_irq.get := m_dma.get.io.o_irq
+    m_dma.get.io.b_port <> m_llcross.io.b_s(mem)
+    mem = mem + 1
   }
 
   // PS/2 Keyboard

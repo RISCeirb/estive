@@ -3,7 +3,7 @@
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2023-04-29 09:12:47 am
+ * Last Modified: 2023-05-31 10:22:12 am
  * Modified By: Mathieu Escouteloup
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
@@ -27,5 +27,6 @@ trait MemMap0 extends MemMapParams {
   def niRamAddrBase: String   = "0c000000"
   def nIOCoreAddrBase: String = "10000000"
   def nIOPltfAddrBase: String = "18000000"
+  def nDmaAddrBase: String    = "1f000000"
   def nAxi4AddrBase: String   = "80000000"
 }

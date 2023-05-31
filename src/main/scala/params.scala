@@ -3,7 +3,7 @@
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2023-05-31 08:51:43 am
+ * Last Modified: 2023-05-31 01:11:11 pm
  * Modified By: Mathieu Escouteloup
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
@@ -26,7 +26,7 @@ import herd.core.aubrac._
 import herd.core.salers._
 import herd.core.abondance._
 import herd.io.pltf._
-import herd.io.periph.dma._
+import herd.io.dma._
 
 
 trait CheeseParams extends GenParams {    
@@ -138,21 +138,31 @@ trait CheeseParams extends GenParams {
   //              DMA
   // ******************************
   def useDma: Boolean
+  def nDmaAddrBase: String
   def nDmaByte: Int
   def nDmaMb4sDepth: Int
   def nDmaBufferDepth: Int
 
-  def pDma: DmaParams = new DmaConfig (
+  def pDmaMb4s: Mb4sParams = new Mb4sConfig(
     debug = debug,
+    readOnly = false,
     nHart = nHart,
     nAddrBit = nAddrBit,
+    useAmo = false,
     nDataByte = nDmaByte,
 
     useField = useField,
     nField = nField,
-    nPart = nPart,
+    multiField = multiField
+  )
 
-    useRegMem = true,
+  def pDma: DmaParams = new DmaConfig (
+    pMb4s = pDmaMb4s,
+    pPort = Array(pLLBus),
+
+    nAddrBase = nDmaAddrBase,
+
+    useReqReg = true,
     nSpi = nSpi,
     nMb4sDepth = nDmaMb4sDepth,
     nBufferDepth = nDmaBufferDepth
@@ -165,8 +175,9 @@ trait CheeseParams extends GenParams {
     var pbus = Array[Mb4sParams]()
 
     if (useDma) {
-      pbus = pbus :+ pDma.pPort
-      pbus = pbus :+ pDma.pPort
+
+      pbus = pbus :+ pDmaMb4s
+      pbus = pbus :+ pDmaMb4s
     }
 
     for (a <- 0 until nAbondance) {
@@ -230,7 +241,7 @@ trait CheeseParams extends GenParams {
     nAddrBit            = nAddrBit            ,
     nAddrBase           = nIOAddrBase         ,
 
-    nChampTrapLvl       = nChampTrapLvl        ,
+    nChampTrapLvl       = nChampTrapLvl       ,
 
     useReqReg           = true                ,
     nPlicPrio           = nPlicPrio           ,
@@ -326,7 +337,7 @@ trait CheeseParams extends GenParams {
 
   // ******************************
   //          INTERCONNECT
-  // ------------------------------
+  // ******************************
   def pLLCross: Mb4sCrossbarParams = new Mb4sCrossbarConfig (
     pMaster = pLLArray                  ,
     useMem = true                       ,
@@ -343,6 +354,9 @@ trait CheeseParams extends GenParams {
         pmem = pmem :+ piRam
       }
       pmem = pmem :+ pIO
+      if (useDma) {
+        pmem = pmem :+ pDma
+      }
       if (useAxi4) {
 //        pmem = pmem :+ pAxi4Mem
       }
@@ -372,15 +386,20 @@ case class CheeseConfig (
   debug: Boolean,
 
   // ******************************
+  //              DMA
+  // ******************************
+  useDma: Boolean,
+  nDmaAddrBase: String,
+  nDmaByte: Int,
+  nDmaMb4sDepth: Int,
+  nDmaBufferDepth: Int,
+
+  // ******************************
   //              I/Os
   // ******************************
   nIOAddrBase: String,
   nPlicPrio: Int,
   nGpio: Int,
-  useDma: Boolean,
-  nDmaByte: Int,
-  nDmaMb4sDepth: Int,
-  nDmaBufferDepth: Int,
   nUart: Int,
   nUartDefCycle: Int,
   nUartDepth: Int,
@@ -433,5 +452,6 @@ trait MemMapParams {
   def niRamAddrBase: String
   def nIOCoreAddrBase: String
   def nIOPltfAddrBase: String
+  def nDmaAddrBase: String
   def nAxi4AddrBase: String
 }
