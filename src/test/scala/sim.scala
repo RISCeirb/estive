@@ -3,7 +3,7 @@
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2023-03-15 08:57:07 am
+ * Last Modified: 2023-05-31 08:53:38 am
  * Modified By: Mathieu Escouteloup
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
@@ -38,7 +38,6 @@ class CheeseSim (p: CheeseParams) extends Module {
 
   val io = IO(new Bundle {
     val b_gpio = Vec(p.nGpio32b, new BiDirectIO(UInt(32.W)))
-    val b_spi_flash = if (p.useSpiFlash) Some(new SpiIO(1)) else None
     val b_ps2_kb = if (p.usePs2Keyboard) Some(new Ps2IO()) else None
     val b_spi = MixedVec(
       for (ps <- p.pIO.pSpi) yield {
@@ -90,7 +89,6 @@ class CheeseSim (p: CheeseParams) extends Module {
     }
   }
 
-  if (p.useSpiFlash) m_cheese.io.b_spi_flash.get <> io.b_spi_flash.get
   if (p.usePs2Keyboard) m_cheese.io.b_ps2_kb.get <> io.b_ps2_kb.get
   if (p.nSpi > 0) m_cheese.io.b_spi <> io.b_spi  
   if (p.nI2c > 0) m_cheese.io.b_i2c <> io.b_i2c  

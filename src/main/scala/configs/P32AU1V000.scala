@@ -1,10 +1,10 @@
 /*
- * File: P32AU1V000.scala                                                      *
+ * File: P32AU1V000.scala
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2023-04-30 10:53:19 am                                       *
- * Modified By: Mathieu Escouteloup                                            *
+ * Last Modified: 2023-05-31 08:53:10 am
+ * Modified By: Mathieu Escouteloup
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
  * Copyright (c) 2023 HerdWare                                                 *
@@ -187,7 +187,6 @@ trait CheeseParamsP32AU1V000 extends CheeseParams
   def nUartDefCycle: Int = 50
   def nUartDepth: Int = 16
   def nPTimer: Int = 2
-  def useSpiFlash: Boolean = true
   def usePs2Keyboard: Boolean = true
   def nSpi: Int = 1
   def nSpiSlave: Array[Int] = Array(1)

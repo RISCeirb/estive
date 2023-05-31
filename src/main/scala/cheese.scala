@@ -1,10 +1,10 @@
 /*
- * File: cheese.scala                                                          *
+ * File: cheese.scala
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2023-04-30 08:46:55 am                                       *
- * Modified By: Mathieu Escouteloup                                            *
+ * Last Modified: 2023-05-31 08:51:57 am
+ * Modified By: Mathieu Escouteloup
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
  * Copyright (c) 2023 HerdWare                                                 *
@@ -43,7 +43,6 @@ class Cheese (p: CheeseParams) extends Module {
   
   val io = IO(new Bundle {
     val b_gpio = Vec(p.nGpio32b, new BiDirectIO(UInt(32.W)))
-    val b_spi_flash = if (p.useSpiFlash) Some(new SpiIO(1)) else None
     val b_ps2_kb = if (p.usePs2Keyboard) Some(new Ps2IO()) else None
     val b_uart = Vec(p.nUart, new UartIO())
     val b_spi = MixedVec(
@@ -271,12 +270,8 @@ class Cheese (p: CheeseParams) extends Module {
   // DMA
   if (p.useDma) {
     m_io.io.b_dma.get <> m_dma.get.io.b_regmem.get
-    if (p.useSpiFlash) m_io.io.b_dma_spi_flash.get <> m_dma.get.io.b_spi_flash.get
     m_io.io.i_dma_irq.get := m_dma.get.io.o_irq
   }
-
-  // SPI FLash
-  if (p.useSpiFlash) m_io.io.b_spi_flash.get <> io.b_spi_flash.get
 
   // PS/2 Keyboard
   if (p.usePs2Keyboard) m_io.io.b_ps2_kb.get <> io.b_ps2_kb.get

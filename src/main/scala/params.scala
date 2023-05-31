@@ -1,10 +1,10 @@
 /*
- * File: params.scala                                                          *
+ * File: params.scala
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2023-04-30 10:55:26 am                                       *
- * Modified By: Mathieu Escouteloup                                            *
+ * Last Modified: 2023-05-31 08:51:43 am
+ * Modified By: Mathieu Escouteloup
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
  * Copyright (c) 2023 HerdWare                                                 *
@@ -153,7 +153,7 @@ trait CheeseParams extends GenParams {
     nPart = nPart,
 
     useRegMem = true,
-    useSpiFlash = useSpiFlash,
+    nSpi = nSpi,
     nMb4sDepth = nDmaMb4sDepth,
     nBufferDepth = nDmaBufferDepth
   ) 
@@ -216,7 +216,6 @@ trait CheeseParams extends GenParams {
   def nUartDefCycle: Int
   def nUartDepth: Int
   def nPTimer: Int
-  def useSpiFlash: Boolean 
   def usePs2Keyboard: Boolean
   def nSpi: Int
   def nSpiSlave: Array[Int]
@@ -240,7 +239,6 @@ trait CheeseParams extends GenParams {
     nUart               = nUart               ,
     nUartFifoDepth      = nUartDepth          ,
     nPTimer             = nPTimer             ,
-    useSpiFlash         = useSpiFlash         ,
     usePs2Keyboard      = usePs2Keyboard      ,
     nSpi                = nSpi                ,
     nSpiSlave           = nSpiSlave           ,
@@ -387,7 +385,6 @@ case class CheeseConfig (
   nUartDefCycle: Int,
   nUartDepth: Int,
   nPTimer: Int,
-  useSpiFlash: Boolean,
   usePs2Keyboard: Boolean,
   nSpi: Int,
   nSpiSlave: Array[Int],
