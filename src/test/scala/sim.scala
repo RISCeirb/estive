@@ -3,7 +3,7 @@
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2023-05-31 08:53:38 am
+ * Last Modified: 2023-06-04 11:40:31 am
  * Modified By: Mathieu Escouteloup
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
@@ -67,12 +67,28 @@ class CheeseSim (p: CheeseParams) extends Module {
   // ------------------------------
   //             AXI4
   // ------------------------------
-  val w_long = Wire(UInt(128.W))
+  if (p.useAxi4) {
+    val r_ar_ready = RegInit(0.B)
+    val r_aw_ready = RegInit(0.B)
+    val r_dw_ready = RegInit(0.B)
 
-  w_long := "hfedcba9876543210".U
+    val w_long = Wire(UInt(128.W))
 
+    w_long := "hfedcba9876543210".U
 
-  dontTouch(w_long)
+    r_ar_ready := m_cheese.io.b_axi4.get.ar.valid
+    r_aw_ready := m_cheese.io.b_axi4.get.aw.valid
+    r_dw_ready := m_cheese.io.b_axi4.get.dw.valid
+
+    m_cheese.io.b_axi4.get := DontCare
+
+    m_cheese.io.b_axi4.get.ar.ready := r_ar_ready
+    m_cheese.io.b_axi4.get.dr.valid := true.B
+    m_cheese.io.b_axi4.get.dr.data := w_long
+    m_cheese.io.b_axi4.get.aw.ready := r_aw_ready
+    m_cheese.io.b_axi4.get.dw.ready := r_dw_ready
+    m_cheese.io.b_axi4.get.bw.valid := true.B
+  }
 
   // ******************************
   //              HOST
@@ -105,6 +121,11 @@ class CheeseSim (p: CheeseParams) extends Module {
     // PS/2 Keyboard
     if (p.usePs2Keyboard) {
       dontTouch(m_cheese.io.b_ps2_kb.get)
+    }
+
+    // AXI4
+    if (p.useAxi4) {
+      dontTouch(m_cheese.io.b_axi4.get)
     }
 
     // ------------------------------

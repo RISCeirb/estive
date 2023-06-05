@@ -205,7 +205,7 @@ trait CheeseParamsBase extends CheeseParams
   //             AXI4
   // ------------------------------
   def useAxi4: Boolean = true
-  def nAxi4Byte: String = "80000000"
+  def nAxi4Byte: String = "00080000"
 
   // ******************************
   //             MEMORY

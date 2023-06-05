@@ -3,7 +3,7 @@
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2023-05-31 01:11:11 pm
+ * Last Modified: 2023-06-03 06:02:18 pm
  * Modified By: Mathieu Escouteloup
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
@@ -267,20 +267,16 @@ trait CheeseParams extends GenParams {
   def useAxi4: Boolean
   def nAxi4AddrBase: String
   def nAxi4Byte: String
-  
-  def pAxi4Mem: Mb4sMemParams = new Mb4sMemConfig (
-    pPort = Array(pLLBus),
-  
-    nAddrBase = nAxi4AddrBase,
-    nByte = nAxi4Byte
+
+  def pMb4sAxi4: Mb4sAxi4Params = new Mb4sAxi4Config (
+    pPort     = Array(pLLBus) ,
+
+    nAddrBase = nAxi4AddrBase ,
+    nByte = nAxi4Byte         ,
+    nDepth = 4
   )
 
-  def pAxi4: Axi4Params = new Axi4Config (
-    debug = pLLBus.debug,
-    nAddrBit = pLLBus.nAddrBit,
-    nDataByte = pLLBus.nDataByte,
-    nId = 1
-  )
+  def pAxi4: Axi4Params = pMb4sAxi4.pAxi4
 
   // ******************************
   //            MEMORY
@@ -358,7 +354,7 @@ trait CheeseParams extends GenParams {
         pmem = pmem :+ pDma
       }
       if (useAxi4) {
-//        pmem = pmem :+ pAxi4Mem
+        pmem = pmem :+ pMb4sAxi4
       }
       pmem
     }                                   ,

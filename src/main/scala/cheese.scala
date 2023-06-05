@@ -3,7 +3,7 @@
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2023-05-31 11:03:01 am
+ * Last Modified: 2023-06-03 06:11:10 pm
  * Modified By: Mathieu Escouteloup
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
@@ -52,6 +52,8 @@ class Cheese (p: CheeseParams) extends Module {
     )
     val b_i2c = Vec(p.nI2c, new I2cIO())
 
+    val b_axi4 = if (p.useAxi4) Some(new Axi4IO(p.pAxi4)) else None
+
     val o_dbg = if (p.debug) Some(Output(new CheeseDbgBus(p))) else None
     val o_etd = if (p.debug) Some(Output(Vec(p.nCommit, new EtdBus(p.nHart, p.nAddrBit, p.nInstrBit)))) else None
   })  
@@ -74,6 +76,7 @@ class Cheese (p: CheeseParams) extends Module {
   val m_irom = if (p.useiRom) Some(Module(new Mb4sDataRam(p.piRom))) else None 
   val m_iram = if (p.useiRam) Some(Module(new Mb4sDataRam(p.piRam))) else None 
   val m_io = Module(new IOPltf(p.pIO))
+  val m_axi4 = if (p.useAxi4) Some(Module(new Mb4sAxi4(p.pMb4sAxi4))) else None 
   val m_pall = if (p.useField) Some(Module(new Part2Rsrc(1, p.nField, p.nPart, p.nPart))) else None
 
   // ******************************
@@ -301,6 +304,15 @@ class Cheese (p: CheeseParams) extends Module {
 
   // I2C Master
   if (p.nI2c > 0) m_io.io.b_i2c <> io.b_i2c
+
+  // ------------------------------
+  //             AXI
+  // ------------------------------
+  if (p.useAxi4) {
+    m_axi4.get.io.b_mb4s <> m_llcross.io.b_s(mem)
+    m_axi4.get.io.b_axi4 <> io.b_axi4.get
+    mem = mem + 1
+  }
 
   // ******************************
   //            FIELD
