@@ -3,7 +3,7 @@
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2023-04-29 08:38:57 am
+ * Last Modified: 2023-06-06 05:02:47 pm
  * Modified By: Mathieu Escouteloup
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
@@ -119,6 +119,8 @@ int main(int argc, char **argv) {
       use_hpc = true;
     }
   }
+
+  Verilated::commandArgs(argc, argv);
 
   // ******************************
   //    SIMULATION CONFIGURATION
@@ -299,17 +301,17 @@ int main(int argc, char **argv) {
     //             END
     // ------------------------------
     // Cycles
-    if ((cycle == 0) && (dut->io_b_gpio_0_out & (1 << GPIOA_BIT_CYCLE))) {
+    if ((cycle == 0) && (dut->io_b_gpio_0_eno & dut->io_b_gpio_0_out & (1 << GPIOA_BIT_CYCLE))) {
       cycle = dut->io_b_gpio_1_out;
     }
 
     // Instruction retired
-    if ((instret == 0) && (dut->io_b_gpio_0_out & (1 << GPIOA_BIT_INSTRET))) {
+    if ((instret == 0) && (dut->io_b_gpio_0_eno & dut->io_b_gpio_0_out & (1 << GPIOA_BIT_INSTRET))) {
       instret = dut->io_b_gpio_1_out;
     }
 
     // SW Trigger
-    if (dut->io_b_gpio_0_out & (1 << GPIOA_BIT_END)) {
+    if (dut->io_b_gpio_0_eno & dut->io_b_gpio_0_out & (1 << GPIOA_BIT_END)) {
       end = true;
       result = dut->io_b_gpio_1_out;
     }
