@@ -1,10 +1,10 @@
 /*
- * File: mem.scala
+ * File: mem.scala                                                             *
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2023-05-31 10:22:12 am
- * Modified By: Mathieu Escouteloup
+ * Last Modified: 2023-06-12 02:28:47 pm                                       *
+ * Modified By: Mathieu Escouteloup                                            *
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
  * Copyright (c) 2023 HerdWare                                                 *
@@ -28,5 +28,6 @@ trait MemMap0 extends MemMapParams {
   def nIOCoreAddrBase: String = "10000000"
   def nIOPltfAddrBase: String = "18000000"
   def nDmaAddrBase: String    = "1f000000"
-  def nAxi4AddrBase: String   = "80000000"
+  def nSramAddrBase: String   = "80000000"
+  def nAxi4AddrBase: String   = "90000000"
 }

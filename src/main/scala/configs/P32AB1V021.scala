@@ -1,10 +1,10 @@
 /*
- * File: P32AB1V021.scala
+ * File: P32AB1V021.scala                                                      *
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2023-05-31 10:37:33 am
- * Modified By: Mathieu Escouteloup
+ * Last Modified: 2023-06-12 02:30:15 pm                                       *
+ * Modified By: Mathieu Escouteloup                                            *
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
  * Copyright (c) 2023 HerdWare                                                 *
@@ -240,9 +240,15 @@ trait CheeseParamsP32AB1V021 extends CheeseParams
   //           INTERFACE
   // ******************************
   // ------------------------------
+  //             SRAM
+  // ------------------------------
+  def useSram: Boolean = true
+  def nSramByte: String = "00080000"
+
+  // ------------------------------
   //             AXI4
   // ------------------------------
-  def useAxi4: Boolean = true
+  def useAxi4: Boolean = false
   def nAxi4Byte: String = "00080000"
 
   // ******************************

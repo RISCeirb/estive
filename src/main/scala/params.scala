@@ -1,10 +1,10 @@
 /*
- * File: params.scala
+ * File: params.scala                                                          *
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2023-06-03 06:02:18 pm
- * Modified By: Mathieu Escouteloup
+ * Last Modified: 2023-06-12 03:07:28 pm                                       *
+ * Modified By: Mathieu Escouteloup                                            *
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
  * Copyright (c) 2023 HerdWare                                                 *
@@ -27,6 +27,8 @@ import herd.core.salers._
 import herd.core.abondance._
 import herd.io.pltf._
 import herd.io.dma._
+import herd.draft.sram._
+import herd.draft.mb4s._
 
 
 trait CheeseParams extends GenParams {    
@@ -262,6 +264,27 @@ trait CheeseParams extends GenParams {
   //           INTERFACE
   // ******************************
   // ------------------------------
+  //             SRAM
+  // ------------------------------
+  def useSram: Boolean
+  def nSramAddrBase: String
+  def nSramByte: String
+
+  def pMb4sSram: Mb4sSramParams = new Mb4sSramConfig (
+    pPort     = Array(pLLBus) ,
+
+    nAddrBase = nSramAddrBase ,
+    nByte = nSramByte         ,
+
+    nSramDataBit = 8,
+    nSramReqDepth = 2,
+    nSramOpDepth = 2,
+    nSramReadDepth = 2  
+  )
+
+  def pSram: SramParams = pMb4sSram.pSram
+
+  // ------------------------------
   //             AXI4
   // ------------------------------
   def useAxi4: Boolean
@@ -277,6 +300,7 @@ trait CheeseParams extends GenParams {
   )
 
   def pAxi4: Axi4Params = pMb4sAxi4.pAxi4
+
 
   // ******************************
   //            MEMORY
@@ -353,6 +377,9 @@ trait CheeseParams extends GenParams {
       if (useDma) {
         pmem = pmem :+ pDma
       }
+      if (useSram) {
+        pmem = pmem :+ pMb4sSram
+      }
       if (useAxi4) {
         pmem = pmem :+ pMb4sAxi4
       }
@@ -411,6 +438,13 @@ case class CheeseConfig (
   //           INTERFACE
   // ******************************
   // ------------------------------
+  //             SRAM
+  // ------------------------------
+  useSram: Boolean,
+  nSramAddrBase: String,
+  nSramByte: String,
+
+  // ------------------------------
   //             AXI4
   // ------------------------------
   useAxi4: Boolean,
@@ -449,5 +483,6 @@ trait MemMapParams {
   def nIOCoreAddrBase: String
   def nIOPltfAddrBase: String
   def nDmaAddrBase: String
+  def nSramAddrBase: String
   def nAxi4AddrBase: String
 }

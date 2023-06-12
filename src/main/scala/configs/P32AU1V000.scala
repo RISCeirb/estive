@@ -1,10 +1,10 @@
 /*
- * File: P32AU1V000.scala
+ * File: P32AU1V000.scala                                                      *
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2023-05-31 10:37:39 am
- * Modified By: Mathieu Escouteloup
+ * Last Modified: 2023-06-12 02:30:20 pm                                       *
+ * Modified By: Mathieu Escouteloup                                            *
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
  * Copyright (c) 2023 HerdWare                                                 *
@@ -202,9 +202,15 @@ trait CheeseParamsP32AU1V000 extends CheeseParams
   //           INTERFACE
   // ******************************
   // ------------------------------
+  //             SRAM
+  // ------------------------------
+  def useSram: Boolean = true
+  def nSramByte: String = "00080000"
+
+  // ------------------------------
   //             AXI4
   // ------------------------------
-  def useAxi4: Boolean = true
+  def useAxi4: Boolean = false
   def nAxi4Byte: String = "00080000"
 
   // ******************************

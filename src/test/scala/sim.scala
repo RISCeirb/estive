@@ -1,10 +1,10 @@
 /*
- * File: sim.scala
+ * File: sim.scala                                                             *
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2023-06-04 11:40:31 am
- * Modified By: Mathieu Escouteloup
+ * Last Modified: 2023-06-12 03:39:21 pm                                       *
+ * Modified By: Mathieu Escouteloup                                            *
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
  * Copyright (c) 2023 HerdWare                                                 *
@@ -17,6 +17,7 @@ package herd.pltf.cheese
 
 import chisel3._
 import chisel3.util._
+import chisel3.util.random._
 
 import herd.common.bus._
 import herd.core.aubrac.common._
@@ -64,6 +65,15 @@ class CheeseSim (p: CheeseParams) extends Module {
   // ******************************
   //           INTERFACE
   // ******************************
+  // ------------------------------
+  //             SRAM
+  // ------------------------------
+  if (p.useSram) {
+    val w_long = LFSR(128, seed= Option(BigInt("fedcba9876543210", 16)))    
+
+    m_cheese.io.b_sram.get.data.in := w_long
+  }
+
   // ------------------------------
   //             AXI4
   // ------------------------------
@@ -121,6 +131,11 @@ class CheeseSim (p: CheeseParams) extends Module {
     // PS/2 Keyboard
     if (p.usePs2Keyboard) {
       dontTouch(m_cheese.io.b_ps2_kb.get)
+    }
+
+    // SRAM
+    if (p.useSram) {
+      dontTouch(m_cheese.io.b_sram.get)
     }
 
     // AXI4
