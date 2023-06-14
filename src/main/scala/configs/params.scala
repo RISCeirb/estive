@@ -1,0 +1,512 @@
+/*
+ * File: params.scala                                                          *
+ * Created Date: 2023-02-26 09:45:59 am                                        *
+ * Author: Mathieu Escouteloup                                                 *
+ * -----                                                                       *
+ * Last Modified: 2023-06-14 03:03:21 pm                                       *
+ * Modified By: Mathieu Escouteloup                                            *
+ * -----                                                                       *
+ * License: See LICENSE.md                                                     *
+ * Copyright (c) 2023 HerdWare                                                 *
+ * -----                                                                       *
+ * Description:                                                                *
+ */
+
+
+package herd.pltf.cheese
+
+import chisel3._
+import chisel3.util._
+
+import herd.common.gen._
+import herd.common.mem.mb4s._
+import herd.common.mem.axi4._
+import herd.common.mem.sram._
+import herd.common.mem.ram._
+import herd.core.aubrac._
+import herd.core.salers._
+import herd.core.abondance._
+import herd.io.pltf._
+import herd.io.dma._
+
+
+trait CheeseParams extends GenParams {    
+  // ******************************
+  //             CORE
+  // ******************************
+  def nIOCoreAddrBase: String
+  def nUnCacheAddrBase: String
+  def nUnCacheByte: String
+
+  def pAubrac: Array[AubracParams]
+  def pSalers: Array[SalersParams]
+  def pAbondance: Array[AbondanceParams]
+
+  def nAubrac: Int = pAubrac.size
+  def nSalers: Int = pSalers.size
+  def nAbondance: Int = pAbondance.size
+  def nCore: Int = nAubrac + nSalers + nAbondance
+
+  // ******************************
+  //            GLOBAL
+  // ******************************
+  def debug: Boolean
+  def nAddrBit: Int = {
+    if (nAbondance > 0) {
+      return pAbondance(0).nAddrBit
+    } else if (nSalers > 0) {
+      return pSalers(0).nAddrBit
+    } else {
+      return pAubrac(0).nAddrBit
+    }    
+  }
+  def nInstrBit: Int = 32
+  def nDataBit: Int = {
+    if (nAbondance > 0) {
+      return pAbondance(0).nDataBit
+    } else if (nSalers > 0) {
+      return pSalers(0).nDataBit
+    } else {
+      return pAubrac(0).nDataBit
+    }    
+  }
+  def nHart: Int = nAubrac + nSalers + nAbondance
+  def nCommit: Int = {
+    var c: Int = 0
+
+    for (a <- 0 until nAubrac) {
+      c = c + 1
+    }
+
+    for (s <- 0 until nSalers) {
+      c = c + pSalers(s).nCommit
+    }
+
+    for (a <- 0 until nAbondance) {
+      c = c + pAbondance(a).nCommit
+    }
+
+    c
+  }
+
+  // ******************************
+  //            CHAMP
+  // ******************************
+  def useChamp: Boolean = {
+    if (nAbondance > 0) {
+      return pAbondance(0).useChamp
+    } else if (nSalers > 0) {
+      return pSalers(0).useChamp
+    } else {
+      return pAubrac(0).useChamp
+    }    
+  }
+  def nChampTrapLvl: Int = {
+    if (nAbondance > 0) {
+      return pAbondance(0).nChampTrapLvl
+    } else if (nSalers > 0) {
+      return pSalers(0).nChampTrapLvl
+    } else {
+      return pAubrac(0).nChampTrapLvl
+    }    
+  }
+  def useField: Boolean = {
+    if (nAbondance > 0) {
+      return pAbondance(0).useField
+    } else if (nSalers > 0) {
+      return pSalers(0).useField
+    } else {
+      return pAubrac(0).useField
+    }    
+  }
+  def nField: Int = {
+    if (nAbondance > 0) {
+      return pAbondance(0).nField
+    } else if (nSalers > 0) {
+      return pSalers(0).nField
+    } else {
+      return pAubrac(0).nField
+    }    
+  }
+  def multiField: Boolean = true
+  def nPart: Int = {
+    if (nAbondance > 0) {
+      return pAbondance(0).nPart
+    } else if (nSalers > 0) {
+      return pSalers(0).nPart
+    } else {
+      return pAubrac(0).nPart
+    }    
+  }
+
+  // ******************************
+  //              DMA
+  // ******************************
+  def useDma: Boolean
+  def nDmaAddrBase: String
+  def nDmaByte: Int
+  def nDmaMb4sDepth: Int
+  def nDmaBufferDepth: Int
+
+  def pDmaMb4s: Mb4sParams = new Mb4sConfig(
+    debug = debug,
+    readOnly = false,
+    nHart = nHart,
+    nAddrBit = nAddrBit,
+    useAmo = false,
+    nDataByte = nDmaByte,
+
+    useField = useField,
+    nField = nField,
+    multiField = multiField
+  )
+
+  def pDma: DmaParams = new DmaConfig (
+    pMb4s = pDmaMb4s,
+    pPort = Array(pLLBus),
+
+    nAddrBase = nDmaAddrBase,
+
+    useReqReg = true,
+    nSpi = nSpi,
+    nMb4sDepth = nDmaMb4sDepth,
+    nBufferDepth = nDmaBufferDepth
+  ) 
+
+  // ******************************
+  //              BUS
+  // ******************************
+  def pLLArray: Array[Mb4sParams] = {
+    var pbus = Array[Mb4sParams]()
+
+    if (useDma) {
+
+      pbus = pbus :+ pDmaMb4s
+      pbus = pbus :+ pDmaMb4s
+    }
+
+    for (a <- 0 until nAbondance) {
+      if (pAbondance(a).useL2) {
+        pbus = pbus :+ pAbondance(a).pLLBus
+      } else {
+        if (pAbondance(a).useL1D) {
+          pbus = pbus :+ pAbondance(a).pLLDBus
+        } else {
+          pbus = pbus :+ pAbondance(a).pLLDBus
+          pbus = pbus :+ pAbondance(a).pLLDBus
+        }
+        pbus = pbus :+ pAbondance(a).pLLIBus
+      } 
+    }
+
+    for (s <- 0 until nSalers) {
+      if (pSalers(s).useL2) {
+        pbus = pbus :+ pSalers(s).pLLBus
+      } else {
+        pbus = pbus :+ pSalers(s).pLLDBus
+        pbus = pbus :+ pSalers(s).pLLIBus
+      } 
+    }
+
+    for (a <- 0 until nAubrac) {
+      if (pAubrac(a).useL2) {
+        pbus = pbus :+ pAubrac(a).pLLBus
+      } else {
+        pbus = pbus :+ pAubrac(a).pLLDBus
+        pbus = pbus :+ pAubrac(a).pLLIBus
+      }      
+    }
+
+    return pbus
+  }
+  def pLLBus: Mb4sParams = MB4S.node(pLLArray, true)
+
+  // ******************************
+  //              I/Os
+  // ******************************
+  def nIOPltfAddrBase: String
+  def nIOAddrBase: String = nIOPltfAddrBase
+  def nPlicPrio: Int
+  def nGpio: Int
+  def nGpio32b: Int = (nGpio + 32 - 1) / 32 
+  def nUart: Int
+  def nUartDefCycle: Int
+  def nUartDepth: Int
+  def nPTimer: Int
+  def usePs2Keyboard: Boolean
+  def nSpi: Int
+  def nSpiSlave: Array[Int]
+  def nSpiFifoDepth: Int
+  def nI2c: Int 
+  def nI2cFifoDepth: Int
+
+  def pIO: IOPltfParams = new IOPltfConfig (
+    pPort               = Array(pLLBus)       ,
+
+    debug               = debug               ,
+    nAddrBit            = nAddrBit            ,
+    nAddrBase           = nIOAddrBase         ,
+
+    nChampTrapLvl       = nChampTrapLvl       ,
+
+    useReqReg           = true                ,
+    nPlicPrio           = nPlicPrio           ,
+    nGpio               = nGpio               ,
+    useDma              = useDma              ,
+    nUart               = nUart               ,
+    nUartFifoDepth      = nUartDepth          ,
+    nPTimer             = nPTimer             ,
+    usePs2Keyboard      = usePs2Keyboard      ,
+    nSpi                = nSpi                ,
+    nSpiSlave           = nSpiSlave           ,
+    nSpiFifoDepth       = nSpiFifoDepth       ,
+    nI2c                = nI2c                ,
+    nI2cFifoDepth       = nI2cFifoDepth
+  )
+
+  // ******************************
+  //           INTERFACE
+  // ******************************
+  // ------------------------------
+  //             SRAM
+  // ------------------------------
+  def useSram: Boolean
+  def nSramAddrBase: String
+  def nSramByte: String
+
+  def pMb4sSram: Mb4sSramParams = new Mb4sSramConfig (
+    pPort     = Array(pLLBus) ,
+
+    nAddrBase = nSramAddrBase ,
+    nByte = nSramByte         ,
+
+    nSramDataBit = 8,
+    nSramReqDepth = 2,
+    nSramOpDepth = 2,
+    nSramReadDepth = 2  
+  )
+
+  def pSram: SramParams = pMb4sSram.pSram
+
+  // ------------------------------
+  //             AXI4
+  // ------------------------------
+  def useAxi4: Boolean
+  def nAxi4AddrBase: String
+  def nAxi4Byte: String
+
+  def pMb4sAxi4: Mb4sAxi4Params = new Mb4sAxi4Config (
+    pPort     = Array(pLLBus) ,
+
+    nAddrBase = nAxi4AddrBase ,
+    nByte = nAxi4Byte         ,
+    nDepth = 4
+  )
+
+  def pAxi4: Axi4Params = pMb4sAxi4.pAxi4
+
+
+  // ******************************
+  //            MEMORY
+  // ******************************
+  // ------------------------------
+  //             BOOT
+  // ------------------------------
+  def nBootAddrBase: String
+  def nBootByte: String
+
+  def pBoot: Mb4sRamParams = new Mb4sRamConfig (
+    pPort     = Array(pLLBus, pLLBus)   ,
+    debug     = debug                   ,
+    initFile  = "boot.mem"              ,
+    isRom     = true                    ,
+    nAddrBase = nBootAddrBase           ,
+    useReqReg = false                   ,
+    nByte     = nBootByte
+  ) 
+
+  // ------------------------------
+  //             iROM
+  // ------------------------------
+  def useiRom: Boolean
+  def niRomAddrBase: String
+  def niRomByte: String
+
+  def piRom: Mb4sRamParams = new Mb4sRamConfig (
+    pPort     = Array(pLLBus, pLLBus)   ,
+    debug     = debug                   ,
+    initFile  = "irom.mem"              ,
+    isRom     = true                    ,
+    nAddrBase = niRomAddrBase           ,
+    useReqReg = false                   ,
+    nByte     = niRomByte
+  )  
+
+  // ------------------------------
+  //             iRAM
+  // ------------------------------
+  def useiRam: Boolean
+  def niRamAddrBase: String
+  def niRamByte: String
+
+  def piRam: Mb4sRamParams = new Mb4sRamConfig (
+    pPort     = Array(pLLBus, pLLBus)   ,
+    debug     = debug                   ,
+    initFile  = ""                      ,
+    isRom     = false                   ,
+    nAddrBase = niRamAddrBase            ,
+    useReqReg = false                   ,  
+    nByte     = niRamByte                ,
+  )
+
+  // ******************************
+  //          INTERCONNECT
+  // ******************************
+  def pLLCross: Mb4sCrossbarParams = new Mb4sCrossbarConfig (
+    pMaster = pLLArray                  ,
+    useMem = true                       ,
+    pMem        = {
+      var pmem = Array[Mb4sMemParams]()
+      pmem = pmem :+ pBoot
+      pmem = pmem :+ pBoot
+      if (useiRom) {
+        pmem = pmem :+ piRom
+        pmem = pmem :+ piRom
+      }
+      if (useiRam) {
+        pmem = pmem :+ piRam
+        pmem = pmem :+ piRam
+      }
+      pmem = pmem :+ pIO
+      if (useDma) {
+        pmem = pmem :+ pDma
+      }
+      if (useSram) {
+        pmem = pmem :+ pMb4sSram
+      }
+      if (useAxi4) {
+        pmem = pmem :+ pMb4sAxi4
+      }
+      pmem
+    }                                   ,
+    nDefault = 0                        ,
+    nBus = 0                            ,
+    
+    debug = debug                       ,  
+    multiField = true                    ,
+    nDepth = 4                          ,
+    useDirect = false
+  )
+}
+
+case class CheeseConfig (  
+  // ******************************
+  //            GLOBAL
+  // ******************************
+  debug: Boolean,
+
+  // ******************************
+  //             CORE
+  // ******************************
+  // ------------------------------
+  //            MAPPING
+  // ------------------------------
+  nIOCoreAddrBase: String,
+  nUnCacheAddrBase: String,
+  nUnCacheByte: String,
+
+  // ------------------------------
+  //           INSTANCE
+  // ------------------------------
+  pAubrac: Array[AubracParams],
+  pSalers: Array[SalersParams],
+  pAbondance: Array[AbondanceParams],
+
+  // ******************************
+  //              DMA
+  // ******************************
+  useDma: Boolean,
+  nDmaAddrBase: String,
+  nDmaByte: Int,
+  nDmaMb4sDepth: Int,
+  nDmaBufferDepth: Int,
+
+  // ******************************
+  //              I/Os
+  // ******************************
+  nIOPltfAddrBase: String,
+  nPlicPrio: Int,
+  nGpio: Int,
+  nUart: Int,
+  nUartDefCycle: Int,
+  nUartDepth: Int,
+  nPTimer: Int,
+  usePs2Keyboard: Boolean,
+  nSpi: Int,
+  nSpiSlave: Array[Int],
+  nSpiFifoDepth: Int,
+  nI2c: Int,
+  nI2cFifoDepth: Int,
+
+  // ******************************
+  //           INTERFACE
+  // ******************************
+  // ------------------------------
+  //             SRAM
+  // ------------------------------
+  useSram: Boolean,
+  nSramAddrBase: String,
+  nSramByte: String,
+
+  // ------------------------------
+  //             AXI4
+  // ------------------------------
+  useAxi4: Boolean,
+  nAxi4AddrBase: String,
+  nAxi4Byte: String,
+
+  // ******************************
+  //             MEMORY
+  // ******************************
+  // ------------------------------
+  //             BOOT
+  // ------------------------------
+  nBootAddrBase: String,
+  nBootByte: String,
+
+  // ------------------------------
+  //             iROM
+  // ------------------------------
+  useiRom: Boolean,
+  niRomAddrBase: String,
+  niRomByte: String,
+
+  // ------------------------------
+  //             iRAM
+  // ------------------------------
+  useiRam: Boolean,
+  niRamAddrBase: String,
+  niRamByte: String
+) extends CheeseParams
+
+trait CoreParams {    
+  // ******************************
+  //            GLOBAL
+  // ******************************
+  def debug: Boolean  
+  def pcBoot: String
+
+  // ******************************
+  //          CORE MAPPING
+  // ******************************
+  def nIOCoreAddrBase: String
+  def nUnCacheAddrBase: String
+  def nUnCacheByte: String
+  
+  // ******************************
+  //             CORE
+  // ******************************
+  def pAubrac: Array[AubracParams]
+  def pSalers: Array[SalersParams]
+  def pAbondance: Array[AbondanceParams]
+}

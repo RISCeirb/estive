@@ -3,7 +3,7 @@
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2023-06-12 02:29:25 pm                                       *
+ * Last Modified: 2023-06-14 03:00:17 pm                                       *
  * Modified By: Mathieu Escouteloup                                            *
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
@@ -24,16 +24,20 @@ import herd.core.abondance.{AbondanceParams,AbondanceConfig}
 import herd.core.abondance.int.{IntUnitIntf}
 
 
-trait CheeseParamsBase extends CheeseParams
-                              with MemMap0 {
+class CheeseConfigBase extends CheeseParams {
   // ******************************
   //            GLOBAL
   // ******************************
-  def debug: Boolean  
+  def debug: Boolean = false
+  def pcBoot: String = "04001000"
 
   // ******************************
   //             CORE
   // ******************************
+  def nIOCoreAddrBase: String = "10000000"
+  def nUnCacheAddrBase: String = "18000000"
+  def nUnCacheByte: String = "08000000"
+
   def pAubrac: Array[AubracParams] = Array(new AubracConfig(
     // ------------------------------
     //            GLOBAL
@@ -96,8 +100,8 @@ trait CheeseParamsBase extends CheeseParams
     isHpmAct = Array("ALL"),
     hasHpmMap = Array(),
 
-    nUnCacheBase = nIOPltfAddrBase,
-    nUnCacheByte = "08000000",
+    nUnCacheBase = nUnCacheAddrBase,
+    nUnCacheByte = nUnCacheByte,
 
     // ------------------------------
     //           L1I CACHE
@@ -177,6 +181,7 @@ trait CheeseParamsBase extends CheeseParams
   //              DMA
   // ******************************
   def useDma: Boolean = true
+  def nDmaAddrBase: String = "1f000000"
   def nDmaByte: Int = 8
   def nDmaMb4sDepth: Int = 4
   def nDmaBufferDepth: Int = 8
@@ -184,7 +189,7 @@ trait CheeseParamsBase extends CheeseParams
   // ******************************
   //              I/Os
   // ******************************
-  def nIOAddrBase: String = nIOPltfAddrBase
+  def nIOPltfAddrBase: String = "18000000"
   def nPlicPrio: Int = 8
   def nGpio: Int = 64
   def nUart: Int = 1
@@ -205,39 +210,41 @@ trait CheeseParamsBase extends CheeseParams
   //             SRAM
   // ------------------------------
   def useSram: Boolean = true
+  def nSramAddrBase: String = "80000000"
   def nSramByte: String = "00080000"
 
   // ------------------------------
   //             AXI4
   // ------------------------------
   def useAxi4: Boolean = false
+  def nAxi4AddrBase: String = "80000000"
   def nAxi4Byte: String = "00080000"
 
   // ******************************
-  //             MEMORY
+  //            MEMORY
   // ******************************
   // ------------------------------
   //             BOOT
   // ------------------------------
-  def nBootByte: String = "00040000"
+  def nBootAddrBase: String = "04000000"
+  def nBootByte: String = "00002000"
 
   // ------------------------------
   //             iROM
   // ------------------------------
   def useiRom: Boolean = true
-  def niRomByte: String = "00040000"
+  def niRomAddrBase: String = "08000000"
+  def niRomByte: String = "00010000"
 
   // ------------------------------
   //             iRAM
   // ------------------------------
   def useiRam: Boolean = true
-  def niRamByte: String = "00040000"
+  def niRamAddrBase: String = "0c000000"
+  def niRamByte: String = "00010000" 
 }
 
-case class CheeseConfigBase (    
-  debug: Boolean
-) extends CheeseParamsBase
 
-object CheeseBase extends App {
-  (new chisel3.stage.ChiselStage).emitVerilog(new Cheese(new CheeseConfigBase(debug = false)), args)
+object CheeseConfigBase extends App {
+  (new chisel3.stage.ChiselStage).emitVerilog(new Cheese(new CheeseConfigBase()), args)
 }

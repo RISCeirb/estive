@@ -3,7 +3,7 @@
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2023-06-12 02:58:21 pm                                       *
+ * Last Modified: 2023-06-12 06:28:46 pm                                       *
  * Modified By: Mathieu Escouteloup                                            *
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
@@ -21,6 +21,7 @@ import chisel3.util._
 import herd.common.bus._
 import herd.common.field._
 import herd.common.mem.mb4s._
+import herd.common.mem.sram._
 import herd.common.mem.axi4._
 import herd.common.mem.ram._
 import herd.core.aubrac._
@@ -33,8 +34,6 @@ import herd.io.periph.ps2.{Ps2IO}
 import herd.io.periph.spi.{SpiIO}
 import herd.io.periph.i2c.{I2cIO}
 import herd.io.pltf._
-import herd.draft.sram._
-import herd.draft.mb4s._
 
 
 class Cheese (p: CheeseParams) extends Module {
