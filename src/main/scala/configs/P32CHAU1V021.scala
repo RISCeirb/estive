@@ -207,11 +207,11 @@ trait P32CHAU1V021 extends CheeseParams {
   //           INTERFACE
   // ******************************
   // ------------------------------
-  //             SRAM
+  //             ASRAM
   // ------------------------------
-  def useSram: Boolean
-  def nSramAddrBase: String
-  def nSramByte: String
+  def useASram: Boolean
+  def nASramAddrBase: String
+  def nASramByte: String
 
   // ------------------------------
   //             AXI4

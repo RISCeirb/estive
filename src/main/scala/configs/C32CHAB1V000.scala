@@ -3,7 +3,7 @@
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2023-06-14 02:54:07 pm                                       *
+ * Last Modified: 2023-06-14 03:50:05 pm                                       *
  * Modified By: Mathieu Escouteloup                                            *
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
@@ -245,11 +245,11 @@ trait C32CHAB1V000 extends CheeseParams {
   //           INTERFACE
   // ******************************
   // ------------------------------
-  //             SRAM
+  //             ASRAM
   // ------------------------------
-  def useSram: Boolean
-  def nSramAddrBase: String
-  def nSramByte: String
+  def useASram: Boolean
+  def nASramAddrBase: String
+  def nASramByte: String
 
   // ------------------------------
   //             AXI4

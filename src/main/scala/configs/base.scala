@@ -3,7 +3,7 @@
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2023-06-14 03:00:17 pm                                       *
+ * Last Modified: 2023-06-14 03:50:09 pm                                       *
  * Modified By: Mathieu Escouteloup                                            *
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
@@ -207,11 +207,11 @@ class CheeseConfigBase extends CheeseParams {
   //           INTERFACE
   // ******************************
   // ------------------------------
-  //             SRAM
+  //             ASRAM
   // ------------------------------
-  def useSram: Boolean = true
-  def nSramAddrBase: String = "80000000"
-  def nSramByte: String = "00080000"
+  def useASram: Boolean = true
+  def nASramAddrBase: String = "80000000"
+  def nASramByte: String = "00080000"
 
   // ------------------------------
   //             AXI4

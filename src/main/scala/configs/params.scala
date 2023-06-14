@@ -21,7 +21,7 @@ import chisel3.util._
 import herd.common.gen._
 import herd.common.mem.mb4s._
 import herd.common.mem.axi4._
-import herd.common.mem.sram._
+import herd.common.mem.asram._
 import herd.common.mem.ram._
 import herd.core.aubrac._
 import herd.core.salers._
@@ -268,25 +268,25 @@ trait CheeseParams extends GenParams {
   //           INTERFACE
   // ******************************
   // ------------------------------
-  //             SRAM
+  //             ASRAM
   // ------------------------------
-  def useSram: Boolean
-  def nSramAddrBase: String
-  def nSramByte: String
+  def useASram: Boolean
+  def nASramAddrBase: String
+  def nASramByte: String
 
-  def pMb4sSram: Mb4sSramParams = new Mb4sSramConfig (
+  def pMb4sASram: Mb4sASramParams = new Mb4sASramConfig (
     pPort     = Array(pLLBus) ,
 
-    nAddrBase = nSramAddrBase ,
-    nByte = nSramByte         ,
+    nAddrBase = nASramAddrBase ,
+    nByte = nASramByte         ,
 
-    nSramDataBit = 8,
-    nSramReqDepth = 2,
-    nSramOpDepth = 2,
-    nSramReadDepth = 2  
+    nASramDataBit = 8,
+    nASramReqDepth = 2,
+    nASramOpDepth = 2,
+    nASramReadDepth = 2  
   )
 
-  def pSram: SramParams = pMb4sSram.pSram
+  def pASram: ASramParams = pMb4sASram.pASram
 
   // ------------------------------
   //             AXI4
@@ -381,8 +381,8 @@ trait CheeseParams extends GenParams {
       if (useDma) {
         pmem = pmem :+ pDma
       }
-      if (useSram) {
-        pmem = pmem :+ pMb4sSram
+      if (useASram) {
+        pmem = pmem :+ pMb4sASram
       }
       if (useAxi4) {
         pmem = pmem :+ pMb4sAxi4
@@ -452,11 +452,11 @@ case class CheeseConfig (
   //           INTERFACE
   // ******************************
   // ------------------------------
-  //             SRAM
+  //             ASRAM
   // ------------------------------
-  useSram: Boolean,
-  nSramAddrBase: String,
-  nSramByte: String,
+  useASram: Boolean,
+  nASramAddrBase: String,
+  nASramByte: String,
 
   // ------------------------------
   //             AXI4

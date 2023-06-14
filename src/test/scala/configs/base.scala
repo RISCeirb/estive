@@ -207,11 +207,11 @@ class CheeseConfigBaseSim extends CheeseParams {
   //           INTERFACE
   // ******************************
   // ------------------------------
-  //             SRAM
+  //             ASRAM
   // ------------------------------
-  def useSram: Boolean = true
-  def nSramAddrBase: String = "80000000"
-  def nSramByte: String = "00080000"
+  def useASram: Boolean = true
+  def nASramAddrBase: String = "80000000"
+  def nASramByte: String = "00080000"
 
   // ------------------------------
   //             AXI4

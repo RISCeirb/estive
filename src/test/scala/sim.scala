@@ -66,12 +66,12 @@ class CheeseSim (p: CheeseParams) extends Module {
   //           INTERFACE
   // ******************************
   // ------------------------------
-  //             SRAM
+  //             ASRAM
   // ------------------------------
-  if (p.useSram) {
+  if (p.useASram) {
     val w_long = LFSR(128, seed= Option(BigInt("fedcba9876543210", 16)))    
 
-    m_cheese.io.b_sram.get.data.in := w_long
+    m_cheese.io.b_asram.get.data.in := w_long
   }
 
   // ------------------------------
@@ -133,9 +133,9 @@ class CheeseSim (p: CheeseParams) extends Module {
       dontTouch(m_cheese.io.b_ps2_kb.get)
     }
 
-    // SRAM
-    if (p.useSram) {
-      dontTouch(m_cheese.io.b_sram.get)
+    // ASRAM
+    if (p.useASram) {
+      dontTouch(m_cheese.io.b_asram.get)
     }
 
     // AXI4

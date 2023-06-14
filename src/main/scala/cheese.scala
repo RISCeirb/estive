@@ -21,7 +21,7 @@ import chisel3.util._
 import herd.common.bus._
 import herd.common.field._
 import herd.common.mem.mb4s._
-import herd.common.mem.sram._
+import herd.common.mem.asram._
 import herd.common.mem.axi4._
 import herd.common.mem.ram._
 import herd.core.aubrac._
@@ -53,7 +53,7 @@ class Cheese (p: CheeseParams) extends Module {
     )
     val b_i2c = Vec(p.nI2c, new I2cIO())
 
-    val b_sram = if (p.useSram) Some(new SramIO(p.pSram)) else None
+    val b_asram = if (p.useASram) Some(new ASramIO(p.pASram)) else None
     val b_axi4 = if (p.useAxi4) Some(new Axi4IO(p.pAxi4)) else None
 
     val o_dbg = if (p.debug) Some(Output(new CheeseDbgBus(p))) else None
@@ -78,7 +78,7 @@ class Cheese (p: CheeseParams) extends Module {
   val m_irom = if (p.useiRom) Some(Module(new Mb4sDataRam(p.piRom))) else None 
   val m_iram = if (p.useiRam) Some(Module(new Mb4sDataRam(p.piRam))) else None 
   val m_io = Module(new IOPltf(p.pIO))
-  val m_sram = if (p.useSram) Some(Module(new Mb4sSram(p.pMb4sSram))) else None 
+  val m_asram = if (p.useASram) Some(Module(new Mb4sASram(p.pMb4sASram))) else None 
   val m_axi4 = if (p.useAxi4) Some(Module(new Mb4sAxi4(p.pMb4sAxi4))) else None 
   val m_pall = if (p.useField) Some(Module(new Part2Rsrc(1, p.nField, p.nPart, p.nPart))) else None
 
@@ -309,15 +309,15 @@ class Cheese (p: CheeseParams) extends Module {
   if (p.nI2c > 0) m_io.io.b_i2c <> io.b_i2c
 
   // ------------------------------
-  //             SRAM
+  //             ASRAM
   // ------------------------------
-  if (p.useSram) {
+  if (p.useASram) {
     if (p.useField) {  
-      m_sram.get.io.i_slct.get := m_slct.get.io.o_slct
+      m_asram.get.io.i_slct.get := m_slct.get.io.o_slct
     }
   
-    m_sram.get.io.b_mb4s <> m_llcross.io.b_s(mem)
-    m_sram.get.io.b_sram <> io.b_sram.get
+    m_asram.get.io.b_mb4s <> m_llcross.io.b_s(mem)
+    m_asram.get.io.b_asram <> io.b_asram.get
     mem = mem + 1
   }
 
