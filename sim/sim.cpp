@@ -3,7 +3,7 @@
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2023-06-06 05:02:47 pm
+ * Last Modified: 2023-06-17 10:29:43 am
  * Modified By: Mathieu Escouteloup
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
@@ -181,7 +181,7 @@ int main(int argc, char **argv) {
   dut->io_i_host_uart_config_0_stop = 1;
   dut->io_i_host_uart_config_0_cycle = 50;
 
-  dut->io_b_host_uart_port_0_rec_0_ready = 1;
+  dut->io_b_host_uart_port_0_rx_0_ready = 1;
 
   if (use_uart_in || use_uart_out) {
     dut->io_i_host_uart_config_0_cycle = nuartcycle;
@@ -281,10 +281,10 @@ int main(int argc, char **argv) {
 
         f_uart >> uart_swbyte;
         uart_wbyte = stoi(uart_swbyte);
-        dut->io_b_host_uart_port_0_send_0_valid = 1;
-        dut->io_b_host_uart_port_0_send_0_data = (uart_wbyte & 0xff);
+        dut->io_b_host_uart_port_0_tx_0_valid = 1;
+        dut->io_b_host_uart_port_0_tx_0_data = (uart_wbyte & 0xff);
       } else {
-        dut->io_b_host_uart_port_0_send_0_valid = 0;
+        dut->io_b_host_uart_port_0_tx_0_valid = 0;
       }
     }
 
@@ -292,8 +292,8 @@ int main(int argc, char **argv) {
     //             READ
     // ..............................
     if (use_uart_out) {    
-      if (dut->io_b_host_uart_port_0_rec_0_valid) {
-        cout << dut->io_b_host_uart_port_0_rec_0_data;
+      if (dut->io_b_host_uart_port_0_rx_0_valid) {
+        cout << dut->io_b_host_uart_port_0_rx_0_data;
       }
     }
 
