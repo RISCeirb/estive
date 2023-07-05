@@ -3,7 +3,7 @@
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2023-06-14 03:03:21 pm                                       *
+ * Last Modified: 2023-07-05 08:56:43 am                                       *
  * Modified By: Mathieu Escouteloup                                            *
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
@@ -239,6 +239,9 @@ trait CheeseParams extends GenParams {
   def nSpiFifoDepth: Int
   def nI2c: Int 
   def nI2cFifoDepth: Int
+  def nEthMac: Int
+  def nEthMacRxDepth: Int
+  def nEthMacTxDepth: Int
 
   def pIO: IOPltfParams = new IOPltfConfig (
     pPort               = Array(pLLBus)       ,
@@ -261,7 +264,10 @@ trait CheeseParams extends GenParams {
     nSpiSlave           = nSpiSlave           ,
     nSpiFifoDepth       = nSpiFifoDepth       ,
     nI2c                = nI2c                ,
-    nI2cFifoDepth       = nI2cFifoDepth
+    nI2cFifoDepth       = nI2cFifoDepth       ,
+    nEthMac             = nEthMac             ,
+    nEthMacRxDepth      = nEthMacRxDepth      ,
+    nEthMacTxDepth      = nEthMacTxDepth
   )
 
   // ******************************
@@ -447,6 +453,10 @@ case class CheeseConfig (
   nSpiFifoDepth: Int,
   nI2c: Int,
   nI2cFifoDepth: Int,
+  nEthMac: Int,
+  nEthMacRxDepth: Int,
+  nEthMacTxDepth: Int,
+
 
   // ******************************
   //           INTERFACE

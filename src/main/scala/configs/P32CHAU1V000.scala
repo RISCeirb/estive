@@ -3,7 +3,7 @@
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2023-06-13 04:45:02 pm                                       *
+ * Last Modified: 2023-07-05 08:59:19 am                                       *
  * Modified By: Mathieu Escouteloup                                            *
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
@@ -202,6 +202,10 @@ trait P32CHAU1V000 extends CheeseParams {
   def nSpiFifoDepth: Int
   def nI2c: Int 
   def nI2cFifoDepth: Int
+  def nEthMac: Int
+  def nEthMacRxDepth: Int
+  def nEthMacTxDepth: Int
+
 
   // ******************************
   //           INTERFACE
@@ -250,3 +254,11 @@ class P32CHAU1V000CmodA735T extends P32CHAU1V000
 object P32CHAU1V000CmodA735T extends App {
   (new chisel3.stage.ChiselStage).emitVerilog(new Cheese(new P32CHAU1V000CmodA735T()), args)
 }
+
+class P32CHAU1V000ArtyA735T extends P32CHAU1V000
+                                with BoardArtyA735T
+
+object P32CHAU1V000ArtyA735T extends App {
+  (new chisel3.stage.ChiselStage).emitVerilog(new Cheese(new P32CHAU1V000ArtyA735T()), args)
+}
+

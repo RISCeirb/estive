@@ -3,7 +3,7 @@
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2023-06-14 03:50:05 pm                                       *
+ * Last Modified: 2023-07-05 08:56:50 am                                       *
  * Modified By: Mathieu Escouteloup                                            *
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
@@ -240,6 +240,10 @@ trait C32CHAB1V000 extends CheeseParams {
   def nSpiFifoDepth: Int
   def nI2c: Int 
   def nI2cFifoDepth: Int
+  def nEthMac: Int
+  def nEthMacRxDepth: Int
+  def nEthMacTxDepth: Int
+
 
   // ******************************
   //           INTERFACE

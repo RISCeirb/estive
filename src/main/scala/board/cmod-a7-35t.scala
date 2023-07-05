@@ -3,7 +3,7 @@
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2023-06-13 04:49:16 pm                                       *
+ * Last Modified: 2023-07-05 08:54:20 am                                       *
  * Modified By: Mathieu Escouteloup                                            *
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
@@ -72,6 +72,9 @@ trait BoardCmodA735T extends BoardParams {
   def nSpiFifoDepth: Int = 8
   def nI2c: Int = 1
   def nI2cFifoDepth: Int = 8
+  def nEthMac: Int = 0
+  def nEthMacRxDepth: Int = 32
+  def nEthMacTxDepth: Int = 32
 
   // ******************************
   //              DMA

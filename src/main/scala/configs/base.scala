@@ -3,7 +3,7 @@
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2023-06-14 03:50:09 pm                                       *
+ * Last Modified: 2023-07-05 09:02:31 am                                       *
  * Modified By: Mathieu Escouteloup                                            *
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
@@ -202,6 +202,9 @@ class CheeseConfigBase extends CheeseParams {
   def nSpiFifoDepth: Int = 8
   def nI2c: Int = 1
   def nI2cFifoDepth: Int = 8
+  def nEthMac: Int = 1
+  def nEthMacRxDepth: Int = 32
+  def nEthMacTxDepth: Int = 32
 
   // ******************************
   //           INTERFACE

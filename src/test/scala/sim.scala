@@ -3,7 +3,7 @@
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2023-06-12 03:39:21 pm                                       *
+ * Last Modified: 2023-07-05 09:18:33 am                                       *
  * Modified By: Mathieu Escouteloup                                            *
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
@@ -26,6 +26,7 @@ import herd.io.periph.uart.{UartIO, UartStatusBus, UartConfigBus, UartPortIO, Ua
 import herd.io.periph.ps2.{Ps2IO}
 import herd.io.periph.spi.{SpiIO}
 import herd.io.periph.i2c.{I2cIO}
+import herd.io.periph.eth.{EthMiiIO}
 
 
 class CheeseSim (p: CheeseParams) extends Module {
@@ -46,6 +47,7 @@ class CheeseSim (p: CheeseParams) extends Module {
       }
     )
     val b_i2c = Vec(p.nI2c, new I2cIO())
+    val b_mii = Vec(p.nEthMac, new EthMiiIO())
 
     val o_host_uart_status = Vec(p.nUart, Output(new UartStatusBus()))
     val i_host_uart_config = Vec(p.nUart, Input(new UartConfigBus()))
@@ -61,6 +63,21 @@ class CheeseSim (p: CheeseParams) extends Module {
   //              I/Os
   // ******************************
   io.b_gpio <> m_cheese.io.b_gpio
+  if (p.usePs2Keyboard) m_cheese.io.b_ps2_kb.get <> io.b_ps2_kb.get
+  if (p.nSpi > 0) m_cheese.io.b_spi <> io.b_spi  
+  if (p.nI2c > 0) m_cheese.io.b_i2c <> io.b_i2c 
+  if (p.nEthMac > 0)    
+
+  for (em <- 0 until p.nEthMac) {
+    m_cheese.io.b_mii(em) <> io.b_mii(em)
+
+    m_cheese.io.clk_mii_mdio(em) := clock
+    m_cheese.io.rst_mii_mdio(em) := reset.asBool
+    m_cheese.io.clk_mii_rx(em) := clock
+    m_cheese.io.rst_mii_rx(em) := reset.asBool
+    m_cheese.io.clk_mii_tx(em) := clock
+    m_cheese.io.rst_mii_tx(em) := reset.asBool
+  }
 
   // ******************************
   //           INTERFACE
@@ -114,10 +131,6 @@ class CheeseSim (p: CheeseParams) extends Module {
       m_cheese.io.b_uart(u).rx := m_host_uart(u).io.b_uart.tx 
     }
   }
-
-  if (p.usePs2Keyboard) m_cheese.io.b_ps2_kb.get <> io.b_ps2_kb.get
-  if (p.nSpi > 0) m_cheese.io.b_spi <> io.b_spi  
-  if (p.nI2c > 0) m_cheese.io.b_i2c <> io.b_i2c  
 
   // ******************************
   //             DEBUG

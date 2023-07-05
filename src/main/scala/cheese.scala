@@ -3,7 +3,7 @@
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2023-06-12 06:28:46 pm                                       *
+ * Last Modified: 2023-07-05 09:18:00 am                                       *
  * Modified By: Mathieu Escouteloup                                            *
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
@@ -33,6 +33,7 @@ import herd.io.periph.uart.{UartIO}
 import herd.io.periph.ps2.{Ps2IO}
 import herd.io.periph.spi.{SpiIO}
 import herd.io.periph.i2c.{I2cIO}
+import herd.io.periph.eth.{EthMiiIO}
 import herd.io.pltf._
 
 
@@ -52,6 +53,14 @@ class Cheese (p: CheeseParams) extends Module {
       }
     )
     val b_i2c = Vec(p.nI2c, new I2cIO())
+
+    val clk_mii_mdio = Input(Vec(p.nEthMac, Clock()))
+    val rst_mii_mdio = Input(Vec(p.nEthMac, Bool()))
+    val clk_mii_rx = Input(Vec(p.nEthMac, Clock()))
+    val rst_mii_rx = Input(Vec(p.nEthMac, Bool()))
+    val clk_mii_tx = Input(Vec(p.nEthMac, Clock()))
+    val rst_mii_tx = Input(Vec(p.nEthMac, Bool()))
+    val b_mii = Vec(p.nEthMac, new EthMiiIO())
 
     val b_asram = if (p.useASram) Some(new ASramIO(p.pASram)) else None
     val b_axi4 = if (p.useAxi4) Some(new Axi4IO(p.pAxi4)) else None
@@ -307,6 +316,17 @@ class Cheese (p: CheeseParams) extends Module {
 
   // I2C Master
   if (p.nI2c > 0) m_io.io.b_i2c <> io.b_i2c
+
+  // Ethernet MAC
+  if (p.nEthMac > 0) {
+    m_io.io.clk_mii_mdio := io.clk_mii_mdio
+    m_io.io.rst_mii_mdio := io.rst_mii_mdio
+    m_io.io.clk_mii_rx := io.clk_mii_rx  
+    m_io.io.rst_mii_rx := io.rst_mii_rx  
+    m_io.io.clk_mii_tx := io.clk_mii_tx  
+    m_io.io.rst_mii_tx := io.rst_mii_tx  
+    m_io.io.b_mii <> io.b_mii
+  }
 
   // ------------------------------
   //             ASRAM
