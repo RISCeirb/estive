@@ -1,10 +1,10 @@
 /*
- * File: cmod-a7-35t.scala                                                     *
+ * File: cmod-a7-35t.scala
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2023-07-05 08:54:20 am                                       *
- * Modified By: Mathieu Escouteloup                                            *
+ * Last Modified: 2023-07-18 09:02:19 pm
+ * Modified By: Mathieu Escouteloup
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
  * Copyright (c) 2023 HerdWare                                                 *
@@ -40,7 +40,7 @@ trait BoardCmodA735T extends BoardParams {
   // ------------------------------
   def useiRom: Boolean = true
   def niRomAddrBase: String = "08000000"
-  def niRomByte: String = "00010000"
+  def niRomByte: String = "00018000"
 
   // ------------------------------
   //             iRAM

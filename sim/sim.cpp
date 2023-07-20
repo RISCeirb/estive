@@ -3,7 +3,7 @@
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2023-06-17 10:29:43 am
+ * Last Modified: 2023-07-18 08:45:40 pm
  * Modified By: Mathieu Escouteloup
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
@@ -42,15 +42,15 @@ using namespace std;
 
 int main(int argc, char **argv) {
   // ******************************
-  //             INPUTS
+  //           ARGUMENTS
   // ******************************
   char* bootfile;       // .hex format
   char* iromfile;       // .hex format
-  char* vcdfile;
-  char* uartfile;
-  char* etdfile;
+  char* vcdfile;        // .vcd format
+  char* uartfile;       // .hex format
+  char* etdfile;        // .etd format
 
-  int nuartcycle = 50;
+  int nuartcycle = 5;
   int ntrigger = 0;
   int nreset = 0;
   int ninst = 0;
@@ -65,6 +65,7 @@ int main(int argc, char **argv) {
   bool use_uart_out = false;
   bool use_etd = false;
   bool use_hpc = false;
+  bool hex_byte = true;
 
   for (int a = 1; a < argc; a++) {
     string arg = argv[a];
@@ -106,9 +107,11 @@ int main(int argc, char **argv) {
       a++;
     }
     if (arg == "--uart-cycle") {
-      use_uart_out = true;
       nuartcycle = atoi(argv[a + 1]);
       a++;
+    }
+    if (arg == "--uart-out") {
+      use_uart_out = true;
     }
     if (arg == "--etd") {
       use_etd = true;
@@ -117,6 +120,9 @@ int main(int argc, char **argv) {
     }
     if (arg == "--hpc") {
       use_hpc = true;
+    }
+    if (arg == "--hex-data") {
+      hex_byte = false;
     }
   }
 
@@ -162,14 +168,23 @@ int main(int argc, char **argv) {
   // Call task to initialize memory
   svSetScope(svGetScopeFromName("TOP.CheeseSim.m_cheese.m_boot.m_ram.m_ram"));
   // Verilated::scopesDump();
-  dut->ext_readmemh_byte(bootfile);
+  if (hex_byte) {
+    dut->ext_readmemh_byte(bootfile);
+  } else {
+    dut->ext_readmemh_data(bootfile);
+  }
+  
 
   // iROM
   if (use_irom) {
     // Call task to initialize memory
     svSetScope(svGetScopeFromName("TOP.CheeseSim.m_cheese.m_irom.m_ram.m_ram"));
     // Verilated::scopesDump();
-    dut->ext_readmemh_byte(iromfile);
+    if (hex_byte) {
+      dut->ext_readmemh_byte(iromfile);
+    } else {
+      dut->ext_readmemh_data(iromfile);
+    }
   }
 
   // ------------------------------

@@ -1,10 +1,10 @@
 /*
- * File: cheese.scala                                                          *
+ * File: cheese.scala
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2023-07-05 09:18:00 am                                       *
- * Modified By: Mathieu Escouteloup                                            *
+ * Last Modified: 2023-07-20 02:50:27 pm
+ * Modified By: Mathieu Escouteloup
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
  * Copyright (c) 2023 HerdWare                                                 *
@@ -63,7 +63,7 @@ class Cheese (p: CheeseParams) extends Module {
     val b_mii = Vec(p.nEthMac, new EthMiiIO())
 
     val b_asram = if (p.useASram) Some(new ASramIO(p.pASram)) else None
-    val b_axi4 = if (p.useAxi4) Some(new Axi4IO(p.pAxi4)) else None
+    val b_axi4 = if (p.useAxi4) Some(new Axi4IO(p.pAxi4)) else None    
 
     val o_dbg = if (p.debug) Some(Output(new CheeseDbgBus(p))) else None
     val o_etd = if (p.debug) Some(Output(Vec(p.nCommit, new EtdBus(p.nHart, p.nAddrBit, p.nInstrBit)))) else None

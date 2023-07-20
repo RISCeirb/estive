@@ -1,10 +1,10 @@
 /*
- * File: board.scala                                                           *
+ * File: board.scala
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2023-07-05 08:59:56 am                                       *
- * Modified By: Mathieu Escouteloup                                            *
+ * Last Modified: 2023-07-18 08:54:01 pm
+ * Modified By: Mathieu Escouteloup
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
  * Copyright (c) 2023 HerdWare                                                 *
@@ -81,7 +81,7 @@ trait BoardSim extends BoardParams {
   // ******************************
   def useDma: Boolean = true
   def nDmaAddrBase: String = "1f000000"
-  def nDmaByte: Int = 8
+  def nDmaByte: Int = 4
   def nDmaMb4sDepth: Int = 4
   def nDmaBufferDepth: Int = 8
 

@@ -1,10 +1,10 @@
 /*
- * File: arty-a7-35t.scala                                                     *
+ * File: arty-a7-35t.scala
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2023-07-05 08:58:56 am                                       *
- * Modified By: Mathieu Escouteloup                                            *
+ * Last Modified: 2023-07-18 09:02:11 pm
+ * Modified By: Mathieu Escouteloup
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
  * Copyright (c) 2023 HerdWare                                                 *
@@ -40,7 +40,7 @@ trait BoardArtyA735T extends BoardParams {
   // ------------------------------
   def useiRom: Boolean = true
   def niRomAddrBase: String = "08000000"
-  def niRomByte: String = "00010000"
+  def niRomByte: String = "00018000"
 
   // ------------------------------
   //             iRAM
@@ -81,7 +81,7 @@ trait BoardArtyA735T extends BoardParams {
   // ******************************
   def useDma: Boolean = true
   def nDmaAddrBase: String = "1f000000"
-  def nDmaByte: Int = 8
+  def nDmaByte: Int = 4
   def nDmaMb4sDepth: Int = 4
   def nDmaBufferDepth: Int = 8
 
