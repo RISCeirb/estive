@@ -82,7 +82,7 @@ trait BoardParams {
   def useDma: Boolean
   def nDmaAddrBase: String
   def nDmaByte: Int
-  def nDmaMb4sDepth: Int
+  def nDmaMilkDepth: Int
   def nDmaBufferDepth: Int
 
   // ******************************

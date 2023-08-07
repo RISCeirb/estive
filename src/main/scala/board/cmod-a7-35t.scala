@@ -82,7 +82,7 @@ trait BoardCmodA735T extends BoardParams {
   def useDma: Boolean = true
   def nDmaAddrBase: String = "1f000000"
   def nDmaByte: Int = 8
-  def nDmaMb4sDepth: Int = 4
+  def nDmaMilkDepth: Int = 4
   def nDmaBufferDepth: Int = 8
 
   // ******************************

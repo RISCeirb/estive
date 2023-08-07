@@ -19,7 +19,7 @@ import chisel3._
 import chisel3.util._
 
 import herd.common.gen._
-import herd.common.mem.mb4s._
+import herd.common.mem.milk._
 import herd.common.mem.axi4._
 import herd.common.mem.asram._
 import herd.common.mem.ram._
@@ -145,10 +145,10 @@ trait EstiveParams extends GenParams {
   def useDma: Boolean
   def nDmaAddrBase: String
   def nDmaByte: Int
-  def nDmaMb4sDepth: Int
+  def nDmaMilkDepth: Int
   def nDmaBufferDepth: Int
 
-  def pDmaMb4s: Mb4sParams = new Mb4sConfig(
+  def pDmaMilk: MilkParams = new MilkConfig(
     debug = debug,
     readOnly = false,
     nHart = nHart,
@@ -162,27 +162,27 @@ trait EstiveParams extends GenParams {
   )
 
   def pDma: DmaParams = new DmaConfig (
-    pMb4s = pDmaMb4s,
+    pMilk = pDmaMilk,
     pPort = Array(pLLBus),
 
     nAddrBase = nDmaAddrBase,
 
     useReqReg = true,
     nSpi = nSpi,
-    nMb4sDepth = nDmaMb4sDepth,
+    nMilkDepth = nDmaMilkDepth,
     nBufferDepth = nDmaBufferDepth
   ) 
 
   // ******************************
   //              BUS
   // ******************************
-  def pLLArray: Array[Mb4sParams] = {
-    var pbus = Array[Mb4sParams]()
+  def pLLArray: Array[MilkParams] = {
+    var pbus = Array[MilkParams]()
 
     if (useDma) {
 
-      pbus = pbus :+ pDmaMb4s
-      pbus = pbus :+ pDmaMb4s
+      pbus = pbus :+ pDmaMilk
+      pbus = pbus :+ pDmaMilk
     }
 
     for (a <- 0 until nAbondance) {
@@ -219,7 +219,7 @@ trait EstiveParams extends GenParams {
 
     return pbus
   }
-  def pLLBus: Mb4sParams = MB4S.node(pLLArray, true)
+  def pLLBus: MilkParams = MILK.node(pLLArray, true)
 
   // ******************************
   //              I/Os
@@ -280,7 +280,7 @@ trait EstiveParams extends GenParams {
   def nASramAddrBase: String
   def nASramByte: String
 
-  def pMb4sASram: Mb4sASramParams = new Mb4sASramConfig (
+  def pMilkASram: MilkASramParams = new MilkASramConfig (
     pPort     = Array(pLLBus) ,
 
     nAddrBase = nASramAddrBase ,
@@ -292,7 +292,7 @@ trait EstiveParams extends GenParams {
     nASramReadDepth = 2  
   )
 
-  def pASram: ASramParams = pMb4sASram.pASram
+  def pASram: ASramParams = pMilkASram.pASram
 
   // ------------------------------
   //             AXI4
@@ -301,7 +301,7 @@ trait EstiveParams extends GenParams {
   def nAxi4AddrBase: String
   def nAxi4Byte: String
 
-  def pMb4sAxi4: Mb4sAxi4Params = new Mb4sAxi4Config (
+  def pMilkAxi4: MilkAxi4Params = new MilkAxi4Config (
     pPort     = Array(pLLBus) ,
 
     nAddrBase = nAxi4AddrBase ,
@@ -309,7 +309,7 @@ trait EstiveParams extends GenParams {
     nDepth = 4
   )
 
-  def pAxi4: Axi4Params = pMb4sAxi4.pAxi4
+  def pAxi4: Axi4Params = pMilkAxi4.pAxi4
 
 
   // ******************************
@@ -321,7 +321,7 @@ trait EstiveParams extends GenParams {
   def nBootAddrBase: String
   def nBootByte: String
 
-  def pBoot: Mb4sRamParams = new Mb4sRamConfig (
+  def pBoot: MilkRamParams = new MilkRamConfig (
     pPort     = Array(pLLBus, pLLBus)   ,
     debug     = debug                   ,
     initFile  = "boot.mem"              ,
@@ -338,7 +338,7 @@ trait EstiveParams extends GenParams {
   def niRomAddrBase: String
   def niRomByte: String
 
-  def piRom: Mb4sRamParams = new Mb4sRamConfig (
+  def piRom: MilkRamParams = new MilkRamConfig (
     pPort     = Array(pLLBus, pLLBus)   ,
     debug     = debug                   ,
     initFile  = "irom.mem"              ,
@@ -355,7 +355,7 @@ trait EstiveParams extends GenParams {
   def niRamAddrBase: String
   def niRamByte: String
 
-  def piRam: Mb4sRamParams = new Mb4sRamConfig (
+  def piRam: MilkRamParams = new MilkRamConfig (
     pPort     = Array(pLLBus, pLLBus)   ,
     debug     = debug                   ,
     initFile  = ""                      ,
@@ -368,11 +368,11 @@ trait EstiveParams extends GenParams {
   // ******************************
   //          INTERCONNECT
   // ******************************
-  def pLLCross: Mb4sCrossbarParams = new Mb4sCrossbarConfig (
+  def pLLCross: MilkCrossbarParams = new MilkCrossbarConfig (
     pMaster = pLLArray                  ,
     useMem = true                       ,
     pMem        = {
-      var pmem = Array[Mb4sMemParams]()
+      var pmem = Array[MilkMemParams]()
       pmem = pmem :+ pBoot
       pmem = pmem :+ pBoot
       if (useiRom) {
@@ -388,10 +388,10 @@ trait EstiveParams extends GenParams {
         pmem = pmem :+ pDma
       }
       if (useASram) {
-        pmem = pmem :+ pMb4sASram
+        pmem = pmem :+ pMilkASram
       }
       if (useAxi4) {
-        pmem = pmem :+ pMb4sAxi4
+        pmem = pmem :+ pMilkAxi4
       }
       pmem
     }                                   ,
@@ -434,7 +434,7 @@ case class EstiveConfig (
   useDma: Boolean,
   nDmaAddrBase: String,
   nDmaByte: Int,
-  nDmaMb4sDepth: Int,
+  nDmaMilkDepth: Int,
   nDmaBufferDepth: Int,
 
   // ******************************

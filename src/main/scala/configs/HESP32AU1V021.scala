@@ -183,7 +183,7 @@ trait HESP32AU1V021 extends EstiveParams {
   def useDma: Boolean
   def nDmaAddrBase: String
   def nDmaByte: Int
-  def nDmaMb4sDepth: Int
+  def nDmaMilkDepth: Int
   def nDmaBufferDepth: Int
 
   // ******************************

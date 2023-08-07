@@ -20,7 +20,7 @@ import chisel3.util._
 
 import herd.common.bus._
 import herd.common.field._
-import herd.common.mem.mb4s._
+import herd.common.mem.milk._
 import herd.common.mem.asram._
 import herd.common.mem.axi4._
 import herd.common.mem.ram._
@@ -82,13 +82,13 @@ class Estive (p: EstiveParams) extends Module {
     m_abondance
   } 
   val m_dma = if (p.useDma) Some(Module(new Dma(p.pDma))) else None
-  val m_llcross = Module(new Mb4sCrossbar(p.pLLCross))
-  val m_boot = Module(new Mb4sDataRam(p.pBoot))
-  val m_irom = if (p.useiRom) Some(Module(new Mb4sDataRam(p.piRom))) else None 
-  val m_iram = if (p.useiRam) Some(Module(new Mb4sDataRam(p.piRam))) else None 
+  val m_llcross = Module(new MilkCrossbar(p.pLLCross))
+  val m_boot = Module(new MilkDataRam(p.pBoot))
+  val m_irom = if (p.useiRom) Some(Module(new MilkDataRam(p.piRom))) else None 
+  val m_iram = if (p.useiRam) Some(Module(new MilkDataRam(p.piRam))) else None 
   val m_io = Module(new IOPltf(p.pIO))
-  val m_asram = if (p.useASram) Some(Module(new Mb4sASram(p.pMb4sASram))) else None 
-  val m_axi4 = if (p.useAxi4) Some(Module(new Mb4sAxi4(p.pMb4sAxi4))) else None 
+  val m_asram = if (p.useASram) Some(Module(new MilkASram(p.pMilkASram))) else None 
+  val m_axi4 = if (p.useAxi4) Some(Module(new MilkAxi4(p.pMilkAxi4))) else None 
   val m_pall = if (p.useField) Some(Module(new Part2Rsrc(1, p.nField, p.nPart, p.nPart))) else None
 
   // ******************************
@@ -176,8 +176,8 @@ class Estive (p: EstiveParams) extends Module {
   var v_mllcross: Int = 0
 
   if (p.useDma) {
-    m_llcross.io.b_m(v_mllcross + 0) <> m_dma.get.io.b_mmb4s
-    m_llcross.io.b_m(v_mllcross + 1) <> m_dma.get.io.b_smb4s
+    m_llcross.io.b_m(v_mllcross + 0) <> m_dma.get.io.b_mmilk
+    m_llcross.io.b_m(v_mllcross + 1) <> m_dma.get.io.b_smilk
     v_mllcross = v_mllcross + 2
   }
 
@@ -336,7 +336,7 @@ class Estive (p: EstiveParams) extends Module {
       m_asram.get.io.i_slct.get := m_slct.get.io.o_slct
     }
   
-    m_asram.get.io.b_mb4s <> m_llcross.io.b_s(mem)
+    m_asram.get.io.b_milk <> m_llcross.io.b_s(mem)
     m_asram.get.io.b_asram <> io.b_asram.get
     mem = mem + 1
   }
@@ -345,7 +345,7 @@ class Estive (p: EstiveParams) extends Module {
   //             AXI
   // ------------------------------
   if (p.useAxi4) {
-    m_axi4.get.io.b_mb4s <> m_llcross.io.b_s(mem)
+    m_axi4.get.io.b_milk <> m_llcross.io.b_s(mem)
     m_axi4.get.io.b_axi4 <> io.b_axi4.get
     mem = mem + 1
   }
