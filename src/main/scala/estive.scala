@@ -1,5 +1,5 @@
 /*
- * File: cheese.scala                                                          *
+ * File: estive.scala                                                          *
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
@@ -13,7 +13,7 @@
  */
 
 
-package herd.pltf.cheese
+package herd.pltf.estive
 
 import chisel3._
 import chisel3.util._
@@ -37,7 +37,7 @@ import herd.io.periph.eth.{EthMiiIO}
 import herd.io.pltf._
 
 
-class Cheese (p: CheeseParams) extends Module {
+class Estive (p: EstiveParams) extends Module {
   require ((p.nCore == 1), "Only one core is possible.")
   require ((p.nAubrac < 2),     "Only one Aubrac core is possible.")
   require ((p.nSalers < 2),  "Only one Salers core is possible.")
@@ -65,7 +65,7 @@ class Cheese (p: CheeseParams) extends Module {
     val b_asram = if (p.useASram) Some(new ASramIO(p.pASram)) else None
     val b_axi4 = if (p.useAxi4) Some(new Axi4IO(p.pAxi4)) else None    
 
-    val o_dbg = if (p.debug) Some(Output(new CheeseDbgBus(p))) else None
+    val o_dbg = if (p.debug) Some(Output(new EstiveDbgBus(p))) else None
     val o_etd = if (p.debug) Some(Output(Vec(p.nCommit, new EtdBus(p.nHart, p.nAddrBit, p.nInstrBit)))) else None
   })  
   

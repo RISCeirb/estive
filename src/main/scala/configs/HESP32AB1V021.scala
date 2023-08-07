@@ -1,9 +1,9 @@
 /*
- * File: P32CHAU1V000.scala                                                    *
+ * File: HESP32AB1V021.scala                                                    *
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2023-07-05 08:59:19 am                                       *
+ * Last Modified: 2023-07-05 08:57:25 am                                       *
  * Modified By: Mathieu Escouteloup                                            *
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
@@ -13,7 +13,7 @@
  */
 
 
-package herd.pltf.cheese
+package herd.pltf.estive
 
 import chisel3._
 import chisel3.util._
@@ -24,7 +24,7 @@ import herd.core.abondance.{AbondanceParams,AbondanceConfig}
 import herd.core.abondance.int.{IntUnitIntf}
 
 
-trait P32CHAU1V000 extends CheeseParams {
+trait HESP32AB1V021 extends EstiveParams {
   // ******************************
   //            GLOBAL
   // ******************************
@@ -38,14 +38,16 @@ trait P32CHAU1V000 extends CheeseParams {
   def nUnCacheAddrBase: String
   def nUnCacheByte: String
 
-  def pAubrac: Array[AubracParams] = Array(new AubracConfig(
+  def pAubrac: Array[AubracParams] = Array[AubracParams]()
+  def pSalers: Array[SalersParams] = Array[SalersParams]()
+  def pAbondance: Array[AbondanceParams] = Array(new AbondanceConfig(
     // ------------------------------
     //            GLOBAL
     // ------------------------------
-    debug = debug,
+    debug = true,
     pcBoot = pcBoot,
     nAddrBit = 32,
-    nDataBit = 32, 
+    nDataBit = 32,    
 
     // ------------------------------
     //            CHAMP
@@ -57,16 +59,18 @@ trait P32CHAU1V000 extends CheeseParams {
     useChampExtCst = false,
     nChampTrapLvl = 2,
     
+    nFieldFlushCycle = 20,
     nPart = 2,
-    nFieldFlushCycle = 10,
 
     // ------------------------------
     //           FRONT END
     // ------------------------------
-    nFetchInstr = 1,
+    nFetchInstr = 2,
     useIMemSeq = true,
     useIf1Stage = false,
-    nFetchBufferDepth = 2,
+    useIf2Stage = true,
+    nFetchBufferDepth = 8,  
+    useFastJal = true,
 
     // ------------------------------
     //       NEXT-LINE PREDICTOR
@@ -82,14 +86,50 @@ trait P32CHAU1V000 extends CheeseParams {
     // ------------------------------
     //           BACK END
     // ------------------------------
-    useExtM = true,
-    useExtA = false,
-    useExtB = false,
-    useExtZifencei = true,
-    useExtZicbo = false,
-    nExStage = 1,
-    useMemStage = true,
-    useBranchReg = true,
+    nBackPort = 2,
+    nCommit = 2,
+    nRobEntry = 32,
+    nSpecBranch = 2,
+    useIdStage = true,
+
+    nIntQueue = 16,
+    iIntUnit = Array(
+      new IntUnitIntf (
+        useAlu = true,
+        useAluBypass = true,
+        useBru = true,
+        useExtB = false,
+        useExtZifencei = true,
+        useExtZicbo = true,
+        useMul = true,
+        nMulAddLvl = 4,
+        useDiv = false,
+        useCsr = false      
+      ),
+      new IntUnitIntf (
+        useAlu = true,
+        useAluBypass = false,
+        useBru = false,
+        useExtB = true,
+        useExtZifencei = false,
+        useExtZicbo = false,
+        useMul = false,
+        nMulAddLvl = 3,
+        useDiv = true,
+        useCsr = true      
+      ),
+    ),
+
+    useExtA = true,
+    nLoadQueue = 8,
+    useSpecLoad = true,
+    nStoreQueue = 8,
+    nMemQueue = 4,
+    nHfuQueue = 4,
+
+    nGprPhy = 64,
+    nGprReadPhy = 4,
+    nGprWritePhy = 2,
 
     // ------------------------------
     //              I/Os
@@ -106,7 +146,7 @@ trait P32CHAU1V000 extends CheeseParams {
     // ------------------------------
     //           L1I CACHE
     // ------------------------------
-    useL1I = false,
+    useL1I = true,
     nL1INextDataByte = 8,
     nL1INextLatency = 1,
 
@@ -117,7 +157,7 @@ trait P32CHAU1V000 extends CheeseParams {
     nL1IPftchMemWrite = 1,
 
     nL1IMem = 1,
-    nL1IMemReadPort = 1,
+    nL1IMemReadPort = 2,
     nL1IMemWritePort = 1,
 
     slctL1IPolicy = "BitPLRU",
@@ -128,7 +168,7 @@ trait P32CHAU1V000 extends CheeseParams {
     // ------------------------------
     //           L1D CACHE
     // ------------------------------
-    useL1D = false,
+    useL1D = true,
     nL1DNextDataByte = 8,
     nL1DNextLatency = 1,
 
@@ -139,7 +179,7 @@ trait P32CHAU1V000 extends CheeseParams {
     nL1DPftchMemWrite = 1,
 
     nL1DMem = 1,
-    nL1DMemReadPort = 1,
+    nL1DMemReadPort = 2,
     nL1DMemWritePort = 1,
 
     slctL1DPolicy = "BitPLRU",
@@ -150,7 +190,7 @@ trait P32CHAU1V000 extends CheeseParams {
     // ------------------------------
     //           L2 CACHE
     // ------------------------------
-    useL2 = false,
+    useL2 = true,
     nL2NextDataByte = 8,
     useL2ReqReg = true,
     useL2AccReg = false,
@@ -174,8 +214,6 @@ trait P32CHAU1V000 extends CheeseParams {
     nL2Line = 4,
     nL2Data = 4
   ))
-  def pSalers: Array[SalersParams] = Array[SalersParams]()
-  def pAbondance: Array[AbondanceParams] = Array[AbondanceParams]()
 
   // ******************************
   //              DMA
@@ -248,17 +286,9 @@ trait P32CHAU1V000 extends CheeseParams {
   def niRamByte: String
 }
 
-class P32CHAU1V000CmodA735T extends P32CHAU1V000
+class HESP32AB1V021CmodA735T extends HESP32AB1V021
                                 with BoardCmodA735T
 
-object P32CHAU1V000CmodA735T extends App {
-  (new chisel3.stage.ChiselStage).emitVerilog(new Cheese(new P32CHAU1V000CmodA735T()), args)
+object HESP32AB1V021CmodA735T extends App {
+  (new chisel3.stage.ChiselStage).emitVerilog(new Estive(new HESP32AB1V021CmodA735T()), args)
 }
-
-class P32CHAU1V000ArtyA735T extends P32CHAU1V000
-                                with BoardArtyA735T
-
-object P32CHAU1V000ArtyA735T extends App {
-  (new chisel3.stage.ChiselStage).emitVerilog(new Cheese(new P32CHAU1V000ArtyA735T()), args)
-}
-

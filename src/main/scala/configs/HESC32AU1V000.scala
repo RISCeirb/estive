@@ -1,9 +1,9 @@
 /*
- * File: C32CHAB1V000.scala                                                    *
+ * File: HESC32AU1V000.scala                                                    *
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2023-07-05 08:56:50 am                                       *
+ * Last Modified: 2023-07-05 08:57:10 am                                       *
  * Modified By: Mathieu Escouteloup                                            *
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
@@ -13,7 +13,7 @@
  */
 
 
-package herd.pltf.cheese
+package herd.pltf.estive
 
 import chisel3._
 import chisel3.util._
@@ -24,7 +24,7 @@ import herd.core.abondance.{AbondanceParams,AbondanceConfig}
 import herd.core.abondance.int.{IntUnitIntf}
 
 
-trait C32CHAB1V000 extends CheeseParams {
+trait HESC32AU1V000 extends EstiveParams {
   // ******************************
   //            GLOBAL
   // ******************************
@@ -38,16 +38,14 @@ trait C32CHAB1V000 extends CheeseParams {
   def nUnCacheAddrBase: String
   def nUnCacheByte: String
 
-  def pAubrac: Array[AubracParams] = Array[AubracParams]()
-  def pSalers: Array[SalersParams] = Array[SalersParams]()
-  def pAbondance: Array[AbondanceParams] = Array(new AbondanceConfig(
+  def pAubrac: Array[AubracParams] = Array(new AubracConfig(
     // ------------------------------
     //            GLOBAL
     // ------------------------------
-    debug = true,
+    debug = debug,
     pcBoot = pcBoot,
     nAddrBit = 32,
-    nDataBit = 32,    
+    nDataBit = 32, 
 
     // ------------------------------
     //            CHAMP
@@ -59,18 +57,16 @@ trait C32CHAB1V000 extends CheeseParams {
     useChampExtCst = false,
     nChampTrapLvl = 2,
     
-    nFieldFlushCycle = 20,
     nPart = 2,
+    nFieldFlushCycle = 10,
 
     // ------------------------------
     //           FRONT END
     // ------------------------------
-    nFetchInstr = 2,
+    nFetchInstr = 1,
     useIMemSeq = true,
     useIf1Stage = false,
-    useIf2Stage = true,
-    nFetchBufferDepth = 8,  
-    useFastJal = true,
+    nFetchBufferDepth = 2,
 
     // ------------------------------
     //       NEXT-LINE PREDICTOR
@@ -86,50 +82,14 @@ trait C32CHAB1V000 extends CheeseParams {
     // ------------------------------
     //           BACK END
     // ------------------------------
-    nBackPort = 2,
-    nCommit = 2,
-    nRobEntry = 32,
-    nSpecBranch = 2,
-    useIdStage = true,
-
-    nIntQueue = 16,
-    iIntUnit = Array(
-      new IntUnitIntf (
-        useAlu = true,
-        useAluBypass = true,
-        useBru = true,
-        useExtB = false,
-        useExtZifencei = true,
-        useExtZicbo = false,
-        useMul = true,
-        nMulAddLvl = 4,
-        useDiv = false,
-        useCsr = false      
-      ),
-      new IntUnitIntf (
-        useAlu = true,
-        useAluBypass = false,
-        useBru = false,
-        useExtB = false,
-        useExtZifencei = false,
-        useExtZicbo = false,
-        useMul = false,
-        nMulAddLvl = 3,
-        useDiv = true,
-        useCsr = true      
-      ),
-    ),
-
+    useExtM = true,
     useExtA = false,
-    nLoadQueue = 8,
-    useSpecLoad = true,
-    nStoreQueue = 8,
-    nMemQueue = 4,
-    nHfuQueue = 4,
-
-    nGprPhy = 64,
-    nGprReadPhy = 4,
-    nGprWritePhy = 2,
+    useExtB = false,
+    useExtZifencei = true,
+    useExtZicbo = false,
+    nExStage = 1,
+    useMemStage = true,
+    useBranchReg = true,
 
     // ------------------------------
     //              I/Os
@@ -157,7 +117,7 @@ trait C32CHAB1V000 extends CheeseParams {
     nL1IPftchMemWrite = 1,
 
     nL1IMem = 1,
-    nL1IMemReadPort = 2,
+    nL1IMemReadPort = 1,
     nL1IMemWritePort = 1,
 
     slctL1IPolicy = "BitPLRU",
@@ -179,7 +139,7 @@ trait C32CHAB1V000 extends CheeseParams {
     nL1DPftchMemWrite = 1,
 
     nL1DMem = 1,
-    nL1DMemReadPort = 2,
+    nL1DMemReadPort = 1,
     nL1DMemWritePort = 1,
 
     slctL1DPolicy = "BitPLRU",
@@ -214,6 +174,8 @@ trait C32CHAB1V000 extends CheeseParams {
     nL2Line = 4,
     nL2Data = 4
   ))
+  def pSalers: Array[SalersParams] = Array[SalersParams]()
+  def pAbondance: Array[AbondanceParams] = Array[AbondanceParams]()
 
   // ******************************
   //              DMA
@@ -286,9 +248,9 @@ trait C32CHAB1V000 extends CheeseParams {
   def niRamByte: String
 }
 
-class C32CHAB1V000CmodA735T extends C32CHAB1V000
+class HESC32AU1V000CmodA735T extends HESC32AU1V000
                                 with BoardCmodA735T
 
-object C32CHAB1V000CmodA735T extends App {
-  (new chisel3.stage.ChiselStage).emitVerilog(new Cheese(new C32CHAB1V000CmodA735T()), args)
+object HESC32AU1V000CmodA735T extends App {
+  (new chisel3.stage.ChiselStage).emitVerilog(new Estive(new HESC32AU1V000CmodA735T()), args)
 }

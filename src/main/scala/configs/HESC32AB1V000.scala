@@ -1,9 +1,9 @@
 /*
- * File: C32CHAB1V020.scala                                                    *
+ * File: HESC32AB1V000.scala                                                    *
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2023-07-05 08:57:05 am                                       *
+ * Last Modified: 2023-07-05 08:56:50 am                                       *
  * Modified By: Mathieu Escouteloup                                            *
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
@@ -13,7 +13,7 @@
  */
 
 
-package herd.pltf.cheese
+package herd.pltf.estive
 
 import chisel3._
 import chisel3.util._
@@ -24,7 +24,7 @@ import herd.core.abondance.{AbondanceParams,AbondanceConfig}
 import herd.core.abondance.int.{IntUnitIntf}
 
 
-trait C32CHAB1V020 extends CheeseParams {
+trait HESC32AB1V000 extends EstiveParams {
   // ******************************
   //            GLOBAL
   // ******************************
@@ -100,7 +100,7 @@ trait C32CHAB1V020 extends CheeseParams {
         useBru = true,
         useExtB = false,
         useExtZifencei = true,
-        useExtZicbo = true,
+        useExtZicbo = false,
         useMul = true,
         nMulAddLvl = 4,
         useDiv = false,
@@ -146,7 +146,7 @@ trait C32CHAB1V020 extends CheeseParams {
     // ------------------------------
     //           L1I CACHE
     // ------------------------------
-    useL1I = true,
+    useL1I = false,
     nL1INextDataByte = 8,
     nL1INextLatency = 1,
 
@@ -168,7 +168,7 @@ trait C32CHAB1V020 extends CheeseParams {
     // ------------------------------
     //           L1D CACHE
     // ------------------------------
-    useL1D = true,
+    useL1D = false,
     nL1DNextDataByte = 8,
     nL1DNextLatency = 1,
 
@@ -190,7 +190,7 @@ trait C32CHAB1V020 extends CheeseParams {
     // ------------------------------
     //           L2 CACHE
     // ------------------------------
-    useL2 = true,
+    useL2 = false,
     nL2NextDataByte = 8,
     useL2ReqReg = true,
     useL2AccReg = false,
@@ -286,9 +286,9 @@ trait C32CHAB1V020 extends CheeseParams {
   def niRamByte: String
 }
 
-class C32CHAB1V020CmodA735T extends C32CHAB1V020
+class HESC32AB1V000CmodA735T extends HESC32AB1V000
                                 with BoardCmodA735T
 
-object C32CHAB1V020CmodA735T extends App {
-  (new chisel3.stage.ChiselStage).emitVerilog(new Cheese(new C32CHAB1V020CmodA735T()), args)
+object HESC32AB1V000CmodA735T extends App {
+  (new chisel3.stage.ChiselStage).emitVerilog(new Estive(new HESC32AB1V000CmodA735T()), args)
 }

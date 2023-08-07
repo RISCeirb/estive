@@ -22,7 +22,7 @@ void etd_init_trace(char *file) {
   f_etd.open(file);
 }
 
-void etd_write_trace(VCheeseSim *dut) {
+void etd_write_trace(VEstiveSim *dut) {
   ETD_NTRACE(NCOMMIT)
 }
 

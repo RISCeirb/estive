@@ -1,9 +1,9 @@
 /*
- * File: P32CHAU1V020.scala                                                    *
+ * File: HESP32AU1V000.scala                                                   *
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2023-07-05 08:57:35 am                                       *
+ * Last Modified: 2023-08-07 10:53:01 am                                       *
  * Modified By: Mathieu Escouteloup                                            *
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
@@ -13,7 +13,7 @@
  */
 
 
-package herd.pltf.cheese
+package herd.pltf.estive
 
 import chisel3._
 import chisel3.util._
@@ -24,7 +24,7 @@ import herd.core.abondance.{AbondanceParams,AbondanceConfig}
 import herd.core.abondance.int.{IntUnitIntf}
 
 
-trait P32CHAU1V020 extends CheeseParams {
+trait HESP32AU1V000 extends EstiveParams {
   // ******************************
   //            GLOBAL
   // ******************************
@@ -86,7 +86,7 @@ trait P32CHAU1V020 extends CheeseParams {
     useExtA = false,
     useExtB = false,
     useExtZifencei = true,
-    useExtZicbo = true,
+    useExtZicbo = false,
     nExStage = 1,
     useMemStage = true,
     useBranchReg = true,
@@ -106,7 +106,7 @@ trait P32CHAU1V020 extends CheeseParams {
     // ------------------------------
     //           L1I CACHE
     // ------------------------------
-    useL1I = true,
+    useL1I = false,
     nL1INextDataByte = 8,
     nL1INextLatency = 1,
 
@@ -128,7 +128,7 @@ trait P32CHAU1V020 extends CheeseParams {
     // ------------------------------
     //           L1D CACHE
     // ------------------------------
-    useL1D = true,
+    useL1D = false,
     nL1DNextDataByte = 8,
     nL1DNextLatency = 1,
 
@@ -150,7 +150,7 @@ trait P32CHAU1V020 extends CheeseParams {
     // ------------------------------
     //           L2 CACHE
     // ------------------------------
-    useL2 = true,
+    useL2 = false,
     nL2NextDataByte = 8,
     useL2ReqReg = true,
     useL2AccReg = false,
@@ -248,9 +248,17 @@ trait P32CHAU1V020 extends CheeseParams {
   def niRamByte: String
 }
 
-class P32CHAU1V020CmodA735T extends P32CHAU1V020
+class HESP32AU1V000CmodA735T extends HESP32AU1V000
                                 with BoardCmodA735T
 
-object P32CHAU1V020CmodA735T extends App {
-  (new chisel3.stage.ChiselStage).emitVerilog(new Cheese(new P32CHAU1V020CmodA735T()), args)
+object HESP32AU1V000CmodA735T extends App {
+  (new chisel3.stage.ChiselStage).emitVerilog(new Estive(new HESP32AU1V000CmodA735T()), args)
 }
+
+class HESP32AU1V000ArtyA735T extends HESP32AU1V000
+                                with BoardArtyA735T
+
+object HESP32AU1V000ArtyA735T extends App {
+  (new chisel3.stage.ChiselStage).emitVerilog(new Estive(new HESP32AU1V000ArtyA735T()), args)
+}
+

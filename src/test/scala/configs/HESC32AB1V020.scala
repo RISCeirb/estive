@@ -1,9 +1,9 @@
 /*
- * File: P32CHAU1V020.scala                                                    *
+ * File: HESC32AB1V020.scala                                                    *
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2023-06-13 04:55:23 pm                                       *
+ * Last Modified: 2023-06-14 02:52:35 pm                                       *
  * Modified By: Mathieu Escouteloup                                            *
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
@@ -13,15 +13,15 @@
  */
 
 
-package herd.pltf.cheese
+package herd.pltf.estive
 
 import chisel3._
 import chisel3.util._
 
 
-class P32CHAU1V020Sim extends P32CHAU1V020
+class HESC32AB1V020Sim extends HESC32AB1V020
                                 with BoardSim
 
-object P32CHAU1V020Sim extends App {
-  (new chisel3.stage.ChiselStage).emitVerilog(new CheeseSim(new P32CHAU1V020Sim()), args)
+object HESC32AB1V020Sim extends App {
+  (new chisel3.stage.ChiselStage).emitVerilog(new EstiveSim(new HESC32AB1V020Sim()), args)
 }

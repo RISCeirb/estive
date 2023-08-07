@@ -13,7 +13,7 @@
  */
 
 
-package herd.pltf.cheese 
+package herd.pltf.estive 
 
 import chisel3._
 import chisel3.util._
@@ -26,7 +26,7 @@ import herd.core.salers.{SalersDbgBus}
 // ******************************
 //             DEBUG
 // ******************************
-class CheeseDbgBus (p: CheeseParams) extends Bundle {
+class EstiveDbgBus (p: EstiveParams) extends Bundle {
   val aubrac = MixedVec(
     for (pa <- p.pAubrac) yield {
       new AubracDbgBus(pa)

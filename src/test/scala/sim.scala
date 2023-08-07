@@ -13,7 +13,7 @@
  */
 
 
-package herd.pltf.cheese
+package herd.pltf.estive
 
 import chisel3._
 import chisel3.util._
@@ -29,7 +29,7 @@ import herd.io.periph.i2c.{I2cIO}
 import herd.io.periph.eth.{EthMiiIO}
 
 
-class CheeseSim (p: CheeseParams) extends Module {
+class EstiveSim (p: EstiveParams) extends Module {
 
   def pHostUart: UartParams = new UartConfig (
     debug = true,
@@ -53,30 +53,30 @@ class CheeseSim (p: CheeseParams) extends Module {
     val i_host_uart_config = Vec(p.nUart, Input(new UartConfigBus()))
     val b_host_uart_port = Vec(p.nUart, new UartPortIO(p, 8))
 
-    val o_dbg = if (p.debug) Some(Output(new CheeseDbgBus(p))) else None
+    val o_dbg = if (p.debug) Some(Output(new EstiveDbgBus(p))) else None
     val o_etd = if (p.debug) Some(Output(Vec(p.nCommit, new EtdBus(p.nHart, p.nAddrBit, p.nInstrBit)))) else None
   })
 
-  val m_cheese = Module(new Cheese(p))
+  val m_estive = Module(new Estive(p))
 
   // ******************************
   //              I/Os
   // ******************************
-  io.b_gpio <> m_cheese.io.b_gpio
-  if (p.usePs2Keyboard) m_cheese.io.b_ps2_kb.get <> io.b_ps2_kb.get
-  if (p.nSpi > 0) m_cheese.io.b_spi <> io.b_spi  
-  if (p.nI2c > 0) m_cheese.io.b_i2c <> io.b_i2c 
+  io.b_gpio <> m_estive.io.b_gpio
+  if (p.usePs2Keyboard) m_estive.io.b_ps2_kb.get <> io.b_ps2_kb.get
+  if (p.nSpi > 0) m_estive.io.b_spi <> io.b_spi  
+  if (p.nI2c > 0) m_estive.io.b_i2c <> io.b_i2c 
   if (p.nEthMac > 0)    
 
   for (em <- 0 until p.nEthMac) {
-    m_cheese.io.b_mii(em) <> io.b_mii(em)
+    m_estive.io.b_mii(em) <> io.b_mii(em)
 
-    m_cheese.io.clk_mii_mdio(em) := clock
-    m_cheese.io.rst_mii_mdio(em) := reset.asBool
-    m_cheese.io.clk_mii_rx(em) := clock
-    m_cheese.io.rst_mii_rx(em) := reset.asBool
-    m_cheese.io.clk_mii_tx(em) := clock
-    m_cheese.io.rst_mii_tx(em) := reset.asBool
+    m_estive.io.clk_mii_mdio(em) := clock
+    m_estive.io.rst_mii_mdio(em) := reset.asBool
+    m_estive.io.clk_mii_rx(em) := clock
+    m_estive.io.rst_mii_rx(em) := reset.asBool
+    m_estive.io.clk_mii_tx(em) := clock
+    m_estive.io.rst_mii_tx(em) := reset.asBool
   }
 
   // ******************************
@@ -88,7 +88,7 @@ class CheeseSim (p: CheeseParams) extends Module {
   if (p.useASram) {
     val w_long = LFSR(128, seed= Option(BigInt("fedcba9876543210", 16)))    
 
-    m_cheese.io.b_asram.get.data.in := w_long
+    m_estive.io.b_asram.get.data.in := w_long
   }
 
   // ------------------------------
@@ -103,18 +103,18 @@ class CheeseSim (p: CheeseParams) extends Module {
 
     w_long := "hfedcba9876543210".U
 
-    r_ar_ready := m_cheese.io.b_axi4.get.ar.valid
-    r_aw_ready := m_cheese.io.b_axi4.get.aw.valid
-    r_dw_ready := m_cheese.io.b_axi4.get.dw.valid
+    r_ar_ready := m_estive.io.b_axi4.get.ar.valid
+    r_aw_ready := m_estive.io.b_axi4.get.aw.valid
+    r_dw_ready := m_estive.io.b_axi4.get.dw.valid
 
-    m_cheese.io.b_axi4.get := DontCare
+    m_estive.io.b_axi4.get := DontCare
 
-    m_cheese.io.b_axi4.get.ar.ready := r_ar_ready
-    m_cheese.io.b_axi4.get.dr.valid := true.B
-    m_cheese.io.b_axi4.get.dr.data := w_long
-    m_cheese.io.b_axi4.get.aw.ready := r_aw_ready
-    m_cheese.io.b_axi4.get.dw.ready := r_dw_ready
-    m_cheese.io.b_axi4.get.bw.valid := true.B
+    m_estive.io.b_axi4.get.ar.ready := r_ar_ready
+    m_estive.io.b_axi4.get.dr.valid := true.B
+    m_estive.io.b_axi4.get.dr.data := w_long
+    m_estive.io.b_axi4.get.aw.ready := r_aw_ready
+    m_estive.io.b_axi4.get.dw.ready := r_dw_ready
+    m_estive.io.b_axi4.get.bw.valid := true.B
   }
 
   // ******************************
@@ -127,8 +127,8 @@ class CheeseSim (p: CheeseParams) extends Module {
       io.o_host_uart_status(u) := m_host_uart(u).io.o_status.get
       m_host_uart(u).io.i_config.get := io.i_host_uart_config(u)
       m_host_uart(u).io.b_port.get <> io.b_host_uart_port(u)
-      m_host_uart(u).io.b_uart.rx := m_cheese.io.b_uart(u).tx
-      m_cheese.io.b_uart(u).rx := m_host_uart(u).io.b_uart.tx 
+      m_host_uart(u).io.b_uart.rx := m_estive.io.b_uart(u).tx
+      m_estive.io.b_uart(u).rx := m_host_uart(u).io.b_uart.tx 
     }
   }
 
@@ -139,26 +139,26 @@ class CheeseSim (p: CheeseParams) extends Module {
     // ------------------------------
     //            SIGNALS
     // ------------------------------
-    io.o_dbg.get := m_cheese.io.o_dbg.get
+    io.o_dbg.get := m_estive.io.o_dbg.get
 
     // PS/2 Keyboard
     if (p.usePs2Keyboard) {
-      dontTouch(m_cheese.io.b_ps2_kb.get)
+      dontTouch(m_estive.io.b_ps2_kb.get)
     }
 
     // ASRAM
     if (p.useASram) {
-      dontTouch(m_cheese.io.b_asram.get)
+      dontTouch(m_estive.io.b_asram.get)
     }
 
     // AXI4
     if (p.useAxi4) {
-      dontTouch(m_cheese.io.b_axi4.get)
+      dontTouch(m_estive.io.b_axi4.get)
     }
 
     // ------------------------------
     //       EXECUTION TRACKER
     // ------------------------------
-    io.o_etd.get := m_cheese.io.o_etd.get
+    io.o_etd.get := m_estive.io.o_etd.get
   } 
 }

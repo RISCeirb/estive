@@ -1,9 +1,9 @@
 /*
- * File: C32CHAU1V000.scala                                                    *
+ * File: HESP32SA1V000.scala                                                    *
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2023-07-05 08:57:10 am                                       *
+ * Last Modified: 2023-07-05 08:57:43 am                                       *
  * Modified By: Mathieu Escouteloup                                            *
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
@@ -13,7 +13,7 @@
  */
 
 
-package herd.pltf.cheese
+package herd.pltf.estive
 
 import chisel3._
 import chisel3.util._
@@ -24,7 +24,7 @@ import herd.core.abondance.{AbondanceParams,AbondanceConfig}
 import herd.core.abondance.int.{IntUnitIntf}
 
 
-trait C32CHAU1V000 extends CheeseParams {
+trait HESP32SA1V000 extends EstiveParams {
   // ******************************
   //            GLOBAL
   // ******************************
@@ -37,8 +37,8 @@ trait C32CHAU1V000 extends CheeseParams {
   def nIOCoreAddrBase: String
   def nUnCacheAddrBase: String
   def nUnCacheByte: String
-
-  def pAubrac: Array[AubracParams] = Array(new AubracConfig(
+  def pAubrac: Array[AubracParams] = Array[AubracParams]()
+  def pSalers: Array[SalersParams] = Array(new SalersConfig(
     // ------------------------------
     //            GLOBAL
     // ------------------------------
@@ -50,7 +50,7 @@ trait C32CHAU1V000 extends CheeseParams {
     // ------------------------------
     //            CHAMP
     // ------------------------------
-    useChamp = true,
+    useChamp = false,
     nChampReg = 4,
     useChampExtMie = true,
     useChampExtFr = false,
@@ -63,10 +63,12 @@ trait C32CHAU1V000 extends CheeseParams {
     // ------------------------------
     //           FRONT END
     // ------------------------------
-    nFetchInstr = 1,
+    nFetchInstr = 2,
     useIMemSeq = true,
     useIf1Stage = false,
-    nFetchBufferDepth = 2,
+    useIf2Stage = false,
+    nFetchBufferDepth = 8,  
+    useFastJal = false,
 
     // ------------------------------
     //       NEXT-LINE PREDICTOR
@@ -82,14 +84,19 @@ trait C32CHAU1V000 extends CheeseParams {
     // ------------------------------
     //           BACK END
     // ------------------------------
-    useExtM = true,
     useExtA = false,
-    useExtB = false,
     useExtZifencei = true,
-    useExtZicbo = false,
-    nExStage = 1,
-    useMemStage = true,
-    useBranchReg = true,
+    useExtZicbo = true,
+    nBackPort = 2,
+    nExStage = 2, 
+    nAlu = 1,
+    nMulDiv = 1,
+    isBAlu = Array(false, false),
+    isClMul = Array(false),
+    useBranchReg = false,
+    nLsuMemDepth = 2,
+    nGprReadPhy = 4,
+    nGprWritePhy = 2,
 
     // ------------------------------
     //              I/Os
@@ -174,7 +181,6 @@ trait C32CHAU1V000 extends CheeseParams {
     nL2Line = 4,
     nL2Data = 4
   ))
-  def pSalers: Array[SalersParams] = Array[SalersParams]()
   def pAbondance: Array[AbondanceParams] = Array[AbondanceParams]()
 
   // ******************************
@@ -248,9 +254,9 @@ trait C32CHAU1V000 extends CheeseParams {
   def niRamByte: String
 }
 
-class C32CHAU1V000CmodA735T extends C32CHAU1V000
+class HESP32SA1V000CmodA735T extends HESP32SA1V000
                                 with BoardCmodA735T
 
-object C32CHAU1V000CmodA735T extends App {
-  (new chisel3.stage.ChiselStage).emitVerilog(new Cheese(new C32CHAU1V000CmodA735T()), args)
+object HESP32SA1V000CmodA735T extends App {
+  (new chisel3.stage.ChiselStage).emitVerilog(new Estive(new HESP32SA1V000CmodA735T()), args)
 }

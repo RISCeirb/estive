@@ -13,7 +13,7 @@
  */
 
 
-package herd.pltf.cheese
+package herd.pltf.estive
 
 import chisel3._
 import chisel3.util._
@@ -24,7 +24,7 @@ import herd.core.abondance.{AbondanceParams,AbondanceConfig}
 import herd.core.abondance.int.{IntUnitIntf}
 
 
-class CheeseConfigBaseSim extends CheeseParams {
+class EstiveConfigBaseSim extends EstiveParams {
   // ******************************
   //            GLOBAL
   // ******************************
@@ -248,6 +248,6 @@ class CheeseConfigBaseSim extends CheeseParams {
 }
 
 
-object CheeseConfigBaseSim extends App {
-  (new chisel3.stage.ChiselStage).emitVerilog(new Cheese(new CheeseConfigBaseSim()), args)
+object EstiveConfigBaseSim extends App {
+  (new chisel3.stage.ChiselStage).emitVerilog(new Estive(new EstiveConfigBaseSim()), args)
 }

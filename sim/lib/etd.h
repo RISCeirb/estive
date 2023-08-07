@@ -18,7 +18,7 @@
 
 #include <stdlib.h>
 #include <stdio.h>
-#include "VCheeseSim.h"
+#include "VEstiveSim.h"
 
 #include <iostream>
 #include <iomanip>
@@ -54,7 +54,7 @@ if (dut->io_o_etd_##commit##_done == 1) {                                       
 
 
 void etd_init_trace(char *file);
-void etd_write_trace(VCheeseSim *dut);
+void etd_write_trace(VEstiveSim *dut);
 void etd_close_trace();
 
 #endif

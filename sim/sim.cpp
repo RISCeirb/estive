@@ -15,11 +15,11 @@
 
 #include <stdlib.h>
 #include <stdio.h>
-#include "VCheeseSim.h"
+#include "VEstiveSim.h"
 #include "verilated.h"
 #include "verilated_vcd_c.h"
 #include "svdpi.h"
-#include "VCheeseSim__Dpi.h"
+#include "VEstiveSim__Dpi.h"
 #include <time.h>
 
 #include <iostream>
@@ -137,7 +137,7 @@ int main(int argc, char **argv) {
 	Verilated::commandArgs(argc, argv);
 
   // Create an instance of our module under test
-	VCheeseSim *dut = new VCheeseSim;
+	VEstiveSim *dut = new VEstiveSim;
 
   // Generate VCD
   Verilated::traceEverOn(true);
@@ -166,7 +166,7 @@ int main(int argc, char **argv) {
   // ------------------------------
   // BOOT
   // Call task to initialize memory
-  svSetScope(svGetScopeFromName("TOP.CheeseSim.m_cheese.m_boot.m_ram.m_ram"));
+  svSetScope(svGetScopeFromName("TOP.EstiveSim.m_estive.m_boot.m_ram.m_ram"));
   // Verilated::scopesDump();
   if (hex_byte) {
     dut->ext_readmemh_byte(bootfile);
@@ -178,7 +178,7 @@ int main(int argc, char **argv) {
   // iROM
   if (use_irom) {
     // Call task to initialize memory
-    svSetScope(svGetScopeFromName("TOP.CheeseSim.m_cheese.m_irom.m_ram.m_ram"));
+    svSetScope(svGetScopeFromName("TOP.EstiveSim.m_estive.m_irom.m_ram.m_ram"));
     // Verilated::scopesDump();
     if (hex_byte) {
       dut->ext_readmemh_byte(iromfile);

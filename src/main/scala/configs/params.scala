@@ -13,7 +13,7 @@
  */
 
 
-package herd.pltf.cheese
+package herd.pltf.estive
 
 import chisel3._
 import chisel3.util._
@@ -30,7 +30,7 @@ import herd.io.pltf._
 import herd.io.dma._
 
 
-trait CheeseParams extends GenParams {    
+trait EstiveParams extends GenParams {    
   // ******************************
   //             CORE
   // ******************************
@@ -405,7 +405,7 @@ trait CheeseParams extends GenParams {
   )
 }
 
-case class CheeseConfig (  
+case class EstiveConfig (  
   // ******************************
   //            GLOBAL
   // ******************************
@@ -497,7 +497,7 @@ case class CheeseConfig (
   useiRam: Boolean,
   niRamAddrBase: String,
   niRamByte: String
-) extends CheeseParams
+) extends EstiveParams
 
 trait CoreParams {    
   // ******************************
