@@ -3,7 +3,7 @@
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2023-07-24 02:00:00 pm
+ * Last Modified: 2023-08-22 03:17:38 pm
  * Modified By: Mathieu Escouteloup
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
@@ -24,7 +24,7 @@ trait BoardSim extends BoardParams {
   //            GLOBAL
   // ******************************
   def debug: Boolean = true
-  def pcBoot: String = "04001000"
+  def pcBoot: String = "04000000"
 
   // ******************************
   //            MEMORY

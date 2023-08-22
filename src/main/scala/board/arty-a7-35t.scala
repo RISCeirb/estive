@@ -3,7 +3,7 @@
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2023-07-24 01:59:51 pm
+ * Last Modified: 2023-08-22 03:17:10 pm
  * Modified By: Mathieu Escouteloup
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
@@ -24,7 +24,7 @@ trait BoardArtyA735T extends BoardParams {
   //            GLOBAL
   // ******************************
   def debug: Boolean = false
-  def pcBoot: String = "04001000"
+  def pcBoot: String = "04000000"
 
   // ******************************
   //            MEMORY
