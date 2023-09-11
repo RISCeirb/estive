@@ -1,10 +1,10 @@
 /*
- * File: estive.scala                                                          *
+ * File: estive.scala
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2023-07-31 09:27:28 pm                                       *
- * Modified By: Mathieu Escouteloup                                            *
+ * Last Modified: 2023-09-11 03:07:10 pm
+ * Modified By: Mathieu Escouteloup
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
  * Copyright (c) 2023 HerdWare                                                 *
@@ -377,7 +377,17 @@ class Estive (p: EstiveParams) extends Module {
   // ******************************
   //             REPORT
   // ******************************
+  for (a <- 0 until p.nAubrac) {
+    m_aubrac(a).report(a)
+  }
+  println("******************************")
+  println("Platform: Estive" )
   m_llcross.report("PLATFORM LAST-LEVEL")
+  m_boot.report("BOOT")  
+  if (p.useiRom) m_irom.get.report("iROM") 
+  if (p.useiRam) m_iram.get.report("iRAM") 
+  m_io.report()
+  println("******************************")
 
   // ******************************
   //             DEBUG
