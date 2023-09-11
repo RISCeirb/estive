@@ -3,7 +3,7 @@
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2023-09-11 03:07:10 pm
+ * Last Modified: 2023-09-11 03:32:21 pm
  * Modified By: Mathieu Escouteloup
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
@@ -379,6 +379,12 @@ class Estive (p: EstiveParams) extends Module {
   // ******************************
   for (a <- 0 until p.nAubrac) {
     m_aubrac(a).report(a)
+  }
+  for (s <- 0 until p.nSalers) {
+    m_salers(s).report(s + p.nAubrac)
+  }
+  for (a <- 0 until p.nAbondance) {
+    m_abondance(a).report(a + p.nAubrac + p.nSalers)
   }
   println("******************************")
   println("Platform: Estive" )
