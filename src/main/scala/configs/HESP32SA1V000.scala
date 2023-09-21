@@ -1,10 +1,10 @@
 /*
- * File: HESP32SA1V000.scala                                                    *
+ * File: HESP32SA1V000.scala
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2023-07-05 08:57:43 am                                       *
- * Modified By: Mathieu Escouteloup                                            *
+ * Last Modified: 2023-09-21 09:14:11 am
+ * Modified By: Mathieu Escouteloup
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
  * Copyright (c) 2023 HerdWare                                                 *
@@ -97,6 +97,7 @@ trait HESP32SA1V000 extends EstiveParams {
     nLsuMemDepth = 2,
     nGprReadPhy = 4,
     nGprWritePhy = 2,
+    useGprBypass = true,
 
     // ------------------------------
     //              I/Os
