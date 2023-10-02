@@ -3,7 +3,7 @@
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2023-09-21 09:14:11 am
+ * Last Modified: 2023-09-22 01:22:18 pm
  * Modified By: Mathieu Escouteloup
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
@@ -63,7 +63,7 @@ trait HESP32SA1V000 extends EstiveParams {
     // ------------------------------
     //           FRONT END
     // ------------------------------
-    nFetchInstr = 2,
+    nFetchBit = 64,
     useIMemSeq = true,
     useIf1Stage = false,
     useIf2Stage = false,
@@ -89,7 +89,7 @@ trait HESP32SA1V000 extends EstiveParams {
     useExtZicbo = true,
     nBackPort = 2,
     nExStage = 2, 
-    nAlu = 1,
+    nAlu = 2,
     nMulDiv = 1,
     isBAlu = Array(false, false),
     isClMul = Array(false),

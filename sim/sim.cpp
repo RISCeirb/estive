@@ -3,7 +3,7 @@
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2023-07-18 08:45:40 pm
+ * Last Modified: 2023-09-27 11:41:42 am
  * Modified By: Mathieu Escouteloup
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
@@ -89,11 +89,17 @@ int main(int argc, char **argv) {
     if (arg == "--trigger") {
       use_trigger = true;
       ntrigger = atoi(argv[a + 1]);
+      if (ntrigger == 0) {
+        use_trigger = false;
+      }
       a++;
     }
     if (arg == "--ninst") {
       use_ninst = true;
       ninst = atoi(argv[a + 1]);
+      if (ninst == 0) {
+        use_ninst = false;
+      }
       a++;
     }
     if (arg == "--reset") {

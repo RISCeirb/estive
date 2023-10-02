@@ -3,7 +3,7 @@
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2023-06-13 05:13:17 pm
+ * Last Modified: 2023-09-26 04:33:18 pm
  * Modified By: Mathieu Escouteloup
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
@@ -22,7 +22,7 @@
 // ------------------------------
 //       CONFIG HESP32AU1V000
 // ------------------------------
-#ifdef CONFIG_HESP32AU1V000
+#if defined(CONFIG_HESP32AU1V000) || defined(CONFIG_HESP32AU1V001)
   #define CORE_MAIN aubrac
   #define CORE_AUBRAC 1
   #define CORE_SALERS 0
@@ -33,7 +33,7 @@
 // ------------------------------
 //       CONFIG HESC32AU1V000
 // ------------------------------
-#elif CONFIG_HESC32AU1V000
+#elif defined(CONFIG_HESC32AU1V000)
   #define CORE_MAIN aubrac
   #define CORE_AUBRAC 1
   #define CORE_SALERS 0
@@ -44,7 +44,7 @@
 // ------------------------------
 //       CONFIG HESP32AU1V020
 // ------------------------------
-#elif CONFIG_HESP32AU1V020
+#elif defined(CONFIG_HESP32AU1V020)
   #define CORE_MAIN aubrac
   #define CORE_AUBRAC 1
   #define CORE_SALERS 0
@@ -55,7 +55,7 @@
 // ------------------------------
 //       CONFIG HESC32AU1V020
 // ------------------------------
-#elif CONFIG_HESC32AU1V020
+#elif defined(CONFIG_HESC32AU1V020)
   #define CORE_MAIN aubrac
   #define CORE_AUBRAC 1
   #define CORE_SALERS 0
@@ -66,7 +66,7 @@
 // ------------------------------
 //       CONFIG HESP32AU1V021
 // ------------------------------
-#elif CONFIG_HESP32AU1V021
+#elif defined(CONFIG_HESP32AU1V021)
   #define CORE_MAIN aubrac
   #define CORE_AUBRAC 1
   #define CORE_SALERS 0
@@ -77,7 +77,7 @@
 // ------------------------------
 //       CONFIG HESP32SA1V000
 // ------------------------------
-#elif CONFIG_HESP32SA1V000
+#elif defined(CONFIG_HESP32SA1V000)
   #define CORE_MAIN salers
   #define CORE_AUBRAC 0
   #define CORE_SALERS 1
@@ -88,7 +88,7 @@
 // ------------------------------
 //       CONFIG HESP32AB1V000
 // ------------------------------
-#elif CONFIG_HESP32AB1V000
+#elif defined(CONFIG_HESP32AB1V000)
   #define CORE_MAIN abondance
   #define CORE_AUBRAC 0
   #define CORE_SALERS 0
@@ -99,7 +99,7 @@
 // ------------------------------
 //       CONFIG HESC32AB1V000
 // ------------------------------
-#elif CONFIG_HESC32AB1V000
+#elif defined(CONFIG_HESC32AB1V000)
   #define CORE_MAIN abondance
   #define CORE_AUBRAC 0
   #define CORE_SALERS 0
@@ -110,7 +110,7 @@
 // ------------------------------
 //       CONFIG HESP32AB1V020
 // ------------------------------
-#elif CONFIG_HESP32AB1V020
+#elif defined(CONFIG_HESP32AB1V020)
   #define CORE_MAIN abondance
   #define CORE_AUBRAC 0
   #define CORE_SALERS 0
@@ -121,7 +121,7 @@
 // ------------------------------
 //       CONFIG HESC32AB1V020
 // ------------------------------
-#elif CONFIG_HESC32AB1V020
+#elif defined(CONFIG_HESC32AB1V020)
   #define CORE_MAIN abondance
   #define CORE_AUBRAC 0
   #define CORE_SALERS 0
@@ -132,7 +132,7 @@
 // ------------------------------
 //       CONFIG HESP32AB1V021
 // ------------------------------
-#elif CONFIG_HESP32AB1V021
+#elif defined(CONFIG_HESP32AB1V021)
   #define CORE_MAIN abondance
   #define CORE_AUBRAC 0
   #define CORE_SALERS 0

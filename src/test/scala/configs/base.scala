@@ -3,7 +3,7 @@
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2023-09-21 09:09:52 am
+ * Last Modified: 2023-09-26 11:47:35 am
  * Modified By: Mathieu Escouteloup
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
@@ -63,7 +63,7 @@ class EstiveConfigBaseSim extends EstiveParams {
     // ------------------------------
     //           FRONT END
     // ------------------------------
-    nFetchInstr = 1,
+    nFetchBit = 32,
     useIMemSeq = true,
     useIf1Stage = false,
     nFetchBufferDepth = 2,
@@ -85,6 +85,7 @@ class EstiveConfigBaseSim extends EstiveParams {
     useExtM = true,
     useExtA = false,
     useExtB = false,
+    useExtC = false,
     useExtZifencei = true,
     useExtZicbo = false,
     nExStage = 1,

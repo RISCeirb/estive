@@ -3,7 +3,7 @@
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2023-09-21 09:07:55 am
+ * Last Modified: 2023-09-26 11:47:11 am
  * Modified By: Mathieu Escouteloup
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
@@ -63,7 +63,7 @@ trait HESP32AU1V021 extends EstiveParams {
     // ------------------------------
     //           FRONT END
     // ------------------------------
-    nFetchInstr = 2,
+    nFetchBit = 64,
     useIMemSeq = true,
     useIf1Stage = false,
     nFetchBufferDepth = 4,
@@ -85,6 +85,7 @@ trait HESP32AU1V021 extends EstiveParams {
     useExtM = true,
     useExtA = true,
     useExtB = true,
+    useExtC = false,
     useExtZifencei = true,
     useExtZicbo = true,
     nExStage = 1,

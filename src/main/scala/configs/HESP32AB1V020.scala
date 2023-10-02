@@ -1,10 +1,10 @@
 /*
- * File: HESP32AB1V020.scala                                                    *
+ * File: HESP32AB1V020.scala
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2023-07-05 08:57:21 am                                       *
- * Modified By: Mathieu Escouteloup                                            *
+ * Last Modified: 2023-09-22 08:29:35 am
+ * Modified By: Mathieu Escouteloup
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
  * Copyright (c) 2023 HerdWare                                                 *
@@ -65,7 +65,7 @@ trait HESP32AB1V020 extends EstiveParams {
     // ------------------------------
     //           FRONT END
     // ------------------------------
-    nFetchInstr = 2,
+    nFetchBit = 64,
     useIMemSeq = true,
     useIf1Stage = false,
     useIf2Stage = true,
