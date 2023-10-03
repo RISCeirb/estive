@@ -3,7 +3,7 @@
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2023-04-03 01:12:28 pm
+ * Last Modified: 2023-10-02 04:33:19 pm
  * Modified By: Mathieu Escouteloup
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
@@ -31,6 +31,8 @@ cout << "ALU instructions: " << dut->io_o_dbg_##core##_##num##_hpc_alu << endl; 
 cout << "BRU instructions: " << dut->io_o_dbg_##core##_##num##_hpc_bru << endl; \
 cout << "Cycles: " << dut->io_o_dbg_##core##_##num##_hpc_cycle << endl; \
 cout << "Retired instructions: " << dut->io_o_dbg_##core##_##num##_hpc_instret << endl; \
+cout << "16-bit instructions: " << dut->io_o_dbg_##core##_##num##_hpc_i16 << endl; \
+cout << "32-bit instructions: " << dut->io_o_dbg_##core##_##num##_hpc_i32 << endl; \
 cout << "L1I hits: " << dut->io_o_dbg_##core##_##num##_hpc_l1ihit << endl; \
 cout << "L1I misses: " << dut->io_o_dbg_##core##_##num##_hpc_l1imiss << endl; \
 cout << "L1I prefetches: " << dut->io_o_dbg_##core##_##num##_hpc_l1ipftch << endl; \
@@ -44,12 +46,18 @@ cout << "Load instructions: " << dut->io_o_dbg_##core##_##num##_hpc_ld << endl; 
 cout << "Read cycle instructions: " << dut->io_o_dbg_##core##_##num##_hpc_rdcycle << endl; \
 cout << "Store instructions: " << dut->io_o_dbg_##core##_##num##_hpc_st << endl; \
 cout << "Time: " << dut->io_o_dbg_##core##_##num##_hpc_time << endl; \
-cout << "Function call instructions: " << dut->io_o_dbg_##core##_##num##_hpc_call << endl; \
-cout << "Function ret instructions: " << dut->io_o_dbg_##core##_##num##_hpc_ret << endl; \
+cout << "CALL instructions: " << dut->io_o_dbg_##core##_##num##_hpc_call << endl; \
+cout << "RET instructions: " << dut->io_o_dbg_##core##_##num##_hpc_ret << endl; \
 cout << "JAL instructions: " << dut->io_o_dbg_##core##_##num##_hpc_jal << endl; \
 cout << "JALR instructions: " << dut->io_o_dbg_##core##_##num##_hpc_jalr << endl; \
+cout << "Mispredicted instructions: " << dut->io_o_dbg_##core##_##num##_hpc_mispred << endl; \
 cout << "Cache flush instructions: " << dut->io_o_dbg_##core##_##num##_hpc_cflush << endl; \
 cout << "Source dependency wait cycles: " << dut->io_o_dbg_##core##_##num##_hpc_srcdep << endl; \
+cout << "0 read port: " << dut->io_o_dbg_##core##_##num##_hpc_rport0 << endl; \
+cout << "1 read port: " << dut->io_o_dbg_##core##_##num##_hpc_rport1 << endl; \
+cout << "2 read port: " << dut->io_o_dbg_##core##_##num##_hpc_rport2 << endl; \
+cout << "Empty fetch cycles: " << dut->io_o_dbg_##core##_##num##_hpc_efetch << endl; \
+cout << "Empty commit cycles: " << dut->io_o_dbg_##core##_##num##_hpc_ecommit << endl; \
 cout << "------------------------------" << endl;
 
 

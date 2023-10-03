@@ -60,3 +60,15 @@ riscv32-c-csrli           0             0
 riscv32-c-csrai           0             0
 riscv32-c-candi           0             0
 riscv32-c-csub            0             0
+riscv32-c-cxor            0             0
+riscv32-c-cor             0             0
+riscv32-c-cand            0             0
+riscv32-c-cbeqz           0             0
+riscv32-c-cbnez           0             0
+riscv32-c-cslli           0             0
+riscv32-c-clwsp           0             0
+riscv32-c-cswsp           0             0
+riscv32-c-cjalr           0             0
+riscv32-c-cjr             0             0
+riscv32-c-cadd            0             0
+riscv32-c-cmv             0             0
