@@ -1,10 +1,10 @@
 /*
- * File: HESP32AU1V001.scala
+ * File: WAESP32AU1V000.scala                                                   *
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2023-09-26 01:36:55 pm
- * Modified By: Mathieu Escouteloup
+ * Last Modified: 2023-08-07 10:52:54 am                                       *
+ * Modified By: Mathieu Escouteloup                                            *
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
  * Copyright (c) 2023 HerdWare                                                 *
@@ -19,9 +19,9 @@ import chisel3._
 import chisel3.util._
 
 
-class HESP32AU1V001Sim extends HESP32AU1V001
+class WAESP32AU1V000Sim extends WAESP32AU1V000
                                 with BoardSim
 
-object HESP32AU1V001Sim extends App {
-  (new chisel3.stage.ChiselStage).emitVerilog(new EstiveSim(new HESP32AU1V001Sim()), args)
+object WAESP32AU1V000Sim extends App {
+  (new chisel3.stage.ChiselStage).emitVerilog(new EstiveSim(new WAESP32AU1V000Sim()), args)
 }

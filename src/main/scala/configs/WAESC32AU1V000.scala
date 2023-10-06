@@ -1,5 +1,5 @@
 /*
- * File: HESC32AU1V000.scala
+ * File: WAESC32AU1V000.scala
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
@@ -24,7 +24,7 @@ import herd.core.abondance.{AbondanceParams,AbondanceConfig}
 import herd.core.abondance.int.{IntUnitIntf}
 
 
-trait HESC32AU1V000 extends EstiveParams {
+trait WAESC32AU1V000 extends EstiveParams {
   // ******************************
   //            GLOBAL
   // ******************************
@@ -250,9 +250,9 @@ trait HESC32AU1V000 extends EstiveParams {
   def niRamByte: String
 }
 
-class HESC32AU1V000CmodA735T extends HESC32AU1V000
+class WAESC32AU1V000CmodA735T extends WAESC32AU1V000
                                 with BoardCmodA735T
 
-object HESC32AU1V000CmodA735T extends App {
-  (new chisel3.stage.ChiselStage).emitVerilog(new Estive(new HESC32AU1V000CmodA735T()), args)
+object WAESC32AU1V000CmodA735T extends App {
+  (new chisel3.stage.ChiselStage).emitVerilog(new Estive(new WAESC32AU1V000CmodA735T()), args)
 }

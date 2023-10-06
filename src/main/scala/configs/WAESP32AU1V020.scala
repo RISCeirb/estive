@@ -1,9 +1,9 @@
 /*
- * File: HESP32SA1V000.scala
+ * File: WAESP32AU1V020.scala
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2023-09-22 01:22:18 pm
+ * Last Modified: 2023-09-26 11:47:07 am
  * Modified By: Mathieu Escouteloup
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
@@ -24,7 +24,7 @@ import herd.core.abondance.{AbondanceParams,AbondanceConfig}
 import herd.core.abondance.int.{IntUnitIntf}
 
 
-trait HESP32SA1V000 extends EstiveParams {
+trait WAESP32AU1V020 extends EstiveParams {
   // ******************************
   //            GLOBAL
   // ******************************
@@ -37,8 +37,8 @@ trait HESP32SA1V000 extends EstiveParams {
   def nIOCoreAddrBase: String
   def nUnCacheAddrBase: String
   def nUnCacheByte: String
-  def pAubrac: Array[AubracParams] = Array[AubracParams]()
-  def pSalers: Array[SalersParams] = Array(new SalersConfig(
+
+  def pAubrac: Array[AubracParams] = Array(new AubracConfig(
     // ------------------------------
     //            GLOBAL
     // ------------------------------
@@ -63,12 +63,10 @@ trait HESP32SA1V000 extends EstiveParams {
     // ------------------------------
     //           FRONT END
     // ------------------------------
-    nFetchBit = 64,
+    nFetchBit = 32,
     useIMemSeq = true,
     useIf1Stage = false,
-    useIf2Stage = false,
-    nFetchBufferDepth = 8,  
-    useFastJal = false,
+    nFetchBufferDepth = 2,
 
     // ------------------------------
     //       NEXT-LINE PREDICTOR
@@ -84,19 +82,15 @@ trait HESP32SA1V000 extends EstiveParams {
     // ------------------------------
     //           BACK END
     // ------------------------------
+    useExtM = true,
     useExtA = false,
+    useExtB = false,
+    useExtC = false,
     useExtZifencei = true,
     useExtZicbo = true,
-    nBackPort = 2,
-    nExStage = 2, 
-    nAlu = 2,
-    nMulDiv = 1,
-    isBAlu = Array(false, false),
-    isClMul = Array(false),
-    useBranchReg = false,
-    nLsuMemDepth = 2,
-    nGprReadPhy = 4,
-    nGprWritePhy = 2,
+    nExStage = 1,
+    useMemStage = true,
+    useBranchReg = true,
     useGprBypass = true,
 
     // ------------------------------
@@ -114,7 +108,7 @@ trait HESP32SA1V000 extends EstiveParams {
     // ------------------------------
     //           L1I CACHE
     // ------------------------------
-    useL1I = false,
+    useL1I = true,
     nL1INextDataByte = 8,
     nL1INextLatency = 1,
 
@@ -136,7 +130,7 @@ trait HESP32SA1V000 extends EstiveParams {
     // ------------------------------
     //           L1D CACHE
     // ------------------------------
-    useL1D = false,
+    useL1D = true,
     nL1DNextDataByte = 8,
     nL1DNextLatency = 1,
 
@@ -158,7 +152,7 @@ trait HESP32SA1V000 extends EstiveParams {
     // ------------------------------
     //           L2 CACHE
     // ------------------------------
-    useL2 = false,
+    useL2 = true,
     nL2NextDataByte = 8,
     useL2ReqReg = true,
     useL2AccReg = false,
@@ -182,6 +176,7 @@ trait HESP32SA1V000 extends EstiveParams {
     nL2Line = 4,
     nL2Data = 4
   ))
+  def pSalers: Array[SalersParams] = Array[SalersParams]()
   def pAbondance: Array[AbondanceParams] = Array[AbondanceParams]()
 
   // ******************************
@@ -255,9 +250,9 @@ trait HESP32SA1V000 extends EstiveParams {
   def niRamByte: String
 }
 
-class HESP32SA1V000CmodA735T extends HESP32SA1V000
+class WAESP32AU1V020CmodA735T extends WAESP32AU1V020
                                 with BoardCmodA735T
 
-object HESP32SA1V000CmodA735T extends App {
-  (new chisel3.stage.ChiselStage).emitVerilog(new Estive(new HESP32SA1V000CmodA735T()), args)
+object WAESP32AU1V020CmodA735T extends App {
+  (new chisel3.stage.ChiselStage).emitVerilog(new Estive(new WAESP32AU1V020CmodA735T()), args)
 }

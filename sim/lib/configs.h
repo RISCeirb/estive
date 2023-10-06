@@ -20,9 +20,9 @@
 //       CORE CONFIGURATION
 // ******************************
 // ------------------------------
-//       CONFIG HESP32AU1V000
+//       CONFIG WAESP32AU1V000
 // ------------------------------
-#if defined(CONFIG_HESP32AU1V000) || defined(CONFIG_HESP32AU1V001)
+#if defined(CONFIG_WAESP32AU1V000) || defined(CONFIG_WAESP32AU1V001)
   #define CORE_MAIN aubrac
   #define CORE_AUBRAC 1
   #define CORE_SALERS 0
@@ -31,9 +31,9 @@
   #define NCOMMIT 1
   #define NCORECOMMIT 1
 // ------------------------------
-//       CONFIG HESC32AU1V000
+//       CONFIG WAESC32AU1V000
 // ------------------------------
-#elif defined(CONFIG_HESC32AU1V000)
+#elif defined(CONFIG_WAESC32AU1V000)
   #define CORE_MAIN aubrac
   #define CORE_AUBRAC 1
   #define CORE_SALERS 0
@@ -42,9 +42,9 @@
   #define NCOMMIT 1
   #define NCORECOMMIT 1
 // ------------------------------
-//       CONFIG HESP32AU1V020
+//       CONFIG WAESP32AU1V020
 // ------------------------------
-#elif defined(CONFIG_HESP32AU1V020)
+#elif defined(CONFIG_WAESP32AU1V020)
   #define CORE_MAIN aubrac
   #define CORE_AUBRAC 1
   #define CORE_SALERS 0
@@ -53,9 +53,9 @@
   #define NCOMMIT 1
   #define NCORECOMMIT 1
 // ------------------------------
-//       CONFIG HESC32AU1V020
+//       CONFIG WAESC32AU1V020
 // ------------------------------
-#elif defined(CONFIG_HESC32AU1V020)
+#elif defined(CONFIG_WAESC32AU1V020)
   #define CORE_MAIN aubrac
   #define CORE_AUBRAC 1
   #define CORE_SALERS 0
@@ -64,9 +64,9 @@
   #define NCOMMIT 1
   #define NCORECOMMIT 1
 // ------------------------------
-//       CONFIG HESP32AU1V021
+//       CONFIG WAESP32AU1V021
 // ------------------------------
-#elif defined(CONFIG_HESP32AU1V021)
+#elif defined(CONFIG_WAESP32AU1V021)
   #define CORE_MAIN aubrac
   #define CORE_AUBRAC 1
   #define CORE_SALERS 0
@@ -75,9 +75,9 @@
   #define NCOMMIT 1
   #define NCORECOMMIT 1
 // ------------------------------
-//       CONFIG HESP32SA1V000
+//       CONFIG WAESP32SA1V000
 // ------------------------------
-#elif defined(CONFIG_HESP32SA1V000)
+#elif defined(CONFIG_WAESP32SA1V000)
   #define CORE_MAIN salers
   #define CORE_AUBRAC 0
   #define CORE_SALERS 1
@@ -86,9 +86,9 @@
   #define NCOMMIT 2
   #define NCORECOMMIT 2
 // ------------------------------
-//       CONFIG HESP32AB1V000
+//       CONFIG WAESP32AB1V000
 // ------------------------------
-#elif defined(CONFIG_HESP32AB1V000)
+#elif defined(CONFIG_WAESP32AB1V000)
   #define CORE_MAIN abondance
   #define CORE_AUBRAC 0
   #define CORE_SALERS 0
@@ -97,9 +97,9 @@
   #define NCOMMIT 2
   #define NCORECOMMIT 2
 // ------------------------------
-//       CONFIG HESC32AB1V000
+//       CONFIG WAESC32AB1V000
 // ------------------------------
-#elif defined(CONFIG_HESC32AB1V000)
+#elif defined(CONFIG_WAESC32AB1V000)
   #define CORE_MAIN abondance
   #define CORE_AUBRAC 0
   #define CORE_SALERS 0
@@ -108,9 +108,9 @@
   #define NCOMMIT 2
   #define NCORECOMMIT 2
 // ------------------------------
-//       CONFIG HESP32AB1V020
+//       CONFIG WAESP32AB1V020
 // ------------------------------
-#elif defined(CONFIG_HESP32AB1V020)
+#elif defined(CONFIG_WAESP32AB1V020)
   #define CORE_MAIN abondance
   #define CORE_AUBRAC 0
   #define CORE_SALERS 0
@@ -119,9 +119,9 @@
   #define NCOMMIT 2
   #define NCORECOMMIT 2
 // ------------------------------
-//       CONFIG HESC32AB1V020
+//       CONFIG WAESC32AB1V020
 // ------------------------------
-#elif defined(CONFIG_HESC32AB1V020)
+#elif defined(CONFIG_WAESC32AB1V020)
   #define CORE_MAIN abondance
   #define CORE_AUBRAC 0
   #define CORE_SALERS 0
@@ -130,9 +130,9 @@
   #define NCOMMIT 2
   #define NCORECOMMIT 2
 // ------------------------------
-//       CONFIG HESP32AB1V021
+//       CONFIG WAESP32AB1V021
 // ------------------------------
-#elif defined(CONFIG_HESP32AB1V021)
+#elif defined(CONFIG_WAESP32AB1V021)
   #define CORE_MAIN abondance
   #define CORE_AUBRAC 0
   #define CORE_SALERS 0

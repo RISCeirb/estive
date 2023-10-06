@@ -1,9 +1,9 @@
 /*
- * File: HESP32AB1V000.scala
+ * File: WAESP32AB1V021.scala
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2023-09-22 08:29:32 am
+ * Last Modified: 2023-09-22 08:29:38 am
  * Modified By: Mathieu Escouteloup
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
@@ -24,7 +24,7 @@ import herd.core.abondance.{AbondanceParams,AbondanceConfig}
 import herd.core.abondance.int.{IntUnitIntf}
 
 
-trait HESP32AB1V000 extends EstiveParams {
+trait WAESP32AB1V021 extends EstiveParams {
   // ******************************
   //            GLOBAL
   // ******************************
@@ -100,7 +100,7 @@ trait HESP32AB1V000 extends EstiveParams {
         useBru = true,
         useExtB = false,
         useExtZifencei = true,
-        useExtZicbo = false,
+        useExtZicbo = true,
         useMul = true,
         nMulAddLvl = 4,
         useDiv = false,
@@ -110,7 +110,7 @@ trait HESP32AB1V000 extends EstiveParams {
         useAlu = true,
         useAluBypass = false,
         useBru = false,
-        useExtB = false,
+        useExtB = true,
         useExtZifencei = false,
         useExtZicbo = false,
         useMul = false,
@@ -120,7 +120,7 @@ trait HESP32AB1V000 extends EstiveParams {
       ),
     ),
 
-    useExtA = false,
+    useExtA = true,
     nLoadQueue = 8,
     useSpecLoad = true,
     nStoreQueue = 8,
@@ -146,7 +146,7 @@ trait HESP32AB1V000 extends EstiveParams {
     // ------------------------------
     //           L1I CACHE
     // ------------------------------
-    useL1I = false,
+    useL1I = true,
     nL1INextDataByte = 8,
     nL1INextLatency = 1,
 
@@ -168,7 +168,7 @@ trait HESP32AB1V000 extends EstiveParams {
     // ------------------------------
     //           L1D CACHE
     // ------------------------------
-    useL1D = false,
+    useL1D = true,
     nL1DNextDataByte = 8,
     nL1DNextLatency = 1,
 
@@ -190,7 +190,7 @@ trait HESP32AB1V000 extends EstiveParams {
     // ------------------------------
     //           L2 CACHE
     // ------------------------------
-    useL2 = false,
+    useL2 = true,
     nL2NextDataByte = 8,
     useL2ReqReg = true,
     useL2AccReg = false,
@@ -286,9 +286,9 @@ trait HESP32AB1V000 extends EstiveParams {
   def niRamByte: String
 }
 
-class HESP32AB1V000CmodA735T extends HESP32AB1V000
+class WAESP32AB1V021CmodA735T extends WAESP32AB1V021
                                 with BoardCmodA735T
 
-object HESP32AB1V000CmodA735T extends App {
-  (new chisel3.stage.ChiselStage).emitVerilog(new Estive(new HESP32AB1V000CmodA735T()), args)
+object WAESP32AB1V021CmodA735T extends App {
+  (new chisel3.stage.ChiselStage).emitVerilog(new Estive(new WAESP32AB1V021CmodA735T()), args)
 }

@@ -1,5 +1,5 @@
 /*
- * File: HESC32AU1V000.scala                                                    *
+ * File: WAESC32AU1V000.scala                                                    *
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
@@ -19,9 +19,9 @@ import chisel3._
 import chisel3.util._
 
 
-class HESC32AU1V000Sim extends HESC32AU1V000
+class WAESC32AU1V000Sim extends WAESC32AU1V000
                                 with BoardSim
 
-object HESC32AU1V000Sim extends App {
-  (new chisel3.stage.ChiselStage).emitVerilog(new EstiveSim(new HESC32AU1V000Sim()), args)
+object WAESC32AU1V000Sim extends App {
+  (new chisel3.stage.ChiselStage).emitVerilog(new EstiveSim(new WAESC32AU1V000Sim()), args)
 }

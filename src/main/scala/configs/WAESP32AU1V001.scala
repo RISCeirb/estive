@@ -1,9 +1,9 @@
 /*
- * File: HESP32AB1V020.scala
+ * File: WAESP32AU1V001.scala
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2023-09-22 08:29:35 am
+ * Last Modified: 2023-09-26 08:16:01 pm
  * Modified By: Mathieu Escouteloup
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
@@ -24,7 +24,7 @@ import herd.core.abondance.{AbondanceParams,AbondanceConfig}
 import herd.core.abondance.int.{IntUnitIntf}
 
 
-trait HESP32AB1V020 extends EstiveParams {
+trait WAESP32AU1V001 extends EstiveParams {
   // ******************************
   //            GLOBAL
   // ******************************
@@ -38,16 +38,14 @@ trait HESP32AB1V020 extends EstiveParams {
   def nUnCacheAddrBase: String
   def nUnCacheByte: String
 
-  def pAubrac: Array[AubracParams] = Array[AubracParams]()
-  def pSalers: Array[SalersParams] = Array[SalersParams]()
-  def pAbondance: Array[AbondanceParams] = Array(new AbondanceConfig(
+  def pAubrac: Array[AubracParams] = Array(new AubracConfig(
     // ------------------------------
     //            GLOBAL
     // ------------------------------
-    debug = true,
+    debug = debug,
     pcBoot = pcBoot,
     nAddrBit = 32,
-    nDataBit = 32,    
+    nDataBit = 32, 
 
     // ------------------------------
     //            CHAMP
@@ -59,18 +57,16 @@ trait HESP32AB1V020 extends EstiveParams {
     useChampExtCst = false,
     nChampTrapLvl = 2,
     
-    nFieldFlushCycle = 20,
     nPart = 2,
+    nFieldFlushCycle = 10,
 
     // ------------------------------
     //           FRONT END
     // ------------------------------
-    nFetchBit = 64,
+    nFetchBit = 32,
     useIMemSeq = true,
     useIf1Stage = false,
-    useIf2Stage = true,
-    nFetchBufferDepth = 8,  
-    useFastJal = true,
+    nFetchBufferDepth = 8,
 
     // ------------------------------
     //       NEXT-LINE PREDICTOR
@@ -86,50 +82,16 @@ trait HESP32AB1V020 extends EstiveParams {
     // ------------------------------
     //           BACK END
     // ------------------------------
-    nBackPort = 2,
-    nCommit = 2,
-    nRobEntry = 32,
-    nSpecBranch = 2,
-    useIdStage = true,
-
-    nIntQueue = 16,
-    iIntUnit = Array(
-      new IntUnitIntf (
-        useAlu = true,
-        useAluBypass = true,
-        useBru = true,
-        useExtB = false,
-        useExtZifencei = true,
-        useExtZicbo = true,
-        useMul = true,
-        nMulAddLvl = 4,
-        useDiv = false,
-        useCsr = false      
-      ),
-      new IntUnitIntf (
-        useAlu = true,
-        useAluBypass = false,
-        useBru = false,
-        useExtB = false,
-        useExtZifencei = false,
-        useExtZicbo = false,
-        useMul = false,
-        nMulAddLvl = 3,
-        useDiv = true,
-        useCsr = true      
-      ),
-    ),
-
+    useExtM = true,
     useExtA = false,
-    nLoadQueue = 8,
-    useSpecLoad = true,
-    nStoreQueue = 8,
-    nMemQueue = 4,
-    nHfuQueue = 4,
-
-    nGprPhy = 64,
-    nGprReadPhy = 4,
-    nGprWritePhy = 2,
+    useExtB = true,
+    useExtC = true,
+    useExtZifencei = true,
+    useExtZicbo = false,
+    nExStage = 1,
+    useMemStage = true,
+    useBranchReg = true,
+    useGprBypass = true,
 
     // ------------------------------
     //              I/Os
@@ -146,7 +108,7 @@ trait HESP32AB1V020 extends EstiveParams {
     // ------------------------------
     //           L1I CACHE
     // ------------------------------
-    useL1I = true,
+    useL1I = false,
     nL1INextDataByte = 8,
     nL1INextLatency = 1,
 
@@ -157,7 +119,7 @@ trait HESP32AB1V020 extends EstiveParams {
     nL1IPftchMemWrite = 1,
 
     nL1IMem = 1,
-    nL1IMemReadPort = 2,
+    nL1IMemReadPort = 1,
     nL1IMemWritePort = 1,
 
     slctL1IPolicy = "BitPLRU",
@@ -168,7 +130,7 @@ trait HESP32AB1V020 extends EstiveParams {
     // ------------------------------
     //           L1D CACHE
     // ------------------------------
-    useL1D = true,
+    useL1D = false,
     nL1DNextDataByte = 8,
     nL1DNextLatency = 1,
 
@@ -179,7 +141,7 @@ trait HESP32AB1V020 extends EstiveParams {
     nL1DPftchMemWrite = 1,
 
     nL1DMem = 1,
-    nL1DMemReadPort = 2,
+    nL1DMemReadPort = 1,
     nL1DMemWritePort = 1,
 
     slctL1DPolicy = "BitPLRU",
@@ -190,7 +152,7 @@ trait HESP32AB1V020 extends EstiveParams {
     // ------------------------------
     //           L2 CACHE
     // ------------------------------
-    useL2 = true,
+    useL2 = false,
     nL2NextDataByte = 8,
     useL2ReqReg = true,
     useL2AccReg = false,
@@ -214,6 +176,8 @@ trait HESP32AB1V020 extends EstiveParams {
     nL2Line = 4,
     nL2Data = 4
   ))
+  def pSalers: Array[SalersParams] = Array[SalersParams]()
+  def pAbondance: Array[AbondanceParams] = Array[AbondanceParams]()
 
   // ******************************
   //              DMA
@@ -286,9 +250,17 @@ trait HESP32AB1V020 extends EstiveParams {
   def niRamByte: String
 }
 
-class HESP32AB1V020CmodA735T extends HESP32AB1V020
+class WAESP32AU1V001CmodA735T extends WAESP32AU1V001
                                 with BoardCmodA735T
 
-object HESP32AB1V020CmodA735T extends App {
-  (new chisel3.stage.ChiselStage).emitVerilog(new Estive(new HESP32AB1V020CmodA735T()), args)
+object WAESP32AU1V001CmodA735T extends App {
+  (new chisel3.stage.ChiselStage).emitVerilog(new Estive(new WAESP32AU1V001CmodA735T()), args)
 }
+
+class WAESP32AU1V001ArtyA735T extends WAESP32AU1V001
+                                with BoardArtyA735T
+
+object WAESP32AU1V001ArtyA735T extends App {
+  (new chisel3.stage.ChiselStage).emitVerilog(new Estive(new WAESP32AU1V001ArtyA735T()), args)
+}
+
