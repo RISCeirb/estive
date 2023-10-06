@@ -34,7 +34,7 @@ class EstiveSim (p: EstiveParams) extends Module {
   def pHostUart: UartParams = new UartConfig (
     debug = true,
     nDataByte = 8,
-    useRegMem = false,
+    useMMap = false,
     nBufferDepth = 8
   )
 
