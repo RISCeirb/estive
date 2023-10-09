@@ -72,7 +72,6 @@ riscv32-c-cjalr           0             0
 riscv32-c-cjr             0             0
 riscv32-c-cadd            0             0
 riscv32-c-cmv             0             0
-riscv32-zifencei-fencei   0             0
 riscv32-zbb-cpop          0             0
 riscv32-zbb-max           0             0
 riscv32-zbb-maxu          0             0
@@ -86,3 +85,4 @@ riscv32-zbs-bclri         0             0
 riscv32-zbs-bexti         0             0
 riscv32-zbs-binvi         0             0
 riscv32-zbs-bseti         0             0
+riscv32-zifencei-fencei   0             0
