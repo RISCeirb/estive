@@ -1,10 +1,10 @@
 /*
- * File: arty-a7-35t.scala
+ * File: arty-a7-35t.scala                                                     *
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2023-08-22 03:17:10 pm
- * Modified By: Mathieu Escouteloup
+ * Last Modified: 2023-10-11 04:32:05 pm                                       *
+ * Modified By: Mathieu Escouteloup                                            *
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
  * Copyright (c) 2023 HerdWare                                                 *
@@ -61,7 +61,7 @@ trait BoardArtyA735T extends BoardParams {
   // ******************************
   def nIOPltfAddrBase: String = "18000000"
   def nPlicPrio: Int = 8
-  def nGpio: Int = 64
+  def nGpio: Int = 96
   def nUart: Int = 1
   def nUartDefCycle: Int = 50
   def nUartDepth: Int = 16
