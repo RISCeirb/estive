@@ -1,10 +1,10 @@
 /*
- * File: sim.scala                                                             *
+ * File: sim.scala
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2023-07-06 07:41:13 am                                       *
- * Modified By: Mathieu Escouteloup                                            *
+ * Last Modified: 2023-10-09 04:04:51 pm
+ * Modified By: Mathieu Escouteloup
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
  * Copyright (c) 2023 HerdWare                                                 *
@@ -62,7 +62,11 @@ class EstiveSim (p: EstiveParams) extends Module {
   // ******************************
   //              I/Os
   // ******************************
-  io.b_gpio <> m_estive.io.b_gpio
+  for (g32 <- 0 until p.nGpio32b) {
+    io.b_gpio(g32) <> m_estive.io.b_gpio(g32)
+    io.b_gpio(g32).out := m_estive.io.b_gpio(g32).eno & m_estive.io.b_gpio(g32).out
+  }
+  
   if (p.usePs2Keyboard) m_estive.io.b_ps2_kb.get <> io.b_ps2_kb.get
   if (p.nSpi > 0) m_estive.io.b_spi <> io.b_spi  
   if (p.nI2c > 0) m_estive.io.b_i2c <> io.b_i2c 

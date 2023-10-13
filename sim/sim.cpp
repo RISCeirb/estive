@@ -3,7 +3,7 @@
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2023-09-27 11:41:42 am
+ * Last Modified: 2023-10-09 04:06:27 pm
  * Modified By: Mathieu Escouteloup
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
@@ -296,7 +296,7 @@ int main(int argc, char **argv) {
     //             WRITE
     // ..............................
     if (use_uart_in) {    
-      if (!f_uart.eof() && dut->io_o_host_uart_status_0_idle && (dut->io_b_gpio_0_eno & dut->io_b_gpio_0_out & (1 << GPIOA_BIT_UARTW))) {
+      if (!f_uart.eof() && dut->io_o_host_uart_status_0_idle && (dut->io_b_gpio_0_out & (1 << GPIOA_BIT_UARTW))) {
         string uart_swbyte;
         uint8_t uart_wbyte;
 
@@ -322,17 +322,17 @@ int main(int argc, char **argv) {
     //             END
     // ------------------------------
     // Cycles
-    if ((cycle == 0) && (dut->io_b_gpio_0_eno & dut->io_b_gpio_0_out & (1 << GPIOA_BIT_CYCLE))) {
+    if ((cycle == 0) && (dut->io_b_gpio_0_out & (1 << GPIOA_BIT_CYCLE))) {
       cycle = dut->io_b_gpio_1_out;
     }
 
     // Instruction retired
-    if ((instret == 0) && (dut->io_b_gpio_0_eno & dut->io_b_gpio_0_out & (1 << GPIOA_BIT_INSTRET))) {
+    if ((instret == 0) && (dut->io_b_gpio_0_out & (1 << GPIOA_BIT_INSTRET))) {
       instret = dut->io_b_gpio_1_out;
     }
 
     // SW Trigger
-    if (dut->io_b_gpio_0_eno & dut->io_b_gpio_0_out & (1 << GPIOA_BIT_END)) {
+    if (dut->io_b_gpio_0_out & (1 << GPIOA_BIT_END)) {
       end = true;
       result = dut->io_b_gpio_1_out;
     }
