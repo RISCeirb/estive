@@ -3,7 +3,7 @@
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2023-02-26 08:58:38 pm
+ * Last Modified: 2023-10-19 09:00:22 am
  * Modified By: Mathieu Escouteloup
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
@@ -28,15 +28,24 @@ using namespace std;
 #include "configs.h"
 
 
-#define ETD_TRACE(commit) \
-if (dut->io_o_etd_##commit##_done == 1) {                                             \
-  f_etd << setfill('0') << setw(8) << hex << dut->io_o_etd_##commit##_hart << " ";    \
-  f_etd << setfill('0') << setw(8) << hex << dut->io_o_etd_##commit##_pc << " ";      \
-  f_etd << setfill('0') << setw(8) << hex << dut->io_o_etd_##commit##_instr << " ";   \
-  f_etd << setfill('0') << setw(8) << dec << dut->io_o_etd_##commit##_tstart << " ";  \
-  f_etd << setfill('0') << setw(8) << dec << dut->io_o_etd_##commit##_tend << " ";    \
-  f_etd << setfill('0') << setw(8) << hex << dut->io_o_etd_##commit##_daddr << " ";   \
-  f_etd << "\n";                                                                      \
+#define ETD_TRACE(commit)                                                                     \
+if (dut->io_o_etd_##commit##_done == 1) {                                                     \
+  ncommit = ncommit + 1;                                                                      \
+  f_etd << " " << setfill('0') << setw(8) << dec << ncommit << "  ";                          \
+  if (NHART > 1) {                                                                            \
+    f_etd << "0x" << setfill('0') << setw(8) << hex << dut->io_o_etd_##commit##_hart << " ";  \
+  } else {                                                                                    \
+    f_etd << "0x00000000" << " ";                                                             \
+  }                                                                                           \
+  f_etd << "0x" << setfill('0') << setw(8) << hex << dut->io_o_etd_##commit##_pc << " ";      \
+  f_etd << "0x" << setfill('0') << setw(8) << hex << dut->io_o_etd_##commit##_instr << " ";   \
+  f_etd << " " << setfill('0') << setw(8) << dec << dut->io_o_etd_##commit##_tstart << "  ";  \
+  f_etd << " " << setfill('0') << setw(8) << dec << dut->io_o_etd_##commit##_tend << "  ";    \
+  f_etd << "0x" << setfill('0') << setw(8) << hex << dut->io_o_etd_##commit##_daddr << " ";   \
+  f_etd << "0x" << setfill('0') << setw(8) << hex << dut->io_o_etd_##commit##_s1 << " ";      \
+  f_etd << "0x" << setfill('0') << setw(8) << hex << dut->io_o_etd_##commit##_s2 << " ";      \
+  f_etd << "0x" << setfill('0') << setw(8) << hex << dut->io_o_etd_##commit##_s3 << " ";      \
+  f_etd << "\n";                                                                              \
 }  
 
 #define INSERT_NOPS_1   nop; INSERT_NOPS_0

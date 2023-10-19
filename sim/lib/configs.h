@@ -3,7 +3,7 @@
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2023-09-26 04:33:18 pm
+ * Last Modified: 2023-10-19 08:54:35 am
  * Modified By: Mathieu Escouteloup
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
@@ -27,6 +27,7 @@
   #define CORE_AUBRAC 1
   #define CORE_SALERS 0
   #define CORE_ABONDANCE 0
+  #define NHART 1
   #define NDATABIT 32
   #define NCOMMIT 1
   #define NCORECOMMIT 1
@@ -38,6 +39,7 @@
   #define CORE_AUBRAC 1
   #define CORE_SALERS 0
   #define CORE_ABONDANCE 0
+  #define NHART 1
   #define NDATABIT 32
   #define NCOMMIT 1
   #define NCORECOMMIT 1
@@ -49,6 +51,7 @@
   #define CORE_AUBRAC 1
   #define CORE_SALERS 0
   #define CORE_ABONDANCE 0
+  #define NHART 1
   #define NDATABIT 32
   #define NCOMMIT 1
   #define NCORECOMMIT 1
@@ -60,6 +63,7 @@
   #define CORE_AUBRAC 1
   #define CORE_SALERS 0
   #define CORE_ABONDANCE 0
+  #define NHART 1
   #define NDATABIT 32
   #define NCOMMIT 1
   #define NCORECOMMIT 1
@@ -71,6 +75,7 @@
   #define CORE_AUBRAC 1
   #define CORE_SALERS 0
   #define CORE_ABONDANCE 0
+  #define NHART 1
   #define NDATABIT 32
   #define NCOMMIT 1
   #define NCORECOMMIT 1
@@ -82,6 +87,7 @@
   #define CORE_AUBRAC 0
   #define CORE_SALERS 1
   #define CORE_ABONDANCE 0
+  #define NHART 1
   #define NDATABIT 32
   #define NCOMMIT 2
   #define NCORECOMMIT 2
@@ -93,6 +99,7 @@
   #define CORE_AUBRAC 0
   #define CORE_SALERS 0
   #define CORE_ABONDANCE 1
+  #define NHART 1
   #define NDATABIT 32
   #define NCOMMIT 2
   #define NCORECOMMIT 2
@@ -104,6 +111,7 @@
   #define CORE_AUBRAC 0
   #define CORE_SALERS 0
   #define CORE_ABONDANCE 1
+  #define NHART 1
   #define NDATABIT 32
   #define NCOMMIT 2
   #define NCORECOMMIT 2
@@ -115,6 +123,7 @@
   #define CORE_AUBRAC 0
   #define CORE_SALERS 0
   #define CORE_ABONDANCE 1
+  #define NHART 1
   #define NDATABIT 32
   #define NCOMMIT 2
   #define NCORECOMMIT 2
@@ -126,6 +135,7 @@
   #define CORE_AUBRAC 0
   #define CORE_SALERS 0
   #define CORE_ABONDANCE 1
+  #define NHART 1
   #define NDATABIT 32
   #define NCOMMIT 2
   #define NCORECOMMIT 2
@@ -137,6 +147,7 @@
   #define CORE_AUBRAC 0
   #define CORE_SALERS 0
   #define CORE_ABONDANCE 1
+  #define NHART 1
   #define NDATABIT 32
   #define NCOMMIT 2
   #define NCORECOMMIT 2
@@ -148,6 +159,7 @@
   #define CORE_AUBRAC 0
   #define CORE_SALERS 0
   #define CORE_ABONDANCE 0
+  #define NHART 0
   #define NDATABIT 32
   #define NCOMMIT 0
   #define NCORECOMMIT 0

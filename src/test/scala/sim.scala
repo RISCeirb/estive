@@ -3,7 +3,7 @@
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2023-10-09 04:04:51 pm
+ * Last Modified: 2023-10-19 08:16:35 am
  * Modified By: Mathieu Escouteloup
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
@@ -20,7 +20,7 @@ import chisel3.util._
 import chisel3.util.random._
 
 import herd.common.bus._
-import herd.core.aubrac.common._
+import herd.common.core.{EtdBus}
 import herd.io.periph.uart.{UartParams, UartConfig}
 import herd.io.periph.uart.{UartIO, UartStatusBus, UartConfigBus, UartPortIO, Uart}
 import herd.io.periph.ps2.{Ps2IO}
@@ -54,7 +54,7 @@ class EstiveSim (p: EstiveParams) extends Module {
     val b_host_uart_port = Vec(p.nUart, new UartPortIO(p, 8))
 
     val o_dbg = if (p.debug) Some(Output(new EstiveDbgBus(p))) else None
-    val o_etd = if (p.debug) Some(Output(Vec(p.nCommit, new EtdBus(p.nHart, p.nAddrBit, p.nInstrBit)))) else None
+    val o_etd = if (p.debug) Some(Output(Vec(p.nCommit, new EtdBus(p.nHart, p.nAddrBit, p.nInstrBit, p.nDataBit)))) else None
   })
 
   val m_estive = Module(new Estive(p))

@@ -3,7 +3,7 @@
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2023-09-11 03:32:21 pm
+ * Last Modified: 2023-10-19 08:16:46 am
  * Modified By: Mathieu Escouteloup
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
@@ -19,13 +19,13 @@ import chisel3._
 import chisel3.util._
 
 import herd.common.bus._
+import herd.common.core.{EtdBus}
 import herd.common.field._
 import herd.common.mem.milk._
 import herd.common.mem.asram._
 import herd.common.mem.axi4._
 import herd.common.mem.ram._
 import herd.core.aubrac._
-import herd.core.aubrac.common._
 import herd.core.salers.{Salers}
 import herd.core.abondance.{Abondance}
 import herd.io.dma._
@@ -66,7 +66,7 @@ class Estive (p: EstiveParams) extends Module {
     val b_axi4 = if (p.useAxi4) Some(new Axi4IO(p.pAxi4)) else None    
 
     val o_dbg = if (p.debug) Some(Output(new EstiveDbgBus(p))) else None
-    val o_etd = if (p.debug) Some(Output(Vec(p.nCommit, new EtdBus(p.nHart, p.nAddrBit, p.nInstrBit)))) else None
+    val o_etd = if (p.debug) Some(Output(Vec(p.nCommit, new EtdBus(p.nHart, p.nAddrBit, p.nInstrBit, p.nDataBit)))) else None
   })  
   
   val m_aubrac = for (pa <- p.pAubrac) yield {
