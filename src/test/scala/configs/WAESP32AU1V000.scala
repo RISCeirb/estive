@@ -1,10 +1,10 @@
 /*
- * File: WAESP32AU1V000.scala                                                   *
+ * File: WAESP32AU1V000.scala
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2023-08-07 10:52:54 am                                       *
- * Modified By: Mathieu Escouteloup                                            *
+ * Last Modified: 2023-10-20 11:54:52 am
+ * Modified By: Mathieu Escouteloup
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
  * Copyright (c) 2023 HerdWare                                                 *
@@ -23,5 +23,15 @@ class WAESP32AU1V000Sim extends WAESP32AU1V000
                                 with BoardSim
 
 object WAESP32AU1V000Sim extends App {
-  (new chisel3.stage.ChiselStage).emitVerilog(new EstiveSim(new WAESP32AU1V000Sim()), args)
+  _root_.circt.stage.ChiselStage.emitSystemVerilog(
+    new EstiveSim(new WAESP32AU1V000Sim()),
+    firtoolOpts = Array.concat(
+      Array(
+        "--disable-all-randomization",
+        "--strip-debug-info",
+        "--split-verilog"
+      ),
+      args
+    )      
+  )
 }
