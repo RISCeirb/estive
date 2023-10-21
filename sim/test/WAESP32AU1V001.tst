@@ -72,6 +72,7 @@ riscv32-c-cjalr           0             0
 riscv32-c-cjr             0             0
 riscv32-c-cadd            0             0
 riscv32-c-cmv             0             0
+riscv32-zba-sh1add        0             0
 riscv32-zbb-andn          0             0
 riscv32-zbb-orn           0             0
 riscv32-zbb-xnor          0             0
