@@ -3,7 +3,7 @@
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2023-10-19 08:16:46 am
+ * Last Modified: 2023-10-22 02:50:16 pm
  * Modified By: Mathieu Escouteloup
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
@@ -34,6 +34,7 @@ import herd.io.periph.ps2.{Ps2IO}
 import herd.io.periph.spi.{SpiIO}
 import herd.io.periph.i2c.{I2cIO}
 import herd.io.periph.eth.{EthMiiIO}
+import herd.io.periph.d32.{D32IO}
 import herd.io.pltf._
 
 
@@ -61,6 +62,8 @@ class Estive (p: EstiveParams) extends Module {
     val clk_mii_tx = Input(Vec(p.nEthMac, Clock()))
     val rst_mii_tx = Input(Vec(p.nEthMac, Bool()))
     val b_mii = Vec(p.nEthMac, new EthMiiIO())
+
+    val b_d32 = Vec(p.nD32, new D32IO())
 
     val b_asram = if (p.useASram) Some(new ASramIO(p.pASram)) else None
     val b_axi4 = if (p.useAxi4) Some(new Axi4IO(p.pAxi4)) else None    
@@ -327,6 +330,9 @@ class Estive (p: EstiveParams) extends Module {
     m_io.io.rst_mii_tx := io.rst_mii_tx  
     m_io.io.b_mii <> io.b_mii
   }
+
+  // Data 32
+  if (p.nD32 > 0) m_io.io.b_d32 <> io.b_d32
 
   // ------------------------------
   //             ASRAM

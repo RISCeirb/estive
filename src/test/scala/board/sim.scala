@@ -1,9 +1,9 @@
 /*
- * File: board.scala
+ * File: sim.scala
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2023-08-22 03:17:38 pm
+ * Last Modified: 2023-10-22 02:41:42 pm
  * Modified By: Mathieu Escouteloup
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
@@ -75,6 +75,8 @@ trait BoardSim extends BoardParams {
   def nEthMac: Int = 1
   def nEthMacRxDepth: Int = 64
   def nEthMacTxDepth: Int = 64
+  def nD32: Int = 1
+  def nD32Depth: Int = 4
 
   // ******************************
   //              DMA

@@ -3,7 +3,7 @@
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2023-08-22 03:17:14 pm
+ * Last Modified: 2023-10-22 02:41:23 pm
  * Modified By: Mathieu Escouteloup
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
@@ -75,6 +75,8 @@ trait BoardCmodA735T extends BoardParams {
   def nEthMac: Int = 0
   def nEthMacRxDepth: Int = 32
   def nEthMacTxDepth: Int = 32
+  def nD32: Int = 0
+  def nD32Depth: Int = 4
 
   // ******************************
   //              DMA

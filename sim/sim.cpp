@@ -3,7 +3,7 @@
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2023-10-09 04:06:27 pm
+ * Last Modified: 2023-10-22 02:44:26 pm
  * Modified By: Mathieu Escouteloup
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
@@ -156,6 +156,7 @@ int main(int argc, char **argv) {
 	// Test variables
   int clock = 0;      // Clock cycle since start
   bool end = false;   // Test end
+  int d32 = 0;
   int result = -1;    // SW result
   int cycle = 0;      // Cycles
   int instret = 0;    // Retired instructions
@@ -222,6 +223,7 @@ int main(int argc, char **argv) {
   // ******************************
   //         DEFAULT SIGNALS
   // ******************************
+  dut->io_b_d32_0_out_ready = 1;
 
   // ******************************
   //             RESET
@@ -321,26 +323,24 @@ int main(int argc, char **argv) {
     // ------------------------------
     //             END
     // ------------------------------
-    // Cycles
-    if ((cycle == 0) && (dut->io_b_gpio_0_out & (1 << GPIOA_BIT_CYCLE))) {
-      cycle = dut->io_b_gpio_1_out;
-    }
-
-    // Instruction retired
-    if ((instret == 0) && (dut->io_b_gpio_0_out & (1 << GPIOA_BIT_INSTRET))) {
-      instret = dut->io_b_gpio_1_out;
+    // SW information
+    if (dut->io_b_d32_0_out_valid) {
+      switch (d32) {
+        case 0: result = dut->io_b_d32_0_out_bits;
+        case 1: cycle = dut->io_b_d32_0_out_bits;
+        case 2: instret = dut->io_b_d32_0_out_bits;
+      }
+      d32 = d32 + 1;
     }
 
     // SW Trigger
     if (dut->io_b_gpio_0_out & (1 << GPIOA_BIT_END)) {
       end = true;
-      result = dut->io_b_gpio_1_out;
     }
 
     // Test trigger
     if (clock > (ntrigger + TRIGGER_DELAY) && (ntrigger > 0)) {
       end = true;
-      result = 0xffffffff;
     }
 
     clock = clock + 1;

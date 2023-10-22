@@ -1,10 +1,10 @@
 /*
- * File: params.scala                                                          *
+ * File: params.scala
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2023-07-05 08:56:43 am                                       *
- * Modified By: Mathieu Escouteloup                                            *
+ * Last Modified: 2023-10-22 02:43:51 pm
+ * Modified By: Mathieu Escouteloup
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
  * Copyright (c) 2023 HerdWare                                                 *
@@ -242,6 +242,8 @@ trait EstiveParams extends GenParams {
   def nEthMac: Int
   def nEthMacRxDepth: Int
   def nEthMacTxDepth: Int
+  def nD32: Int
+  def nD32Depth: Int
 
   def pIO: IOPltfParams = new IOPltfConfig (
     pPort               = Array(pLLBus)       ,
@@ -267,7 +269,9 @@ trait EstiveParams extends GenParams {
     nI2cFifoDepth       = nI2cFifoDepth       ,
     nEthMac             = nEthMac             ,
     nEthMacRxDepth      = nEthMacRxDepth      ,
-    nEthMacTxDepth      = nEthMacTxDepth
+    nEthMacTxDepth      = nEthMacTxDepth      ,
+    nD32                = nD32              ,
+    nD32Depth           = nD32Depth
   )
 
   // ******************************
@@ -456,7 +460,8 @@ case class EstiveConfig (
   nEthMac: Int,
   nEthMacRxDepth: Int,
   nEthMacTxDepth: Int,
-
+  nD32: Int,
+  nD32Depth: Int,
 
   // ******************************
   //           INTERFACE
