@@ -3,7 +3,7 @@
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2023-10-23 08:16:10 am
+ * Last Modified: 2023-10-23 09:17:21 am
  * Modified By: Mathieu Escouteloup
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
@@ -288,6 +288,16 @@ class WAESP32AU1V000NexysA7100T extends WAESP32AU1V000
                                 with BoardNexysA7100T
 
 object WAESP32AU1V000NexysA7100T extends App {
-  (new chisel3.stage.ChiselStage).emitVerilog(new Estive(new WAESP32AU1V000NexysA7100T()), args)
+  _root_.circt.stage.ChiselStage.emitSystemVerilog(
+    new Estive(new WAESP32AU1V000NexysA7100T()),
+    firtoolOpts = Array.concat(
+      Array(
+        "--disable-all-randomization",
+        "--strip-debug-info",
+        "--split-verilog"
+      ),
+      args
+    )      
+  )
 }
 

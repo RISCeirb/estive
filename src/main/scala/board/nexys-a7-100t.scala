@@ -1,10 +1,10 @@
 /*
- * File: nexys-a7-100t.scala                                                   *
+ * File: nexys-a7-100t.scala
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2023-10-12 07:26:10 pm                                       *
- * Modified By: Mathieu Escouteloup                                            *
+ * Last Modified: 2023-10-23 09:24:03 am
+ * Modified By: Mathieu Escouteloup
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
  * Copyright (c) 2023 HerdWare                                                 *
@@ -75,6 +75,8 @@ trait BoardNexysA7100T extends BoardParams {
   def nEthMac: Int = 1
   def nEthMacRxDepth: Int = 64
   def nEthMacTxDepth: Int = 64
+  def nD32: Int = 0
+  def nD32Depth: Int = 4
 
   // ******************************
   //              DMA
