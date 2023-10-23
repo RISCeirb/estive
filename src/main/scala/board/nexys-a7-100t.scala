@@ -75,6 +75,7 @@ trait BoardNexysA7100T extends BoardParams {
   def nEthMac: Int = 1
   def nEthMacRxDepth: Int = 64
   def nEthMacTxDepth: Int = 64
+  def nPwm: Int = 6
   def nD32: Int = 0
   def nD32Depth: Int = 4
 
