@@ -3,7 +3,7 @@
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2023-02-26 08:58:46 pm
+ * Last Modified: 2023-10-19 08:59:14 am
  * Modified By: Mathieu Escouteloup
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
@@ -17,9 +17,22 @@
 
 
 ofstream f_etd;
+int ncommit = 0;
 
 void etd_init_trace(char *file) {
   f_etd.open(file);
+
+  f_etd << "    N     " << " ";
+  f_etd << "   hart   " << " ";
+  f_etd << "    pc    " << " ";
+  f_etd << "  instr   " << " ";
+  f_etd << "  tstart  " << " ";
+  f_etd << "   tend   " << " ";
+  f_etd << "  daddr   " << " ";
+  f_etd << "    s1    " << " ";
+  f_etd << "    s2    " << " ";
+  f_etd << "    s3    " << " ";
+  f_etd << "\n"; 
 }
 
 void etd_write_trace(VEstiveSim *dut) {

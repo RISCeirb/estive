@@ -3,7 +3,7 @@
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2023-09-26 11:47:35 am
+ * Last Modified: 2023-10-22 02:42:27 pm
  * Modified By: Mathieu Escouteloup
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
@@ -24,7 +24,7 @@ import herd.core.abondance.{AbondanceParams,AbondanceConfig}
 import herd.core.abondance.int.{IntUnitIntf}
 
 
-class EstiveConfigBaseSim extends EstiveParams {
+class EstiveSimConfigBase extends EstiveParams {
   // ******************************
   //            GLOBAL
   // ******************************
@@ -207,6 +207,8 @@ class EstiveConfigBaseSim extends EstiveParams {
   def nEthMac: Int = 0
   def nEthMacRxDepth: Int = 32
   def nEthMacTxDepth: Int = 32
+  def nD32: Int = 1
+  def nD32Depth: Int = 4
 
   // ******************************
   //           INTERFACE
@@ -249,7 +251,16 @@ class EstiveConfigBaseSim extends EstiveParams {
   def niRamByte: String = "00040000" 
 }
 
-
-object EstiveConfigBaseSim extends App {
-  (new chisel3.stage.ChiselStage).emitVerilog(new Estive(new EstiveConfigBaseSim()), args)
+object EstiveSimConfigBase extends App {
+  _root_.circt.stage.ChiselStage.emitSystemVerilog(
+    new EstiveSim(new EstiveSimConfigBase()),
+    firtoolOpts = Array.concat(
+      Array(
+        "--disable-all-randomization",
+        "--strip-debug-info",
+        "--split-verilog"
+      ),
+      args
+    )      
+  )
 }

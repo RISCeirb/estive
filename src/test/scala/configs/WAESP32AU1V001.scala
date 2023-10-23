@@ -3,7 +3,7 @@
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2023-09-26 01:36:55 pm
+ * Last Modified: 2023-10-20 11:20:41 am
  * Modified By: Mathieu Escouteloup
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
@@ -23,5 +23,15 @@ class WAESP32AU1V001Sim extends WAESP32AU1V001
                                 with BoardSim
 
 object WAESP32AU1V001Sim extends App {
-  (new chisel3.stage.ChiselStage).emitVerilog(new EstiveSim(new WAESP32AU1V001Sim()), args)
+  _root_.circt.stage.ChiselStage.emitSystemVerilog(
+    new EstiveSim(new WAESP32AU1V001Sim()),
+    firtoolOpts = Array.concat(
+      Array(
+        "--disable-all-randomization",
+        "--strip-debug-info",
+        "--split-verilog"
+      ),
+      args
+    )      
+  )
 }

@@ -3,7 +3,7 @@
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2023-10-09 04:04:51 pm
+ * Last Modified: 2023-10-22 02:50:26 pm
  * Modified By: Mathieu Escouteloup
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
@@ -20,13 +20,14 @@ import chisel3.util._
 import chisel3.util.random._
 
 import herd.common.bus._
-import herd.core.aubrac.common._
+import herd.common.core.{EtdBus}
 import herd.io.periph.uart.{UartParams, UartConfig}
 import herd.io.periph.uart.{UartIO, UartStatusBus, UartConfigBus, UartPortIO, Uart}
 import herd.io.periph.ps2.{Ps2IO}
 import herd.io.periph.spi.{SpiIO}
 import herd.io.periph.i2c.{I2cIO}
 import herd.io.periph.eth.{EthMiiIO}
+import herd.io.periph.d32.{D32IO}
 
 
 class EstiveSim (p: EstiveParams) extends Module {
@@ -48,13 +49,14 @@ class EstiveSim (p: EstiveParams) extends Module {
     )
     val b_i2c = Vec(p.nI2c, new I2cIO())
     val b_mii = Vec(p.nEthMac, new EthMiiIO())
+    val b_d32 = Vec(p.nD32, new D32IO())
 
     val o_host_uart_status = Vec(p.nUart, Output(new UartStatusBus()))
     val i_host_uart_config = Vec(p.nUart, Input(new UartConfigBus()))
     val b_host_uart_port = Vec(p.nUart, new UartPortIO(p, 8))
 
     val o_dbg = if (p.debug) Some(Output(new EstiveDbgBus(p))) else None
-    val o_etd = if (p.debug) Some(Output(Vec(p.nCommit, new EtdBus(p.nHart, p.nAddrBit, p.nInstrBit)))) else None
+    val o_etd = if (p.debug) Some(Output(Vec(p.nCommit, new EtdBus(p.nHart, p.nAddrBit, p.nInstrBit, p.nDataBit)))) else None
   })
 
   val m_estive = Module(new Estive(p))
@@ -70,8 +72,6 @@ class EstiveSim (p: EstiveParams) extends Module {
   if (p.usePs2Keyboard) m_estive.io.b_ps2_kb.get <> io.b_ps2_kb.get
   if (p.nSpi > 0) m_estive.io.b_spi <> io.b_spi  
   if (p.nI2c > 0) m_estive.io.b_i2c <> io.b_i2c 
-  if (p.nEthMac > 0)    
-
   for (em <- 0 until p.nEthMac) {
     m_estive.io.b_mii(em) <> io.b_mii(em)
 
@@ -82,6 +82,8 @@ class EstiveSim (p: EstiveParams) extends Module {
     m_estive.io.clk_mii_tx(em) := clock
     m_estive.io.rst_mii_tx(em) := reset.asBool
   }
+
+  if (p.nD32 > 0) m_estive.io.b_d32 <> io.b_d32
 
   // ******************************
   //           INTERFACE

@@ -3,7 +3,7 @@
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2023-09-26 11:46:49 am
+ * Last Modified: 2023-10-22 02:42:14 pm
  * Modified By: Mathieu Escouteloup
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
@@ -207,6 +207,8 @@ class EstiveConfigBase extends EstiveParams {
   def nEthMac: Int = 1
   def nEthMacRxDepth: Int = 32
   def nEthMacTxDepth: Int = 32
+  def nD32: Int = 0
+  def nD32Depth: Int = 4
 
   // ******************************
   //           INTERFACE
@@ -249,7 +251,16 @@ class EstiveConfigBase extends EstiveParams {
   def niRamByte: String = "00010000" 
 }
 
-
 object EstiveConfigBase extends App {
-  (new chisel3.stage.ChiselStage).emitVerilog(new Estive(new EstiveConfigBase()), args)
+  _root_.circt.stage.ChiselStage.emitSystemVerilog(
+    new Estive(new EstiveConfigBase()),
+    firtoolOpts = Array.concat(
+      Array(
+        "--disable-all-randomization",
+        "--strip-debug-info",
+        "--split-verilog"
+      ),
+      args
+    )      
+  )
 }

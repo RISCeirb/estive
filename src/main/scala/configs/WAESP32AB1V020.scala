@@ -3,7 +3,7 @@
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2023-09-22 08:29:35 am
+ * Last Modified: 2023-10-20 11:34:37 am
  * Modified By: Mathieu Escouteloup
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
@@ -290,5 +290,15 @@ class WAESP32AB1V020CmodA735T extends WAESP32AB1V020
                                 with BoardCmodA735T
 
 object WAESP32AB1V020CmodA735T extends App {
-  (new chisel3.stage.ChiselStage).emitVerilog(new Estive(new WAESP32AB1V020CmodA735T()), args)
+  _root_.circt.stage.ChiselStage.emitSystemVerilog(
+    new Estive(new WAESP32AB1V020CmodA735T()),
+    firtoolOpts = Array.concat(
+      Array(
+        "--disable-all-randomization",
+        "--strip-debug-info",
+        "--split-verilog"
+      ),
+      args
+    )      
+  )
 }

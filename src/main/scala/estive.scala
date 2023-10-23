@@ -3,7 +3,7 @@
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2023-09-11 03:32:21 pm
+ * Last Modified: 2023-10-22 02:50:16 pm
  * Modified By: Mathieu Escouteloup
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
@@ -19,13 +19,13 @@ import chisel3._
 import chisel3.util._
 
 import herd.common.bus._
+import herd.common.core.{EtdBus}
 import herd.common.field._
 import herd.common.mem.milk._
 import herd.common.mem.asram._
 import herd.common.mem.axi4._
 import herd.common.mem.ram._
 import herd.core.aubrac._
-import herd.core.aubrac.common._
 import herd.core.salers.{Salers}
 import herd.core.abondance.{Abondance}
 import herd.io.dma._
@@ -34,6 +34,7 @@ import herd.io.periph.ps2.{Ps2IO}
 import herd.io.periph.spi.{SpiIO}
 import herd.io.periph.i2c.{I2cIO}
 import herd.io.periph.eth.{EthMiiIO}
+import herd.io.periph.d32.{D32IO}
 import herd.io.pltf._
 
 
@@ -62,11 +63,13 @@ class Estive (p: EstiveParams) extends Module {
     val rst_mii_tx = Input(Vec(p.nEthMac, Bool()))
     val b_mii = Vec(p.nEthMac, new EthMiiIO())
 
+    val b_d32 = Vec(p.nD32, new D32IO())
+
     val b_asram = if (p.useASram) Some(new ASramIO(p.pASram)) else None
     val b_axi4 = if (p.useAxi4) Some(new Axi4IO(p.pAxi4)) else None    
 
     val o_dbg = if (p.debug) Some(Output(new EstiveDbgBus(p))) else None
-    val o_etd = if (p.debug) Some(Output(Vec(p.nCommit, new EtdBus(p.nHart, p.nAddrBit, p.nInstrBit)))) else None
+    val o_etd = if (p.debug) Some(Output(Vec(p.nCommit, new EtdBus(p.nHart, p.nAddrBit, p.nInstrBit, p.nDataBit)))) else None
   })  
   
   val m_aubrac = for (pa <- p.pAubrac) yield {
@@ -327,6 +330,9 @@ class Estive (p: EstiveParams) extends Module {
     m_io.io.rst_mii_tx := io.rst_mii_tx  
     m_io.io.b_mii <> io.b_mii
   }
+
+  // Data 32
+  if (p.nD32 > 0) m_io.io.b_d32 <> io.b_d32
 
   // ------------------------------
   //             ASRAM

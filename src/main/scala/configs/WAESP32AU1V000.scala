@@ -1,10 +1,10 @@
 /*
- * File: WAESP32AU1V000.scala                                                  *
+ * File: WAESP32AU1V000.scala
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2023-10-12 07:26:29 pm                                       *
- * Modified By: Mathieu Escouteloup                                            *
+ * Last Modified: 2023-10-23 08:16:10 am
+ * Modified By: Mathieu Escouteloup
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
  * Copyright (c) 2023 HerdWare                                                 *
@@ -254,14 +254,34 @@ class WAESP32AU1V000CmodA735T extends WAESP32AU1V000
                                 with BoardCmodA735T
 
 object WAESP32AU1V000CmodA735T extends App {
-  (new chisel3.stage.ChiselStage).emitVerilog(new Estive(new WAESP32AU1V000CmodA735T()), args)
+  _root_.circt.stage.ChiselStage.emitSystemVerilog(
+    new Estive(new WAESP32AU1V000CmodA735T()),
+    firtoolOpts = Array.concat(
+      Array(
+        "--disable-all-randomization",
+        "--strip-debug-info",
+        "--split-verilog"
+      ),
+      args
+    )      
+  )
 }
 
 class WAESP32AU1V000ArtyA735T extends WAESP32AU1V000
                                 with BoardArtyA735T
 
 object WAESP32AU1V000ArtyA735T extends App {
-  (new chisel3.stage.ChiselStage).emitVerilog(new Estive(new WAESP32AU1V000ArtyA735T()), args)
+  _root_.circt.stage.ChiselStage.emitSystemVerilog(
+    new Estive(new WAESP32AU1V000ArtyA735T()),
+    firtoolOpts = Array.concat(
+      Array(
+        "--disable-all-randomization",
+        "--strip-debug-info",
+        "--split-verilog"
+      ),
+      args
+    )      
+  )
 }
 
 class WAESP32AU1V000NexysA7100T extends WAESP32AU1V000

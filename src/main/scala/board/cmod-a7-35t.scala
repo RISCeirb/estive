@@ -1,10 +1,10 @@
 /*
- * File: cmod-a7-35t.scala                                                     *
+ * File: cmod-a7-35t.scala
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2023-10-11 04:32:10 pm                                       *
- * Modified By: Mathieu Escouteloup                                            *
+ * Last Modified: 2023-10-23 08:15:29 am
+ * Modified By: Mathieu Escouteloup
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
  * Copyright (c) 2023 HerdWare                                                 *
@@ -75,6 +75,8 @@ trait BoardCmodA735T extends BoardParams {
   def nEthMac: Int = 0
   def nEthMacRxDepth: Int = 32
   def nEthMacTxDepth: Int = 32
+  def nD32: Int = 0
+  def nD32Depth: Int = 4
 
   // ******************************
   //              DMA

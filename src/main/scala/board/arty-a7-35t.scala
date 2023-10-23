@@ -1,10 +1,10 @@
 /*
- * File: arty-a7-35t.scala                                                     *
+ * File: arty-a7-35t.scala
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2023-10-11 04:32:05 pm                                       *
- * Modified By: Mathieu Escouteloup                                            *
+ * Last Modified: 2023-10-23 08:15:23 am
+ * Modified By: Mathieu Escouteloup
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
  * Copyright (c) 2023 HerdWare                                                 *
@@ -75,6 +75,8 @@ trait BoardArtyA735T extends BoardParams {
   def nEthMac: Int = 1
   def nEthMacRxDepth: Int = 64
   def nEthMacTxDepth: Int = 64
+  def nD32: Int = 0
+  def nD32Depth: Int = 4
 
   // ******************************
   //              DMA
