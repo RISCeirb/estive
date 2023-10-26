@@ -3,7 +3,7 @@
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2023-10-22 02:44:26 pm
+ * Last Modified: 2023-10-26 06:43:28 pm
  * Modified By: Mathieu Escouteloup
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
@@ -34,11 +34,8 @@ using namespace std;
 #define TRIGGER_DELAY 100
 #define RESET_DELAY 50
 
-#define GPIOA_BIT_UARTW   27
-#define GPIOA_BIT_CYCLE   29
-#define GPIOA_BIT_INSTRET 30
-#define GPIOA_BIT_END     31
-
+#define GPIOC_PIN_UARTW   27
+#define GPIOC_PIN_END     31
 
 int main(int argc, char **argv) {
   // ******************************
@@ -298,7 +295,7 @@ int main(int argc, char **argv) {
     //             WRITE
     // ..............................
     if (use_uart_in) {    
-      if (!f_uart.eof() && dut->io_o_host_uart_status_0_idle && (dut->io_b_gpio_0_out & (1 << GPIOA_BIT_UARTW))) {
+      if (!f_uart.eof() && dut->io_o_host_uart_status_0_idle && (dut->io_b_gpio_0_out & (1 << GPIOC_PIN_UARTW))) {
         string uart_swbyte;
         uint8_t uart_wbyte;
 
@@ -334,7 +331,7 @@ int main(int argc, char **argv) {
     }
 
     // SW Trigger
-    if (dut->io_b_gpio_0_out & (1 << GPIOA_BIT_END)) {
+    if (dut->io_b_gpio_2_out & (1 << GPIOC_PIN_END)) {
       end = true;
     }
 
