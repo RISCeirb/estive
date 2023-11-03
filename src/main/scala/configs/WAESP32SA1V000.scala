@@ -1,10 +1,10 @@
 /*
- * File: WAESP32SA1V000.scala
+ * File: WAESP32SA1V000.scala                                                  *
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2023-10-20 11:36:16 am
- * Modified By: Mathieu Escouteloup
+ * Last Modified: 2023-11-03 04:25:42 pm                                       *
+ * Modified By: Mathieu Escouteloup                                            *
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
  * Copyright (c) 2023 HerdWare                                                 *
@@ -85,6 +85,7 @@ trait WAESP32SA1V000 extends EstiveParams {
     //           BACK END
     // ------------------------------
     useExtA = false,
+    useExtC = false,
     useExtZifencei = true,
     useExtZicbo = true,
     nBackPort = 2,
