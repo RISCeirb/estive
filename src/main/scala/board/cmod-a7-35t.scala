@@ -75,6 +75,7 @@ trait BoardCmodA735T extends BoardParams {
   def nEthMac: Int = 0
   def nEthMacRxDepth: Int = 32
   def nEthMacTxDepth: Int = 32
+  def nPwm: Int = 3
   def nD32: Int = 0
   def nD32Depth: Int = 4
 

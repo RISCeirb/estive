@@ -75,6 +75,7 @@ trait BoardSim extends BoardParams {
   def nEthMac: Int = 1
   def nEthMacRxDepth: Int = 64
   def nEthMacTxDepth: Int = 64
+  def nPwm: Int = 12
   def nD32: Int = 1
   def nD32Depth: Int = 4
 

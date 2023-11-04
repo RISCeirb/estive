@@ -49,6 +49,7 @@ class EstiveSim (p: EstiveParams) extends Module {
     )
     val b_i2c = Vec(p.nI2c, new I2cIO())
     val b_mii = Vec(p.nEthMac, new EthMiiIO())
+    val o_pwm = Vec(p.nPwm, Output(Bool()))
     val b_d32 = Vec(p.nD32, new D32IO())
 
     val o_host_uart_status = Vec(p.nUart, Output(new UartStatusBus()))
@@ -82,7 +83,7 @@ class EstiveSim (p: EstiveParams) extends Module {
     m_estive.io.clk_mii_tx(em) := clock
     m_estive.io.rst_mii_tx(em) := reset.asBool
   }
-
+  if (p.nPwm > 0) io.o_pwm := m_estive.io.o_pwm
   if (p.nD32 > 0) m_estive.io.b_d32 <> io.b_d32
 
   // ******************************

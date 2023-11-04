@@ -75,6 +75,9 @@ trait BoardParams {
   def nEthMac: Int
   def nEthMacRxDepth: Int
   def nEthMacTxDepth: Int
+  def nPwm: Int
+  def nD32: Int
+  def nD32Depth: Int
 
   // ******************************
   //              DMA

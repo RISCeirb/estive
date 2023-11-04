@@ -63,6 +63,7 @@ class Estive (p: EstiveParams) extends Module {
     val rst_mii_tx = Input(Vec(p.nEthMac, Bool()))
     val b_mii = Vec(p.nEthMac, new EthMiiIO())
 
+    val o_pwm = Vec(p.nPwm, Output(Bool()))
     val b_d32 = Vec(p.nD32, new D32IO())
 
     val b_asram = if (p.useASram) Some(new ASramIO(p.pASram)) else None
@@ -330,6 +331,9 @@ class Estive (p: EstiveParams) extends Module {
     m_io.io.rst_mii_tx := io.rst_mii_tx  
     m_io.io.b_mii <> io.b_mii
   }
+
+  // PWM
+  if (p.nPwm > 0) io.o_pwm := m_io.io.o_pwm
 
   // Data 32
   if (p.nD32 > 0) m_io.io.b_d32 <> io.b_d32

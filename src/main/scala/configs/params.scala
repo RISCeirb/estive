@@ -242,6 +242,7 @@ trait EstiveParams extends GenParams {
   def nEthMac: Int
   def nEthMacRxDepth: Int
   def nEthMacTxDepth: Int
+  def nPwm: Int
   def nD32: Int
   def nD32Depth: Int
 
@@ -270,7 +271,8 @@ trait EstiveParams extends GenParams {
     nEthMac             = nEthMac             ,
     nEthMacRxDepth      = nEthMacRxDepth      ,
     nEthMacTxDepth      = nEthMacTxDepth      ,
-    nD32                = nD32              ,
+    nPwm                = nPwm                ,
+    nD32                = nD32                ,
     nD32Depth           = nD32Depth
   )
 
@@ -460,6 +462,7 @@ case class EstiveConfig (
   nEthMac: Int,
   nEthMacRxDepth: Int,
   nEthMacTxDepth: Int,
+  nPwm: Int,
   nD32: Int,
   nD32Depth: Int,
 
