@@ -3,7 +3,7 @@
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2023-10-26 06:43:28 pm
+ * Last Modified: 2023-10-26 06:50:50 pm
  * Modified By: Mathieu Escouteloup
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
@@ -295,16 +295,19 @@ int main(int argc, char **argv) {
     //             WRITE
     // ..............................
     if (use_uart_in) {    
-      if (!f_uart.eof() && dut->io_o_host_uart_status_0_idle && (dut->io_b_gpio_0_out & (1 << GPIOC_PIN_UARTW))) {
+      dut->io_b_host_uart_port_0_tx_0_valid = 0;
+      
+      if (dut->io_o_host_uart_status_0_idle && dut->io_b_host_uart_port_0_tx_0_ready && (dut->io_b_gpio_0_out & (1 << GPIOC_PIN_UARTW))) {
         string uart_swbyte;
         uint8_t uart_wbyte;
 
         f_uart >> uart_swbyte;
-        uart_wbyte = stoi(uart_swbyte);
-        dut->io_b_host_uart_port_0_tx_0_valid = 1;
-        dut->io_b_host_uart_port_0_tx_0_data = (uart_wbyte & 0xff);
-      } else {
-        dut->io_b_host_uart_port_0_tx_0_valid = 0;
+
+        if (!f_uart.eof()) {
+          uart_wbyte = stoul(uart_swbyte, nullptr, 16);
+          dut->io_b_host_uart_port_0_tx_0_valid = 1;
+          dut->io_b_host_uart_port_0_tx_0_data = uart_wbyte;
+        }
       }
     }
 
