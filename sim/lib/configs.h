@@ -3,7 +3,7 @@
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2023-10-19 08:54:35 am
+ * Last Modified: 2023-11-03 04:34:16 pm
  * Modified By: Mathieu Escouteloup
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
@@ -82,7 +82,7 @@
 // ------------------------------
 //       CONFIG WAESP32SA1V000
 // ------------------------------
-#elif defined(CONFIG_WAESP32SA1V000)
+#elif defined(CONFIG_WAESP32SA1V000) || defined(CONFIG_WAESP32SA1V001)
   #define CORE_MAIN salers
   #define CORE_AUBRAC 0
   #define CORE_SALERS 1

@@ -207,6 +207,7 @@ class EstiveConfigBase extends EstiveParams {
   def nEthMac: Int = 1
   def nEthMacRxDepth: Int = 32
   def nEthMacTxDepth: Int = 32
+  def nPwm: Int = 6
   def nD32: Int = 0
   def nD32Depth: Int = 4
 

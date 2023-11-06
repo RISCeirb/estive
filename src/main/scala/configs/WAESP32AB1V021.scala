@@ -1,10 +1,10 @@
 /*
- * File: WAESP32AB1V021.scala
+ * File: WAESP32AB1V021.scala                                                  *
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2023-10-20 11:34:51 am
- * Modified By: Mathieu Escouteloup
+ * Last Modified: 2023-11-05 11:49:17 am                                       *
+ * Modified By: Mathieu Escouteloup                                            *
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
  * Copyright (c) 2023 HerdWare                                                 *
@@ -96,24 +96,26 @@ trait WAESP32AB1V021 extends EstiveParams {
     iIntUnit = Array(
       new IntUnitIntf (
         useAlu = true,
+        useBAlu = false,
         useAluBypass = true,
         useBru = true,
-        useExtB = false,
         useExtZifencei = true,
         useExtZicbo = true,
         useMul = true,
+        useClMul = false,
         nMulAddLvl = 4,
         useDiv = false,
         useCsr = false      
       ),
       new IntUnitIntf (
         useAlu = true,
+        useBAlu = true,
         useAluBypass = false,
         useBru = false,
-        useExtB = true,
         useExtZifencei = false,
         useExtZicbo = false,
         useMul = false,
+        useClMul = true,
         nMulAddLvl = 3,
         useDiv = true,
         useCsr = true      

@@ -48,4 +48,4 @@ riscv32-m-div             294           1101
 riscv32-m-divu            295           1155
 riscv32-m-rem             293           1132
 riscv32-m-remu            294           1151
-riscv32-zifencei-fencei   0             0
+riscv32-zifencei-fencei   0             2000

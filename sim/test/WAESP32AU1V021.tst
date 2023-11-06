@@ -58,5 +58,5 @@ riscv32-a-amomin-w        390           1073
 riscv32-a-amomax-w        387           1097           
 riscv32-a-amominu-w       392           1107 
 riscv32-a-amomaxu-w       391           1098 
-riscv32-zbs-bset          0             0
-riscv32-zifencei-fencei   0             0
+riscv32-zbs-bset          0             1000
+riscv32-zifencei-fencei   0             2000

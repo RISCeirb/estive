@@ -3,7 +3,11 @@
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2023-10-26 06:50:50 pm
+<<<<<<< HEAD
+ * Last Modified: 2023-11-06 09:00:13 am
+=======
+ * Last Modified: 2023-11-06 09:00:13 am
+>>>>>>> 3e327ad49f1d65fe34ca31c7734beb57296220d7
  * Modified By: Mathieu Escouteloup
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
@@ -297,7 +301,7 @@ int main(int argc, char **argv) {
     if (use_uart_in) {    
       dut->io_b_host_uart_port_0_tx_0_valid = 0;
       
-      if (dut->io_o_host_uart_status_0_idle && dut->io_b_host_uart_port_0_tx_0_ready && (dut->io_b_gpio_0_out & (1 << GPIOC_PIN_UARTW))) {
+      if (dut->io_o_host_uart_status_0_idle && dut->io_b_host_uart_port_0_tx_0_ready && (dut->io_b_gpio_2_out & (1 << GPIOC_PIN_UARTW))) {
         string uart_swbyte;
         uint8_t uart_wbyte;
 
