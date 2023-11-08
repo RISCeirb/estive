@@ -4,9 +4,9 @@
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
 <<<<<<< HEAD
- * Last Modified: 2023-11-06 09:00:13 am
+ * Last Modified: 2023-11-07 04:19:41 pm
 =======
- * Last Modified: 2023-11-06 09:00:13 am
+ * Last Modified: 2023-11-07 04:19:41 pm
 >>>>>>> 3e327ad49f1d65fe34ca31c7734beb57296220d7
  * Modified By: Mathieu Escouteloup
  * -----                                                                       *
@@ -375,7 +375,7 @@ int main(int argc, char **argv) {
       cout << "\033[1;33m";
       cout << "TEST REPORT: WRONG INFOS." << endl;
       cout << "\033[0m";
-    } else if (!use_trigger || (clock >= (ntrigger + TRIGGER_DELAY))) {
+    } else if (use_trigger && (clock >= (ntrigger + TRIGGER_DELAY))) {
       cout << "\033[1;31m";
       cout << "TEST REPORT: TIMEOUT." << endl;
       cout << "\033[0m";
