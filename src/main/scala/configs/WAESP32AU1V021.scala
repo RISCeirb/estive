@@ -88,6 +88,7 @@ trait WAESP32AU1V021 extends EstiveParams {
     useExtC = false,
     useExtZifencei = true,
     useExtZicbo = true,
+    useExtZmmul = false,
     nExStage = 1,
     useMemStage = true,
     useBranchReg = true,

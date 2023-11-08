@@ -39,12 +39,14 @@ if (dut->io_o_etd_##commit##_done == 1) {                                       
   }                                                                                           \
   f_etd << "0x" << setfill('0') << setw(8) << hex << dut->io_o_etd_##commit##_pc << " ";      \
   f_etd << "0x" << setfill('0') << setw(8) << hex << dut->io_o_etd_##commit##_instr << " ";   \
-  f_etd << " " << setfill('0') << setw(8) << dec << dut->io_o_etd_##commit##_tstart << "  ";  \
-  f_etd << " " << setfill('0') << setw(8) << dec << dut->io_o_etd_##commit##_tend << "  ";    \
-  f_etd << "0x" << setfill('0') << setw(8) << hex << dut->io_o_etd_##commit##_daddr << " ";   \
   f_etd << "0x" << setfill('0') << setw(8) << hex << dut->io_o_etd_##commit##_s1 << " ";      \
   f_etd << "0x" << setfill('0') << setw(8) << hex << dut->io_o_etd_##commit##_s2 << " ";      \
   f_etd << "0x" << setfill('0') << setw(8) << hex << dut->io_o_etd_##commit##_s3 << " ";      \
+  f_etd << "0x" << setfill('0') << setw(8) << hex << dut->io_o_etd_##commit##_daddr << " ";   \
+  if (full) {                                                                                 \
+  f_etd << " " << setfill('0') << setw(8) << dec << dut->io_o_etd_##commit##_tstart << "  ";  \
+  f_etd << " " << setfill('0') << setw(8) << dec << dut->io_o_etd_##commit##_tend << "  ";    \
+  }                                                                                           \
   f_etd << "\n";                                                                              \
 }  
 
@@ -62,8 +64,8 @@ if (dut->io_o_etd_##commit##_done == 1) {                                       
 #define ETD_NTRACE(commit) ETD_NTRACE_(commit)
 
 
-void etd_init_trace(char *file);
-void etd_write_trace(VEstiveSim *dut);
+void etd_init_trace(char *file, bool full);
+void etd_write_trace(VEstiveSim *dut, bool full);
 void etd_close_trace();
 
 #endif

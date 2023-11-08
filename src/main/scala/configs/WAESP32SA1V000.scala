@@ -91,6 +91,7 @@ trait WAESP32SA1V000 extends EstiveParams {
     nBackPort = 2,
     nExStage = 2, 
     nAlu = 2,
+    nMul = 0,
     nMulDiv = 1,
     isBAlu = Array(false, false),
     isClMul = Array(false),

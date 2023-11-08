@@ -88,6 +88,7 @@ class EstiveSimConfigBase extends EstiveParams {
     useExtC = false,
     useExtZifencei = true,
     useExtZicbo = false,
+    useExtZmmul = false,
     nExStage = 1,
     useMemStage = true,
     useBranchReg = true,

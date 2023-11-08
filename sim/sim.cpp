@@ -3,11 +3,7 @@
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
-<<<<<<< HEAD
- * Last Modified: 2023-11-07 04:19:41 pm
-=======
- * Last Modified: 2023-11-07 04:19:41 pm
->>>>>>> 3e327ad49f1d65fe34ca31c7734beb57296220d7
+ * Last Modified: 2023-11-08 07:19:36 pm
  * Modified By: Mathieu Escouteloup
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
@@ -67,6 +63,7 @@ int main(int argc, char **argv) {
   bool use_etd = false;
   bool use_hpc = false;
   bool hex_byte = true;
+  bool etd_full = true;
 
   for (int a = 1; a < argc; a++) {
     string arg = argv[a];
@@ -125,6 +122,9 @@ int main(int argc, char **argv) {
       etdfile = argv[a + 1];
       a++;
     }
+    if (arg == "--etd-isa") {
+      etd_full = false;
+    }
     if (arg == "--hpc") {
       use_hpc = true;
     }
@@ -163,7 +163,7 @@ int main(int argc, char **argv) {
   int instret = 0;    // Retired instructions
 
   if (use_etd) {
-    etd_init_trace(etdfile);
+    etd_init_trace(etdfile, etd_full);
   }
 
   // ******************************
@@ -261,7 +261,7 @@ int main(int argc, char **argv) {
     }   
 
     if (use_etd) {
-      etd_write_trace(dut);
+      etd_write_trace(dut, etd_full);
     }      
 
     // ------------------------------
