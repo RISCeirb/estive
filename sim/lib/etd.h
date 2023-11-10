@@ -3,7 +3,7 @@
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2023-10-19 09:00:22 am
+ * Last Modified: 2023-11-09 11:15:57 am
  * Modified By: Mathieu Escouteloup
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
@@ -42,10 +42,12 @@ if (dut->io_o_etd_##commit##_done == 1) {                                       
   f_etd << "0x" << setfill('0') << setw(8) << hex << dut->io_o_etd_##commit##_s1 << " ";      \
   f_etd << "0x" << setfill('0') << setw(8) << hex << dut->io_o_etd_##commit##_s2 << " ";      \
   f_etd << "0x" << setfill('0') << setw(8) << hex << dut->io_o_etd_##commit##_s3 << " ";      \
+  f_etd << "0x" << setfill('0') << setw(8) << hex << dut->io_o_etd_##commit##_res << " ";     \
   f_etd << "0x" << setfill('0') << setw(8) << hex << dut->io_o_etd_##commit##_daddr << " ";   \
   if (full) {                                                                                 \
   f_etd << " " << setfill('0') << setw(8) << dec << dut->io_o_etd_##commit##_tstart << "  ";  \
   f_etd << " " << setfill('0') << setw(8) << dec << dut->io_o_etd_##commit##_tend << "  ";    \
+  f_etd << " " << setfill('0') << setw(8) << dec << dut->io_o_etd_##commit##_tdiff << "  ";   \
   }                                                                                           \
   f_etd << "\n";                                                                              \
 }  
