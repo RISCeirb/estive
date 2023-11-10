@@ -190,6 +190,8 @@ class Estive (p: EstiveParams) extends Module {
       m_llcross.io.b_m(v_mllcross + 0) <> m_abondance(a).io.b_mem.get
       v_mllcross = v_mllcross + 1
     } else {
+      m_llcross.io.b_m(v_mllcross + 0) <> m_abondance(a).io.b_imem.get
+      v_mllcross = v_mllcross + 1
       if (p.pAbondance(a).useL1D) {
         m_llcross.io.b_m(v_mllcross + 0) <> m_abondance(a).io.b_dmem.get
         v_mllcross = v_mllcross + 1
@@ -198,8 +200,6 @@ class Estive (p: EstiveParams) extends Module {
         m_llcross.io.b_m(v_mllcross + 1) <> m_abondance(a).io.b_d1mem.get
         v_mllcross = v_mllcross + 2
       }
-      m_llcross.io.b_m(v_mllcross + 0) <> m_abondance(a).io.b_imem.get
-      v_mllcross = v_mllcross + 1
     }
   }
 
@@ -208,8 +208,8 @@ class Estive (p: EstiveParams) extends Module {
       m_llcross.io.b_m(v_mllcross + 0) <> m_salers(s).io.b_mem.get
       v_mllcross = v_mllcross + 1
     } else {
-      m_llcross.io.b_m(v_mllcross + 0) <> m_salers(s).io.b_dmem.get
-      m_llcross.io.b_m(v_mllcross + 1) <> m_salers(s).io.b_imem.get
+      m_llcross.io.b_m(v_mllcross + 0) <> m_salers(s).io.b_imem.get
+      m_llcross.io.b_m(v_mllcross + 1) <> m_salers(s).io.b_dmem.get
       v_mllcross = v_mllcross + 2
     }
   }
@@ -219,8 +219,8 @@ class Estive (p: EstiveParams) extends Module {
       m_llcross.io.b_m(v_mllcross + 0) <> m_aubrac(a).io.b_mem.get
       v_mllcross = v_mllcross + 1
     } else {
-      m_llcross.io.b_m(v_mllcross + 0) <> m_aubrac(a).io.b_dmem.get
-      m_llcross.io.b_m(v_mllcross + 1) <> m_aubrac(a).io.b_imem.get
+      m_llcross.io.b_m(v_mllcross + 0) <> m_aubrac(a).io.b_imem.get
+      m_llcross.io.b_m(v_mllcross + 1) <> m_aubrac(a).io.b_dmem.get
       v_mllcross = v_mllcross + 2
     }      
   }

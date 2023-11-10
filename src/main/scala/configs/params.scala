@@ -189,13 +189,13 @@ trait EstiveParams extends GenParams {
       if (pAbondance(a).useL2) {
         pbus = pbus :+ pAbondance(a).pLLBus
       } else {
+        pbus = pbus :+ pAbondance(a).pLLIBus
         if (pAbondance(a).useL1D) {
           pbus = pbus :+ pAbondance(a).pLLDBus
         } else {
           pbus = pbus :+ pAbondance(a).pLLDBus
           pbus = pbus :+ pAbondance(a).pLLDBus
         }
-        pbus = pbus :+ pAbondance(a).pLLIBus
       } 
     }
 
@@ -203,8 +203,8 @@ trait EstiveParams extends GenParams {
       if (pSalers(s).useL2) {
         pbus = pbus :+ pSalers(s).pLLBus
       } else {
-        pbus = pbus :+ pSalers(s).pLLDBus
         pbus = pbus :+ pSalers(s).pLLIBus
+        pbus = pbus :+ pSalers(s).pLLDBus
       } 
     }
 
@@ -212,8 +212,8 @@ trait EstiveParams extends GenParams {
       if (pAubrac(a).useL2) {
         pbus = pbus :+ pAubrac(a).pLLBus
       } else {
-        pbus = pbus :+ pAubrac(a).pLLDBus
         pbus = pbus :+ pAubrac(a).pLLIBus
+        pbus = pbus :+ pAubrac(a).pLLDBus
       }      
     }
 

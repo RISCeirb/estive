@@ -46,6 +46,7 @@ int main(int argc, char **argv) {
   char* vcdfile;        // .vcd format
   char* uartfile;       // .hex format
   char* etdfile;        // .etd format
+  char* test_name;      // string
 
   int nuartcycle = 5;
   int ntrigger = 0;
@@ -83,6 +84,8 @@ int main(int argc, char **argv) {
     }
     if (arg == "--test") {
       use_test = true;
+      test_name = argv[a + 1];
+      a++;
     }
     if (arg == "--trigger") {
       use_trigger = true;
@@ -367,6 +370,7 @@ int main(int argc, char **argv) {
     check_ninst = !use_ninst || ((instret >= ninst) && (instret < ninst + NCORECOMMIT));
     check_trigger = !use_trigger || (cycle == ntrigger);
 
+    cout << "TEST NAME: " << test_name << endl;
     if (check_result && check_trigger && check_ninst) {
       cout << "\033[1;32m";
       cout << "TEST REPORT: SUCCESS." << endl;
@@ -411,6 +415,9 @@ int main(int argc, char **argv) {
   }
   if (use_vcd) {
     cout << "VCD file: " << vcdfile << endl;
+  }
+  if (use_etd) {
+    cout << "ETD file: " << etdfile << endl;
   }
   cout << "Simulation clock cycles: " << clock << endl;  
   //cout << "\033[0m"; 
