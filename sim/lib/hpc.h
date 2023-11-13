@@ -3,7 +3,7 @@
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2023-10-02 04:33:19 pm
+ * Last Modified: 2023-11-11 06:00:29 pm
  * Modified By: Mathieu Escouteloup
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
@@ -52,7 +52,7 @@ cout << "JAL instructions: " << dut->io_o_dbg_##core##_##num##_hpc_jal << endl; 
 cout << "JALR instructions: " << dut->io_o_dbg_##core##_##num##_hpc_jalr << endl; \
 cout << "Mispredicted instructions: " << dut->io_o_dbg_##core##_##num##_hpc_mispred << endl; \
 cout << "Cache flush instructions: " << dut->io_o_dbg_##core##_##num##_hpc_cflush << endl; \
-cout << "Source dependency wait cycles: " << dut->io_o_dbg_##core##_##num##_hpc_srcdep << endl; \
+cout << "Source dependency wait cycles: " << dut->io_o_dbg_##core##_##num##_hpc_waitsrc << endl; \
 cout << "0 read port: " << dut->io_o_dbg_##core##_##num##_hpc_rport0 << endl; \
 cout << "1 read port: " << dut->io_o_dbg_##core##_##num##_hpc_rport1 << endl; \
 cout << "2 read port: " << dut->io_o_dbg_##core##_##num##_hpc_rport2 << endl; \
