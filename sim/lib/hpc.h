@@ -3,7 +3,7 @@
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2023-11-11 06:00:29 pm
+ * Last Modified: 2023-11-14 01:57:39 pm
  * Modified By: Mathieu Escouteloup
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
@@ -27,12 +27,37 @@
 cout << "------------------------------" << endl; \
 cout << "CORE: " #core " " #num "" << endl; \
 cout << "------------------------------" << endl; \
+cout << "Cycles: " << dut->io_o_dbg_##core##_##num##_hpc_cycle << endl; \
+cout << "Time: " << dut->io_o_dbg_##core##_##num##_hpc_time << endl; \
+cout << "Retired instructions: " << dut->io_o_dbg_##core##_##num##_hpc_instret << endl; \
 cout << "ALU instructions: " << dut->io_o_dbg_##core##_##num##_hpc_alu << endl; \
 cout << "BRU instructions: " << dut->io_o_dbg_##core##_##num##_hpc_bru << endl; \
-cout << "Cycles: " << dut->io_o_dbg_##core##_##num##_hpc_cycle << endl; \
-cout << "Retired instructions: " << dut->io_o_dbg_##core##_##num##_hpc_instret << endl; \
+cout << "MUL instructions: " << dut->io_o_dbg_##core##_##num##_hpc_mul << endl; \
+cout << "DIV instructions: " << dut->io_o_dbg_##core##_##num##_hpc_div << endl; \
+cout << "Load instructions: " << dut->io_o_dbg_##core##_##num##_hpc_ld << endl; \
+cout << "Store instructions: " << dut->io_o_dbg_##core##_##num##_hpc_st << endl; \
+cout << "BR instructions: " << dut->io_o_dbg_##core##_##num##_hpc_br << endl; \
+cout << "BR forward instructions: " << dut->io_o_dbg_##core##_##num##_hpc_brfor << endl; \
+cout << "BR backward instructions: " << dut->io_o_dbg_##core##_##num##_hpc_brback << endl; \
+cout << "JAL instructions: " << dut->io_o_dbg_##core##_##num##_hpc_jal << endl; \
+cout << "JALR instructions: " << dut->io_o_dbg_##core##_##num##_hpc_jalr << endl; \
+cout << "CALL instructions: " << dut->io_o_dbg_##core##_##num##_hpc_call << endl; \
+cout << "RET instructions: " << dut->io_o_dbg_##core##_##num##_hpc_ret << endl; \
+cout << "Read cycle instructions: " << dut->io_o_dbg_##core##_##num##_hpc_rdcycle << endl; \
+cout << "Cache flush instructions: " << dut->io_o_dbg_##core##_##num##_hpc_cflush << endl; \
 cout << "16-bit instructions: " << dut->io_o_dbg_##core##_##num##_hpc_i16 << endl; \
 cout << "32-bit instructions: " << dut->io_o_dbg_##core##_##num##_hpc_i32 << endl; \
+cout << "0 read port: " << dut->io_o_dbg_##core##_##num##_hpc_rport0 << endl; \
+cout << "1 read port: " << dut->io_o_dbg_##core##_##num##_hpc_rport1 << endl; \
+cout << "2 read port: " << dut->io_o_dbg_##core##_##num##_hpc_rport2 << endl; \
+cout << "Taken branches: " << dut->io_o_dbg_##core##_##num##_hpc_brtaken << endl; \
+cout << "Mispredicted instructions: " << dut->io_o_dbg_##core##_##num##_hpc_mispred << endl; \
+cout << "Partial instructions: " << dut->io_o_dbg_##core##_##num##_hpc_ipart << endl; \
+cout << "Instruction buffer full: " << dut->io_o_dbg_##core##_##num##_hpc_ifull << endl; \
+cout << "Source dependency wait cycles: " << dut->io_o_dbg_##core##_##num##_hpc_waitsrc << endl; \
+cout << "Empty buffer for misaligned instructions: " << dut->io_o_dbg_##core##_##num##_hpc_eimisalign << endl; \
+cout << "Empty fetch cycles: " << dut->io_o_dbg_##core##_##num##_hpc_efetch << endl; \
+cout << "Empty commit cycles: " << dut->io_o_dbg_##core##_##num##_hpc_ecommit << endl; \
 cout << "L1I hits: " << dut->io_o_dbg_##core##_##num##_hpc_l1ihit << endl; \
 cout << "L1I misses: " << dut->io_o_dbg_##core##_##num##_hpc_l1imiss << endl; \
 cout << "L1I prefetches: " << dut->io_o_dbg_##core##_##num##_hpc_l1ipftch << endl; \
@@ -42,25 +67,7 @@ cout << "L1D prefetches: " << dut->io_o_dbg_##core##_##num##_hpc_l1dpftch << end
 cout << "L2 hits: " << dut->io_o_dbg_##core##_##num##_hpc_l2hit << endl; \
 cout << "L2 misses: " << dut->io_o_dbg_##core##_##num##_hpc_l2miss << endl; \
 cout << "L2 prefetches: " << dut->io_o_dbg_##core##_##num##_hpc_l2pftch << endl; \
-cout << "Load instructions: " << dut->io_o_dbg_##core##_##num##_hpc_ld << endl; \
-cout << "Read cycle instructions: " << dut->io_o_dbg_##core##_##num##_hpc_rdcycle << endl; \
-cout << "Store instructions: " << dut->io_o_dbg_##core##_##num##_hpc_st << endl; \
-cout << "Time: " << dut->io_o_dbg_##core##_##num##_hpc_time << endl; \
-cout << "CALL instructions: " << dut->io_o_dbg_##core##_##num##_hpc_call << endl; \
-cout << "RET instructions: " << dut->io_o_dbg_##core##_##num##_hpc_ret << endl; \
-cout << "JAL instructions: " << dut->io_o_dbg_##core##_##num##_hpc_jal << endl; \
-cout << "JALR instructions: " << dut->io_o_dbg_##core##_##num##_hpc_jalr << endl; \
-cout << "Mispredicted instructions: " << dut->io_o_dbg_##core##_##num##_hpc_mispred << endl; \
-cout << "Cache flush instructions: " << dut->io_o_dbg_##core##_##num##_hpc_cflush << endl; \
-cout << "Source dependency wait cycles: " << dut->io_o_dbg_##core##_##num##_hpc_waitsrc << endl; \
-cout << "0 read port: " << dut->io_o_dbg_##core##_##num##_hpc_rport0 << endl; \
-cout << "1 read port: " << dut->io_o_dbg_##core##_##num##_hpc_rport1 << endl; \
-cout << "2 read port: " << dut->io_o_dbg_##core##_##num##_hpc_rport2 << endl; \
-cout << "Empty fetch cycles: " << dut->io_o_dbg_##core##_##num##_hpc_efetch << endl; \
-cout << "Empty commit cycles: " << dut->io_o_dbg_##core##_##num##_hpc_ecommit << endl; \
 cout << "------------------------------" << endl;
-
-
 
 #define HPC_DISPLAY_0(core)
 #define HPC_DISPLAY_1(core) HPC_DISPLAY(core, 0)
