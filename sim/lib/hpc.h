@@ -3,7 +3,7 @@
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2023-11-14 01:57:39 pm
+ * Last Modified: 2023-11-14 04:02:47 pm
  * Modified By: Mathieu Escouteloup
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
@@ -52,9 +52,16 @@ cout << "1 read port: " << dut->io_o_dbg_##core##_##num##_hpc_rport1 << endl; \
 cout << "2 read port: " << dut->io_o_dbg_##core##_##num##_hpc_rport2 << endl; \
 cout << "Taken branches: " << dut->io_o_dbg_##core##_##num##_hpc_brtaken << endl; \
 cout << "Mispredicted instructions: " << dut->io_o_dbg_##core##_##num##_hpc_mispred << endl; \
+cout << "Mispredicted BR: " << dut->io_o_dbg_##core##_##num##_hpc_misbr << endl; \
+cout << "Mispredicted JALR: " << dut->io_o_dbg_##core##_##num##_hpc_misjalr << endl; \
+cout << "Mispredicted RET: " << dut->io_o_dbg_##core##_##num##_hpc_misret << endl; \
 cout << "Partial instructions: " << dut->io_o_dbg_##core##_##num##_hpc_ipart << endl; \
 cout << "Instruction buffer full: " << dut->io_o_dbg_##core##_##num##_hpc_ifull << endl; \
-cout << "Source dependency wait cycles: " << dut->io_o_dbg_##core##_##num##_hpc_waitsrc << endl; \
+cout << "Wait source dependency: " << dut->io_o_dbg_##core##_##num##_hpc_waitsrc << endl; \
+cout << "Wait MUL unit: " << dut->io_o_dbg_##core##_##num##_hpc_waitmul << endl; \
+cout << "Wait DIV unit: " << dut->io_o_dbg_##core##_##num##_hpc_waitdiv << endl; \
+cout << "Wait data request: " << dut->io_o_dbg_##core##_##num##_hpc_waitdreq << endl; \
+cout << "Wait data acknowledgement: " << dut->io_o_dbg_##core##_##num##_hpc_waitdack << endl; \
 cout << "Empty buffer for misaligned instructions: " << dut->io_o_dbg_##core##_##num##_hpc_eimisalign << endl; \
 cout << "Empty fetch cycles: " << dut->io_o_dbg_##core##_##num##_hpc_efetch << endl; \
 cout << "Empty commit cycles: " << dut->io_o_dbg_##core##_##num##_hpc_ecommit << endl; \
