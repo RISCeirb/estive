@@ -3,7 +3,7 @@
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2023-11-14 04:02:47 pm
+ * Last Modified: 2023-11-14 06:48:35 pm
  * Modified By: Mathieu Escouteloup
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
@@ -50,9 +50,14 @@ cout << "32-bit instructions: " << dut->io_o_dbg_##core##_##num##_hpc_i32 << end
 cout << "0 read port: " << dut->io_o_dbg_##core##_##num##_hpc_rport0 << endl; \
 cout << "1 read port: " << dut->io_o_dbg_##core##_##num##_hpc_rport1 << endl; \
 cout << "2 read port: " << dut->io_o_dbg_##core##_##num##_hpc_rport2 << endl; \
-cout << "Taken branches: " << dut->io_o_dbg_##core##_##num##_hpc_brtaken << endl; \
+cout << "Taken BR: " << dut->io_o_dbg_##core##_##num##_hpc_brtaken << endl; \
+cout << "Taken BR forward: " << dut->io_o_dbg_##core##_##num##_hpc_brfortaken << endl; \
+cout << "Taken BR backward: " << dut->io_o_dbg_##core##_##num##_hpc_brbacktaken << endl; \
 cout << "Mispredicted instructions: " << dut->io_o_dbg_##core##_##num##_hpc_mispred << endl; \
 cout << "Mispredicted BR: " << dut->io_o_dbg_##core##_##num##_hpc_misbr << endl; \
+cout << "Mispredicted BR taken: " << dut->io_o_dbg_##core##_##num##_hpc_misbrtaken << endl; \
+cout << "Mispredicted BR forward taken: " << dut->io_o_dbg_##core##_##num##_hpc_misbrfortaken << endl; \
+cout << "Mispredicted BR backward taken: " << dut->io_o_dbg_##core##_##num##_hpc_misbrbacktaken << endl; \
 cout << "Mispredicted JALR: " << dut->io_o_dbg_##core##_##num##_hpc_misjalr << endl; \
 cout << "Mispredicted RET: " << dut->io_o_dbg_##core##_##num##_hpc_misret << endl; \
 cout << "Partial instructions: " << dut->io_o_dbg_##core##_##num##_hpc_ipart << endl; \
@@ -63,8 +68,8 @@ cout << "Wait DIV unit: " << dut->io_o_dbg_##core##_##num##_hpc_waitdiv << endl;
 cout << "Wait data request: " << dut->io_o_dbg_##core##_##num##_hpc_waitdreq << endl; \
 cout << "Wait data acknowledgement: " << dut->io_o_dbg_##core##_##num##_hpc_waitdack << endl; \
 cout << "Empty buffer for misaligned instructions: " << dut->io_o_dbg_##core##_##num##_hpc_eimisalign << endl; \
-cout << "Empty fetch cycles: " << dut->io_o_dbg_##core##_##num##_hpc_efetch << endl; \
-cout << "Empty commit cycles: " << dut->io_o_dbg_##core##_##num##_hpc_ecommit << endl; \
+cout << "Empty fetch port: " << dut->io_o_dbg_##core##_##num##_hpc_efetch << endl; \
+cout << "Empty commit port: " << dut->io_o_dbg_##core##_##num##_hpc_ecommit << endl; \
 cout << "L1I hits: " << dut->io_o_dbg_##core##_##num##_hpc_l1ihit << endl; \
 cout << "L1I misses: " << dut->io_o_dbg_##core##_##num##_hpc_l1imiss << endl; \
 cout << "L1I prefetches: " << dut->io_o_dbg_##core##_##num##_hpc_l1ipftch << endl; \
