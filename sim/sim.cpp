@@ -360,8 +360,6 @@ int main(int argc, char **argv) {
   bool check_ninst = true;
   bool check_trigger = true;
 
-  cout << endl;
-
   // ------------------------------
   //              TEST
   // ------------------------------
@@ -421,6 +419,7 @@ int main(int argc, char **argv) {
   }
   cout << "Simulation clock cycles: " << clock << endl;  
   //cout << "\033[0m"; 
+  cout << endl;
 
   // ------------------------------
   //             HPC
