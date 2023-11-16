@@ -1,9 +1,9 @@
 /*
- * File: WAESC32AU1V020.scala
+ * File: WAESP32AU1V200.scala
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2023-10-20 11:34:19 am
+ * Last Modified: 2023-10-20 11:35:58 am
  * Modified By: Mathieu Escouteloup
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
@@ -24,7 +24,7 @@ import herd.core.abondance.{AbondanceParams,AbondanceConfig}
 import herd.core.abondance.int.{IntUnitIntf}
 
 
-trait WAESC32AU1V020 extends EstiveParams {
+trait WAESP32AU1V200 extends EstiveParams {
   // ******************************
   //            GLOBAL
   // ******************************
@@ -50,7 +50,7 @@ trait WAESC32AU1V020 extends EstiveParams {
     // ------------------------------
     //            CHAMP
     // ------------------------------
-    useChamp = true,
+    useChamp = false,
     nChampReg = 4,
     useChampExtMie = true,
     useChampExtFr = false,
@@ -66,7 +66,9 @@ trait WAESC32AU1V020 extends EstiveParams {
     nFetchBit = 32,
     useIMemSeq = true,
     useIf1Stage = false,
+    useIf2Stage = false,
     nFetchBufferDepth = 2,
+    useFastJal = false,
 
     // ------------------------------
     //       NEXT-LINE PREDICTOR
@@ -251,12 +253,12 @@ trait WAESC32AU1V020 extends EstiveParams {
   def niRamByte: String
 }
 
-class WAESC32AU1V020CmodA735T extends WAESC32AU1V020
+class WAESP32AU1V200CmodA735T extends WAESP32AU1V200
                                 with BoardCmodA735T
 
-object WAESC32AU1V020CmodA735T extends App {
+object WAESP32AU1V200CmodA735T extends App {
   _root_.circt.stage.ChiselStage.emitSystemVerilog(
-    new Estive(new WAESC32AU1V020CmodA735T()),
+    new Estive(new WAESP32AU1V200CmodA735T()),
     firtoolOpts = Array.concat(
       Array(
         "--disable-all-randomization",

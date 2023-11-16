@@ -1,9 +1,9 @@
 /*
- * File: WAESP32AB1V021.scala                                                  *
+ * File: WAESC32AB1V200.scala                                                  *
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2023-11-05 11:49:17 am                                       *
+ * Last Modified: 2023-11-05 11:49:52 am                                       *
  * Modified By: Mathieu Escouteloup                                            *
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
@@ -24,7 +24,7 @@ import herd.core.abondance.{AbondanceParams,AbondanceConfig}
 import herd.core.abondance.int.{IntUnitIntf}
 
 
-trait WAESP32AB1V021 extends EstiveParams {
+trait WAESC32AB1V200 extends EstiveParams {
   // ******************************
   //            GLOBAL
   // ******************************
@@ -52,7 +52,7 @@ trait WAESP32AB1V021 extends EstiveParams {
     // ------------------------------
     //            CHAMP
     // ------------------------------
-    useChamp = false,
+    useChamp = true,
     nChampReg = 4,
     useChampExtMie = true,
     useChampExtFr = false,
@@ -109,20 +109,20 @@ trait WAESP32AB1V021 extends EstiveParams {
       ),
       new IntUnitIntf (
         useAlu = true,
-        useBAlu = true,
+        useBAlu = false,
         useAluBypass = false,
         useBru = false,
         useExtZifencei = false,
         useExtZicbo = false,
         useMul = false,
-        useClMul = true,
+        useClMul = false,
         nMulAddLvl = 3,
         useDiv = true,
         useCsr = true      
       ),
     ),
 
-    useExtA = true,
+    useExtA = false,
     nLoadQueue = 8,
     useSpecLoad = true,
     nStoreQueue = 8,
@@ -288,12 +288,12 @@ trait WAESP32AB1V021 extends EstiveParams {
   def niRamByte: String
 }
 
-class WAESP32AB1V021CmodA735T extends WAESP32AB1V021
+class WAESC32AB1V200CmodA735T extends WAESC32AB1V200
                                 with BoardCmodA735T
 
-object WAESP32AB1V021CmodA735T extends App {
+object WAESC32AB1V200CmodA735T extends App {
   _root_.circt.stage.ChiselStage.emitSystemVerilog(
-    new Estive(new WAESP32AB1V021CmodA735T()),
+    new Estive(new WAESC32AB1V200CmodA735T()),
     firtoolOpts = Array.concat(
       Array(
         "--disable-all-randomization",

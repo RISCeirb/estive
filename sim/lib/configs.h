@@ -44,9 +44,9 @@
   #define NCOMMIT 1
   #define NCORECOMMIT 1
 // ------------------------------
-//       CONFIG WAESP32AU1V020
+//       CONFIG WAESP32AU1V030
 // ------------------------------
-#elif defined(CONFIG_WAESP32AU1V020)
+#elif defined(CONFIG_WAESP32AU1V030)
   #define CORE_MAIN aubrac
   #define CORE_AUBRAC 1
   #define CORE_SALERS 0
@@ -56,9 +56,9 @@
   #define NCOMMIT 1
   #define NCORECOMMIT 1
 // ------------------------------
-//       CONFIG WAESC32AU1V020
+//       CONFIG WAESP32AU1V200
 // ------------------------------
-#elif defined(CONFIG_WAESC32AU1V020)
+#elif defined(CONFIG_WAESP32AU1V200)
   #define CORE_MAIN aubrac
   #define CORE_AUBRAC 1
   #define CORE_SALERS 0
@@ -68,9 +68,21 @@
   #define NCOMMIT 1
   #define NCORECOMMIT 1
 // ------------------------------
-//       CONFIG WAESP32AU1V021
+//       CONFIG WAESC32AU1V200
 // ------------------------------
-#elif defined(CONFIG_WAESP32AU1V021)
+#elif defined(CONFIG_WAESC32AU1V200)
+  #define CORE_MAIN aubrac
+  #define CORE_AUBRAC 1
+  #define CORE_SALERS 0
+  #define CORE_ABONDANCE 0
+  #define NHART 1
+  #define NDATABIT 32
+  #define NCOMMIT 1
+  #define NCORECOMMIT 1
+// ------------------------------
+//       CONFIG WAESP32AU1V201
+// ------------------------------
+#elif defined(CONFIG_WAESP32AU1V201)
   #define CORE_MAIN aubrac
   #define CORE_AUBRAC 1
   #define CORE_SALERS 0
@@ -116,9 +128,9 @@
   #define NCOMMIT 2
   #define NCORECOMMIT 2
 // ------------------------------
-//       CONFIG WAESP32AB1V020
+//       CONFIG WAESP32AB1V200
 // ------------------------------
-#elif defined(CONFIG_WAESP32AB1V020)
+#elif defined(CONFIG_WAESP32AB1V200)
   #define CORE_MAIN abondance
   #define CORE_AUBRAC 0
   #define CORE_SALERS 0
@@ -128,9 +140,9 @@
   #define NCOMMIT 2
   #define NCORECOMMIT 2
 // ------------------------------
-//       CONFIG WAESC32AB1V020
+//       CONFIG WAESC32AB1V200
 // ------------------------------
-#elif defined(CONFIG_WAESC32AB1V020)
+#elif defined(CONFIG_WAESC32AB1V200)
   #define CORE_MAIN abondance
   #define CORE_AUBRAC 0
   #define CORE_SALERS 0
@@ -140,9 +152,9 @@
   #define NCOMMIT 2
   #define NCORECOMMIT 2
 // ------------------------------
-//       CONFIG WAESP32AB1V021
+//       CONFIG WAESP32AB1V201
 // ------------------------------
-#elif defined(CONFIG_WAESP32AB1V021)
+#elif defined(CONFIG_WAESP32AB1V201)
   #define CORE_MAIN abondance
   #define CORE_AUBRAC 0
   #define CORE_SALERS 0

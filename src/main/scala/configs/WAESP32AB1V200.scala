@@ -1,10 +1,10 @@
 /*
- * File: WAESP32AU1V021.scala
+ * File: WAESP32AB1V200.scala                                                  *
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2023-10-20 11:36:07 am
- * Modified By: Mathieu Escouteloup
+ * Last Modified: 2023-11-05 11:49:33 am                                       *
+ * Modified By: Mathieu Escouteloup                                            *
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
  * Copyright (c) 2023 HerdWare                                                 *
@@ -24,7 +24,7 @@ import herd.core.abondance.{AbondanceParams,AbondanceConfig}
 import herd.core.abondance.int.{IntUnitIntf}
 
 
-trait WAESP32AU1V021 extends EstiveParams {
+trait WAESP32AB1V200 extends EstiveParams {
   // ******************************
   //            GLOBAL
   // ******************************
@@ -38,14 +38,16 @@ trait WAESP32AU1V021 extends EstiveParams {
   def nUnCacheAddrBase: String
   def nUnCacheByte: String
 
-  def pAubrac: Array[AubracParams] = Array(new AubracConfig(
+  def pAubrac: Array[AubracParams] = Array[AubracParams]()
+  def pSalers: Array[SalersParams] = Array[SalersParams]()
+  def pAbondance: Array[AbondanceParams] = Array(new AbondanceConfig(
     // ------------------------------
     //            GLOBAL
     // ------------------------------
-    debug = debug,
+    debug = true,
     pcBoot = pcBoot,
     nAddrBit = 32,
-    nDataBit = 32, 
+    nDataBit = 32,    
 
     // ------------------------------
     //            CHAMP
@@ -57,8 +59,8 @@ trait WAESP32AU1V021 extends EstiveParams {
     useChampExtCst = false,
     nChampTrapLvl = 2,
     
+    nFieldFlushCycle = 20,
     nPart = 2,
-    nFieldFlushCycle = 10,
 
     // ------------------------------
     //           FRONT END
@@ -66,7 +68,9 @@ trait WAESP32AU1V021 extends EstiveParams {
     nFetchBit = 64,
     useIMemSeq = true,
     useIf1Stage = false,
-    nFetchBufferDepth = 4,
+    useIf2Stage = true,
+    nFetchBufferDepth = 8,  
+    useFastJal = true,
 
     // ------------------------------
     //       NEXT-LINE PREDICTOR
@@ -82,17 +86,52 @@ trait WAESP32AU1V021 extends EstiveParams {
     // ------------------------------
     //           BACK END
     // ------------------------------
-    useExtM = true,
-    useExtA = true,
-    useExtB = true,
-    useExtC = false,
-    useExtZifencei = true,
-    useExtZicbo = true,
-    useExtZmmul = false,
-    nExStage = 1,
-    useMemStage = true,
-    useBranchReg = true,
-    useGprBypass = true,
+    nBackPort = 2,
+    nCommit = 2,
+    nRobEntry = 32,
+    nSpecBranch = 2,
+    useIdStage = true,
+
+    nIntQueue = 16,
+    iIntUnit = Array(
+      new IntUnitIntf (
+        useAlu = true,
+        useBAlu = false,
+        useAluBypass = true,
+        useBru = true,
+        useExtZifencei = true,
+        useExtZicbo = true,
+        useMul = true,
+        useClMul = false,
+        nMulAddLvl = 4,
+        useDiv = false,
+        useCsr = false      
+      ),
+      new IntUnitIntf (
+        useAlu = true,
+        useBAlu = false,
+        useAluBypass = false,
+        useBru = false,
+        useExtZifencei = false,
+        useExtZicbo = false,
+        useMul = false,
+        useClMul = false,
+        nMulAddLvl = 3,
+        useDiv = true,
+        useCsr = true      
+      ),
+    ),
+
+    useExtA = false,
+    nLoadQueue = 8,
+    useSpecLoad = true,
+    nStoreQueue = 8,
+    nMemQueue = 4,
+    nHfuQueue = 4,
+
+    nGprPhy = 64,
+    nGprReadPhy = 4,
+    nGprWritePhy = 2,
 
     // ------------------------------
     //              I/Os
@@ -120,7 +159,7 @@ trait WAESP32AU1V021 extends EstiveParams {
     nL1IPftchMemWrite = 1,
 
     nL1IMem = 1,
-    nL1IMemReadPort = 1,
+    nL1IMemReadPort = 2,
     nL1IMemWritePort = 1,
 
     slctL1IPolicy = "BitPLRU",
@@ -142,7 +181,7 @@ trait WAESP32AU1V021 extends EstiveParams {
     nL1DPftchMemWrite = 1,
 
     nL1DMem = 1,
-    nL1DMemReadPort = 1,
+    nL1DMemReadPort = 2,
     nL1DMemWritePort = 1,
 
     slctL1DPolicy = "BitPLRU",
@@ -177,8 +216,6 @@ trait WAESP32AU1V021 extends EstiveParams {
     nL2Line = 4,
     nL2Data = 4
   ))
-  def pSalers: Array[SalersParams] = Array[SalersParams]()
-  def pAbondance: Array[AbondanceParams] = Array[AbondanceParams]()
 
   // ******************************
   //              DMA
@@ -251,12 +288,12 @@ trait WAESP32AU1V021 extends EstiveParams {
   def niRamByte: String
 }
 
-class WAESP32AU1V021CmodA735T extends WAESP32AU1V021
+class WAESP32AB1V200CmodA735T extends WAESP32AB1V200
                                 with BoardCmodA735T
 
-object WAESP32AU1V021CmodA735T extends App {
+object WAESP32AB1V200CmodA735T extends App {
   _root_.circt.stage.ChiselStage.emitSystemVerilog(
-    new Estive(new WAESP32AU1V021CmodA735T()),
+    new Estive(new WAESP32AB1V200CmodA735T()),
     firtoolOpts = Array.concat(
       Array(
         "--disable-all-randomization",

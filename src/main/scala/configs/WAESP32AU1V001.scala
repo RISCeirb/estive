@@ -66,7 +66,9 @@ trait WAESP32AU1V001 extends EstiveParams {
     nFetchBit = 64,
     useIMemSeq = true,
     useIf1Stage = false,
+    useIf2Stage = false,
     nFetchBufferDepth = 12,
+    useFastJal = false,
 
     // ------------------------------
     //       NEXT-LINE PREDICTOR
