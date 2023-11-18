@@ -79,7 +79,8 @@ cout << "L1D prefetches: " << dut->io_o_dbg_##core##_##num##_hpc_l1dpftch << end
 cout << "L2 hits: " << dut->io_o_dbg_##core##_##num##_hpc_l2hit << endl; \
 cout << "L2 misses: " << dut->io_o_dbg_##core##_##num##_hpc_l2miss << endl; \
 cout << "L2 prefetches: " << dut->io_o_dbg_##core##_##num##_hpc_l2pftch << endl; \
-cout << "------------------------------" << endl;
+cout << "------------------------------" << endl; \
+cout << endl;
 
 #define HPC_DISPLAY_0(core)
 #define HPC_DISPLAY_1(core) HPC_DISPLAY(core, 0)

@@ -41,12 +41,12 @@ int main(int argc, char **argv) {
   // ******************************
   //           ARGUMENTS
   // ******************************
-  char* bootfile;       // .hex format
-  char* iromfile;       // .hex format
-  char* vcdfile;        // .vcd format
-  char* uartfile;       // .hex format
-  char* etdfile;        // .etd format
-  char* test_name;      // string
+  char* bootfile;   // .hex format
+  char* iromfile;   // .hex format
+  char* vcdfile;    // .vcd format
+  char* uartfile;   // .hex format
+  char* etdfile;    // .etd format
+  char* exec_name;  // string
 
   int nuartcycle = 5;
   int ntrigger = 0;
@@ -67,76 +67,82 @@ int main(int argc, char **argv) {
   bool etd_full = true;
 
   for (int a = 1; a < argc; a++) {
-    string arg = argv[a];
-    if (arg == "--boot") {
-      bootfile = argv[a + 1];
+    string cmd = argv[a];
+    char* val = argv[a + 1];
+
+    if (cmd == "--hex-data") {
+      hex_byte = false;
+    }
+    if (cmd == "--boot") {
+      bootfile = val;
       a++;
     }
-    if (arg == "--irom") {
+    if (cmd == "--irom") {
       use_irom = true;
-      iromfile = argv[a + 1];
+      iromfile = val;
       a++;
     }
-    if (arg == "--vcd") {
-      use_vcd = true;
-      vcdfile = argv[a + 1];
+    if (cmd == "--name") {
+      exec_name = val;
       a++;
     }
-    if (arg == "--test") {
-      use_test = true;
-      test_name = argv[a + 1];
+    if (cmd == "--mode") {
+      string mode = val;
+      if (mode == "test") {
+        use_test = true;
+      }
       a++;
     }
-    if (arg == "--trigger") {
+    if (cmd == "--ntrigger") {
       use_trigger = true;
-      ntrigger = atoi(argv[a + 1]);
+      ntrigger = atoi(val);
       if (ntrigger == 0) {
         use_trigger = false;
       }
       a++;
     }
-    if (arg == "--ninst") {
+    if (cmd == "--ninst") {
       use_ninst = true;
-      ninst = atoi(argv[a + 1]);
+      ninst = atoi(val);
       if (ninst == 0) {
         use_ninst = false;
       }
       a++;
     }
-    if (arg == "--reset") {
+    if (cmd == "--nreset") {
       use_reset = true;
-      nreset = atoi(argv[a + 1]);
+      nreset = atoi(val);
       a++;
     }
-    if (arg == "--uart-in") {
+    if (cmd == "--uart-in") {
       use_uart_in = true;
-      uartfile = argv[a + 1];
+      uartfile = val;
       a++;
     }
-    if (arg == "--uart-cycle") {
-      nuartcycle = atoi(argv[a + 1]);
+    if (cmd == "--uart-cycle") {
+      nuartcycle = atoi(val);
       a++;
     }
-    if (arg == "--uart-out") {
+    if (cmd == "--uart-out") {
       use_uart_out = true;
     }
-    if (arg == "--etd") {
-      use_etd = true;
-      etdfile = argv[a + 1];
+    if (cmd == "--vcd") {
+      use_vcd = true;
+      vcdfile = val;
       a++;
     }
-    if (arg == "--etd-isa") {
+    if (cmd == "--etd") {
+      use_etd = true;
+      etdfile = val;
+      a++;
+    }
+    if (cmd == "--etd-isa") {
       etd_full = false;
     }
-    if (arg == "--hpc") {
+    if (cmd == "--hpc") {
       use_hpc = true;
     }
-    if (arg == "--hex-data") {
-      hex_byte = false;
-    }
   }
-
-  Verilated::commandArgs(argc, argv);
 
   // ******************************
   //    SIMULATION CONFIGURATION
@@ -368,7 +374,7 @@ int main(int argc, char **argv) {
     check_ninst = !use_ninst || ((instret >= ninst) && (instret < ninst + NCORECOMMIT));
     check_trigger = !use_trigger || (cycle == ntrigger);
 
-    cout << "TEST NAME: " << test_name << endl;
+    cout << "EXEC NAME: " << exec_name << endl;
     if (check_result && check_trigger && check_ninst) {
       cout << "\033[1;32m";
       cout << "TEST REPORT: SUCCESS." << endl;
