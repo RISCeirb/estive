@@ -1,10 +1,10 @@
 /*
- * File: WAESP32SA1V000.scala                                                  *
+ * File: WAESP32AU1V211.scala
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2023-11-03 04:25:42 pm                                       *
- * Modified By: Mathieu Escouteloup                                            *
+ * Last Modified: 2023-10-20 11:36:07 am
+ * Modified By: Mathieu Escouteloup
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
  * Copyright (c) 2023 HerdWare                                                 *
@@ -24,7 +24,7 @@ import herd.core.abondance.{AbondanceParams,AbondanceConfig}
 import herd.core.abondance.int.{IntUnitIntf}
 
 
-trait WAESP32SA1V000 extends EstiveParams {
+trait WAESP32AU1V211 extends EstiveParams {
   // ******************************
   //            GLOBAL
   // ******************************
@@ -37,8 +37,8 @@ trait WAESP32SA1V000 extends EstiveParams {
   def nIOCoreAddrBase: String
   def nUnCacheAddrBase: String
   def nUnCacheByte: String
-  def pAubrac: Array[AubracParams] = Array[AubracParams]()
-  def pSalers: Array[SalersParams] = Array(new SalersConfig(
+
+  def pAubrac: Array[AubracParams] = Array(new AubracConfig(
     // ------------------------------
     //            GLOBAL
     // ------------------------------
@@ -67,7 +67,7 @@ trait WAESP32SA1V000 extends EstiveParams {
     useIMemSeq = true,
     useIf1Stage = false,
     useIf2Stage = false,
-    nFetchBufferDepth = 8,  
+    nFetchBufferDepth = 4,
     useFastJal = false,
 
     // ------------------------------
@@ -84,21 +84,16 @@ trait WAESP32SA1V000 extends EstiveParams {
     // ------------------------------
     //           BACK END
     // ------------------------------
-    useExtA = false,
+    useExtM = true,
+    useExtA = true,
+    useExtB = true,
     useExtC = false,
     useExtZifencei = true,
     useExtZicbo = true,
-    nBackPort = 2,
-    nExStage = 2, 
-    nAlu = 2,
-    nMul = 0,
-    nMulDiv = 1,
-    isBAlu = Array(false, false),
-    isClMul = Array(false),
-    useBranchReg = false,
-    nLsuMemDepth = 2,
-    nGprReadPhy = 4,
-    nGprWritePhy = 2,
+    useExtZmmul = false,
+    nExStage = 1,
+    useMemStage = true,
+    useBranchReg = true,
     useGprBypass = true,
 
     // ------------------------------
@@ -116,7 +111,7 @@ trait WAESP32SA1V000 extends EstiveParams {
     // ------------------------------
     //           L1I CACHE
     // ------------------------------
-    useL1I = false,
+    useL1I = true,
     nL1INextDataByte = 8,
     nL1INextLatency = 1,
 
@@ -138,7 +133,7 @@ trait WAESP32SA1V000 extends EstiveParams {
     // ------------------------------
     //           L1D CACHE
     // ------------------------------
-    useL1D = false,
+    useL1D = true,
     nL1DNextDataByte = 8,
     nL1DNextLatency = 1,
 
@@ -160,7 +155,7 @@ trait WAESP32SA1V000 extends EstiveParams {
     // ------------------------------
     //           L2 CACHE
     // ------------------------------
-    useL2 = false,
+    useL2 = true,
     nL2NextDataByte = 8,
     useL2ReqReg = true,
     useL2AccReg = false,
@@ -184,6 +179,7 @@ trait WAESP32SA1V000 extends EstiveParams {
     nL2Line = 4,
     nL2Data = 4
   ))
+  def pSalers: Array[SalersParams] = Array[SalersParams]()
   def pAbondance: Array[AbondanceParams] = Array[AbondanceParams]()
 
   // ******************************
@@ -257,12 +253,12 @@ trait WAESP32SA1V000 extends EstiveParams {
   def niRamByte: String
 }
 
-class WAESP32SA1V000CmodA735T extends WAESP32SA1V000
+class WAESP32AU1V211CmodA735T extends WAESP32AU1V211
                                 with BoardCmodA735T
 
-object WAESP32SA1V000CmodA735T extends App {
+object WAESP32AU1V211CmodA735T extends App {
   _root_.circt.stage.ChiselStage.emitSystemVerilog(
-    new Estive(new WAESP32SA1V000CmodA735T()),
+    new Estive(new WAESP32AU1V211CmodA735T()),
     firtoolOpts = Array.concat(
       Array(
         "--disable-all-randomization",

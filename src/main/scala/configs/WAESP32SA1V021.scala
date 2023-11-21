@@ -1,10 +1,10 @@
 /*
- * File: WAESC32AU1V000.scala
+ * File: WAESP32SA1V021.scala                                                  *
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2023-10-20 11:34:09 am
- * Modified By: Mathieu Escouteloup
+ * Last Modified: 2023-11-04 01:58:46 pm                                       *
+ * Modified By: Mathieu Escouteloup                                            *
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
  * Copyright (c) 2023 HerdWare                                                 *
@@ -24,7 +24,7 @@ import herd.core.abondance.{AbondanceParams,AbondanceConfig}
 import herd.core.abondance.int.{IntUnitIntf}
 
 
-trait WAESC32AU1V000 extends EstiveParams {
+trait WAESP32SA1V021 extends EstiveParams {
   // ******************************
   //            GLOBAL
   // ******************************
@@ -37,8 +37,8 @@ trait WAESC32AU1V000 extends EstiveParams {
   def nIOCoreAddrBase: String
   def nUnCacheAddrBase: String
   def nUnCacheByte: String
-
-  def pAubrac: Array[AubracParams] = Array(new AubracConfig(
+  def pAubrac: Array[AubracParams] = Array[AubracParams]()
+  def pSalers: Array[SalersParams] = Array(new SalersConfig(
     // ------------------------------
     //            GLOBAL
     // ------------------------------
@@ -50,7 +50,7 @@ trait WAESC32AU1V000 extends EstiveParams {
     // ------------------------------
     //            CHAMP
     // ------------------------------
-    useChamp = true,
+    useChamp = false,
     nChampReg = 4,
     useChampExtMie = true,
     useChampExtFr = false,
@@ -63,11 +63,11 @@ trait WAESC32AU1V000 extends EstiveParams {
     // ------------------------------
     //           FRONT END
     // ------------------------------
-    nFetchBit = 32,
+    nFetchBit = 64,
     useIMemSeq = true,
     useIf1Stage = false,
     useIf2Stage = false,
-    nFetchBufferDepth = 2,
+    nFetchBufferDepth = 8,  
     useFastJal = false,
 
     // ------------------------------
@@ -84,16 +84,21 @@ trait WAESC32AU1V000 extends EstiveParams {
     // ------------------------------
     //           BACK END
     // ------------------------------
-    useExtM = true,
-    useExtA = false,
-    useExtB = false,
-    useExtC = false,
+    useExtA = true,
+    useExtC = true,
     useExtZifencei = true,
-    useExtZicbo = false,
-    useExtZmmul = false,
-    nExStage = 1,
-    useMemStage = true,
+    useExtZicbo = true,
+    nBackPort = 2,
+    nExStage = 2, 
+    nAlu = 2,
+    nMul = 0,
+    nMulDiv = 1,
+    isBAlu = Array(true, false),
+    isClMul = Array(true),
     useBranchReg = true,
+    nLsuMemDepth = 2,
+    nGprReadPhy = 4,
+    nGprWritePhy = 2,
     useGprBypass = true,
 
     // ------------------------------
@@ -179,7 +184,6 @@ trait WAESC32AU1V000 extends EstiveParams {
     nL2Line = 4,
     nL2Data = 4
   ))
-  def pSalers: Array[SalersParams] = Array[SalersParams]()
   def pAbondance: Array[AbondanceParams] = Array[AbondanceParams]()
 
   // ******************************
@@ -251,21 +255,4 @@ trait WAESC32AU1V000 extends EstiveParams {
   def useiRam: Boolean
   def niRamAddrBase: String
   def niRamByte: String
-}
-
-class WAESC32AU1V000CmodA735T extends WAESC32AU1V000
-                                with BoardCmodA735T
-
-object WAESC32AU1V000CmodA735T extends App {
-  _root_.circt.stage.ChiselStage.emitSystemVerilog(
-    new Estive(new WAESC32AU1V000CmodA735T()),
-    firtoolOpts = Array.concat(
-      Array(
-        "--disable-all-randomization",
-        "--strip-debug-info",
-        "--split-verilog"
-      ),
-      args
-    )      
-  )
 }

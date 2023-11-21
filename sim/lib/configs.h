@@ -20,9 +20,9 @@
 //       CORE CONFIGURATION
 // ******************************
 // ------------------------------
-//       CONFIG WAESP32AU1V000
+//       CONFIG WAESP32AU1V010
 // ------------------------------
-#if defined(CONFIG_WAESP32AU1V000) || defined(CONFIG_WAESP32AU1V001)
+#if defined(CONFIG_WAESP32AU1V010) || defined(CONFIG_WAESP32AU1V011)
   #define CORE_MAIN aubrac
   #define CORE_AUBRAC 1
   #define CORE_SALERS 0
@@ -32,9 +32,9 @@
   #define NCOMMIT 1
   #define NCORECOMMIT 1
 // ------------------------------
-//       CONFIG WAESC32AU1V000
+//       CONFIG WAESC32AU1V010
 // ------------------------------
-#elif defined(CONFIG_WAESC32AU1V000)
+#elif defined(CONFIG_WAESC32AU1V010)
   #define CORE_MAIN aubrac
   #define CORE_AUBRAC 1
   #define CORE_SALERS 0
@@ -56,9 +56,9 @@
   #define NCOMMIT 1
   #define NCORECOMMIT 1
 // ------------------------------
-//       CONFIG WAESP32AU1V200
+//       CONFIG WAESP32AU1V210
 // ------------------------------
-#elif defined(CONFIG_WAESP32AU1V200)
+#elif defined(CONFIG_WAESP32AU1V210)
   #define CORE_MAIN aubrac
   #define CORE_AUBRAC 1
   #define CORE_SALERS 0
@@ -68,9 +68,9 @@
   #define NCOMMIT 1
   #define NCORECOMMIT 1
 // ------------------------------
-//       CONFIG WAESC32AU1V200
+//       CONFIG WAESC32AU1V210
 // ------------------------------
-#elif defined(CONFIG_WAESC32AU1V200)
+#elif defined(CONFIG_WAESC32AU1V210)
   #define CORE_MAIN aubrac
   #define CORE_AUBRAC 1
   #define CORE_SALERS 0
@@ -80,9 +80,9 @@
   #define NCOMMIT 1
   #define NCORECOMMIT 1
 // ------------------------------
-//       CONFIG WAESP32AU1V201
+//       CONFIG WAESP32AU1V211
 // ------------------------------
-#elif defined(CONFIG_WAESP32AU1V201)
+#elif defined(CONFIG_WAESP32AU1V211)
   #define CORE_MAIN aubrac
   #define CORE_AUBRAC 1
   #define CORE_SALERS 0
@@ -92,9 +92,21 @@
   #define NCOMMIT 1
   #define NCORECOMMIT 1
 // ------------------------------
-//       CONFIG WAESP32SA1V000
+//       CONFIG WAESP32SA1V020
 // ------------------------------
-#elif defined(CONFIG_WAESP32SA1V000) || defined(CONFIG_WAESP32SA1V001)
+#elif defined(CONFIG_WAESP32SA1V020) || defined(CONFIG_WAESP32SA1V021)
+  #define CORE_MAIN salers
+  #define CORE_AUBRAC 0
+  #define CORE_SALERS 1
+  #define CORE_ABONDANCE 0
+  #define NHART 1
+  #define NDATABIT 32
+  #define NCOMMIT 2
+  #define NCORECOMMIT 2
+// ------------------------------
+//       CONFIG WAESP32SA1V030
+// ------------------------------
+#elif defined(CONFIG_WAESP32SA1V030)
   #define CORE_MAIN salers
   #define CORE_AUBRAC 0
   #define CORE_SALERS 1

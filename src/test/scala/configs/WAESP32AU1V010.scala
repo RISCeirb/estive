@@ -1,9 +1,9 @@
 /*
- * File: WAESP32AU1V201.scala
+ * File: WAESP32AU1V010.scala
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2023-10-20 11:19:08 am
+ * Last Modified: 2023-10-20 11:54:52 am
  * Modified By: Mathieu Escouteloup
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
@@ -19,12 +19,12 @@ import chisel3._
 import chisel3.util._
 
 
-class WAESP32AU1V201Sim extends WAESP32AU1V201
+class WAESP32AU1V010Sim extends WAESP32AU1V010
                                 with BoardSim
 
-object WAESP32AU1V201Sim extends App {
+object WAESP32AU1V010Sim extends App {
   _root_.circt.stage.ChiselStage.emitSystemVerilog(
-    new EstiveSim(new WAESP32AU1V201Sim()),
+    new EstiveSim(new WAESP32AU1V010Sim()),
     firtoolOpts = Array.concat(
       Array(
         "--disable-all-randomization",

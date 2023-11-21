@@ -1,9 +1,9 @@
 /*
- * File: WAESP32AU1V201.scala
+ * File: WAESP32AU1V210.scala
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2023-10-20 11:36:07 am
+ * Last Modified: 2023-10-20 11:35:58 am
  * Modified By: Mathieu Escouteloup
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
@@ -24,7 +24,7 @@ import herd.core.abondance.{AbondanceParams,AbondanceConfig}
 import herd.core.abondance.int.{IntUnitIntf}
 
 
-trait WAESP32AU1V201 extends EstiveParams {
+trait WAESP32AU1V210 extends EstiveParams {
   // ******************************
   //            GLOBAL
   // ******************************
@@ -63,11 +63,11 @@ trait WAESP32AU1V201 extends EstiveParams {
     // ------------------------------
     //           FRONT END
     // ------------------------------
-    nFetchBit = 64,
+    nFetchBit = 32,
     useIMemSeq = true,
     useIf1Stage = false,
     useIf2Stage = false,
-    nFetchBufferDepth = 4,
+    nFetchBufferDepth = 2,
     useFastJal = false,
 
     // ------------------------------
@@ -85,8 +85,8 @@ trait WAESP32AU1V201 extends EstiveParams {
     //           BACK END
     // ------------------------------
     useExtM = true,
-    useExtA = true,
-    useExtB = true,
+    useExtA = false,
+    useExtB = false,
     useExtC = false,
     useExtZifencei = true,
     useExtZicbo = true,
@@ -253,12 +253,12 @@ trait WAESP32AU1V201 extends EstiveParams {
   def niRamByte: String
 }
 
-class WAESP32AU1V201CmodA735T extends WAESP32AU1V201
+class WAESP32AU1V210CmodA735T extends WAESP32AU1V210
                                 with BoardCmodA735T
 
-object WAESP32AU1V201CmodA735T extends App {
+object WAESP32AU1V210CmodA735T extends App {
   _root_.circt.stage.ChiselStage.emitSystemVerilog(
-    new Estive(new WAESP32AU1V201CmodA735T()),
+    new Estive(new WAESP32AU1V210CmodA735T()),
     firtoolOpts = Array.concat(
       Array(
         "--disable-all-randomization",

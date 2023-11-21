@@ -53,9 +53,9 @@ int main(int argc, char **argv) {
   int nreset = 0;
   int ninst = 0;
 
+  string mode = "exec";
   bool use_irom = false;
   bool use_vcd = false;
-  bool use_test = false;
   bool use_trigger = false;
   bool use_ninst = false;
   bool use_reset = false;
@@ -87,9 +87,9 @@ int main(int argc, char **argv) {
       a++;
     }
     if (cmd == "--mode") {
-      string mode = val;
-      if (mode == "test") {
-        use_test = true;
+      string sval = val;
+      if (sval == "test") {
+        mode = "test";
       }
       a++;
     }
@@ -336,14 +336,16 @@ int main(int argc, char **argv) {
     // ------------------------------
     //             END
     // ------------------------------
-    // SW information
-    if (dut->io_b_d32_0_out_valid) {
-      switch (d32) {
-        case 0: result = dut->io_b_d32_0_out_bits;
-        case 1: cycle = dut->io_b_d32_0_out_bits;
-        case 2: instret = dut->io_b_d32_0_out_bits;
+    // Test information
+    if (mode == "test") {
+      if (dut->io_b_d32_0_out_valid) {
+        switch (d32) {
+          case 0: result = dut->io_b_d32_0_out_bits;
+          case 1: cycle = dut->io_b_d32_0_out_bits;
+          case 2: instret = dut->io_b_d32_0_out_bits;
+        }
+        d32 = d32 + 1;
       }
-      d32 = d32 + 1;
     }
 
     // SW Trigger
@@ -369,7 +371,7 @@ int main(int argc, char **argv) {
   // ------------------------------
   //              TEST
   // ------------------------------
-  if (use_test) {
+  if (mode == "test") {
     check_result = (result == 0);
     check_ninst = !use_ninst || ((instret >= ninst) && (instret < ninst + NCORECOMMIT));
     check_trigger = !use_trigger || (cycle == ntrigger);

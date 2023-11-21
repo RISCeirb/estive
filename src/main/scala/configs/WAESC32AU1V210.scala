@@ -1,10 +1,10 @@
 /*
- * File: WAESP32AU1V001.scala                                                  *
+ * File: WAESC32AU1V210.scala
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2023-11-04 02:59:46 pm                                       *
- * Modified By: Mathieu Escouteloup                                            *
+ * Last Modified: 2023-10-20 11:34:19 am
+ * Modified By: Mathieu Escouteloup
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
  * Copyright (c) 2023 HerdWare                                                 *
@@ -24,7 +24,7 @@ import herd.core.abondance.{AbondanceParams,AbondanceConfig}
 import herd.core.abondance.int.{IntUnitIntf}
 
 
-trait WAESP32AU1V001 extends EstiveParams {
+trait WAESC32AU1V210 extends EstiveParams {
   // ******************************
   //            GLOBAL
   // ******************************
@@ -50,7 +50,7 @@ trait WAESP32AU1V001 extends EstiveParams {
     // ------------------------------
     //            CHAMP
     // ------------------------------
-    useChamp = false,
+    useChamp = true,
     nChampReg = 4,
     useChampExtMie = true,
     useChampExtFr = false,
@@ -63,11 +63,11 @@ trait WAESP32AU1V001 extends EstiveParams {
     // ------------------------------
     //           FRONT END
     // ------------------------------
-    nFetchBit = 64,
+    nFetchBit = 32,
     useIMemSeq = true,
     useIf1Stage = false,
     useIf2Stage = false,
-    nFetchBufferDepth = 12,
+    nFetchBufferDepth = 2,
     useFastJal = false,
 
     // ------------------------------
@@ -86,10 +86,10 @@ trait WAESP32AU1V001 extends EstiveParams {
     // ------------------------------
     useExtM = true,
     useExtA = false,
-    useExtB = true,
-    useExtC = true,
+    useExtB = false,
+    useExtC = false,
     useExtZifencei = true,
-    useExtZicbo = false,
+    useExtZicbo = true,
     useExtZmmul = false,
     nExStage = 1,
     useMemStage = true,
@@ -111,7 +111,7 @@ trait WAESP32AU1V001 extends EstiveParams {
     // ------------------------------
     //           L1I CACHE
     // ------------------------------
-    useL1I = false,
+    useL1I = true,
     nL1INextDataByte = 8,
     nL1INextLatency = 1,
 
@@ -133,7 +133,7 @@ trait WAESP32AU1V001 extends EstiveParams {
     // ------------------------------
     //           L1D CACHE
     // ------------------------------
-    useL1D = false,
+    useL1D = true,
     nL1DNextDataByte = 8,
     nL1DNextLatency = 1,
 
@@ -155,7 +155,7 @@ trait WAESP32AU1V001 extends EstiveParams {
     // ------------------------------
     //           L2 CACHE
     // ------------------------------
-    useL2 = false,
+    useL2 = true,
     nL2NextDataByte = 8,
     useL2ReqReg = true,
     useL2AccReg = false,
@@ -253,12 +253,12 @@ trait WAESP32AU1V001 extends EstiveParams {
   def niRamByte: String
 }
 
-class WAESP32AU1V001CmodA735T extends WAESP32AU1V001
+class WAESC32AU1V210CmodA735T extends WAESC32AU1V210
                                 with BoardCmodA735T
 
-object WAESP32AU1V001CmodA735T extends App {
+object WAESC32AU1V210CmodA735T extends App {
   _root_.circt.stage.ChiselStage.emitSystemVerilog(
-    new Estive(new WAESP32AU1V001CmodA735T()),
+    new Estive(new WAESC32AU1V210CmodA735T()),
     firtoolOpts = Array.concat(
       Array(
         "--disable-all-randomization",
@@ -269,21 +269,3 @@ object WAESP32AU1V001CmodA735T extends App {
     )      
   )
 }
-
-class WAESP32AU1V001ArtyA735T extends WAESP32AU1V001
-                                with BoardArtyA735T
-
-object WAESP32AU1V001ArtyA735T extends App {
-  _root_.circt.stage.ChiselStage.emitSystemVerilog(
-    new Estive(new WAESP32AU1V001ArtyA735T()),
-    firtoolOpts = Array.concat(
-      Array(
-        "--disable-all-randomization",
-        "--strip-debug-info",
-        "--split-verilog"
-      ),
-      args
-    )      
-  )
-}
-

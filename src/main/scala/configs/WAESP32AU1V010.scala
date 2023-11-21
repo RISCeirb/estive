@@ -1,5 +1,5 @@
 /*
- * File: WAESP32AU1V000.scala
+ * File: WAESP32AU1V010.scala
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
@@ -24,7 +24,7 @@ import herd.core.abondance.{AbondanceParams,AbondanceConfig}
 import herd.core.abondance.int.{IntUnitIntf}
 
 
-trait WAESP32AU1V000 extends EstiveParams {
+trait WAESP32AU1V010 extends EstiveParams {
   // ******************************
   //            GLOBAL
   // ******************************
@@ -253,12 +253,12 @@ trait WAESP32AU1V000 extends EstiveParams {
   def niRamByte: String
 }
 
-class WAESP32AU1V000CmodA735T extends WAESP32AU1V000
+class WAESP32AU1V010CmodA735T extends WAESP32AU1V010
                                 with BoardCmodA735T
 
-object WAESP32AU1V000CmodA735T extends App {
+object WAESP32AU1V010CmodA735T extends App {
   _root_.circt.stage.ChiselStage.emitSystemVerilog(
-    new Estive(new WAESP32AU1V000CmodA735T()),
+    new Estive(new WAESP32AU1V010CmodA735T()),
     firtoolOpts = Array.concat(
       Array(
         "--disable-all-randomization",
@@ -270,12 +270,12 @@ object WAESP32AU1V000CmodA735T extends App {
   )
 }
 
-class WAESP32AU1V000ArtyA735T extends WAESP32AU1V000
+class WAESP32AU1V010ArtyA735T extends WAESP32AU1V010
                                 with BoardArtyA735T
 
-object WAESP32AU1V000ArtyA735T extends App {
+object WAESP32AU1V010ArtyA735T extends App {
   _root_.circt.stage.ChiselStage.emitSystemVerilog(
-    new Estive(new WAESP32AU1V000ArtyA735T()),
+    new Estive(new WAESP32AU1V010ArtyA735T()),
     firtoolOpts = Array.concat(
       Array(
         "--disable-all-randomization",
@@ -287,12 +287,12 @@ object WAESP32AU1V000ArtyA735T extends App {
   )
 }
 
-class WAESP32AU1V000NexysA7100T extends WAESP32AU1V000
+class WAESP32AU1V010NexysA7100T extends WAESP32AU1V010
                                 with BoardNexysA7100T
 
-object WAESP32AU1V000NexysA7100T extends App {
+object WAESP32AU1V010NexysA7100T extends App {
   _root_.circt.stage.ChiselStage.emitSystemVerilog(
-    new Estive(new WAESP32AU1V000NexysA7100T()),
+    new Estive(new WAESP32AU1V010NexysA7100T()),
     firtoolOpts = Array.concat(
       Array(
         "--disable-all-randomization",
