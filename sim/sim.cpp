@@ -37,6 +37,8 @@ using namespace std;
 #define GPIOC_PIN_UARTW   27
 #define GPIOC_PIN_END     31
 
+ofstream f_csv;
+
 int main(int argc, char **argv) {
   // ******************************
   //           ARGUMENTS
@@ -46,6 +48,7 @@ int main(int argc, char **argv) {
   char* vcdfile;    // .vcd format
   char* uartfile;   // .hex format
   char* etdfile;    // .etd format
+  char* csvfile;    // .csv format
   char* exec_name;  // string
 
   int nuartcycle = 5;
@@ -90,6 +93,9 @@ int main(int argc, char **argv) {
       string sval = val;
       if (sval == "test") {
         mode = "test";
+      }
+      if (sval == "csv") {
+        mode = "csv";
       }
       a++;
     }
@@ -142,6 +148,10 @@ int main(int argc, char **argv) {
     if (cmd == "--hpc") {
       use_hpc = true;
     }
+    if (cmd == "--csv") {
+      csvfile = val;
+      a++;
+    }
   }
 
   // ******************************
@@ -174,7 +184,10 @@ int main(int argc, char **argv) {
   if (use_etd) {
     etd_init_trace(etdfile, etd_full);
   }
-
+  if (mode == "csv") {
+    f_csv.open(csvfile);
+  }
+  
   // ******************************
   //           INITIATION
   // ******************************
@@ -332,11 +345,9 @@ int main(int argc, char **argv) {
         cout << dut->io_b_host_uart_port_0_rx_0_data;
       }
     }
-
     // ------------------------------
-    //             END
+    //             MODE
     // ------------------------------
-    // Test information
     if (mode == "test") {
       if (dut->io_b_d32_0_out_valid) {
         switch (d32) {
@@ -346,8 +357,15 @@ int main(int argc, char **argv) {
         }
         d32 = d32 + 1;
       }
+    } else if (mode == "csv") {
+      if (dut->io_b_d32_0_out_valid) {
+        f_csv << dut->io_b_d32_0_out_bits << ", ";
+      }
     }
 
+    // ------------------------------
+    //             END
+    // ------------------------------
     // SW Trigger
     if (dut->io_b_gpio_2_out & (1 << GPIOC_PIN_END)) {
       end = true;
@@ -443,6 +461,9 @@ int main(int argc, char **argv) {
   // ******************************
   if (use_etd) {
     etd_close_trace();
+  }
+  if (mode == "csv") {
+    f_csv.close();
   }
 
   dut_trace->close();

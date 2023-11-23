@@ -175,8 +175,8 @@ trait WAESP32AU1V210 extends EstiveParams {
     nL2MemWritePort = 1,
 
     slctL2Policy = "BitPLRU",
-    nL2Set = 4,
-    nL2Line = 4,
+    nL2Set = 8,
+    nL2Line = 8,
     nL2Data = 4
   ))
   def pSalers: Array[SalersParams] = Array[SalersParams]()
