@@ -53,15 +53,23 @@ cout << "2 read port: " << dut->io_o_dbg_##core##_##num##_hpc_rport2 << endl; \
 cout << "Taken BR: " << dut->io_o_dbg_##core##_##num##_hpc_brtaken << endl; \
 cout << "Taken BR forward: " << dut->io_o_dbg_##core##_##num##_hpc_brfortaken << endl; \
 cout << "Taken BR backward: " << dut->io_o_dbg_##core##_##num##_hpc_brbacktaken << endl; \
+cout << "Not taken BR: " << dut->io_o_dbg_##core##_##num##_hpc_brnot << endl; \
+cout << "Not taken BR forward: " << dut->io_o_dbg_##core##_##num##_hpc_brfornot << endl; \
+cout << "Not taken BR backward: " << dut->io_o_dbg_##core##_##num##_hpc_brbacknot << endl; \
 cout << "Mispredicted instructions: " << dut->io_o_dbg_##core##_##num##_hpc_mispred << endl; \
 cout << "Mispredicted BR: " << dut->io_o_dbg_##core##_##num##_hpc_misbr << endl; \
 cout << "Mispredicted BR taken: " << dut->io_o_dbg_##core##_##num##_hpc_misbrtaken << endl; \
 cout << "Mispredicted BR forward taken: " << dut->io_o_dbg_##core##_##num##_hpc_misbrfortaken << endl; \
 cout << "Mispredicted BR backward taken: " << dut->io_o_dbg_##core##_##num##_hpc_misbrbacktaken << endl; \
+cout << "Mispredicted BR not taken: " << dut->io_o_dbg_##core##_##num##_hpc_misbrnot << endl; \
+cout << "Mispredicted BR forward not taken: " << dut->io_o_dbg_##core##_##num##_hpc_misbrfornot << endl; \
+cout << "Mispredicted BR backward not taken: " << dut->io_o_dbg_##core##_##num##_hpc_misbrbacknot << endl; \
 cout << "Mispredicted JALR: " << dut->io_o_dbg_##core##_##num##_hpc_misjalr << endl; \
+cout << "Mispredicted CALL: " << dut->io_o_dbg_##core##_##num##_hpc_miscall << endl; \
 cout << "Mispredicted RET: " << dut->io_o_dbg_##core##_##num##_hpc_misret << endl; \
 cout << "Partial instructions: " << dut->io_o_dbg_##core##_##num##_hpc_ipart << endl; \
 cout << "Instruction buffer full: " << dut->io_o_dbg_##core##_##num##_hpc_ifull << endl; \
+cout << "Instruction buffer dead: " << dut->io_o_dbg_##core##_##num##_hpc_idead << endl; \
 cout << "Wait source dependency: " << dut->io_o_dbg_##core##_##num##_hpc_waitsrc << endl; \
 cout << "Wait MUL unit: " << dut->io_o_dbg_##core##_##num##_hpc_waitmul << endl; \
 cout << "Wait DIV unit: " << dut->io_o_dbg_##core##_##num##_hpc_waitdiv << endl; \

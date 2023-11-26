@@ -68,7 +68,7 @@ class EstiveConfigBase extends EstiveParams {
     useIf1Stage = false,
     useIf2Stage = false,
     nFetchBufferDepth = 2,
-    useFastJal = false,
+    usePreJal = false,
 
     // ------------------------------
     //       NEXT-LINE PREDICTOR

@@ -397,30 +397,30 @@ int main(int argc, char **argv) {
     cout << "EXEC NAME: " << exec_name << endl;
     if (check_result && check_trigger && check_ninst) {
       cout << "\033[1;32m";
-      cout << "TEST REPORT: SUCCESS." << endl;
-      cout << "\033[0m";
+      cout << "TEST REPORT: SUCCESS.";
+      cout << "\033[0m" << endl;
     } else if (check_result) {
       cout << "\033[1;33m";
-      cout << "TEST REPORT: WRONG INFOS." << endl;
+      cout << "TEST REPORT: WRONG INFOS.";
       cout << "\033[0m";
     } else if (use_trigger && (clock >= (ntrigger + TRIGGER_DELAY))) {
       cout << "\033[1;31m";
-      cout << "TEST REPORT: TIMEOUT." << endl;
-      cout << "\033[0m";
+      cout << "TEST REPORT: TIMEOUT.";
+      cout << "\033[0m" << endl;
     } else {
       cout << "\033[1;31m";
-      cout << "TEST REPORT: FAILED." << endl;
-      cout << "\033[0m";
+      cout << "TEST REPORT: FAILED.";
+      cout << "\033[0m" << endl;
     }    
 
-    if (!check_ninst) {
-      cout << "Expected instructions: " << ninst << endl;
-    }
-    cout << "Retired instructions: " << instret << endl;
     if (!check_trigger) {
       cout << "Expected cycles: " << ntrigger << endl;
     }
     cout << "Real cycles: " << cycle << endl;   
+    if (!check_ninst) {
+      cout << "Expected instructions: " << ninst << endl;
+    }
+    cout << "Real instructions: " << instret << endl;
   // ------------------------------
   //              SIM
   // ------------------------------

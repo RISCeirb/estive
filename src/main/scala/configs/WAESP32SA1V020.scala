@@ -68,7 +68,7 @@ trait WAESP32SA1V020 extends EstiveParams {
     useIf1Stage = false,
     useIf2Stage = false,
     nFetchBufferDepth = 8,  
-    useFastJal = false,
+    usePreJal = false,
 
     // ------------------------------
     //       NEXT-LINE PREDICTOR

@@ -8,9 +8,9 @@ riscv32-i-bge             318           402
 riscv32-i-bgeu            319           407
 riscv32-i-blt             319           399
 riscv32-i-bltu            324           400
-riscv32-i-lb              243           358
-riscv32-i-lbu             243           358
-riscv32-i-lh              254           351
+riscv32-i-lb              243           1000          358
+riscv32-i-lbu             243           1000          358
+riscv32-i-lh              254           1000          351
 riscv32-i-lhu             262           345
 riscv32-i-lw              270           338
 riscv32-i-sb              398           546
