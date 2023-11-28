@@ -253,6 +253,23 @@ trait WAESP32AU1V211 extends EstiveParams {
   def niRamByte: String
 }
 
+class WAESP32AU1V211Sim extends WAESP32AU1V211
+                                with BoardSim
+
+object WAESP32AU1V211Sim extends App {
+  _root_.circt.stage.ChiselStage.emitSystemVerilog(
+    new Estive(new WAESP32AU1V211Sim()),
+    firtoolOpts = Array.concat(
+      Array(
+        "--disable-all-randomization",
+        "--strip-debug-info",
+        "--split-verilog"
+      ),
+      args
+    )      
+  )
+}
+
 class WAESP32AU1V211CmodA735T extends WAESP32AU1V211
                                 with BoardCmodA735T
 

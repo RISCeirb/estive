@@ -253,12 +253,12 @@ trait WAESC32AU1V010 extends EstiveParams {
   def niRamByte: String
 }
 
-class WAESC32AU1V010CmodA735T extends WAESC32AU1V010
-                                with BoardCmodA735T
+class WAESC32AU1V010Sim extends WAESC32AU1V010
+                                with BoardSim
 
-object WAESC32AU1V010CmodA735T extends App {
+object WAESC32AU1V010Sim extends App {
   _root_.circt.stage.ChiselStage.emitSystemVerilog(
-    new Estive(new WAESC32AU1V010CmodA735T()),
+    new Estive(new WAESC32AU1V010Sim()),
     firtoolOpts = Array.concat(
       Array(
         "--disable-all-randomization",

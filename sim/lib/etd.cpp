@@ -19,7 +19,7 @@
 ofstream f_etd;
 int ncommit = 0;
 
-void etd_init_trace(char *file, bool full) {
+void etd_init(char *file, bool full) {
   f_etd.open(file);
 
   f_etd << "    N     " << " ";
@@ -39,10 +39,10 @@ void etd_init_trace(char *file, bool full) {
   f_etd << "\n"; 
 }
 
-void etd_write_trace(VEstiveSim *dut, bool full) {
+void etd_write(VEstive *dut, bool full) {
   ETD_NTRACE(NCOMMIT)
 }
 
-void etd_close_trace() {
+void etd_close() {
   f_etd.close();
 }

@@ -18,7 +18,7 @@
 
 #include <stdlib.h>
 #include <stdio.h>
-#include "VEstiveSim.h"
+#include "VEstive.h"
 
 #include <iostream>
 #include <iomanip>
@@ -66,8 +66,8 @@ if (dut->io_o_etd_##commit##_done == 1) {                                       
 #define ETD_NTRACE(commit) ETD_NTRACE_(commit)
 
 
-void etd_init_trace(char *file, bool full);
-void etd_write_trace(VEstiveSim *dut, bool full);
-void etd_close_trace();
+void etd_init(char *file, bool full);
+void etd_write(VEstive *dut, bool full);
+void etd_close();
 
 #endif

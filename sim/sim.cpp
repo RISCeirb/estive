@@ -15,11 +15,11 @@
 
 #include <stdlib.h>
 #include <stdio.h>
-#include "VEstiveSim.h"
+#include "VEstive.h"
 #include "verilated.h"
 #include "verilated_vcd_c.h"
 #include "svdpi.h"
-#include "VEstiveSim__Dpi.h"
+#include "VEstive__Dpi.h"
 #include <time.h>
 
 #include <iostream>
@@ -27,6 +27,7 @@
 #include <fstream>
 using namespace std;
 
+#include "lib/uart.h"
 #include "lib/configs.h"
 #include "lib/etd.h"
 #include "lib/hpc.h"
@@ -163,7 +164,11 @@ int main(int argc, char **argv) {
 	Verilated::commandArgs(argc, argv);
 
   // Create an instance of our module under test
-	VEstiveSim *dut = new VEstiveSim;
+	VEstive *dut = new VEstive;
+
+  // Create other modules for test
+  VUart uart(nuartcycle);
+  uart.tx_write(0xba);
 
   // Generate VCD
   Verilated::traceEverOn(true);
@@ -182,7 +187,7 @@ int main(int argc, char **argv) {
   int instret = 0;    // Retired instructions
 
   if (use_etd) {
-    etd_init_trace(etdfile, etd_full);
+    etd_init(etdfile, etd_full);
   }
   if (mode == "csv") {
     f_csv.open(csvfile);
@@ -196,7 +201,7 @@ int main(int argc, char **argv) {
   // ------------------------------
   // BOOT
   // Call task to initialize memory
-  svSetScope(svGetScopeFromName("TOP.EstiveSim.m_estive.m_boot.m_ram.m_ram"));
+  svSetScope(svGetScopeFromName("TOP.Estive.m_boot.m_ram.m_ram"));
   // Verilated::scopesDump();
   if (hex_byte) {
     dut->ext_readmemh_byte(bootfile);
@@ -208,7 +213,7 @@ int main(int argc, char **argv) {
   // iROM
   if (use_irom) {
     // Call task to initialize memory
-    svSetScope(svGetScopeFromName("TOP.EstiveSim.m_estive.m_irom.m_ram.m_ram"));
+    svSetScope(svGetScopeFromName("TOP.Estive.m_irom.m_ram.m_ram"));
     // Verilated::scopesDump();
     if (hex_byte) {
       dut->ext_readmemh_byte(iromfile);
@@ -220,22 +225,12 @@ int main(int argc, char **argv) {
   // ------------------------------
   //             UART
   // ------------------------------
-  dut->io_i_host_uart_config_0_en = 1;
-  dut->io_i_host_uart_config_0_is8bit = 1;
-  dut->io_i_host_uart_config_0_parity = 1;
-  dut->io_i_host_uart_config_0_stop = 1;
-  dut->io_i_host_uart_config_0_cycle = 50;
+  dut->io_b_uart_0_rx = uart.tx_up();
+  uart.rx_up(dut->io_b_uart_0_tx);
 
-  dut->io_b_host_uart_port_0_rx_0_ready = 1;
-
-  if (use_uart_in || use_uart_out) {
-    dut->io_i_host_uart_config_0_cycle = nuartcycle;
-  }
-
-  ifstream f_uart;   
+  ifstream f_uart;  
 
   f_uart.open(uartfile);
-
   if (use_uart_in && f_uart.fail()) { 
     cout << "\033[1;31m";
     cout << "Error: UART file does not exist." << endl; 
@@ -283,7 +278,7 @@ int main(int argc, char **argv) {
     }   
 
     if (use_etd) {
-      etd_write_trace(dut, etd_full);
+      etd_write(dut, etd_full);
     }      
 
     // ------------------------------
@@ -320,31 +315,30 @@ int main(int argc, char **argv) {
     // ..............................
     //             WRITE
     // ..............................
-    if (use_uart_in) {    
-      dut->io_b_host_uart_port_0_tx_0_valid = 0;
-      
-      if (dut->io_o_host_uart_status_0_idle && dut->io_b_host_uart_port_0_tx_0_ready && (dut->io_b_gpio_2_out & (1 << GPIOC_PIN_UARTW))) {
+    if (use_uart_in) {          
+      if (uart.tx_av() && (dut->io_b_gpio_2_out & (1 << GPIOC_PIN_UARTW))) {
         string uart_swbyte;
         uint8_t uart_wbyte;
 
         f_uart >> uart_swbyte;
 
         if (!f_uart.eof()) {
-          uart_wbyte = stoul(uart_swbyte, nullptr, 16);
-          dut->io_b_host_uart_port_0_tx_0_valid = 1;
-          dut->io_b_host_uart_port_0_tx_0_data = uart_wbyte;
+          uart.tx_write((char) stoul(uart_swbyte, nullptr, 16));
         }
       }
+      dut->io_b_uart_0_rx = uart.tx_up();
     }
 
     // ..............................
     //             READ
     // ..............................
     if (use_uart_out) {    
-      if (dut->io_b_host_uart_port_0_rx_0_valid) {
-        cout << dut->io_b_host_uart_port_0_rx_0_data;
+      uart.rx_up(dut->io_b_uart_0_tx);
+      if (uart.rx_av()) {
+        cout << uart.rx_read();
       }
     }
+
     // ------------------------------
     //             MODE
     // ------------------------------
@@ -402,7 +396,7 @@ int main(int argc, char **argv) {
     } else if (check_result) {
       cout << "\033[1;33m";
       cout << "TEST REPORT: WRONG INFOS.";
-      cout << "\033[0m";
+      cout << "\033[0m" << endl;
     } else if (use_trigger && (clock >= (ntrigger + TRIGGER_DELAY))) {
       cout << "\033[1;31m";
       cout << "TEST REPORT: TIMEOUT.";
@@ -460,7 +454,7 @@ int main(int argc, char **argv) {
   //             CLOSE
   // ******************************
   if (use_etd) {
-    etd_close_trace();
+    etd_close();
   }
   if (mode == "csv") {
     f_csv.close();
