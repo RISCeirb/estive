@@ -52,9 +52,7 @@ trait WAESC32AU1V010 extends EstiveParams {
     // ------------------------------
     useChamp = true,
     nChampReg = 4,
-    useChampExtMie = true,
-    useChampExtFr = false,
-    useChampExtCst = false,
+    useChampExt = Array("Mie"),
     nChampTrapLvl = 2,
     
     nPart = 2,
@@ -84,13 +82,7 @@ trait WAESC32AU1V010 extends EstiveParams {
     // ------------------------------
     //           BACK END
     // ------------------------------
-    useExtM = true,
-    useExtA = false,
-    useExtB = false,
-    useExtC = false,
-    useExtZifencei = true,
-    useExtZicbo = false,
-    useExtZmmul = false,
+    useExt = Array("M", "Zifencei"),
     nExStage = 1,
     useMemStage = true,
     useBranchReg = true,

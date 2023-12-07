@@ -54,9 +54,7 @@ trait WAESP32AB1V000 extends EstiveParams {
     // ------------------------------
     useChamp = false,
     nChampReg = 4,
-    useChampExtMie = true,
-    useChampExtFr = false,
-    useChampExtCst = false,
+    useChampExt = Array(""),
     nChampTrapLvl = 2,
     
     nFieldFlushCycle = 20,
@@ -99,8 +97,8 @@ trait WAESP32AB1V000 extends EstiveParams {
         useBAlu = false,
         useAluBypass = true,
         useBru = true,
-        useExtZifencei = true,
-        useExtZicbo = false,
+        useFencei = true,
+        useCbo = false,
         useMul = true,
         useClMul = false,
         nMulAddLvl = 4,
@@ -112,8 +110,8 @@ trait WAESP32AB1V000 extends EstiveParams {
         useBAlu = false,
         useAluBypass = false,
         useBru = false,
-        useExtZifencei = false,
-        useExtZicbo = false,
+        useFencei = false,
+        useCbo = false,
         useMul = false,
         useClMul = false,
         nMulAddLvl = 3,
@@ -121,8 +119,8 @@ trait WAESP32AB1V000 extends EstiveParams {
         useCsr = true      
       ),
     ),
+    useExt = Array("M", "Zifencei"),
 
-    useExtA = false,
     nLoadQueue = 8,
     useSpecLoad = true,
     nStoreQueue = 8,

@@ -184,18 +184,15 @@ int main(int argc, char **argv) {
   int d32 = 0;
   int result = -1;    // SW result
   int cycle = 0;      // Cycles
-  int instret = 0;    // Retired instructions
-
-  if (use_etd) {
-    etd_init(etdfile, etd_full);
-  }
-  if (mode == "csv") {
-    f_csv.open(csvfile);
-  }
+  int instret = 0;    // Retired instructions  
   
   // ******************************
   //           INITIATION
   // ******************************
+  if (use_etd) {
+    etd_init(etdfile, etd_full);
+  }
+
   // ------------------------------
   //            MEMORY
   // ------------------------------
@@ -236,6 +233,13 @@ int main(int argc, char **argv) {
     cout << "Error: UART file does not exist." << endl; 
     cout << "\033[0m";
     return 1;
+  }
+
+  // ------------------------------
+  //             MODE
+  // ------------------------------
+  if (mode == "csv") {
+    f_csv.open(csvfile);
   }
 
   // ******************************
@@ -345,9 +349,15 @@ int main(int argc, char **argv) {
     if (mode == "test") {
       if (dut->io_b_d32_0_out_valid) {
         switch (d32) {
-          case 0: result = dut->io_b_d32_0_out_bits;
-          case 1: cycle = dut->io_b_d32_0_out_bits;
-          case 2: instret = dut->io_b_d32_0_out_bits;
+          case 0:
+            result = dut->io_b_d32_0_out_bits;
+            break;
+          case 1:
+            cycle = dut->io_b_d32_0_out_bits;
+            break;
+          case 2:
+            instret = dut->io_b_d32_0_out_bits;
+            break;
         }
         d32 = d32 + 1;
       }
