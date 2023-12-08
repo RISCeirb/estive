@@ -119,7 +119,7 @@ trait WAESP32AB1V201 extends EstiveParams {
         useCsr = true      
       ),
     ),
-    useExt = Array("M", "Zifencei", "Zicbo"),
+    useExt = Array("M", "A", "B", "Zifencei", "Zicbo"),
 
     nLoadQueue = 8,
     useSpecLoad = true,
