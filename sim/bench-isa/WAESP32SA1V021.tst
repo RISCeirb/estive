@@ -101,4 +101,6 @@ riscv32-zbs-bclri         0             1000
 riscv32-zbs-bexti         0             1000
 riscv32-zbs-binvi         0             1000
 riscv32-zbs-bseti         0             1000
+riscv32-zicond-czeroeqz   0             1000
+riscv32-zicond-czeronez   0             1000
 riscv32-zifencei-fencei   0             1000

@@ -3,7 +3,7 @@
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2023-11-04 01:58:46 pm                                       *
+ * Last Modified: 2023-12-11 08:02:15 pm                                       *
  * Modified By: Mathieu Escouteloup                                            *
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
@@ -83,13 +83,14 @@ trait WAESP32SA1V021 extends EstiveParams {
     // ------------------------------
     //           BACK END
     // ------------------------------
-    useExt = Array("M", "B", "C", "Zifencei"),
+    useExt = Array("M", "B", "C", "Zifencei", "Zicond"),
     nBackPort = 2,
     nExStage = 2, 
     nAlu = 2,
     nMul = 0,
     nMulDiv = 1,
     isBAlu = Array(true, false),
+    isCondAlu = Array(false, true),
     isClMul = Array(true),
     useBranchReg = true,
     nLsuMemDepth = 2,

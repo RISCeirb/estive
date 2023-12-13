@@ -3,7 +3,7 @@
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2023-11-03 04:25:42 pm                                       *
+ * Last Modified: 2023-12-11 08:02:21 pm                                       *
  * Modified By: Mathieu Escouteloup                                            *
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
@@ -90,6 +90,7 @@ trait WAESP32SA1V030 extends EstiveParams {
     nMul = 0,
     nMulDiv = 1,
     isBAlu = Array(false, false),
+    isCondAlu = Array(false, false),
     isClMul = Array(false),
     useBranchReg = true,
     nLsuMemDepth = 2,

@@ -1,10 +1,10 @@
 /*
- * File: WAESP32AU1V211.scala
+ * File: WAESP32AU1V211.scala                                                  *
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2023-10-20 11:36:07 am
- * Modified By: Mathieu Escouteloup
+ * Last Modified: 2023-12-12 07:32:18 am                                       *
+ * Modified By: Mathieu Escouteloup                                            *
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
  * Copyright (c) 2023 HerdWare                                                 *
@@ -83,7 +83,7 @@ trait WAESP32AU1V211 extends EstiveParams {
     // ------------------------------
     //           BACK END
     // ------------------------------
-    useExt = Array("M", "A", "B", "C", "Zifencei"),
+    useExt = Array("M", "A", "B", "C", "Zifencei", "Zicond"),
     nExStage = 1,
     useMemStage = true,
     useBranchReg = true,

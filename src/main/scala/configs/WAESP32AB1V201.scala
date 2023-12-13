@@ -3,7 +3,7 @@
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2023-11-05 11:49:17 am                                       *
+ * Last Modified: 2023-12-12 07:32:28 am                                       *
  * Modified By: Mathieu Escouteloup                                            *
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
@@ -96,6 +96,7 @@ trait WAESP32AB1V201 extends EstiveParams {
       new IntUnitIntf (
         useAlu = true,
         useBAlu = false,
+        useCondAlu = true,
         useAluBypass = true,
         useBru = true,
         useFencei = true,
@@ -109,6 +110,7 @@ trait WAESP32AB1V201 extends EstiveParams {
       new IntUnitIntf (
         useAlu = true,
         useBAlu = true,
+        useCondAlu = false,
         useAluBypass = false,
         useBru = false,
         useFencei = false,
@@ -120,7 +122,7 @@ trait WAESP32AB1V201 extends EstiveParams {
         useCsr = true      
       ),
     ),
-    useExt = Array("M", "A", "B", "Zifencei", "Zicbo"),
+    useExt = Array("M", "A", "B", "Zifencei", "Zicbo", "Zicond"),
 
     nLoadQueue = 8,
     useSpecLoad = true,
