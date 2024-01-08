@@ -1,10 +1,10 @@
 /*
- * File: base.scala
+ * File: base.scala                                                            *
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2023-10-22 02:42:14 pm
- * Modified By: Mathieu Escouteloup
+ * Last Modified: 2024-01-08 10:35:08 am                                       *
+ * Modified By: Mathieu Escouteloup                                            *
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
  * Copyright (c) 2023 HerdWare                                                 *
@@ -62,7 +62,6 @@ class EstiveConfigBase extends EstiveParams {
     //           FRONT END
     // ------------------------------
     nFetchBit = 32,
-    useIMemSeq = true,
     useIf1Stage = false,
     useIf2Stage = false,
     nFetchBufferDepth = 2,

@@ -3,7 +3,7 @@
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2023-12-11 08:25:44 pm                                       *
+ * Last Modified: 2024-01-08 10:35:43 am                                       *
  * Modified By: Mathieu Escouteloup                                            *
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
@@ -64,7 +64,6 @@ trait WAESP32AB1V200 extends EstiveParams {
     //           FRONT END
     // ------------------------------
     nFetchBit = 64,
-    useIMemSeq = true,
     useIf1Stage = false,
     useIf2Stage = true,
     nFetchBufferDepth = 8,  

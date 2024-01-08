@@ -1,10 +1,10 @@
 /*
- * File: WAESP32AU1V210.scala
+ * File: WAESP32AU1V210.scala                                                  *
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2023-10-20 11:35:58 am
- * Modified By: Mathieu Escouteloup
+ * Last Modified: 2024-01-08 10:36:03 am                                       *
+ * Modified By: Mathieu Escouteloup                                            *
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
  * Copyright (c) 2023 HerdWare                                                 *
@@ -62,7 +62,6 @@ trait WAESP32AU1V210 extends EstiveParams {
     //           FRONT END
     // ------------------------------
     nFetchBit = 32,
-    useIMemSeq = true,
     useIf1Stage = false,
     useIf2Stage = false,
     nFetchBufferDepth = 2,
