@@ -3,7 +3,7 @@
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2024-01-08 10:36:17 am                                       *
+ * Last Modified: 2024-01-10 10:30:10 am                                       *
  * Modified By: Mathieu Escouteloup                                            *
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
@@ -57,6 +57,11 @@ trait WAESP32SA1V021 extends EstiveParams {
     
     nPart = 2,
     nFieldFlushCycle = 10,
+    
+    // ------------------------------
+    //            GENERIC
+    // ------------------------------
+    useHw = true,
 
     // ------------------------------
     //           FRONT END

@@ -3,7 +3,7 @@
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2024-01-08 10:35:08 am                                       *
+ * Last Modified: 2024-01-10 10:28:37 am                                       *
  * Modified By: Mathieu Escouteloup                                            *
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
@@ -57,6 +57,11 @@ class EstiveConfigBase extends EstiveParams {
     
     nPart = 2,
     nFieldFlushCycle = 10,
+
+    // ------------------------------
+    //            GENERIC
+    // ------------------------------
+    useHw = false,
 
     // ------------------------------
     //           FRONT END

@@ -1,10 +1,10 @@
 /*
- * File: params.scala
+ * File: params.scala                                                          *
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2023-10-22 02:43:51 pm
- * Modified By: Mathieu Escouteloup
+ * Last Modified: 2024-01-10 10:28:02 am                                       *
+ * Modified By: Mathieu Escouteloup                                            *
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
  * Copyright (c) 2023 HerdWare                                                 *
@@ -140,6 +140,19 @@ trait EstiveParams extends GenParams {
   }
 
   // ******************************
+  //            GENERIC
+  // ******************************
+  def useHw: Boolean = {
+    if (nAbondance > 0) {
+      return pAbondance(0).useHw
+    } else if (nSalers > 0) {
+      return pSalers(0).useHw
+    } else {
+      return pAubrac(0).useHw
+    }    
+  }
+
+  // ******************************
   //              DMA
   // ******************************
   def useDma: Boolean
@@ -158,7 +171,9 @@ trait EstiveParams extends GenParams {
 
     useField = useField,
     nField = nField,
-    multiField = multiField
+    multiField = multiField,
+
+    useHw = useHw
   )
 
   def pDma: DmaParams = new DmaConfig (
@@ -166,6 +181,8 @@ trait EstiveParams extends GenParams {
     pPort = Array(pLLBus),
 
     nAddrBase = nDmaAddrBase,
+
+    useHw = useHw,
 
     useReqReg = true,
     nSpi = nSpi,
@@ -180,7 +197,6 @@ trait EstiveParams extends GenParams {
     var pbus = Array[MilkParams]()
 
     if (useDma) {
-
       pbus = pbus :+ pDmaMilk
       pbus = pbus :+ pDmaMilk
     }
@@ -255,6 +271,8 @@ trait EstiveParams extends GenParams {
 
     nChampTrapLvl       = nChampTrapLvl       ,
 
+    useHw               = useHw               ,
+
     useReqReg           = true                ,
     nPlicPrio           = nPlicPrio           ,
     nGpio               = nGpio               ,
@@ -287,10 +305,12 @@ trait EstiveParams extends GenParams {
   def nASramByte: String
 
   def pMilkASram: MilkASramParams = new MilkASramConfig (
-    pPort     = Array(pLLBus) ,
+    pPort = Array(pLLBus),
 
-    nAddrBase = nASramAddrBase ,
-    nByte = nASramByte         ,
+    nAddrBase = nASramAddrBase,
+    nByte = nASramByte,
+
+    useHw = useHw,
 
     nASramDataBit = 8,
     nASramReqDepth = 2,
@@ -312,6 +332,9 @@ trait EstiveParams extends GenParams {
 
     nAddrBase = nAxi4AddrBase ,
     nByte = nAxi4Byte         ,
+
+    useHw = useHw             ,
+
     nDepth = 4
   )
 
@@ -330,6 +353,7 @@ trait EstiveParams extends GenParams {
   def pBoot: MilkRamParams = new MilkRamConfig (
     pPort     = Array(pLLBus, pLLBus)   ,
     debug     = debug                   ,
+    useHw     = useHw                   ,
     initFile  = "boot.mem"              ,
     isRom     = true                    ,
     nAddrBase = nBootAddrBase           ,
@@ -347,6 +371,7 @@ trait EstiveParams extends GenParams {
   def piRom: MilkRamParams = new MilkRamConfig (
     pPort     = Array(pLLBus, pLLBus)   ,
     debug     = debug                   ,
+    useHw     = useHw                   ,
     initFile  = "irom.mem"              ,
     isRom     = true                    ,
     nAddrBase = niRomAddrBase           ,
@@ -364,11 +389,12 @@ trait EstiveParams extends GenParams {
   def piRam: MilkRamParams = new MilkRamConfig (
     pPort     = Array(pLLBus, pLLBus)   ,
     debug     = debug                   ,
+    useHw     = useHw                   ,
     initFile  = ""                      ,
     isRom     = false                   ,
-    nAddrBase = niRamAddrBase            ,
+    nAddrBase = niRamAddrBase           ,
     useReqReg = false                   ,  
-    nByte     = niRamByte                ,
+    nByte     = niRamByte               
   )
 
   // ******************************
@@ -405,7 +431,8 @@ trait EstiveParams extends GenParams {
     nBus = 0                            ,
     
     debug = debug                       ,  
-    multiField = true                    ,
+    multiField = true                   ,
+    useHw = useHw                       ,
     nDepth = 4                          ,
     useDirect = false
   )
