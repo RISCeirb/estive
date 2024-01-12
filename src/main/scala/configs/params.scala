@@ -3,7 +3,7 @@
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2024-01-10 10:28:02 am                                       *
+ * Last Modified: 2024-01-12 03:55:51 pm                                       *
  * Modified By: Mathieu Escouteloup                                            *
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
@@ -181,8 +181,6 @@ trait EstiveParams extends GenParams {
     pPort = Array(pLLBus),
 
     nAddrBase = nDmaAddrBase,
-
-    useHw = useHw,
 
     useReqReg = true,
     nSpi = nSpi,
