@@ -1,10 +1,10 @@
 /*
- * File: estive.scala
+ * File: estive.scala                                                          *
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2023-10-22 02:50:16 pm
- * Modified By: Mathieu Escouteloup
+ * Last Modified: 2024-01-16 10:05:31 am                                       *
+ * Modified By: Mathieu Escouteloup                                            *
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
  * Copyright (c) 2023 HerdWare                                                 *
@@ -146,17 +146,18 @@ class Estive (p: EstiveParams) extends Module {
   // ******************************
   //              DMA
   // ******************************  
-  if (p.useDma) {
-    if (p.useField) {
-      if (p.nAbondance > 0) {
-        m_dma.get.io.b_field.get <> m_abondance(0).io.b_field.get        
-      } else if (p.nSalers > 0) {
-        m_dma.get.io.b_field.get <> m_salers(0).io.b_field.get        
-      } else {
-        m_dma.get.io.b_field.get <> m_aubrac(0).io.b_field.get        
-      }
-      m_dma.get.io.i_slct.get := m_slct.get.io.o_slct
-    }
+  if (p.useDma) {    
+    if (p.nAbondance > 0) {
+      if (p.useField) m_dma.get.io.b_field.get <> m_abondance(0).io.b_field.get
+      if (p.useHw) m_dma.get.io.b_hw.get(0) <> m_abondance(0).io.b_hw.get.mem
+    } else if (p.nSalers > 0) {
+      if (p.useField) m_dma.get.io.b_field.get <> m_salers(0).io.b_field.get
+      if (p.useHw) m_dma.get.io.b_hw.get(0) <> m_salers(0).io.b_hw.get.mem
+    } else {
+      if (p.useField) m_dma.get.io.b_field.get <> m_aubrac(0).io.b_field.get
+      if (p.useHw) m_dma.get.io.b_hw.get(0) <> m_aubrac(0).io.b_hw.get.mem
+    }  
+    if (p.useField) m_dma.get.io.i_slct.get := m_slct.get.io.o_slct
   }
   
   // ******************************
@@ -164,14 +165,18 @@ class Estive (p: EstiveParams) extends Module {
   // ******************************  
   var mem: Int = 0
   
-  if (p.useField) {
-    if (p.nAbondance > 0) {
-      m_llcross.io.b_field.get <> m_abondance(0).io.b_field.get
-    } else if (p.nSalers > 0) {
-      m_llcross.io.b_field.get <> m_salers(0).io.b_field.get
-    } else {
-      m_llcross.io.b_field.get <> m_aubrac(0).io.b_field.get
-    }    
+  if (p.nAbondance > 0) {
+    if (p.useField) m_llcross.io.b_field.get <> m_abondance(0).io.b_field.get
+    if (p.useHw) m_llcross.io.b_hw.get(0) <> m_abondance(0).io.b_hw.get.mem
+  } else if (p.nSalers > 0) {
+    if (p.useField) m_llcross.io.b_field.get <> m_salers(0).io.b_field.get
+    if (p.useHw) m_llcross.io.b_hw.get(0) <> m_salers(0).io.b_hw.get.mem
+  } else {
+    if (p.useField) m_llcross.io.b_field.get <> m_aubrac(0).io.b_field.get
+    if (p.useHw) m_llcross.io.b_hw.get(0) <> m_aubrac(0).io.b_hw.get.mem
+  }   
+  
+  if (p.useField) {  
     m_llcross.io.i_slct_req.get := m_slct.get.io.o_slct
     m_llcross.io.i_slct_write.get := m_slct.get.io.o_slct
     m_llcross.io.i_slct_read.get := m_slct.get.io.o_slct
@@ -231,16 +236,17 @@ class Estive (p: EstiveParams) extends Module {
   // ------------------------------
   //              BOOT
   // ------------------------------
-  if (p.useField) {
-    if (p.nAbondance > 0) {
-      m_boot.io.b_field.get <> m_abondance(0).io.b_field.get        
-    } else if (p.nSalers > 0) {
-      m_boot.io.b_field.get <> m_salers(0).io.b_field.get        
-    } else {
-      m_boot.io.b_field.get <> m_aubrac(0).io.b_field.get        
-    }
-    m_boot.io.i_slct.get := m_slct.get.io.o_slct
-  }
+  if (p.nAbondance > 0) {
+    if (p.useField) m_boot.io.b_field.get <> m_abondance(0).io.b_field.get
+    if (p.useHw) m_boot.io.b_hw.get(0) <> m_abondance(0).io.b_hw.get.mem
+  } else if (p.nSalers > 0) {
+    if (p.useField) m_boot.io.b_field.get <> m_salers(0).io.b_field.get
+    if (p.useHw) m_boot.io.b_hw.get(0) <> m_salers(0).io.b_hw.get.mem
+  } else {
+    if (p.useField) m_boot.io.b_field.get <> m_aubrac(0).io.b_field.get
+    if (p.useHw) m_boot.io.b_hw.get(0) <> m_aubrac(0).io.b_hw.get.mem
+  }  
+  if (p.useField) m_boot.io.i_slct.get := m_slct.get.io.o_slct
   m_boot.io.b_port(0) <> m_llcross.io.b_s(mem)
   m_boot.io.b_port(1) <> m_llcross.io.b_s(mem + 1)
   mem = mem + 2  
@@ -249,16 +255,17 @@ class Estive (p: EstiveParams) extends Module {
   //             iROM
   // ------------------------------
   if (p.useiRom) {
-    if (p.useField) {
-      if (p.nAbondance > 0) {
-        m_irom.get.io.b_field.get <> m_abondance(0).io.b_field.get        
-      } else if (p.nSalers > 0) {
-        m_irom.get.io.b_field.get <> m_salers(0).io.b_field.get        
-      } else {
-        m_irom.get.io.b_field.get <> m_aubrac(0).io.b_field.get        
-      }
-      m_irom.get.io.i_slct.get := m_slct.get.io.o_slct
-    }
+    if (p.nAbondance > 0) {
+      if (p.useField) m_irom.get.io.b_field.get <> m_abondance(0).io.b_field.get
+      if (p.useHw) m_irom.get.io.b_hw.get(0) <> m_abondance(0).io.b_hw.get.mem
+    } else if (p.nSalers > 0) {
+      if (p.useField) m_irom.get.io.b_field.get <> m_salers(0).io.b_field.get
+      if (p.useHw) m_irom.get.io.b_hw.get(0) <> m_salers(0).io.b_hw.get.mem
+    } else {
+      if (p.useField) m_irom.get.io.b_field.get <> m_aubrac(0).io.b_field.get
+      if (p.useHw) m_irom.get.io.b_hw.get(0) <> m_aubrac(0).io.b_hw.get.mem
+    }  
+    if (p.useField) m_irom.get.io.i_slct.get := m_slct.get.io.o_slct
     m_irom.get.io.b_port(0) <> m_llcross.io.b_s(mem)
     m_irom.get.io.b_port(1) <> m_llcross.io.b_s(mem + 1)
     mem = mem + 2
@@ -268,16 +275,17 @@ class Estive (p: EstiveParams) extends Module {
   //             iRAM
   // ------------------------------
   if (p.useiRam) {
-    if (p.useField) {
-      if (p.nAbondance > 0) {
-        m_iram.get.io.b_field.get <> m_abondance(0).io.b_field.get
-      } else if (p.nSalers > 0) {
-        m_iram.get.io.b_field.get <> m_salers(0).io.b_field.get
-      } else {
-        m_iram.get.io.b_field.get <> m_aubrac(0).io.b_field.get
-      }      
-      m_iram.get.io.i_slct.get := m_slct.get.io.o_slct
-    }
+    if (p.nAbondance > 0) {
+      if (p.useField) m_iram.get.io.b_field.get <> m_abondance(0).io.b_field.get
+      if (p.useHw) m_iram.get.io.b_hw.get(0) <> m_abondance(0).io.b_hw.get.mem
+    } else if (p.nSalers > 0) {
+      if (p.useField) m_iram.get.io.b_field.get <> m_salers(0).io.b_field.get
+      if (p.useHw) m_iram.get.io.b_hw.get(0) <> m_salers(0).io.b_hw.get.mem
+    } else {
+      if (p.useField) m_iram.get.io.b_field.get <> m_aubrac(0).io.b_field.get
+      if (p.useHw) m_iram.get.io.b_hw.get(0) <> m_aubrac(0).io.b_hw.get.mem
+    }       
+    if (p.useField) m_iram.get.io.i_slct.get := m_slct.get.io.o_slct
     m_iram.get.io.b_port(0) <> m_llcross.io.b_s(mem)
     m_iram.get.io.b_port(1) <> m_llcross.io.b_s(mem + 1)
     mem = mem + 2
@@ -286,16 +294,17 @@ class Estive (p: EstiveParams) extends Module {
   // ------------------------------
   //             I/Os
   // ------------------------------
-  if (p.useField) {
-    if (p.nAbondance > 0) {
-      m_io.io.b_field.get <> m_abondance(0).io.b_field.get
-    } else if (p.nSalers > 0) {
-      m_io.io.b_field.get <> m_salers(0).io.b_field.get
-    } else {
-      m_io.io.b_field.get <> m_aubrac(0).io.b_field.get
-    }    
-    m_io.io.i_slct.get := m_slct.get.io.o_slct
-  }
+  if (p.nAbondance > 0) {
+    if (p.useField) m_io.io.b_field.get <> m_abondance(0).io.b_field.get
+    if (p.useHw) m_io.io.b_hw.get(0) <> m_abondance(0).io.b_hw.get.mem
+  } else if (p.nSalers > 0) {
+    if (p.useField) m_io.io.b_field.get <> m_salers(0).io.b_field.get
+    if (p.useHw) m_io.io.b_hw.get(0) <> m_salers(0).io.b_hw.get.mem
+  } else {
+    if (p.useField) m_io.io.b_field.get <> m_aubrac(0).io.b_field.get
+    if (p.useHw) m_io.io.b_hw.get(0) <> m_aubrac(0).io.b_hw.get.mem
+  }    
+  if (p.useField) m_io.io.i_slct.get := m_slct.get.io.o_slct  
   m_io.io.b_port <> m_llcross.io.b_s(mem)
   mem = mem + 1
 
@@ -342,9 +351,14 @@ class Estive (p: EstiveParams) extends Module {
   //             ASRAM
   // ------------------------------
   if (p.useASram) {
-    if (p.useField) {  
-      m_asram.get.io.i_slct.get := m_slct.get.io.o_slct
+    if (p.nAbondance > 0) {
+      if (p.useHw) m_asram.get.io.b_hw.get(0) <> m_abondance(0).io.b_hw.get.mem
+    } else if (p.nSalers > 0) {
+      if (p.useHw) m_asram.get.io.b_hw.get(0) <> m_salers(0).io.b_hw.get.mem
+    } else {
+      if (p.useHw) m_asram.get.io.b_hw.get(0) <> m_aubrac(0).io.b_hw.get.mem
     }
+    if (p.useField) m_asram.get.io.i_slct.get := m_slct.get.io.o_slct    
   
     m_asram.get.io.b_milk <> m_llcross.io.b_s(mem)
     m_asram.get.io.b_asram <> io.b_asram.get
@@ -358,6 +372,29 @@ class Estive (p: EstiveParams) extends Module {
     m_axi4.get.io.b_milk <> m_llcross.io.b_s(mem)
     m_axi4.get.io.b_axi4 <> io.b_axi4.get
     mem = mem + 1
+  }
+
+  // ******************************
+  //               HW
+  // ******************************
+  if (p.useHw) {
+    val w_free = Wire(Vec(4, Bool()))
+
+    w_free(0) := m_boot.io.b_hw.get(0).free
+    if (p.useiRom) w_free(1) := m_irom.get.io.b_hw.get(0).free else w_free(1) := true.B
+    if (p.useiRam) w_free(2) := m_iram.get.io.b_hw.get(0).free else w_free(2) := true.B
+    w_free(3) := m_io.io.b_hw.get(0).free
+
+    if (p.nAbondance > 0) {
+      m_abondance(0).io.b_hw.get.all.free := true.B
+      m_abondance(0).io.b_hw.get.mem.free := w_free.asUInt.andR
+    } else if (p.nSalers > 0) {
+      m_salers(0).io.b_hw.get.all.free := true.B
+      m_salers(0).io.b_hw.get.mem.free := w_free.asUInt.andR
+    } else {
+      m_aubrac(0).io.b_hw.get.all.free := true.B
+      m_aubrac(0).io.b_hw.get.mem.free := w_free.asUInt.andR
+    }    
   }
 
   // ******************************

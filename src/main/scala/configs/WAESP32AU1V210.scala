@@ -3,7 +3,7 @@
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2024-01-16 07:01:04 am                                       *
+ * Last Modified: 2024-01-16 09:50:03 am                                       *
  * Modified By: Mathieu Escouteloup                                            *
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
@@ -77,12 +77,12 @@ trait WAESP32AU1V210 extends EstiveParams {
     //       NEXT-LINE PREDICTOR
     // ------------------------------
     useNlp = true,
-    nBtbLine = 8,
+    nBtbLine = 64,
     nBhtSet = 8,
     nBhtSetEntry = 128,
     nBhtBit = 2,
     useRsbSpec = true,
-    nRsbDepth = 8,
+    nRsbDepth = 64,
 
     // ------------------------------
     //           BACK END
@@ -256,23 +256,6 @@ class WAESP32AU1V210Sim extends WAESP32AU1V210
 object WAESP32AU1V210Sim extends App {
   _root_.circt.stage.ChiselStage.emitSystemVerilog(
     new Estive(new WAESP32AU1V210Sim()),
-    firtoolOpts = Array.concat(
-      Array(
-        "--disable-all-randomization",
-        "--strip-debug-info",
-        "--split-verilog"
-      ),
-      args
-    )      
-  )
-}
-
-class WAESP32AU1V210CmodA735T extends WAESP32AU1V210
-                                with BoardCmodA735T
-
-object WAESP32AU1V210CmodA735T extends App {
-  _root_.circt.stage.ChiselStage.emitSystemVerilog(
-    new Estive(new WAESP32AU1V210CmodA735T()),
     firtoolOpts = Array.concat(
       Array(
         "--disable-all-randomization",

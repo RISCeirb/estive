@@ -3,7 +3,7 @@
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2024-01-15 07:48:26 pm                                       *
+ * Last Modified: 2024-01-16 08:31:47 am                                       *
  * Modified By: Mathieu Escouteloup                                            *
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
@@ -142,16 +142,15 @@ trait EstiveParams extends GenParams {
   // ******************************
   //            GENERIC
   // ******************************
-  def useHw: Boolean = false
-//  def useHw: Boolean = {
-//    if (nAbondance > 0) {
-//      return pAbondance(0).useHw
-//    } else if (nSalers > 0) {
-//      return pSalers(0).useHw
-//    } else {
-//      return pAubrac(0).useHw
-//    }    
-//  }
+  def useHw: Boolean = {
+    if (nAbondance > 0) {
+      return pAbondance(0).useHw
+    } else if (nSalers > 0) {
+      return pSalers(0).useHw
+    } else {
+      return pAubrac(0).useHw
+    }    
+  }
 
   // ******************************
   //              DMA
