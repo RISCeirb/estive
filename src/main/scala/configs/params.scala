@@ -3,11 +3,11 @@
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2024-01-12 03:55:51 pm                                       *
+ * Last Modified: 2024-01-15 07:48:26 pm                                       *
  * Modified By: Mathieu Escouteloup                                            *
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
- * Copyright (c) 2023 HerdWare                                                 *
+ * Copyright (c) 2024 HerdWare                                                 *
  * -----                                                                       *
  * Description:                                                                *
  */
@@ -142,15 +142,16 @@ trait EstiveParams extends GenParams {
   // ******************************
   //            GENERIC
   // ******************************
-  def useHw: Boolean = {
-    if (nAbondance > 0) {
-      return pAbondance(0).useHw
-    } else if (nSalers > 0) {
-      return pSalers(0).useHw
-    } else {
-      return pAubrac(0).useHw
-    }    
-  }
+  def useHw: Boolean = false
+//  def useHw: Boolean = {
+//    if (nAbondance > 0) {
+//      return pAbondance(0).useHw
+//    } else if (nSalers > 0) {
+//      return pSalers(0).useHw
+//    } else {
+//      return pAubrac(0).useHw
+//    }    
+//  }
 
   // ******************************
   //              DMA
@@ -181,6 +182,8 @@ trait EstiveParams extends GenParams {
     pPort = Array(pLLBus),
 
     nAddrBase = nDmaAddrBase,
+
+    useHw = useHw,
 
     useReqReg = true,
     nSpi = nSpi,
