@@ -3,7 +3,7 @@
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2024-01-17 10:50:23 am
+ * Last Modified: 2024-01-17 05:29:31 pm
  * Modified By: Mathieu Escouteloup
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
@@ -29,7 +29,7 @@ using namespace std;
 
 #include "lib/uart.h"
 #include "lib/configs.h"
-#include "lib/etd.h"
+#include "lib/sbe.h"
 #include "lib/hpc.h"
 
 #define TRIGGER_DELAY 100
@@ -48,7 +48,7 @@ int main(int argc, char **argv) {
   char* iromfile;   // .hex format
   char* vcdfile;    // .vcd format
   char* uartfile;   // .hex format
-  char* etdfile;    // .etd format
+  char* sbefile;    // .sbe format
   char* csvfile;    // .csv format
   char* exec_name;  // string
 
@@ -65,10 +65,10 @@ int main(int argc, char **argv) {
   bool use_reset = false;
   bool use_uart_in = false;
   bool use_uart_out = false;
-  bool use_etd = false;
+  bool use_sbe = false;
   bool use_hpc = false;
   bool hex_byte = true;
-  bool etd_full = true;
+  bool sbe_full = true;
 
   for (int a = 1; a < argc; a++) {
     string cmd = argv[a];
@@ -138,13 +138,13 @@ int main(int argc, char **argv) {
       vcdfile = val;
       a++;
     }
-    if (cmd == "--etd") {
-      use_etd = true;
-      etdfile = val;
+    if (cmd == "--sbe") {
+      use_sbe = true;
+      sbefile = val;
       a++;
     }
-    if (cmd == "--etd-isa") {
-      etd_full = false;
+    if (cmd == "--sbe-isa") {
+      sbe_full = false;
     }
     if (cmd == "--hpc") {
       use_hpc = true;
@@ -189,8 +189,8 @@ int main(int argc, char **argv) {
   // ******************************
   //           INITIATION
   // ******************************
-  if (use_etd) {
-    etd_init(etdfile, etd_full);
+  if (use_sbe) {
+    sbe_init(sbefile, sbe_full);
   }
 
   // ------------------------------
@@ -281,8 +281,8 @@ int main(int argc, char **argv) {
       dut_trace->dump(clock * 10);
     }   
 
-    if (use_etd) {
-      etd_write(dut, etd_full);
+    if (use_sbe) {
+      sbe_write(dut, sbe_full);
     }      
 
     // ------------------------------
@@ -444,8 +444,8 @@ int main(int argc, char **argv) {
   if (use_vcd) {
     cout << "VCD file: " << vcdfile << endl;
   }
-  if (use_etd) {
-    cout << "ETD file: " << etdfile << endl;
+  if (use_sbe) {
+    cout << "SBE file: " << sbefile << endl;
   }
   cout << "Simulation clock cycles: " << clock << endl;  
   //cout << "\033[0m"; 
@@ -461,8 +461,8 @@ int main(int argc, char **argv) {
   // ******************************
   //             CLOSE
   // ******************************
-  if (use_etd) {
-    etd_close();
+  if (use_sbe) {
+    sbe_close();
   }
   if (mode == "csv") {
     f_csv.close();

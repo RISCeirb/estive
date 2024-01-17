@@ -1,10 +1,10 @@
 /*
- * File: cmod-a7-35t.scala
+ * File: cmod-a7-35t.scala                                                     *
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2023-10-23 08:15:29 am
- * Modified By: Mathieu Escouteloup
+ * Last Modified: 2024-01-17 10:15:26 pm                                       *
+ * Modified By: Mathieu Escouteloup                                            *
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
  * Copyright (c) 2023 HerdWare                                                 *
@@ -23,7 +23,8 @@ trait BoardCmodA735T extends BoardParams {
   // ******************************
   //            GLOBAL
   // ******************************
-  def debug: Boolean = false
+  def isSim: Boolean = false
+  
   def pcBoot: String = "04000000"
 
   // ******************************

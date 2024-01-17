@@ -3,7 +3,7 @@
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2023-07-05 08:54:00 am                                       *
+ * Last Modified: 2024-01-17 10:15:38 pm                                       *
  * Modified By: Mathieu Escouteloup                                            *
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
@@ -23,7 +23,8 @@ trait BoardParams {
   // ******************************
   //            GLOBAL
   // ******************************
-  def debug: Boolean  
+  def isSim: Boolean  
+  
   def pcBoot: String
   
   // ******************************

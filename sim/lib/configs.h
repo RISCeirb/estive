@@ -3,7 +3,7 @@
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2024-01-16 09:47:42 am
+ * Last Modified: 2024-01-17 04:26:29 pm
  * Modified By: Mathieu Escouteloup
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
@@ -188,9 +188,5 @@
   #define NCOMMIT 0
   #define NCORECOMMIT 0
 #endif
-
-#define DBG_CORE_SIGNAL(core, num, signal) DBG_CORE_SIGNAL_(core, num, signal)
-#define DBG_CORE_SIGNAL_(core, num, signal) \
-  dut->io_o_dbg_##core##_##num##_##signal
 
 #endif

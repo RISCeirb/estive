@@ -3,7 +3,7 @@
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2024-01-17 03:48:03 pm                                       *
+ * Last Modified: 2024-01-17 10:16:31 pm                                       *
  * Modified By: Mathieu Escouteloup                                            *
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
@@ -19,7 +19,7 @@ import chisel3._
 import chisel3.util._
 
 import herd.common.bus._
-import herd.common.core.{EtdBus}
+import herd.common.core.{SbeBus}
 import herd.common.field._
 import herd.common.mem.milk._
 import herd.common.mem.asram._
@@ -36,7 +36,7 @@ import herd.io.pltf._
 
 
 class Estive (p: EstiveParams) extends Module {
-  require ((p.nHerd == 1), "Only one herd is possible.")
+  require ((p.nCheptel == 1), "Only one cheptel is possible.")
   
   val io = IO(new Bundle {
     val b_gpio = Vec(p.nGpio32b, new BiDirectIO(UInt(32.W)))
@@ -63,13 +63,13 @@ class Estive (p: EstiveParams) extends Module {
     val b_asram = if (p.useASram) Some(new ASramIO(p.pASram)) else None
     val b_axi4 = if (p.useAxi4) Some(new Axi4IO(p.pAxi4)) else None    
 
-    val o_dbg = if (p.debug) Some(Output(new EstiveDbgBus(p))) else None
-    val o_etd = if (p.debug) Some(Output(Vec(p.nCommit, new EtdBus(p.nHart, p.nAddrBit, p.nInstrBit, p.nDataBit)))) else None
+    val o_sim = if (p.isSim) Some(Output(new EstiveSimBus(p))) else None
+    val o_sbe = if (p.isSim) Some(Output(Vec(p.nCommit, new SbeBus(p.nHart, p.nAddrBit, p.nInstrBit, p.nDataBit)))) else None
   })  
 
-  val m_herd = for (h <- p.pHerd) yield {
-    val m_herd = Module(new Herd(h))
-    m_herd
+  val m_cheptel = for (c <- p.pCheptel) yield {
+    val m_cheptel = Module(new Cheptel(c))
+    m_cheptel
   } 
   val m_dma = if (p.useDma) Some(Module(new Dma(p.pDma))) else None
   val m_bus = Module(new MilkCrossbar(p.pBusCross))
@@ -86,21 +86,21 @@ class Estive (p: EstiveParams) extends Module {
   // ******************************  
   if (p.useChamp) {
     var ha: Int = 0
-    for (he <- 0 until p.nHerd) {
-      for (hh <- 0 until p.pHerd(he).nHart) {
-        for (tl <- 0 until p.pHerd(he).nChampTrapLvl) {
-          m_herd(he).io.i_irq_lei.get(hh)(tl) := m_io.io.o_irq_lei.get(ha)(tl)
-          m_herd(he).io.i_irq_lsi.get(hh)(tl) := m_io.io.o_irq_lsi.get(ha)(tl)
+    for (ce <- 0 until p.nCheptel) {
+      for (ch <- 0 until p.pCheptel(ce).nHart) {
+        for (tl <- 0 until p.pCheptel(ce).nChampTrapLvl) {
+          m_cheptel(ce).io.i_irq_lei.get(ch)(tl) := m_io.io.o_irq_lei.get(ha)(tl)
+          m_cheptel(ce).io.i_irq_lsi.get(ch)(tl) := m_io.io.o_irq_lsi.get(ha)(tl)
           ha = ha + 1
         }
       }
     }
   } else {
     var ha: Int = 0
-    for (he <- 0 until p.nHerd) {
-      for (hh <- 0 until p.pHerd(he).nHart) {
-        m_herd(he).io.i_irq_mei.get(hh) := m_io.io.o_irq_mei.get(ha)
-        m_herd(he).io.i_irq_msi.get(hh) := m_io.io.o_irq_msi.get(ha)
+    for (ce <- 0 until p.nCheptel) {
+      for (ch <- 0 until p.pCheptel(ce).nHart) {
+        m_cheptel(ce).io.i_irq_mei.get(ch) := m_io.io.o_irq_mei.get(ha)
+        m_cheptel(ce).io.i_irq_msi.get(ch) := m_io.io.o_irq_msi.get(ha)
         ha = ha + 1        
       }
     }
@@ -112,7 +112,7 @@ class Estive (p: EstiveParams) extends Module {
   val m_slct = if (p.useField) Some(Module(new StaticSlct(p.nField, p.nPart, 1))) else None
 
   if (p.useField) {
-    m_pall.get.io.b_part <> m_herd(0).io.b_pall.get
+    m_pall.get.io.b_part <> m_cheptel(0).io.b_pall.get
     for (f <- 0 until p.nField) {
       m_slct.get.io.i_weight(f) := m_pall.get.io.b_rsrc.weight(f)
     }
@@ -124,9 +124,9 @@ class Estive (p: EstiveParams) extends Module {
   if (p.useDma) {
     if (p.useField) {
       var f: Int = 0
-      for (he <- 0 until p.nHerd) {
-        for (hf <- 0 until p.pHerd(he).nField) {
-          m_dma.get.io.b_field.get(f) <> m_herd(he).io.b_hw.get(hf)
+      for (ce <- 0 until p.nCheptel) {
+        for (cf <- 0 until p.pCheptel(ce).nField) {
+          m_dma.get.io.b_field.get(f) <> m_cheptel(ce).io.b_hw.get(cf)
           f = f + 1        
         }
       }
@@ -135,9 +135,9 @@ class Estive (p: EstiveParams) extends Module {
 
     if (p.useHw) {
       var ha: Int = 0
-      for (he <- 0 until p.nHerd) {
-        for (hh <- 0 until p.pHerd(he).nHart) {
-          m_dma.get.io.b_hw.get(ha) <> m_herd(he).io.b_hw.get(hh).mem
+      for (ce <- 0 until p.nCheptel) {
+        for (ch <- 0 until p.pCheptel(ce).nHart) {
+          m_dma.get.io.b_hw.get(ha) <> m_cheptel(ce).io.b_hw.get(ch).mem
           ha = ha + 1        
         }
       }
@@ -149,9 +149,9 @@ class Estive (p: EstiveParams) extends Module {
   // ******************************  
   if (p.useField) {
     var f: Int = 0
-    for (he <- 0 until p.nHerd) {
-      for (hf <- 0 until p.pHerd(he).nField) {
-        m_bus.io.b_field.get(f) <> m_herd(he).io.b_hw.get(hf)
+    for (ce <- 0 until p.nCheptel) {
+      for (cf <- 0 until p.pCheptel(ce).nField) {
+        m_bus.io.b_field.get(f) <> m_cheptel(ce).io.b_hw.get(cf)
         f = f + 1        
       }
     }
@@ -162,9 +162,9 @@ class Estive (p: EstiveParams) extends Module {
 
   if (p.useHw) {
     var ha: Int = 0
-    for (he <- 0 until p.nHerd) {
-      for (hh <- 0 until p.pHerd(he).nHart) {
-        m_bus.io.b_hw.get(ha) <> m_herd(he).io.b_hw.get(hh).mem
+    for (ce <- 0 until p.nCheptel) {
+      for (ch <- 0 until p.pCheptel(ce).nHart) {
+        m_bus.io.b_hw.get(ha) <> m_cheptel(ce).io.b_hw.get(ch).mem
         ha = ha + 1        
       }
     }
@@ -179,9 +179,9 @@ class Estive (p: EstiveParams) extends Module {
     mp = mp + 2
   }
 
-  for (he <- 0 until p.nHerd) {
-    for (hmp <- 0 until p.pHerd(he).nMPort) {
-      m_bus.io.b_m(mp) <> m_herd(he).io.b_mem(hmp)
+  for (ce <- 0 until p.nCheptel) {
+    for (cmp <- 0 until p.pCheptel(ce).nMPort) {
+      m_bus.io.b_m(mp) <> m_cheptel(ce).io.b_mem(cmp)
       mp = mp + 1
     }
   }
@@ -194,9 +194,9 @@ class Estive (p: EstiveParams) extends Module {
   // ------------------------------
   if (p.useField) {
     var f: Int = 0
-    for (he <- 0 until p.nHerd) {
-      for (hf <- 0 until p.pHerd(he).nField) {
-        m_boot.io.b_field.get(f) <> m_herd(he).io.b_hw.get(hf)
+    for (ce <- 0 until p.nCheptel) {
+      for (cf <- 0 until p.pCheptel(ce).nField) {
+        m_boot.io.b_field.get(f) <> m_cheptel(ce).io.b_hw.get(cf)
         f = f + 1        
       }
     }
@@ -205,9 +205,9 @@ class Estive (p: EstiveParams) extends Module {
 
   if (p.useHw) {
     var ha: Int = 0
-    for (he <- 0 until p.nHerd) {
-      for (hh <- 0 until p.pHerd(he).nHart) {
-        m_boot.io.b_hw.get(ha) <> m_herd(he).io.b_hw.get(hh).mem
+    for (ce <- 0 until p.nCheptel) {
+      for (ch <- 0 until p.pCheptel(ce).nHart) {
+        m_boot.io.b_hw.get(ha) <> m_cheptel(ce).io.b_hw.get(ch).mem
         ha = ha + 1        
       }
     }
@@ -223,9 +223,9 @@ class Estive (p: EstiveParams) extends Module {
   if (p.useiRom) {
     if (p.useField) {
       var f: Int = 0
-      for (he <- 0 until p.nHerd) {
-        for (hf <- 0 until p.pHerd(he).nField) {
-          m_irom.get.io.b_field.get(f) <> m_herd(he).io.b_hw.get(hf)
+      for (ce <- 0 until p.nCheptel) {
+        for (cf <- 0 until p.pCheptel(ce).nField) {
+          m_irom.get.io.b_field.get(f) <> m_cheptel(ce).io.b_hw.get(cf)
           f = f + 1        
         }
       }
@@ -234,9 +234,9 @@ class Estive (p: EstiveParams) extends Module {
 
     if (p.useHw) {
       var ha: Int = 0
-      for (he <- 0 until p.nHerd) {
-        for (hh <- 0 until p.pHerd(he).nHart) {
-          m_irom.get.io.b_hw.get(ha) <> m_herd(he).io.b_hw.get(hh).mem
+      for (ce <- 0 until p.nCheptel) {
+        for (ch <- 0 until p.pCheptel(ce).nHart) {
+          m_irom.get.io.b_hw.get(ha) <> m_cheptel(ce).io.b_hw.get(ch).mem
           ha = ha + 1        
         }
       }
@@ -253,9 +253,9 @@ class Estive (p: EstiveParams) extends Module {
   if (p.useiRam) {
     if (p.useField) {
       var f: Int = 0
-      for (he <- 0 until p.nHerd) {
-        for (hf <- 0 until p.pHerd(he).nField) {
-          m_iram.get.io.b_field.get(f) <> m_herd(he).io.b_hw.get(hf)
+      for (ce <- 0 until p.nCheptel) {
+        for (cf <- 0 until p.pCheptel(ce).nField) {
+          m_iram.get.io.b_field.get(f) <> m_cheptel(ce).io.b_hw.get(cf)
           f = f + 1        
         }
       }
@@ -264,9 +264,9 @@ class Estive (p: EstiveParams) extends Module {
 
     if (p.useHw) {
       var ha: Int = 0
-      for (he <- 0 until p.nHerd) {
-        for (hh <- 0 until p.pHerd(he).nHart) {
-          m_iram.get.io.b_hw.get(ha) <> m_herd(he).io.b_hw.get(hh).mem
+      for (ce <- 0 until p.nCheptel) {
+        for (ch <- 0 until p.pCheptel(ce).nHart) {
+          m_iram.get.io.b_hw.get(ha) <> m_cheptel(ce).io.b_hw.get(ch).mem
           ha = ha + 1        
         }
       }
@@ -282,9 +282,9 @@ class Estive (p: EstiveParams) extends Module {
   // ------------------------------
   if (p.useField) {
     var f: Int = 0
-    for (he <- 0 until p.nHerd) {
-      for (hf <- 0 until p.pHerd(he).nField) {
-        m_io.io.b_field.get(f) <> m_herd(he).io.b_hw.get(hf)
+    for (ce <- 0 until p.nCheptel) {
+      for (cf <- 0 until p.pCheptel(ce).nField) {
+        m_io.io.b_field.get(f) <> m_cheptel(ce).io.b_hw.get(cf)
         f = f + 1        
       }
     }
@@ -293,9 +293,9 @@ class Estive (p: EstiveParams) extends Module {
 
   if (p.useHw) {
     var ha: Int = 0
-    for (he <- 0 until p.nHerd) {
-      for (hh <- 0 until p.pHerd(he).nHart) {
-        m_io.io.b_hw.get(ha) <> m_herd(he).io.b_hw.get(hh).mem
+    for (ce <- 0 until p.nCheptel) {
+      for (ch <- 0 until p.pCheptel(ce).nHart) {
+        m_io.io.b_hw.get(ha) <> m_cheptel(ce).io.b_hw.get(ch).mem
         ha = ha + 1        
       }
     }
@@ -352,9 +352,9 @@ class Estive (p: EstiveParams) extends Module {
 
     if (p.useHw) {
       var ha: Int = 0
-      for (he <- 0 until p.nHerd) {
-        for (hh <- 0 until p.pHerd(he).nHart) {
-          m_asram.get.io.b_hw.get(ha) <> m_herd(he).io.b_hw.get(hh).mem
+      for (ce <- 0 until p.nCheptel) {
+        for (ch <- 0 until p.pCheptel(ce).nHart) {
+          m_asram.get.io.b_hw.get(ha) <> m_cheptel(ce).io.b_hw.get(ch).mem
           ha = ha + 1        
         }
       }
@@ -379,8 +379,8 @@ class Estive (p: EstiveParams) extends Module {
   // ******************************
   if (p.useHw) {
     var ha: Int = 0
-    for (he <- 0 until p.nHerd) {
-      for (hh <- 0 until p.pHerd(he).nHart) {
+    for (ce <- 0 until p.nCheptel) {
+      for (ch <- 0 until p.pCheptel(ce).nHart) {
         val w_free = Wire(Vec(5, Bool()))
 
         w_free(0) := m_boot.io.b_hw.get(ha).free
@@ -389,8 +389,8 @@ class Estive (p: EstiveParams) extends Module {
         w_free(3) := m_io.io.b_hw.get(ha).free
         if (p.useASram) w_free(4) := m_asram.get.io.b_hw.get(ha).free else w_free(4) := true.B
 
-        m_herd(he).io.b_hw.get(hh).all.free := true.B
-        m_herd(he).io.b_hw.get(hh).mem.free := w_free.asUInt.andR
+        m_cheptel(ce).io.b_hw.get(ch).all.free := true.B
+        m_cheptel(ce).io.b_hw.get(ch).mem.free := w_free.asUInt.andR
         ha = ha + 1        
       }
     }
@@ -401,14 +401,14 @@ class Estive (p: EstiveParams) extends Module {
   // ******************************
   if (p.useField) {
     var f: Int = 0
-    for (he <- 0 until p.nHerd) {
-      for (hf <- 0 until p.pHerd(he).nField) {
+    for (ce <- 0 until p.nCheptel) {
+      for (cf <- 0 until p.pCheptel(ce).nField) {
         val w_free = Wire(Vec(2, Bool()))
 
         if (p.useiRom) w_free(0) := m_irom.get.io.b_field.get(f).free else w_free(0) := true.B
         if (p.useiRam) w_free(1) := m_iram.get.io.b_field.get(f).free else w_free(1) := true.B
 
-        m_herd(he).io.b_field.get(hf).free := w_free.asUInt.andR
+        m_cheptel(ce).io.b_field.get(cf).free := w_free.asUInt.andR
         f = f + 1        
       }
     }   
@@ -421,8 +421,8 @@ class Estive (p: EstiveParams) extends Module {
   // ******************************
   //             REPORT
   // ******************************
-  for (h <- 0 until p.nHerd) {
-    m_herd(h).report(h)
+  for (c <- 0 until p.nCheptel) {
+    m_cheptel(c).report(c)
   }
   println("******************************")
   println("Platform: Estive" )
@@ -434,16 +434,16 @@ class Estive (p: EstiveParams) extends Module {
   println("******************************")
 
   // ******************************
-  //             DEBUG
+  //           SIMULATION
   // ******************************  
-  if (p.debug) {
+  if (p.isSim) {
     // ------------------------------
     //            SIGNALS
     // ------------------------------
     var ha: Int = 0
-    for (he <- 0 until p.nHerd) {
-      for (hh <- 0 until p.pHerd(he).nHart) {
-        io.o_dbg.get.hart(ha) := m_herd(he).io.o_dbg.get(hh)
+    for (ce <- 0 until p.nCheptel) {
+      for (ch <- 0 until p.pCheptel(ce).nHart) {
+        io.o_sim.get.hart(ha) := m_cheptel(ce).io.o_sim.get(ch)
         ha = ha + 1
       }
     }
@@ -456,9 +456,9 @@ class Estive (p: EstiveParams) extends Module {
     // ------------------------------
     var c: Int = 0
 
-    for (he <- 0 until p.nHerd) {
-      for (hc <- 0 until p.pHerd(he).nCommit) {
-        io.o_etd.get(c) := m_herd(he).io.o_etd.get(hc)
+    for (ce <- 0 until p.nCheptel) {
+      for (cc <- 0 until p.pCheptel(ce).nCommit) {
+        io.o_sbe.get(c) := m_cheptel(ce).io.o_sbe.get(cc)
         c = c + 1
       }
     }

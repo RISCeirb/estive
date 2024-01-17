@@ -3,7 +3,7 @@
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2024-01-17 03:25:27 pm                                       *
+ * Last Modified: 2024-01-17 10:17:33 pm                                       *
  * Modified By: Mathieu Escouteloup                                            *
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
@@ -38,7 +38,8 @@ trait EstiveParams extends GenParams {
   // ------------------------------
   //            GLOBAL
   // ------------------------------
-  def debug: Boolean  
+  def isSim: Boolean  
+
   def pcBoot: String
 
   // ------------------------------
@@ -49,22 +50,22 @@ trait EstiveParams extends GenParams {
   def nUnCacheByte: String
 
   // ******************************
-  //             HERD
+  //            CHEPTEL            
   // ******************************
-  def pHerd: Array[HerdParams]
-  def nHerd: Int = pHerd.size
+  def pCheptel: Array[CheptelParams]
+  def nCheptel: Int = pCheptel.size
   def pCore: Array[CoreParams] = {
     var a: Array[CoreParams] = Array()
-    for (h <- 0 until nHerd) {
-      a = Array.concat(a, pHerd(h).pCore)
+    for (ce <- 0 until nCheptel) {
+      a = Array.concat(a, pCheptel(ce).pCore)
     }
     return a
   }
   def nCore: Int = pCore.size
   def pHart: Array[CoreParams] = {
     var a: Array[CoreParams] = Array()
-    for (h <- 0 until nHerd) {
-      a = Array.concat(a, pHerd(h).pHart)
+    for (ce <- 0 until nCheptel) {
+      a = Array.concat(a, pCheptel(ce).pHart)
     }
     return a
   }  
@@ -72,8 +73,8 @@ trait EstiveParams extends GenParams {
   
   def pMPort: Array[MilkParams] = {
     var php: Array[MilkParams] = Array()
-    for (h <- 0 until nHerd) {
-      php = Array.concat(php, pHerd(h).pMPort)
+    for (ce <- 0 until nCheptel) {
+      php = Array.concat(php, pCheptel(ce).pMPort)
     }
     return php
   }
@@ -84,35 +85,35 @@ trait EstiveParams extends GenParams {
   // ******************************
   def nAddrBit: Int = {
     var bit: Int = 0
-    for (h <- 0 until nHerd) {
-      if (pHerd(h).nAddrBit > bit) {
-        bit = pHerd(h).nAddrBit
+    for (ce <- 0 until nCheptel) {
+      if (pCheptel(ce).nAddrBit > bit) {
+        bit = pCheptel(ce).nAddrBit
       }
     }
     return bit
   }
   def nInstrBit: Int = {
     var bit: Int = 0
-    for (h <- 0 until nHerd) {
-      if (pHerd(h).nInstrBit > bit) {
-        bit = pHerd(h).nInstrBit
+    for (ce <- 0 until nCheptel) {
+      if (pCheptel(ce).nInstrBit > bit) {
+        bit = pCheptel(ce).nInstrBit
       }
     }
     return bit
   }
   def nDataBit: Int = {
     var bit: Int = 0
-    for (h <- 0 until nHerd) {
-      if (pHerd(h).nDataBit > bit) {
-        bit = pHerd(h).nDataBit
+    for (ce <- 0 until nCheptel) {
+      if (pCheptel(ce).nDataBit > bit) {
+        bit = pCheptel(ce).nDataBit
       }
     }
     return bit
   }
   def nCommit: Int = {
     var co: Int = 0
-    for (h <- 0 until nHerd) {
-      co = co + pHerd(h).nCommit
+    for (ce <- 0 until nCheptel) {
+      co = co + pCheptel(ce).nCommit
     }
     return co
   }
@@ -122,8 +123,8 @@ trait EstiveParams extends GenParams {
   // ******************************
   def useChamp: Boolean = {
     var use: Boolean = false
-    for (h <- 0 until nHerd) {
-      if (pHerd(h).useChamp) {
+    for (ce <- 0 until nCheptel) {
+      if (pCheptel(ce).useChamp) {
         use = true
       }
     }
@@ -131,9 +132,9 @@ trait EstiveParams extends GenParams {
   }
   def nChampTrapLvl: Int = {
     var lvl: Int = 0
-    for (h <- 0 until nHerd) {
-      if (pHerd(h).nChampTrapLvl > lvl) {
-        lvl = pHerd(h).nChampTrapLvl
+    for (ce <- 0 until nCheptel) {
+      if (pCheptel(ce).nChampTrapLvl > lvl) {
+        lvl = pCheptel(ce).nChampTrapLvl
       }
     }
     return lvl    
@@ -141,16 +142,16 @@ trait EstiveParams extends GenParams {
   def useField: Boolean = useChamp
   def nField: Int = {
     var f: Int = 0
-    for (h <- 0 until nHerd) {
-      f = f + pHerd(h).nField
+    for (ce <- 0 until nCheptel) {
+      f = f + pCheptel(ce).nField
     }
     return f
   }
   def multiField: Boolean = true
   def nPart: Int = {
     var pa: Int = 0
-    for (h <- 0 until nHerd) {
-      pa = pa + pHerd(h).nPart
+    for (ce <- 0 until nCheptel) {
+      pa = pa + pCheptel(ce).nPart
     }
     return pa
   }
@@ -160,8 +161,8 @@ trait EstiveParams extends GenParams {
   // ******************************
   def useHw: Boolean = {
     var use: Boolean = false
-    for (h <- 0 until nHerd) {
-      if (pHerd(h).useHw) {
+    for (ce <- 0 until nCheptel) {
+      if (pCheptel(ce).useHw) {
         use = true
       }
     }
@@ -178,7 +179,8 @@ trait EstiveParams extends GenParams {
   def nDmaBufferDepth: Int
 
   def pDmaPort: MilkParams = new MilkConfig(
-    debug = debug,
+    isSim = isSim,
+
     readOnly = false,
     nHart = nHart,
     nAddrBit = nAddrBit,
@@ -251,7 +253,8 @@ trait EstiveParams extends GenParams {
   def pIO: IOPltfParams = new IOPltfConfig (
     pPort               = Array(pBus)         ,
 
-    debug               = debug               ,
+    isSim               = isSim               ,
+
     nAddrBit            = nAddrBit            ,
     nAddrBase           = nIOAddrBase         ,
 
@@ -338,7 +341,9 @@ trait EstiveParams extends GenParams {
 
   def pBoot: MilkRamParams = new MilkRamConfig (
     pPort     = Array(pBus, pBus)       ,
-    debug     = debug                   ,
+
+    isSim     = isSim                   ,
+
     useHw     = useHw                   ,
     initFile  = "boot.mem"              ,
     isRom     = true                    ,
@@ -356,7 +361,9 @@ trait EstiveParams extends GenParams {
 
   def piRom: MilkRamParams = new MilkRamConfig (
     pPort     = Array(pBus, pBus)       ,
-    debug     = debug                   ,
+
+    isSim     = isSim                   ,
+
     useHw     = useHw                   ,
     initFile  = "irom.mem"              ,
     isRom     = true                    ,
@@ -374,7 +381,9 @@ trait EstiveParams extends GenParams {
 
   def piRam: MilkRamParams = new MilkRamConfig (
     pPort     = Array(pBus, pBus)       ,
-    debug     = debug                   ,
+
+    isSim     = isSim                   ,
+
     useHw     = useHw                   ,
     initFile  = ""                      ,
     isRom     = false                   ,
@@ -416,7 +425,8 @@ trait EstiveParams extends GenParams {
     nDefault = 0                        ,
     nBus = 0                            ,
     
-    debug = debug                       ,  
+    isSim = isSim                       ,  
+
     multiField = true                   ,
     useHw = useHw                       ,
     nDepth = 4                          ,
@@ -431,7 +441,8 @@ case class EstiveConfig (
   // ------------------------------
   //            GLOBAL
   // ------------------------------
-  debug: Boolean,  
+  isSim: Boolean,  
+
   pcBoot: String,
 
   // ------------------------------
@@ -442,9 +453,9 @@ case class EstiveConfig (
   nUnCacheByte: String,
 
   // ******************************
-  //             HERD
+  //            CHEPTEL            
   // ******************************
-  pHerd: Array[HerdParams],
+  pCheptel: Array[CheptelParams],
 
   // ******************************
   //              DMA

@@ -3,7 +3,7 @@
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2024-01-17 03:27:11 pm                                       *
+ * Last Modified: 2024-01-17 10:16:46 pm                                       *
  * Modified By: Mathieu Escouteloup                                            *
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
@@ -31,7 +31,8 @@ class EstiveConfigBase extends EstiveParams {
   // ------------------------------
   //            GLOBAL
   // ------------------------------
-  def debug: Boolean = false
+  def isSim: Boolean = false
+
   def pcBoot: String = "04001000"
 
   // ------------------------------
@@ -42,15 +43,16 @@ class EstiveConfigBase extends EstiveParams {
   def nUnCacheByte: String = "08000000"
 
   // ******************************
-  //             HERD
+  //            CHEPTEL
   // ******************************
-  def pHerd: Array[HerdParams] = Array(
-    new HerdConfig(
+  def pCheptel: Array[CheptelParams] = Array(
+    new CheptelConfig(
       pAubrac = Array[AubracParams](new AubracConfig(
         // ------------------------------
         //            GLOBAL
         // ------------------------------
-        debug = debug,
+        isSim = isSim,
+
         pcBoot = pcBoot,
         nAddrBit = 32,
         nDataBit = 32, 

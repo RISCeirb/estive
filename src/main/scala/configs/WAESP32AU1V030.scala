@@ -3,7 +3,7 @@
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2024-01-17 03:30:02 pm                                       *
+ * Last Modified: 2024-01-17 10:20:29 pm                                       *
  * Modified By: Mathieu Escouteloup                                            *
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
@@ -31,7 +31,8 @@ trait WAESP32AU1V030 extends EstiveParams {
   // ------------------------------
   //            GLOBAL
   // ------------------------------
-  def debug: Boolean  
+  def isSim: Boolean  
+
   def pcBoot: String
 
   // ------------------------------
@@ -42,15 +43,16 @@ trait WAESP32AU1V030 extends EstiveParams {
   def nUnCacheByte: String
 
   // ******************************
-  //             HERD
+  //            CHEPTEL
   // ******************************
-  def pHerd: Array[HerdParams] = Array(
-    new HerdConfig(
+  def pCheptel: Array[CheptelParams] = Array(
+    new CheptelConfig(
       pAubrac = Array[AubracParams](new AubracConfig(
         // ------------------------------
         //            GLOBAL
         // ------------------------------
-        debug = debug,
+        isSim = isSim,
+
         pcBoot = pcBoot,
         nAddrBit = 32,
         nDataBit = 32, 

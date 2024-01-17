@@ -3,7 +3,7 @@
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2024-01-17 10:47:22 am                                       *
+ * Last Modified: 2024-01-17 04:20:57 pm                                       *
  * Modified By: Mathieu Escouteloup                                            *
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
@@ -18,35 +18,19 @@ package herd.pltf.estive
 import chisel3._
 import chisel3.util._
 
-import herd.common.core.{HartDbgBus}
-import herd.core.aubrac.{AubracDbgBus}
-import herd.core.abondance.{AbondanceDbgBus}
-import herd.core.salers.{SalersDbgBus}
+import herd.common.core.{HartSimBus}
+import herd.core.aubrac.{AubracSimBus}
+import herd.core.abondance.{AbondanceSimBus}
+import herd.core.salers.{SalersSimBus}
 
 
 // ******************************
-//             DEBUG
+//           SIMULATION
 // ******************************
-class EstiveDbgBus (p: EstiveParams) extends Bundle {
+class EstiveSimBus (p: EstiveParams) extends Bundle {
   val hart = MixedVec(
     for (ph <- p.pHart) yield {
-      new HartDbgBus(ph)
+      new HartSimBus(ph)
     }
   )
-
-  //val aubrac = MixedVec(
-  //  for (pa <- p.pAubrac) yield {
-  //    new CoreDbgBus(pa)
-  //  }
-  //)
-  //val salers = MixedVec(
-  //  for (ps <- p.pSalers) yield {
-  //    new CoreDbgBus(ps)
-  //  }
-  //)
-  //val abondance = MixedVec(
-  //  for (pa <- p.pAbondance) yield {
-  //    new CoreDbgBus(pa)
-  //  }
-  //)
 }           
