@@ -3,7 +3,7 @@
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2024-01-16 10:05:31 am                                       *
+ * Last Modified: 2024-01-17 10:46:52 am                                       *
  * Modified By: Mathieu Escouteloup                                            *
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
@@ -40,9 +40,9 @@ import herd.io.pltf._
 
 class Estive (p: EstiveParams) extends Module {
   require ((p.nCore == 1), "Only one core is possible.")
-  require ((p.nAubrac < 2),     "Only one Aubrac core is possible.")
-  require ((p.nSalers < 2),  "Only one Salers core is possible.")
-  require ((p.nAbondance < 2),  "Only one Abondance core is possible.")
+  require ((p.nAubrac < 2), "Only one Aubrac core is possible.")
+  require ((p.nSalers < 2), "Only one Salers core is possible.")
+  require ((p.nAbondance < 2), "Only one Abondance core is possible.")
   
   val io = IO(new Bundle {
     val b_gpio = Vec(p.nGpio32b, new BiDirectIO(UInt(32.W)))
@@ -72,7 +72,6 @@ class Estive (p: EstiveParams) extends Module {
     val o_dbg = if (p.debug) Some(Output(new EstiveDbgBus(p))) else None
     val o_etd = if (p.debug) Some(Output(Vec(p.nCommit, new EtdBus(p.nHart, p.nAddrBit, p.nInstrBit, p.nDataBit)))) else None
   })  
-  
   val m_aubrac = for (pa <- p.pAubrac) yield {
     val m_aubrac = Module(new Aubrac(pa))
     m_aubrac
@@ -192,17 +191,17 @@ class Estive (p: EstiveParams) extends Module {
 
   for (a <- 0 until p.nAbondance) {
     if (p.pAbondance(a).useL2) {
-      m_llcross.io.b_m(v_mllcross + 0) <> m_abondance(a).io.b_mem.get
+      m_llcross.io.b_m(v_mllcross + 0) <> m_abondance(a).io.b_mem.get(0)
       v_mllcross = v_mllcross + 1
     } else {
       m_llcross.io.b_m(v_mllcross + 0) <> m_abondance(a).io.b_imem.get
       v_mllcross = v_mllcross + 1
       if (p.pAbondance(a).useL1D) {
-        m_llcross.io.b_m(v_mllcross + 0) <> m_abondance(a).io.b_dmem.get
+        m_llcross.io.b_m(v_mllcross + 0) <> m_abondance(a).io.b_dmem.get(0)
         v_mllcross = v_mllcross + 1
       } else {
-        m_llcross.io.b_m(v_mllcross + 0) <> m_abondance(a).io.b_d0mem.get
-        m_llcross.io.b_m(v_mllcross + 1) <> m_abondance(a).io.b_d1mem.get
+        m_llcross.io.b_m(v_mllcross + 0) <> m_abondance(a).io.b_dmem.get(0)
+        m_llcross.io.b_m(v_mllcross + 1) <> m_abondance(a).io.b_dmem.get(1)
         v_mllcross = v_mllcross + 2
       }
     }
@@ -210,22 +209,22 @@ class Estive (p: EstiveParams) extends Module {
 
   for (s <- 0 until p.nSalers) {
     if (p.pSalers(s).useL2) {
-      m_llcross.io.b_m(v_mllcross + 0) <> m_salers(s).io.b_mem.get
+      m_llcross.io.b_m(v_mllcross + 0) <> m_salers(s).io.b_mem.get(0)
       v_mllcross = v_mllcross + 1
     } else {
       m_llcross.io.b_m(v_mllcross + 0) <> m_salers(s).io.b_imem.get
-      m_llcross.io.b_m(v_mllcross + 1) <> m_salers(s).io.b_dmem.get
+      m_llcross.io.b_m(v_mllcross + 1) <> m_salers(s).io.b_dmem.get(0)
       v_mllcross = v_mllcross + 2
     }
   }
 
   for (a <- 0 until p.nAubrac) {
     if (p.pAubrac(a).useL2) {
-      m_llcross.io.b_m(v_mllcross + 0) <> m_aubrac(a).io.b_mem.get
+      m_llcross.io.b_m(v_mllcross + 0) <> m_aubrac(a).io.b_mem.get(0)
       v_mllcross = v_mllcross + 1
     } else {
       m_llcross.io.b_m(v_mllcross + 0) <> m_aubrac(a).io.b_imem.get
-      m_llcross.io.b_m(v_mllcross + 1) <> m_aubrac(a).io.b_dmem.get
+      m_llcross.io.b_m(v_mllcross + 1) <> m_aubrac(a).io.b_dmem.get(0)
       v_mllcross = v_mllcross + 2
     }      
   }
@@ -449,14 +448,14 @@ class Estive (p: EstiveParams) extends Module {
     // ------------------------------
     //            SIGNALS
     // ------------------------------
-    for (a <- 0 until p.nAubrac) {
-      io.o_dbg.get.aubrac(a) := m_aubrac(a).io.o_dbg.get
+    for (a <- 0 until p.nAbondance) {
+      io.o_dbg.get.hart(a) := m_abondance(a).io.o_dbg.get
     }
     for (s <- 0 until p.nSalers) {
-      io.o_dbg.get.salers(s) := m_salers(s).io.o_dbg.get
+      io.o_dbg.get.hart(p.nAbondance + s) := m_salers(s).io.o_dbg.get
     }
-    for (a <- 0 until p.nAbondance) {
-      io.o_dbg.get.abondance(a) := m_abondance(a).io.o_dbg.get
+    for (a <- 0 until p.nAubrac) {
+      io.o_dbg.get.hart(p.nAbondance + p.nSalers + a) := m_aubrac(a).io.o_dbg.get
     }
 
     dontTouch(m_llcross.io.b_m)
@@ -468,7 +467,7 @@ class Estive (p: EstiveParams) extends Module {
     var e: Int = 0
 
     for (a <- 0 until p.nAubrac) {
-      io.o_etd.get(e) := m_aubrac(a).io.o_etd.get
+      io.o_etd.get(e) := m_aubrac(a).io.o_etd.get(0)
       e = e + 1
     }
 

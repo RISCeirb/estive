@@ -3,7 +3,7 @@
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2023-11-08 07:19:36 pm
+ * Last Modified: 2024-01-17 10:50:23 am
  * Modified By: Mathieu Escouteloup
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
@@ -455,9 +455,7 @@ int main(int argc, char **argv) {
   //             HPC
   // ------------------------------
   if (use_hpc) {
-    HPC_DISPLAY_N(aubrac, CORE_AUBRAC)
-    HPC_DISPLAY_N(salers, CORE_SALERS)
-    HPC_DISPLAY_N(abondance, CORE_ABONDANCE)
+    HPC_DISPLAY_N(NHART)
   }
 
   // ******************************

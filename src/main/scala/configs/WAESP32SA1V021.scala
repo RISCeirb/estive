@@ -3,7 +3,7 @@
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2024-01-10 10:30:10 am                                       *
+ * Last Modified: 2024-01-17 09:26:28 am                                       *
  * Modified By: Mathieu Escouteloup                                            *
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
@@ -37,6 +37,7 @@ trait WAESP32SA1V021 extends EstiveParams {
   def nIOCoreAddrBase: String
   def nUnCacheAddrBase: String
   def nUnCacheByte: String
+  
   def pAubrac: Array[AubracParams] = Array[AubracParams]()
   def pSalers: Array[SalersParams] = Array(new SalersConfig(
     // ------------------------------

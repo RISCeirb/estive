@@ -3,7 +3,7 @@
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2024-01-16 08:31:47 am                                       *
+ * Last Modified: 2024-01-17 10:49:42 am                                       *
  * Modified By: Mathieu Escouteloup                                            *
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
@@ -18,6 +18,7 @@ package herd.pltf.estive
 import chisel3._
 import chisel3.util._
 
+import herd.common.core._
 import herd.common.gen._
 import herd.common.mem.milk._
 import herd.common.mem.axi4._
@@ -41,11 +42,34 @@ trait EstiveParams extends GenParams {
   def pAubrac: Array[AubracParams]
   def pSalers: Array[SalersParams]
   def pAbondance: Array[AbondanceParams]
-
+  def pCore: Array[CoreParams] = {
+    var a: Array[CoreParams] = Array()
+    for (pa <- pAbondance) {
+      a = a :+ pa
+    }
+    for (ps <- pSalers) {
+      a = a :+ ps
+    }
+    for (pa <- pAubrac) {
+      a = a :+ pa
+    }
+    return a
+  }
+  def pHart: Array[CoreParams] = {
+    var a: Array[CoreParams] = Array()
+    for (pc <- pCore) {
+      for (h <- 0 until pc.nHart) {
+        a = a :+ pc
+      }      
+    }
+    return a
+  }
+  
   def nAubrac: Int = pAubrac.size
   def nSalers: Int = pSalers.size
   def nAbondance: Int = pAbondance.size
-  def nCore: Int = nAubrac + nSalers + nAbondance
+  def nCore: Int = pCore.size
+  def nHart: Int = pHart.size
 
   // ******************************
   //            GLOBAL
@@ -58,7 +82,7 @@ trait EstiveParams extends GenParams {
       return pSalers(0).nAddrBit
     } else {
       return pAubrac(0).nAddrBit
-    }    
+    }  
   }
   def nInstrBit: Int = 32
   def nDataBit: Int = {
@@ -68,14 +92,13 @@ trait EstiveParams extends GenParams {
       return pSalers(0).nDataBit
     } else {
       return pAubrac(0).nDataBit
-    }    
+    }   
   }
-  def nHart: Int = nAubrac + nSalers + nAbondance
   def nCommit: Int = {
     var c: Int = 0
 
     for (a <- 0 until nAubrac) {
-      c = c + 1
+      c = c + pAubrac(a).nCommit
     }
 
     for (s <- 0 until nSalers) {
@@ -108,7 +131,7 @@ trait EstiveParams extends GenParams {
       return pSalers(0).nChampTrapLvl
     } else {
       return pAubrac(0).nChampTrapLvl
-    }    
+    }      
   }
   def useField: Boolean = {
     if (nAbondance > 0) {
@@ -117,7 +140,7 @@ trait EstiveParams extends GenParams {
       return pSalers(0).useField
     } else {
       return pAubrac(0).useField
-    }    
+    }  
   }
   def nField: Int = {
     if (nAbondance > 0) {
@@ -126,7 +149,7 @@ trait EstiveParams extends GenParams {
       return pSalers(0).nField
     } else {
       return pAubrac(0).nField
-    }    
+    }  
   }
   def multiField: Boolean = true
   def nPart: Int = {
@@ -136,7 +159,7 @@ trait EstiveParams extends GenParams {
       return pSalers(0).nPart
     } else {
       return pAubrac(0).nPart
-    }    
+    }
   }
 
   // ******************************
@@ -202,35 +225,21 @@ trait EstiveParams extends GenParams {
     }
 
     for (a <- 0 until nAbondance) {
-      if (pAbondance(a).useL2) {
-        pbus = pbus :+ pAbondance(a).pLLBus
-      } else {
-        pbus = pbus :+ pAbondance(a).pLLIBus
-        if (pAbondance(a).useL1D) {
-          pbus = pbus :+ pAbondance(a).pLLDBus
-        } else {
-          pbus = pbus :+ pAbondance(a).pLLDBus
-          pbus = pbus :+ pAbondance(a).pLLDBus
-        }
-      } 
+      if (pAbondance(a).nIPort > 0) pbus = Array.concat(pbus, pAbondance(a).pIPort)
+      if (pAbondance(a).nDPort > 0) pbus = Array.concat(pbus, pAbondance(a).pDPort)
+      if (pAbondance(a).nMPort > 0) pbus = Array.concat(pbus, pAbondance(a).pMPort)  
     }
 
     for (s <- 0 until nSalers) {
-      if (pSalers(s).useL2) {
-        pbus = pbus :+ pSalers(s).pLLBus
-      } else {
-        pbus = pbus :+ pSalers(s).pLLIBus
-        pbus = pbus :+ pSalers(s).pLLDBus
-      } 
+      if (pSalers(s).nIPort > 0) pbus = Array.concat(pbus, pSalers(s).pIPort)
+      if (pSalers(s).nDPort > 0) pbus = Array.concat(pbus, pSalers(s).pDPort)
+      if (pSalers(s).nMPort > 0) pbus = Array.concat(pbus, pSalers(s).pMPort)  
     }
 
     for (a <- 0 until nAubrac) {
-      if (pAubrac(a).useL2) {
-        pbus = pbus :+ pAubrac(a).pLLBus
-      } else {
-        pbus = pbus :+ pAubrac(a).pLLIBus
-        pbus = pbus :+ pAubrac(a).pLLDBus
-      }      
+      if (pAubrac(a).nIPort > 0) pbus = Array.concat(pbus, pAubrac(a).pIPort)
+      if (pAubrac(a).nDPort > 0) pbus = Array.concat(pbus, pAubrac(a).pDPort)
+      if (pAubrac(a).nMPort > 0) pbus = Array.concat(pbus, pAubrac(a).pMPort)  
     }
 
     return pbus
@@ -534,24 +543,24 @@ case class EstiveConfig (
   niRamByte: String
 ) extends EstiveParams
 
-trait CoreParams {    
-  // ******************************
-  //            GLOBAL
-  // ******************************
-  def debug: Boolean  
-  def pcBoot: String
-
-  // ******************************
-  //          CORE MAPPING
-  // ******************************
-  def nIOCoreAddrBase: String
-  def nUnCacheAddrBase: String
-  def nUnCacheByte: String
-  
-  // ******************************
-  //             CORE
-  // ******************************
-  def pAubrac: Array[AubracParams]
-  def pSalers: Array[SalersParams]
-  def pAbondance: Array[AbondanceParams]
-}
+//trait CoreParams {    
+//  // ******************************
+//  //            GLOBAL
+//  // ******************************
+//  def debug: Boolean  
+//  def pcBoot: String
+//
+//  // ******************************
+//  //          CORE MAPPING
+//  // ******************************
+//  def nIOCoreAddrBase: String
+//  def nUnCacheAddrBase: String
+//  def nUnCacheByte: String
+//  
+//  // ******************************
+//  //             CORE
+//  // ******************************
+//  def pAubrac: Array[AubracParams]
+//  def pSalers: Array[SalersParams]
+//  def pAbondance: Array[AbondanceParams]
+//}
