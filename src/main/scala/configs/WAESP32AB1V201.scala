@@ -3,7 +3,7 @@
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2024-01-17 09:25:36 am                                       *
+ * Last Modified: 2024-01-17 03:50:28 pm                                       *
  * Modified By: Mathieu Escouteloup                                            *
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
@@ -26,201 +26,211 @@ import herd.core.abondance.int.{IntUnitIntf}
 
 trait WAESP32AB1V201 extends EstiveParams {
   // ******************************
+  //            COMMON
+  // ****************************** 
+  // ------------------------------
   //            GLOBAL
-  // ******************************
+  // ------------------------------
   def debug: Boolean  
   def pcBoot: String
 
-  // ******************************
-  //             CORE
-  // ******************************
+  // ------------------------------
+  //          CORE MAPPING
+  // ------------------------------
   def nIOCoreAddrBase: String
   def nUnCacheAddrBase: String
   def nUnCacheByte: String
 
-  def pAubrac: Array[AubracParams] = Array[AubracParams]()
-  def pSalers: Array[SalersParams] = Array[SalersParams]()
-  def pAbondance: Array[AbondanceParams] = Array(new AbondanceConfig(
-    // ------------------------------
-    //            GLOBAL
-    // ------------------------------
-    debug = true,
-    pcBoot = pcBoot,
-    nAddrBit = 32,
-    nDataBit = 32,    
+  // ******************************
+  //             HERD
+  // ******************************
+  def pHerd: Array[HerdParams] = Array(
+    new HerdConfig(
+      pAubrac = Array[AubracParams](),
+      pSalers = Array[SalersParams](),
+      pAbondance = Array[AbondanceParams](new AbondanceConfig(
+        // ------------------------------
+        //            GLOBAL
+        // ------------------------------
+        debug = true,
+        pcBoot = pcBoot,
+        nAddrBit = 32,
+        nDataBit = 32,    
 
-    // ------------------------------
-    //            CHAMP
-    // ------------------------------
-    useChamp = false,
-    nChampReg = 4,
-    useChampExt = Array(""),
-    nChampTrapLvl = 2,
-    
-    nFieldFlushCycle = 20,
-    nPart = 2,
-    
-    // ------------------------------
-    //            GENERIC
-    // ------------------------------
-    useHw = false,
+        // ------------------------------
+        //            CHAMP
+        // ------------------------------
+        useChamp = false,
+        nChampReg = 4,
+        useChampExt = Array(""),
+        nChampTrapLvl = 2,
 
-    // ------------------------------
-    //           FRONT END
-    // ------------------------------
-    nFetchBit = 64,
-    useIf1Stage = false,
-    useIf2Stage = true,
-    nFetchBufferDepth = 8,  
-    usePreJal = true,
-    usePreBr = true,
+        nFieldFlushCycle = 20,
+        nPart = 2,
 
-    // ------------------------------
-    //       NEXT-LINE PREDICTOR
-    // ------------------------------
-    useNlp = true,
-    nBtbLine = 8,
-    nBhtSet = 8,
-    nBhtSetEntry = 128,
-    nBhtBit = 2,
-    useRsbSpec = true,
-    nRsbDepth = 8,
+        // ------------------------------
+        //            GENERIC
+        // ------------------------------
+        useHw = false,
 
-    // ------------------------------
-    //           BACK END
-    // ------------------------------
-    nBackPort = 2,
-    nCommit = 2,
-    nRobEntry = 32,
-    nSpecBranch = 2,
-    useIdStage = true,
+        // ------------------------------
+        //           FRONT END
+        // ------------------------------
+        nFetchBit = 64,
+        useIf1Stage = false,
+        useIf2Stage = true,
+        nFetchBufferDepth = 8,  
+        usePreJal = true,
+        usePreBr = true,
 
-    nIntQueue = 16,
-    iIntUnit = Array(
-      new IntUnitIntf (
-        useAlu = true,
-        useBAlu = false,
-        useCondAlu = true,
-        useAluBypass = true,
-        useBru = true,
-        useFencei = true,
-        useCbo = true,
-        useMul = true,
-        useClMul = false,
-        nMulAddLvl = 4,
-        useDiv = false,
-        useCsr = false      
-      ),
-      new IntUnitIntf (
-        useAlu = true,
-        useBAlu = true,
-        useCondAlu = false,
-        useAluBypass = false,
-        useBru = false,
-        useFencei = false,
-        useCbo = false,
-        useMul = false,
-        useClMul = true,
-        nMulAddLvl = 3,
-        useDiv = true,
-        useCsr = true      
-      ),
-    ),
-    useExt = Array("M", "A", "B", "Zifencei", "Zicbo", "Zicond"),
+        // ------------------------------
+        //       NEXT-LINE PREDICTOR
+        // ------------------------------
+        useNlp = true,
+        nBtbLine = 8,
+        nBhtSet = 8,
+        nBhtSetEntry = 128,
+        nBhtBit = 2,
+        useRsbSpec = true,
+        nRsbDepth = 8,
 
-    nLoadQueue = 8,
-    useSpecLoad = true,
-    nStoreQueue = 8,
-    nMemQueue = 4,
-    nHfuQueue = 4,
+        // ------------------------------
+        //           BACK END
+        // ------------------------------
+        nBackPort = 2,
+        nCommit = 2,
+        nRobEntry = 32,
+        nSpecBranch = 2,
+        useIdStage = true,
 
-    nGprPhy = 64,
-    nGprReadPhy = 4,
-    nGprWritePhy = 2,
+        nIntQueue = 16,
+        iIntUnit = Array(
+          new IntUnitIntf (
+            useAlu = true,
+            useBAlu = false,
+            useCondAlu = true,
+            useAluBypass = true,
+            useBru = true,
+            useFencei = true,
+            useCbo = true,
+            useMul = true,
+            useClMul = false,
+            nMulAddLvl = 4,
+            useDiv = false,
+            useCsr = false      
+          ),
+          new IntUnitIntf (
+            useAlu = true,
+            useBAlu = true,
+            useCondAlu = false,
+            useAluBypass = false,
+            useBru = false,
+            useFencei = false,
+            useCbo = false,
+            useMul = false,
+            useClMul = true,
+            nMulAddLvl = 3,
+            useDiv = true,
+            useCsr = true      
+          ),
+        ),
+        useExt = Array("M", "A", "B", "Zifencei", "Zicbo", "Zicond"),
 
-    // ------------------------------
-    //              I/Os
-    // ------------------------------
-    nIOAddrBase = nIOCoreAddrBase,
-    nScratch = 8,
-    nCTimer = 2,
-    isHpmAct = Array("ALL"),
-    hasHpmMap = Array(),
+        nLoadQueue = 8,
+        useSpecLoad = true,
+        nStoreQueue = 8,
+        nMemQueue = 4,
+        nHfuQueue = 4,
 
-    nUnCacheBase = nUnCacheAddrBase,
-    nUnCacheByte = nUnCacheByte,
+        nGprPhy = 64,
+        nGprReadPhy = 4,
+        nGprWritePhy = 2,
 
-    // ------------------------------
-    //           L1I CACHE
-    // ------------------------------
-    useL1I = true,
-    nL1INextDataByte = 8,
-    nL1INextLatency = 1,
+        // ------------------------------
+        //              I/Os
+        // ------------------------------
+        nIOAddrBase = nIOCoreAddrBase,
+        nScratch = 8,
+        nCTimer = 2,
+        isHpmAct = Array("ALL"),
+        hasHpmMap = Array(),
 
-    useL1IPftch = false,
-    nL1IPftchEntry = 4,
-    nL1IPftchEntryAcc = 1,
-    nL1IPftchMemRead = 1,
-    nL1IPftchMemWrite = 1,
+        nUnCacheBase = nUnCacheAddrBase,
+        nUnCacheByte = nUnCacheByte,
 
-    nL1IMem = 1,
-    nL1IMemReadPort = 2,
-    nL1IMemWritePort = 1,
+        // ------------------------------
+        //           L1I CACHE
+        // ------------------------------
+        useL1I = true,
+        nL1INextDataByte = 8,
+        nL1INextLatency = 1,
 
-    slctL1IPolicy = "BitPLRU",
-    nL1ISet = 4,
-    nL1ILine = 4,
-    nL1IData = 4,
+        useL1IPftch = false,
+        nL1IPftchEntry = 4,
+        nL1IPftchEntryAcc = 1,
+        nL1IPftchMemRead = 1,
+        nL1IPftchMemWrite = 1,
 
-    // ------------------------------
-    //           L1D CACHE
-    // ------------------------------
-    useL1D = true,
-    nL1DNextDataByte = 8,
-    nL1DNextLatency = 1,
+        nL1IMem = 1,
+        nL1IMemReadPort = 2,
+        nL1IMemWritePort = 1,
 
-    useL1DPftch = false,
-    nL1DPftchEntry = 4,
-    nL1DPftchEntryAcc = 1,
-    nL1DPftchMemRead = 1,
-    nL1DPftchMemWrite = 1,
+        slctL1IPolicy = "BitPLRU",
+        nL1ISet = 4,
+        nL1ILine = 4,
+        nL1IData = 4,
 
-    nL1DMem = 1,
-    nL1DMemReadPort = 2,
-    nL1DMemWritePort = 1,
+        // ------------------------------
+        //           L1D CACHE
+        // ------------------------------
+        useL1D = true,
+        nL1DNextDataByte = 8,
+        nL1DNextLatency = 1,
 
-    slctL1DPolicy = "BitPLRU",
-    nL1DSet = 4,
-    nL1DLine = 4,
-    nL1DData = 4,
+        useL1DPftch = false,
+        nL1DPftchEntry = 4,
+        nL1DPftchEntryAcc = 1,
+        nL1DPftchMemRead = 1,
+        nL1DPftchMemWrite = 1,
 
-    // ------------------------------
-    //           L2 CACHE
-    // ------------------------------
-    useL2 = true,
-    nL2NextDataByte = 8,
-    useL2ReqReg = true,
-    useL2AccReg = false,
-    useL2AckReg = false,
-    nL2WriteFifoDepth = 2,
-    nL2NextFifoDepth = 2,
-    nL2NextLatency = 1,
+        nL1DMem = 1,
+        nL1DMemReadPort = 2,
+        nL1DMemWritePort = 1,
 
-    useL2Pftch = false,
-    nL2PftchEntry = 4,
-    nL2PftchEntryAcc = 1,
-    nL2PftchMemRead = 1,
-    nL2PftchMemWrite = 1,
+        slctL1DPolicy = "BitPLRU",
+        nL1DSet = 4,
+        nL1DLine = 4,
+        nL1DData = 4,
 
-    nL2Mem = 2,
-    nL2MemReadPort = 2,
-    nL2MemWritePort = 1,
+        // ------------------------------
+        //           L2 CACHE
+        // ------------------------------
+        useL2 = true,
+        nL2NextDataByte = 8,
+        useL2ReqReg = true,
+        useL2AccReg = false,
+        useL2AckReg = false,
+        nL2WriteFifoDepth = 2,
+        nL2NextFifoDepth = 2,
+        nL2NextLatency = 1,
 
-    slctL2Policy = "BitPLRU",
-    nL2Set = 4,
-    nL2Line = 4,
-    nL2Data = 4
-  ))
+        useL2Pftch = false,
+        nL2PftchEntry = 4,
+        nL2PftchEntryAcc = 1,
+        nL2PftchMemRead = 1,
+        nL2PftchMemWrite = 1,
+
+        nL2Mem = 2,
+        nL2MemReadPort = 2,
+        nL2MemWritePort = 1,
+
+        slctL2Policy = "BitPLRU",
+        nL2Set = 4,
+        nL2Line = 4,
+        nL2Data = 4
+      ))
+    )    
+  )
 
   // ******************************
   //              DMA

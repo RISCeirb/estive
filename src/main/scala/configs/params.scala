@@ -3,7 +3,7 @@
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2024-01-17 10:49:42 am                                       *
+ * Last Modified: 2024-01-17 03:25:27 pm                                       *
  * Modified By: Mathieu Escouteloup                                            *
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
@@ -33,146 +33,139 @@ import herd.io.dma._
 
 trait EstiveParams extends GenParams {    
   // ******************************
-  //             CORE
-  // ******************************
+  //            COMMON
+  // ****************************** 
+  // ------------------------------
+  //            GLOBAL
+  // ------------------------------
+  def debug: Boolean  
+  def pcBoot: String
+
+  // ------------------------------
+  //          CORE MAPPING
+  // ------------------------------
   def nIOCoreAddrBase: String
   def nUnCacheAddrBase: String
   def nUnCacheByte: String
 
-  def pAubrac: Array[AubracParams]
-  def pSalers: Array[SalersParams]
-  def pAbondance: Array[AbondanceParams]
+  // ******************************
+  //             HERD
+  // ******************************
+  def pHerd: Array[HerdParams]
+  def nHerd: Int = pHerd.size
   def pCore: Array[CoreParams] = {
     var a: Array[CoreParams] = Array()
-    for (pa <- pAbondance) {
-      a = a :+ pa
-    }
-    for (ps <- pSalers) {
-      a = a :+ ps
-    }
-    for (pa <- pAubrac) {
-      a = a :+ pa
+    for (h <- 0 until nHerd) {
+      a = Array.concat(a, pHerd(h).pCore)
     }
     return a
   }
+  def nCore: Int = pCore.size
   def pHart: Array[CoreParams] = {
     var a: Array[CoreParams] = Array()
-    for (pc <- pCore) {
-      for (h <- 0 until pc.nHart) {
-        a = a :+ pc
-      }      
+    for (h <- 0 until nHerd) {
+      a = Array.concat(a, pHerd(h).pHart)
     }
     return a
-  }
-  
-  def nAubrac: Int = pAubrac.size
-  def nSalers: Int = pSalers.size
-  def nAbondance: Int = pAbondance.size
-  def nCore: Int = pCore.size
+  }  
   def nHart: Int = pHart.size
+  
+  def pMPort: Array[MilkParams] = {
+    var php: Array[MilkParams] = Array()
+    for (h <- 0 until nHerd) {
+      php = Array.concat(php, pHerd(h).pMPort)
+    }
+    return php
+  }
+  def nMPort: Int = pMPort.size
 
   // ******************************
   //            GLOBAL
   // ******************************
-  def debug: Boolean
   def nAddrBit: Int = {
-    if (nAbondance > 0) {
-      return pAbondance(0).nAddrBit
-    } else if (nSalers > 0) {
-      return pSalers(0).nAddrBit
-    } else {
-      return pAubrac(0).nAddrBit
-    }  
+    var bit: Int = 0
+    for (h <- 0 until nHerd) {
+      if (pHerd(h).nAddrBit > bit) {
+        bit = pHerd(h).nAddrBit
+      }
+    }
+    return bit
   }
-  def nInstrBit: Int = 32
+  def nInstrBit: Int = {
+    var bit: Int = 0
+    for (h <- 0 until nHerd) {
+      if (pHerd(h).nInstrBit > bit) {
+        bit = pHerd(h).nInstrBit
+      }
+    }
+    return bit
+  }
   def nDataBit: Int = {
-    if (nAbondance > 0) {
-      return pAbondance(0).nDataBit
-    } else if (nSalers > 0) {
-      return pSalers(0).nDataBit
-    } else {
-      return pAubrac(0).nDataBit
-    }   
+    var bit: Int = 0
+    for (h <- 0 until nHerd) {
+      if (pHerd(h).nDataBit > bit) {
+        bit = pHerd(h).nDataBit
+      }
+    }
+    return bit
   }
   def nCommit: Int = {
-    var c: Int = 0
-
-    for (a <- 0 until nAubrac) {
-      c = c + pAubrac(a).nCommit
+    var co: Int = 0
+    for (h <- 0 until nHerd) {
+      co = co + pHerd(h).nCommit
     }
-
-    for (s <- 0 until nSalers) {
-      c = c + pSalers(s).nCommit
-    }
-
-    for (a <- 0 until nAbondance) {
-      c = c + pAbondance(a).nCommit
-    }
-
-    c
+    return co
   }
 
   // ******************************
   //            CHAMP
   // ******************************
   def useChamp: Boolean = {
-    if (nAbondance > 0) {
-      return pAbondance(0).useChamp
-    } else if (nSalers > 0) {
-      return pSalers(0).useChamp
-    } else {
-      return pAubrac(0).useChamp
-    }    
+    var use: Boolean = false
+    for (h <- 0 until nHerd) {
+      if (pHerd(h).useChamp) {
+        use = true
+      }
+    }
+    return use 
   }
   def nChampTrapLvl: Int = {
-    if (nAbondance > 0) {
-      return pAbondance(0).nChampTrapLvl
-    } else if (nSalers > 0) {
-      return pSalers(0).nChampTrapLvl
-    } else {
-      return pAubrac(0).nChampTrapLvl
-    }      
+    var lvl: Int = 0
+    for (h <- 0 until nHerd) {
+      if (pHerd(h).nChampTrapLvl > lvl) {
+        lvl = pHerd(h).nChampTrapLvl
+      }
+    }
+    return lvl    
   }
-  def useField: Boolean = {
-    if (nAbondance > 0) {
-      return pAbondance(0).useField
-    } else if (nSalers > 0) {
-      return pSalers(0).useField
-    } else {
-      return pAubrac(0).useField
-    }  
-  }
+  def useField: Boolean = useChamp
   def nField: Int = {
-    if (nAbondance > 0) {
-      return pAbondance(0).nField
-    } else if (nSalers > 0) {
-      return pSalers(0).nField
-    } else {
-      return pAubrac(0).nField
-    }  
+    var f: Int = 0
+    for (h <- 0 until nHerd) {
+      f = f + pHerd(h).nField
+    }
+    return f
   }
   def multiField: Boolean = true
   def nPart: Int = {
-    if (nAbondance > 0) {
-      return pAbondance(0).nPart
-    } else if (nSalers > 0) {
-      return pSalers(0).nPart
-    } else {
-      return pAubrac(0).nPart
+    var pa: Int = 0
+    for (h <- 0 until nHerd) {
+      pa = pa + pHerd(h).nPart
     }
+    return pa
   }
 
   // ******************************
   //            GENERIC
   // ******************************
   def useHw: Boolean = {
-    if (nAbondance > 0) {
-      return pAbondance(0).useHw
-    } else if (nSalers > 0) {
-      return pSalers(0).useHw
-    } else {
-      return pAubrac(0).useHw
-    }    
+    var use: Boolean = false
+    for (h <- 0 until nHerd) {
+      if (pHerd(h).useHw) {
+        use = true
+      }
+    }
+    return use 
   }
 
   // ******************************
@@ -184,7 +177,7 @@ trait EstiveParams extends GenParams {
   def nDmaMilkDepth: Int
   def nDmaBufferDepth: Int
 
-  def pDmaMilk: MilkParams = new MilkConfig(
+  def pDmaPort: MilkParams = new MilkConfig(
     debug = debug,
     readOnly = false,
     nHart = nHart,
@@ -200,8 +193,8 @@ trait EstiveParams extends GenParams {
   )
 
   def pDma: DmaParams = new DmaConfig (
-    pMilk = pDmaMilk,
-    pPort = Array(pLLBus),
+    pMilk = pDmaPort,
+    pPort = Array(pBus),
 
     nAddrBase = nDmaAddrBase,
 
@@ -216,35 +209,19 @@ trait EstiveParams extends GenParams {
   // ******************************
   //              BUS
   // ******************************
-  def pLLArray: Array[MilkParams] = {
-    var pbus = Array[MilkParams]()
+  def pBPort: Array[MilkParams] = {
+    var pb = Array[MilkParams]()
 
     if (useDma) {
-      pbus = pbus :+ pDmaMilk
-      pbus = pbus :+ pDmaMilk
+      pb = pb :+ pDmaPort
+      pb = pb :+ pDmaPort
     }
+    pb = Array.concat(pb, pMPort)
 
-    for (a <- 0 until nAbondance) {
-      if (pAbondance(a).nIPort > 0) pbus = Array.concat(pbus, pAbondance(a).pIPort)
-      if (pAbondance(a).nDPort > 0) pbus = Array.concat(pbus, pAbondance(a).pDPort)
-      if (pAbondance(a).nMPort > 0) pbus = Array.concat(pbus, pAbondance(a).pMPort)  
-    }
-
-    for (s <- 0 until nSalers) {
-      if (pSalers(s).nIPort > 0) pbus = Array.concat(pbus, pSalers(s).pIPort)
-      if (pSalers(s).nDPort > 0) pbus = Array.concat(pbus, pSalers(s).pDPort)
-      if (pSalers(s).nMPort > 0) pbus = Array.concat(pbus, pSalers(s).pMPort)  
-    }
-
-    for (a <- 0 until nAubrac) {
-      if (pAubrac(a).nIPort > 0) pbus = Array.concat(pbus, pAubrac(a).pIPort)
-      if (pAubrac(a).nDPort > 0) pbus = Array.concat(pbus, pAubrac(a).pDPort)
-      if (pAubrac(a).nMPort > 0) pbus = Array.concat(pbus, pAubrac(a).pMPort)  
-    }
-
-    return pbus
+    return pb
   }
-  def pLLBus: MilkParams = MILK.node(pLLArray, true)
+  def nBPort: Int = pBPort.size
+  def pBus: MilkParams = MILK.node(pBPort, true)
 
   // ******************************
   //              I/Os
@@ -272,7 +249,7 @@ trait EstiveParams extends GenParams {
   def nD32Depth: Int
 
   def pIO: IOPltfParams = new IOPltfConfig (
-    pPort               = Array(pLLBus)       ,
+    pPort               = Array(pBus)         ,
 
     debug               = debug               ,
     nAddrBit            = nAddrBit            ,
@@ -314,7 +291,7 @@ trait EstiveParams extends GenParams {
   def nASramByte: String
 
   def pMilkASram: MilkASramParams = new MilkASramConfig (
-    pPort = Array(pLLBus),
+    pPort = Array(pBus),
 
     nAddrBase = nASramAddrBase,
     nByte = nASramByte,
@@ -337,7 +314,7 @@ trait EstiveParams extends GenParams {
   def nAxi4Byte: String
 
   def pMilkAxi4: MilkAxi4Params = new MilkAxi4Config (
-    pPort     = Array(pLLBus) ,
+    pPort     = Array(pBus)   ,
 
     nAddrBase = nAxi4AddrBase ,
     nByte = nAxi4Byte         ,
@@ -360,7 +337,7 @@ trait EstiveParams extends GenParams {
   def nBootByte: String
 
   def pBoot: MilkRamParams = new MilkRamConfig (
-    pPort     = Array(pLLBus, pLLBus)   ,
+    pPort     = Array(pBus, pBus)       ,
     debug     = debug                   ,
     useHw     = useHw                   ,
     initFile  = "boot.mem"              ,
@@ -378,7 +355,7 @@ trait EstiveParams extends GenParams {
   def niRomByte: String
 
   def piRom: MilkRamParams = new MilkRamConfig (
-    pPort     = Array(pLLBus, pLLBus)   ,
+    pPort     = Array(pBus, pBus)       ,
     debug     = debug                   ,
     useHw     = useHw                   ,
     initFile  = "irom.mem"              ,
@@ -396,7 +373,7 @@ trait EstiveParams extends GenParams {
   def niRamByte: String
 
   def piRam: MilkRamParams = new MilkRamConfig (
-    pPort     = Array(pLLBus, pLLBus)   ,
+    pPort     = Array(pBus, pBus)       ,
     debug     = debug                   ,
     useHw     = useHw                   ,
     initFile  = ""                      ,
@@ -409,8 +386,8 @@ trait EstiveParams extends GenParams {
   // ******************************
   //          INTERCONNECT
   // ******************************
-  def pLLCross: MilkCrossbarParams = new MilkCrossbarConfig (
-    pMaster = pLLArray                  ,
+  def pBusCross: MilkCrossbarParams = new MilkCrossbarConfig (
+    pMaster = pBPort                    ,
     useMem = true                       ,
     pMem        = {
       var pmem = Array[MilkMemParams]()
@@ -449,26 +426,25 @@ trait EstiveParams extends GenParams {
 
 case class EstiveConfig (  
   // ******************************
-  //            GLOBAL
-  // ******************************
-  debug: Boolean,
-
-  // ******************************
-  //             CORE
-  // ******************************
+  //            COMMON
+  // ****************************** 
   // ------------------------------
-  //            MAPPING
+  //            GLOBAL
+  // ------------------------------
+  debug: Boolean,  
+  pcBoot: String,
+
+  // ------------------------------
+  //          CORE MAPPING
   // ------------------------------
   nIOCoreAddrBase: String,
   nUnCacheAddrBase: String,
   nUnCacheByte: String,
 
-  // ------------------------------
-  //           INSTANCE
-  // ------------------------------
-  pAubrac: Array[AubracParams],
-  pSalers: Array[SalersParams],
-  pAbondance: Array[AbondanceParams],
+  // ******************************
+  //             HERD
+  // ******************************
+  pHerd: Array[HerdParams],
 
   // ******************************
   //              DMA
@@ -542,25 +518,3 @@ case class EstiveConfig (
   niRamAddrBase: String,
   niRamByte: String
 ) extends EstiveParams
-
-//trait CoreParams {    
-//  // ******************************
-//  //            GLOBAL
-//  // ******************************
-//  def debug: Boolean  
-//  def pcBoot: String
-//
-//  // ******************************
-//  //          CORE MAPPING
-//  // ******************************
-//  def nIOCoreAddrBase: String
-//  def nUnCacheAddrBase: String
-//  def nUnCacheByte: String
-//  
-//  // ******************************
-//  //             CORE
-//  // ******************************
-//  def pAubrac: Array[AubracParams]
-//  def pSalers: Array[SalersParams]
-//  def pAbondance: Array[AbondanceParams]
-//}

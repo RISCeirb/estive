@@ -3,7 +3,7 @@
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2024-01-17 09:26:28 am                                       *
+ * Last Modified: 2024-01-17 03:41:24 pm                                       *
  * Modified By: Mathieu Escouteloup                                            *
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
@@ -26,167 +26,177 @@ import herd.core.abondance.int.{IntUnitIntf}
 
 trait WAESP32SA1V021 extends EstiveParams {
   // ******************************
+  //            COMMON
+  // ****************************** 
+  // ------------------------------
   //            GLOBAL
-  // ******************************
+  // ------------------------------
   def debug: Boolean  
   def pcBoot: String
 
-  // ******************************
-  //             CORE
-  // ******************************
+  // ------------------------------
+  //          CORE MAPPING
+  // ------------------------------
   def nIOCoreAddrBase: String
   def nUnCacheAddrBase: String
   def nUnCacheByte: String
-  
-  def pAubrac: Array[AubracParams] = Array[AubracParams]()
-  def pSalers: Array[SalersParams] = Array(new SalersConfig(
-    // ------------------------------
-    //            GLOBAL
-    // ------------------------------
-    debug = debug,
-    pcBoot = pcBoot,
-    nAddrBit = 32,
-    nDataBit = 32, 
 
-    // ------------------------------
-    //            CHAMP
-    // ------------------------------
-    useChamp = false,
-    nChampReg = 4,
-    useChampExt = Array(""),
-    nChampTrapLvl = 2,
-    
-    nPart = 2,
-    nFieldFlushCycle = 10,
-    
-    // ------------------------------
-    //            GENERIC
-    // ------------------------------
-    useHw = true,
+  // ******************************
+  //             HERD
+  // ******************************
+  def pHerd: Array[HerdParams] = Array(
+    new HerdConfig(
+      pAubrac = Array[AubracParams](),
+      pSalers = Array[SalersParams](new SalersConfig(
+        // ------------------------------
+        //            GLOBAL
+        // ------------------------------
+        debug = debug,
+        pcBoot = pcBoot,
+        nAddrBit = 32,
+        nDataBit = 32, 
 
-    // ------------------------------
-    //           FRONT END
-    // ------------------------------
-    nFetchBit = 64,
-    useIf1Stage = false,
-    useIf2Stage = false,
-    nFetchBufferDepth = 8,  
-    usePreJal = false,
-    usePreBr = false,
+        // ------------------------------
+        //            CHAMP
+        // ------------------------------
+        useChamp = false,
+        nChampReg = 4,
+        useChampExt = Array(""),
+        nChampTrapLvl = 2,
 
-    // ------------------------------
-    //       NEXT-LINE PREDICTOR
-    // ------------------------------
-    useNlp = true,
-    nBtbLine = 8,
-    nBhtSet = 8,
-    nBhtSetEntry = 128,
-    nBhtBit = 2,
-    useRsbSpec = true,
-    nRsbDepth = 8,
+        nPart = 2,
+        nFieldFlushCycle = 10,
 
-    // ------------------------------
-    //           BACK END
-    // ------------------------------
-    useExt = Array("M", "B", "C", "Zifencei", "Zicond"),
-    nBackPort = 2,
-    nExStage = 2, 
-    nAlu = 2,
-    nMul = 0,
-    nMulDiv = 1,
-    isBAlu = Array(true, false),
-    isCondAlu = Array(false, true),
-    isClMul = Array(true),
-    useBranchReg = true,
-    nLsuMemDepth = 2,
-    nGprReadPhy = 4,
-    nGprWritePhy = 2,
-    useGprBypass = true,
+        // ------------------------------
+        //            GENERIC
+        // ------------------------------
+        useHw = true,
 
-    // ------------------------------
-    //              I/Os
-    // ------------------------------
-    nIOAddrBase = nIOCoreAddrBase,
-    nScratch = 8,
-    nCTimer = 2,
-    isHpmAct = Array("ALL"),
-    hasHpmMap = Array(),
+        // ------------------------------
+        //           FRONT END
+        // ------------------------------
+        nFetchBit = 64,
+        useIf1Stage = false,
+        useIf2Stage = false,
+        nFetchBufferDepth = 8,  
+        usePreJal = false,
+        usePreBr = false,
 
-    nUnCacheBase = nUnCacheAddrBase,
-    nUnCacheByte = nUnCacheByte,
+        // ------------------------------
+        //       NEXT-LINE PREDICTOR
+        // ------------------------------
+        useNlp = true,
+        nBtbLine = 8,
+        nBhtSet = 8,
+        nBhtSetEntry = 128,
+        nBhtBit = 2,
+        useRsbSpec = true,
+        nRsbDepth = 8,
 
-    // ------------------------------
-    //           L1I CACHE
-    // ------------------------------
-    useL1I = false,
-    nL1INextDataByte = 8,
-    nL1INextLatency = 1,
+        // ------------------------------
+        //           BACK END
+        // ------------------------------
+        useExt = Array("M", "B", "C", "Zifencei", "Zicond"),
+        nBackPort = 2,
+        nExStage = 2, 
+        nAlu = 2,
+        nMul = 0,
+        nMulDiv = 1,
+        isBAlu = Array(true, false),
+        isCondAlu = Array(false, true),
+        isClMul = Array(true),
+        useBranchReg = true,
+        nLsuMemDepth = 2,
+        nGprReadPhy = 4,
+        nGprWritePhy = 2,
+        useGprBypass = true,
 
-    useL1IPftch = false,
-    nL1IPftchEntry = 4,
-    nL1IPftchEntryAcc = 1,
-    nL1IPftchMemRead = 1,
-    nL1IPftchMemWrite = 1,
+        // ------------------------------
+        //              I/Os
+        // ------------------------------
+        nIOAddrBase = nIOCoreAddrBase,
+        nScratch = 8,
+        nCTimer = 2,
+        isHpmAct = Array("ALL"),
+        hasHpmMap = Array(),
 
-    nL1IMem = 1,
-    nL1IMemReadPort = 1,
-    nL1IMemWritePort = 1,
+        nUnCacheBase = nUnCacheAddrBase,
+        nUnCacheByte = nUnCacheByte,
 
-    slctL1IPolicy = "BitPLRU",
-    nL1ISet = 4,
-    nL1ILine = 4,
-    nL1IData = 4,
+        // ------------------------------
+        //           L1I CACHE
+        // ------------------------------
+        useL1I = false,
+        nL1INextDataByte = 8,
+        nL1INextLatency = 1,
 
-    // ------------------------------
-    //           L1D CACHE
-    // ------------------------------
-    useL1D = false,
-    nL1DNextDataByte = 8,
-    nL1DNextLatency = 1,
+        useL1IPftch = false,
+        nL1IPftchEntry = 4,
+        nL1IPftchEntryAcc = 1,
+        nL1IPftchMemRead = 1,
+        nL1IPftchMemWrite = 1,
 
-    useL1DPftch = false,
-    nL1DPftchEntry = 4,
-    nL1DPftchEntryAcc = 1,
-    nL1DPftchMemRead = 1,
-    nL1DPftchMemWrite = 1,
+        nL1IMem = 1,
+        nL1IMemReadPort = 1,
+        nL1IMemWritePort = 1,
 
-    nL1DMem = 1,
-    nL1DMemReadPort = 1,
-    nL1DMemWritePort = 1,
+        slctL1IPolicy = "BitPLRU",
+        nL1ISet = 4,
+        nL1ILine = 4,
+        nL1IData = 4,
 
-    slctL1DPolicy = "BitPLRU",
-    nL1DSet = 4,
-    nL1DLine = 4,
-    nL1DData = 4,
+        // ------------------------------
+        //           L1D CACHE
+        // ------------------------------
+        useL1D = false,
+        nL1DNextDataByte = 8,
+        nL1DNextLatency = 1,
 
-    // ------------------------------
-    //           L2 CACHE
-    // ------------------------------
-    useL2 = false,
-    nL2NextDataByte = 8,
-    useL2ReqReg = true,
-    useL2AccReg = false,
-    useL2AckReg = false,
-    nL2WriteFifoDepth = 2,
-    nL2NextFifoDepth = 2,
-    nL2NextLatency = 1,
+        useL1DPftch = false,
+        nL1DPftchEntry = 4,
+        nL1DPftchEntryAcc = 1,
+        nL1DPftchMemRead = 1,
+        nL1DPftchMemWrite = 1,
 
-    useL2Pftch = false,
-    nL2PftchEntry = 4,
-    nL2PftchEntryAcc = 1,
-    nL2PftchMemRead = 1,
-    nL2PftchMemWrite = 1,
+        nL1DMem = 1,
+        nL1DMemReadPort = 1,
+        nL1DMemWritePort = 1,
 
-    nL2Mem = 2,
-    nL2MemReadPort = 2,
-    nL2MemWritePort = 1,
+        slctL1DPolicy = "BitPLRU",
+        nL1DSet = 4,
+        nL1DLine = 4,
+        nL1DData = 4,
 
-    slctL2Policy = "BitPLRU",
-    nL2Set = 4,
-    nL2Line = 4,
-    nL2Data = 4
-  ))
-  def pAbondance: Array[AbondanceParams] = Array[AbondanceParams]()
+        // ------------------------------
+        //           L2 CACHE
+        // ------------------------------
+        useL2 = false,
+        nL2NextDataByte = 8,
+        useL2ReqReg = true,
+        useL2AccReg = false,
+        useL2AckReg = false,
+        nL2WriteFifoDepth = 2,
+        nL2NextFifoDepth = 2,
+        nL2NextLatency = 1,
+
+        useL2Pftch = false,
+        nL2PftchEntry = 4,
+        nL2PftchEntryAcc = 1,
+        nL2PftchMemRead = 1,
+        nL2PftchMemWrite = 1,
+
+        nL2Mem = 2,
+        nL2MemReadPort = 2,
+        nL2MemWritePort = 1,
+
+        slctL2Policy = "BitPLRU",
+        nL2Set = 4,
+        nL2Line = 4,
+        nL2Data = 4
+      )),
+      pAbondance = Array[AbondanceParams]()
+    )    
+  )
 
   // ******************************
   //              DMA
