@@ -3,7 +3,7 @@
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2024-01-17 10:15:50 pm                                       *
+ * Last Modified: 2024-01-18 09:09:10 am                                       *
  * Modified By: Mathieu Escouteloup                                            *
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
@@ -80,6 +80,7 @@ object CheptelConfigBase extends CheptelConfig (
     useExt = Array("M", "Zifencei"),
     nExStage = 1,
     useMemStage = true,
+    useMulDivReg = true,
     useBranchReg = true,
     useGprBypass = true,
 

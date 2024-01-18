@@ -3,7 +3,7 @@
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2024-01-17 10:16:46 pm                                       *
+ * Last Modified: 2024-01-18 09:09:58 am                                       *
  * Modified By: Mathieu Escouteloup                                            *
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
@@ -100,6 +100,7 @@ class EstiveConfigBase extends EstiveParams {
         useExt = Array("M", "Zifencei"),
         nExStage = 1,
         useMemStage = true,
+        useMulDivReg = true,
         useBranchReg = true,
         useGprBypass = true,
 

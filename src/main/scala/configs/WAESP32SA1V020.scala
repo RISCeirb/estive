@@ -3,7 +3,7 @@
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2024-01-17 10:21:13 pm                                       *
+ * Last Modified: 2024-01-18 08:41:07 am                                       *
  * Modified By: Mathieu Escouteloup                                            *
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
@@ -107,6 +107,7 @@ trait WAESP32SA1V020 extends EstiveParams {
         isBAlu = Array(false, false),
         isCondAlu = Array(false, false),
         isClMul = Array(false),
+        useMulDivReg = true,
         useBranchReg = false,
         nLsuMemDepth = 2,
         nGprReadPhy = 4,
