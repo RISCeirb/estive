@@ -3,11 +3,11 @@
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2024-01-17 10:16:31 pm                                       *
+ * Last Modified: 2024-01-19 05:20:51 pm                                       *
  * Modified By: Mathieu Escouteloup                                            *
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
- * Copyright (c) 2023 HerdWare                                                 *
+ * Copyright (c) 2024 HerdWare                                                 *
  * -----                                                                       *
  * Description:                                                                *
  */
@@ -20,7 +20,6 @@ import chisel3.util._
 
 import herd.common.bus._
 import herd.common.core.{SbeBus}
-import herd.common.field._
 import herd.common.mem.milk._
 import herd.common.mem.asram._
 import herd.common.mem.axi4._
@@ -79,60 +78,23 @@ class Estive (p: EstiveParams) extends Module {
   val m_io = Module(new IOPltf(p.pIO))
   val m_asram = if (p.useASram) Some(Module(new MilkASram(p.pMilkASram))) else None 
   val m_axi4 = if (p.useAxi4) Some(Module(new MilkAxi4(p.pMilkAxi4))) else None 
-  val m_pall = if (p.useField) Some(Module(new Part2Rsrc(1, p.nField, p.nPart, p.nPart))) else None
 
   // ******************************
   //           INTERRUPTS
   // ******************************  
-  if (p.useChamp) {
-    var ha: Int = 0
-    for (ce <- 0 until p.nCheptel) {
-      for (ch <- 0 until p.pCheptel(ce).nHart) {
-        for (tl <- 0 until p.pCheptel(ce).nChampTrapLvl) {
-          m_cheptel(ce).io.i_irq_lei.get(ch)(tl) := m_io.io.o_irq_lei.get(ha)(tl)
-          m_cheptel(ce).io.i_irq_lsi.get(ch)(tl) := m_io.io.o_irq_lsi.get(ha)(tl)
-          ha = ha + 1
-        }
-      }
+  var ha: Int = 0
+  for (ce <- 0 until p.nCheptel) {
+    for (ch <- 0 until p.pCheptel(ce).nHart) {
+      m_cheptel(ce).io.i_irq_mei(ch) := m_io.io.o_irq_mei(ha)
+      m_cheptel(ce).io.i_irq_msi(ch) := m_io.io.o_irq_msi(ha)
+      ha = ha + 1        
     }
-  } else {
-    var ha: Int = 0
-    for (ce <- 0 until p.nCheptel) {
-      for (ch <- 0 until p.pCheptel(ce).nHart) {
-        m_cheptel(ce).io.i_irq_mei.get(ch) := m_io.io.o_irq_mei.get(ha)
-        m_cheptel(ce).io.i_irq_msi.get(ch) := m_io.io.o_irq_msi.get(ha)
-        ha = ha + 1        
-      }
-    }
-  }
-
-  // ******************************
-  //          FIELD SELECT
-  // ******************************  
-  val m_slct = if (p.useField) Some(Module(new StaticSlct(p.nField, p.nPart, 1))) else None
-
-  if (p.useField) {
-    m_pall.get.io.b_part <> m_cheptel(0).io.b_pall.get
-    for (f <- 0 until p.nField) {
-      m_slct.get.io.i_weight(f) := m_pall.get.io.b_rsrc.weight(f)
-    }
-  }
+  }  
 
   // ******************************
   //              DMA
   // ******************************  
   if (p.useDma) {
-    if (p.useField) {
-      var f: Int = 0
-      for (ce <- 0 until p.nCheptel) {
-        for (cf <- 0 until p.pCheptel(ce).nField) {
-          m_dma.get.io.b_field.get(f) <> m_cheptel(ce).io.b_hw.get(cf)
-          f = f + 1        
-        }
-      }
-      m_dma.get.io.i_slct.get := m_slct.get.io.o_slct
-    }
-
     if (p.useHw) {
       var ha: Int = 0
       for (ce <- 0 until p.nCheptel) {
@@ -147,19 +109,6 @@ class Estive (p: EstiveParams) extends Module {
   // ******************************
   //        BUS INTERCONNECT
   // ******************************  
-  if (p.useField) {
-    var f: Int = 0
-    for (ce <- 0 until p.nCheptel) {
-      for (cf <- 0 until p.pCheptel(ce).nField) {
-        m_bus.io.b_field.get(f) <> m_cheptel(ce).io.b_hw.get(cf)
-        f = f + 1        
-      }
-    }
-    m_bus.io.i_slct_req.get := m_slct.get.io.o_slct
-    m_bus.io.i_slct_write.get := m_slct.get.io.o_slct
-    m_bus.io.i_slct_read.get := m_slct.get.io.o_slct
-  }
-
   if (p.useHw) {
     var ha: Int = 0
     for (ce <- 0 until p.nCheptel) {
@@ -192,17 +141,6 @@ class Estive (p: EstiveParams) extends Module {
   // ------------------------------
   //              BOOT
   // ------------------------------
-  if (p.useField) {
-    var f: Int = 0
-    for (ce <- 0 until p.nCheptel) {
-      for (cf <- 0 until p.pCheptel(ce).nField) {
-        m_boot.io.b_field.get(f) <> m_cheptel(ce).io.b_hw.get(cf)
-        f = f + 1        
-      }
-    }
-    m_boot.io.i_slct.get := m_slct.get.io.o_slct
-  }
-
   if (p.useHw) {
     var ha: Int = 0
     for (ce <- 0 until p.nCheptel) {
@@ -221,17 +159,6 @@ class Estive (p: EstiveParams) extends Module {
   //             iROM
   // ------------------------------
   if (p.useiRom) {
-    if (p.useField) {
-      var f: Int = 0
-      for (ce <- 0 until p.nCheptel) {
-        for (cf <- 0 until p.pCheptel(ce).nField) {
-          m_irom.get.io.b_field.get(f) <> m_cheptel(ce).io.b_hw.get(cf)
-          f = f + 1        
-        }
-      }
-      m_irom.get.io.i_slct.get := m_slct.get.io.o_slct
-    }
-
     if (p.useHw) {
       var ha: Int = 0
       for (ce <- 0 until p.nCheptel) {
@@ -251,17 +178,6 @@ class Estive (p: EstiveParams) extends Module {
   //             iRAM
   // ------------------------------
   if (p.useiRam) {
-    if (p.useField) {
-      var f: Int = 0
-      for (ce <- 0 until p.nCheptel) {
-        for (cf <- 0 until p.pCheptel(ce).nField) {
-          m_iram.get.io.b_field.get(f) <> m_cheptel(ce).io.b_hw.get(cf)
-          f = f + 1        
-        }
-      }
-      m_iram.get.io.i_slct.get := m_slct.get.io.o_slct
-    }
-
     if (p.useHw) {
       var ha: Int = 0
       for (ce <- 0 until p.nCheptel) {
@@ -280,17 +196,6 @@ class Estive (p: EstiveParams) extends Module {
   // ------------------------------
   //             I/Os
   // ------------------------------
-  if (p.useField) {
-    var f: Int = 0
-    for (ce <- 0 until p.nCheptel) {
-      for (cf <- 0 until p.pCheptel(ce).nField) {
-        m_io.io.b_field.get(f) <> m_cheptel(ce).io.b_hw.get(cf)
-        f = f + 1        
-      }
-    }
-    m_io.io.i_slct.get := m_slct.get.io.o_slct
-  }
-
   if (p.useHw) {
     var ha: Int = 0
     for (ce <- 0 until p.nCheptel) {
@@ -346,10 +251,6 @@ class Estive (p: EstiveParams) extends Module {
   //             ASRAM
   // ------------------------------
   if (p.useASram) {
-    if (p.useField) {
-      m_asram.get.io.i_slct.get := m_slct.get.io.o_slct 
-    }
-
     if (p.useHw) {
       var ha: Int = 0
       for (ce <- 0 until p.nCheptel) {
@@ -394,28 +295,6 @@ class Estive (p: EstiveParams) extends Module {
         ha = ha + 1        
       }
     }
-  }
-
-  // ******************************
-  //            FIELD
-  // ******************************
-  if (p.useField) {
-    var f: Int = 0
-    for (ce <- 0 until p.nCheptel) {
-      for (cf <- 0 until p.pCheptel(ce).nField) {
-        val w_free = Wire(Vec(2, Bool()))
-
-        if (p.useiRom) w_free(0) := m_irom.get.io.b_field.get(f).free else w_free(0) := true.B
-        if (p.useiRam) w_free(1) := m_iram.get.io.b_field.get(f).free else w_free(1) := true.B
-
-        m_cheptel(ce).io.b_field.get(cf).free := w_free.asUInt.andR
-        f = f + 1        
-      }
-    }   
-
-    for (pa <- 0 until p.nPart) {
-      m_pall.get.io.b_rsrc.state(pa).free := true.B
-    } 
   }
 
   // ******************************

@@ -3,7 +3,7 @@
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2024-01-18 08:41:14 am                                       *
+ * Last Modified: 2024-01-19 05:18:28 pm                                       *
  * Modified By: Mathieu Escouteloup                                            *
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
@@ -57,17 +57,6 @@ trait WAESP32SA1V030 extends EstiveParams {
         pcBoot = pcBoot,
         nAddrBit = 32,
         nDataBit = 32, 
-
-        // ------------------------------
-        //            CHAMP
-        // ------------------------------
-        useChamp = false,
-        nChampReg = 4,
-        useChampExt = Array(""),
-        nChampTrapLvl = 2,
-
-        nPart = 2,
-        nFieldFlushCycle = 10,
 
         // ------------------------------
         //            GENERIC

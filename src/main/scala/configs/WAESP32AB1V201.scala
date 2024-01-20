@@ -3,11 +3,11 @@
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2024-01-17 10:19:48 pm                                       *
+ * Last Modified: 2024-01-19 05:20:05 pm                                       *
  * Modified By: Mathieu Escouteloup                                            *
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
- * Copyright (c) 2023 HerdWare                                                 *
+ * Copyright (c) 2024 HerdWare                                                 *
  * -----                                                                       *
  * Description:                                                                *
  */
@@ -58,17 +58,6 @@ trait WAESP32AB1V201 extends EstiveParams {
         pcBoot = pcBoot,
         nAddrBit = 32,
         nDataBit = 32,    
-
-        // ------------------------------
-        //            CHAMP
-        // ------------------------------
-        useChamp = false,
-        nChampReg = 4,
-        useChampExt = Array(""),
-        nChampTrapLvl = 2,
-
-        nFieldFlushCycle = 20,
-        nPart = 2,
 
         // ------------------------------
         //            GENERIC
@@ -142,7 +131,6 @@ trait WAESP32AB1V201 extends EstiveParams {
         useSpecLoad = true,
         nStoreQueue = 8,
         nMemQueue = 4,
-        nHfuQueue = 4,
 
         nGprPhy = 64,
         nGprReadPhy = 4,

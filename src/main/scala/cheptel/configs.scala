@@ -3,11 +3,11 @@
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2024-01-18 09:09:10 am                                       *
+ * Last Modified: 2024-01-19 05:16:26 pm                                       *
  * Modified By: Mathieu Escouteloup                                            *
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
- * Copyright (c) 2023 HerdWare                                                 *
+ * Copyright (c) 2024 HerdWare                                                 *
  * -----                                                                       *
  * Description:                                                                *
  */
@@ -36,17 +36,6 @@ object CheptelConfigBase extends CheptelConfig (
     pcBoot = "04000000",
     nAddrBit = 32,
     nDataBit = 32, 
-
-    // ------------------------------
-    //            CHAMP
-    // ------------------------------
-    useChamp = false,
-    nChampReg = 4,
-    useChampExt = Array(""),
-    nChampTrapLvl = 2,
-    
-    nPart = 2,
-    nFieldFlushCycle = 10,
     
     // ------------------------------
     //            GENERIC

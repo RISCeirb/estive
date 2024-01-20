@@ -3,7 +3,7 @@
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2024-01-17 10:24:13 pm                                       *
+ * Last Modified: 2024-01-19 05:16:34 pm                                       *
  * Modified By: Mathieu Escouteloup                                            *
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
@@ -118,44 +118,6 @@ trait CheptelParams extends GenParams {
       co = co + pCore(c).nCommit
     }
     return co
-  }
-
-  // ******************************
-  //            CHAMP
-  // ******************************
-  def useChamp: Boolean = {
-    var use: Boolean = false
-    for (c <- 0 until nCore) {
-      if (pCore(c).useChamp) {
-        use = true
-      }
-    }
-    return use 
-  }
-  def nChampTrapLvl: Int = {
-    var lvl: Int = 0
-    for (c <- 0 until nCore) {
-      if (pCore(c).nChampTrapLvl > lvl) {
-        lvl = pCore(c).nChampTrapLvl
-      }
-    }
-    return lvl    
-  }
-  def useField: Boolean = useChamp
-  def nField: Int = {
-    var f: Int = 0
-    for (c <- 0 until nCore) {
-      f = f + pCore(c).nField
-    }
-    return f
-  }
-  def multiField: Boolean = true
-  def nPart: Int = {
-    var pa: Int = 0
-    for (c <- 0 until nCore) {
-      pa = pa + pCore(c).nPart
-    }
-    return pa
   }
 
   // ******************************

@@ -1,13 +1,13 @@
 /*
- * File: herd.scala                                                            *
+ * File: cheptel.scala                                                         *
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2024-01-17 10:16:00 pm                                       *
+ * Last Modified: 2024-01-19 05:21:47 pm                                       *
  * Modified By: Mathieu Escouteloup                                            *
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
- * Copyright (c) 2023 HerdWare                                                 *
+ * Copyright (c) 2024 HerdWare                                                 *
  * -----                                                                       *
  * Description:                                                                *
  */
@@ -21,7 +21,6 @@ import chisel3.util._
 import herd.common.gen._
 import herd.common.bus._
 import herd.common.core._
-import herd.common.field._
 import herd.common.mem.milk._
 import herd.core.aubrac.{Aubrac}
 import herd.core.salers.{Salers}
@@ -32,8 +31,6 @@ class Cheptel (p: CheptelParams) extends Module {
   require ((p.nCore == 1), "Only one core is possible.")
 
   val io = IO(new Bundle {
-    val b_field = if (p.useField) Some(Flipped(Vec(p.nField, new FieldIO(p.nAddrBit, p.nDataBit)))) else None
-    val b_pall = if (p.useField) Some(Flipped(new NRsrcIO(p.nHart, p.nField, p.nPart))) else None
     val b_hw = if (p.useHw) Some(MixedVec(
       for (h <- p.pHart) yield {        
         Flipped(new HwCoreIO(p))
@@ -46,10 +43,8 @@ class Cheptel (p: CheptelParams) extends Module {
       }
     )
 
-    val i_irq_lei = if (p.useChamp) Some(Input(Vec(p.nHart, Vec(p.nChampTrapLvl, Bool())))) else None
-    val i_irq_lsi = if (p.useChamp) Some(Input(Vec(p.nHart, Vec(p.nChampTrapLvl, Bool())))) else None
-    val i_irq_mei = if (!p.useChamp) Some(Input(Vec(p.nHart, Bool()))) else None
-    val i_irq_msi = if (!p.useChamp) Some(Input(Vec(p.nHart, Bool()))) else None
+    val i_irq_mei = Input(Vec(p.nHart, Bool()))
+    val i_irq_msi = Input(Vec(p.nHart, Bool()))
 
     val o_sim = if (p.isSim) Some(MixedVec(
       for (h <- p.pHart) yield {        
@@ -134,47 +129,22 @@ class Cheptel (p: CheptelParams) extends Module {
   // ******************************
   //           INTERRUPTS
   // ******************************  
-  if (p.useChamp) {
-    var h: Int = 0
-    for (a <- 0 until p.nAbondance) {
-      for (tl <- 0 until p.pAbondance(a).nChampTrapLvl) {
-        m_abondance(a).io.i_irq_lei.get(tl) := io.i_irq_lei.get(h)(tl)
-        m_abondance(a).io.i_irq_lsi.get(tl) := io.i_irq_lsi.get(h)(tl)
-        h = h + 1
-      }
-    }
-    for (s <- 0 until p.nSalers) {
-      for (tl <- 0 until p.pSalers(s).nChampTrapLvl) {
-        m_salers(s).io.i_irq_lei.get(tl) := io.i_irq_lei.get(h)(tl)
-        m_salers(s).io.i_irq_lsi.get(tl) := io.i_irq_lsi.get(h)(tl)
-        h = h + 1
-      }
-    }
-    for (a <- 0 until p.nAubrac) {
-      for (tl <- 0 until p.pAubrac(a).nChampTrapLvl) {
-        m_aubrac(a).io.i_irq_lei.get(tl) := io.i_irq_lei.get(h)(tl)
-        m_aubrac(a).io.i_irq_lsi.get(tl) := io.i_irq_lsi.get(h)(tl)
-        h = h + 1
-      }
-    }
-  } else {
-    var h: Int = 0
-    for (a <- 0 until p.nAbondance) {
-      m_abondance(a).io.i_irq_mei.get := io.i_irq_mei.get(h)
-      m_abondance(a).io.i_irq_msi.get := io.i_irq_msi.get(h)
-      h = h + 1
-    }
-    for (s <- 0 until p.nSalers) {
-      m_salers(s).io.i_irq_mei.get := io.i_irq_mei.get(h)
-      m_salers(s).io.i_irq_msi.get := io.i_irq_msi.get(h)
-      h = h + 1
-    }
-    for (a <- 0 until p.nAubrac) {
-      m_aubrac(a).io.i_irq_mei.get := io.i_irq_mei.get(h)
-      m_aubrac(a).io.i_irq_msi.get := io.i_irq_msi.get(h)
-      h = h + 1
-    }
+  var h: Int = 0
+  for (a <- 0 until p.nAbondance) {
+    m_abondance(a).io.i_irq_mei := io.i_irq_mei(h)
+    m_abondance(a).io.i_irq_msi := io.i_irq_msi(h)
+    h = h + 1
   }
+  for (s <- 0 until p.nSalers) {
+    m_salers(s).io.i_irq_mei := io.i_irq_mei(h)
+    m_salers(s).io.i_irq_msi := io.i_irq_msi(h)
+    h = h + 1
+  }
+  for (a <- 0 until p.nAubrac) {
+    m_aubrac(a).io.i_irq_mei := io.i_irq_mei(h)
+    m_aubrac(a).io.i_irq_msi := io.i_irq_msi(h)
+    h = h + 1
+  }  
 
   // ******************************
   //               HW
@@ -192,34 +162,6 @@ class Cheptel (p: CheptelParams) extends Module {
     for (a <- 0 until p.nAubrac) {
       m_aubrac(a).io.b_hw.get <> io.b_hw.get(h)
       h = h + 1
-    }
-  }
-
-  // ******************************
-  //             FIELD
-  // ******************************  
-  if (p.useField) {
-    var f: Int = 0
-    for (a <- 0 until p.nAbondance) {
-      m_abondance(a).io.b_pall.get <> io.b_pall.get
-      for (fa <- 0 until p.pAbondance(a).nField) {
-        m_abondance(a).io.b_field.get(fa) <> io.b_field.get(f)
-        f = f + 1
-      }
-    }
-    for (s <- 0 until p.nSalers) {
-      m_salers(s).io.b_pall.get <> io.b_pall.get
-      for (fs <- 0 until p.pSalers(s).nField) {
-        m_salers(s).io.b_field.get(fs) <> io.b_field.get(f)
-        f = f + 1
-      }
-    }
-    for (a <- 0 until p.nAubrac) {
-      m_aubrac(a).io.b_pall.get <> io.b_pall.get
-      for (fa <- 0 until p.pAubrac(a).nField) {
-        m_aubrac(a).io.b_field.get(fa) <> io.b_field.get(f)
-        f = f + 1
-      }
     }
   }
 

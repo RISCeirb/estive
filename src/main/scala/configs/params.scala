@@ -3,7 +3,7 @@
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2024-01-17 10:17:33 pm                                       *
+ * Last Modified: 2024-01-19 05:44:02 pm                                       *
  * Modified By: Mathieu Escouteloup                                            *
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
@@ -119,44 +119,6 @@ trait EstiveParams extends GenParams {
   }
 
   // ******************************
-  //            CHAMP
-  // ******************************
-  def useChamp: Boolean = {
-    var use: Boolean = false
-    for (ce <- 0 until nCheptel) {
-      if (pCheptel(ce).useChamp) {
-        use = true
-      }
-    }
-    return use 
-  }
-  def nChampTrapLvl: Int = {
-    var lvl: Int = 0
-    for (ce <- 0 until nCheptel) {
-      if (pCheptel(ce).nChampTrapLvl > lvl) {
-        lvl = pCheptel(ce).nChampTrapLvl
-      }
-    }
-    return lvl    
-  }
-  def useField: Boolean = useChamp
-  def nField: Int = {
-    var f: Int = 0
-    for (ce <- 0 until nCheptel) {
-      f = f + pCheptel(ce).nField
-    }
-    return f
-  }
-  def multiField: Boolean = true
-  def nPart: Int = {
-    var pa: Int = 0
-    for (ce <- 0 until nCheptel) {
-      pa = pa + pCheptel(ce).nPart
-    }
-    return pa
-  }
-
-  // ******************************
   //            GENERIC
   // ******************************
   def useHw: Boolean = {
@@ -186,10 +148,6 @@ trait EstiveParams extends GenParams {
     nAddrBit = nAddrBit,
     useAmo = false,
     nDataByte = nDmaByte,
-
-    useField = useField,
-    nField = nField,
-    multiField = multiField,
 
     useHw = useHw
   )
@@ -223,7 +181,7 @@ trait EstiveParams extends GenParams {
     return pb
   }
   def nBPort: Int = pBPort.size
-  def pBus: MilkParams = MILK.node(pBPort, true)
+  def pBus: MilkParams = MILK.node(pBPort)
 
   // ******************************
   //              I/Os
@@ -257,8 +215,6 @@ trait EstiveParams extends GenParams {
 
     nAddrBit            = nAddrBit            ,
     nAddrBase           = nIOAddrBase         ,
-
-    nChampTrapLvl       = nChampTrapLvl       ,
 
     useHw               = useHw               ,
 
@@ -427,7 +383,6 @@ trait EstiveParams extends GenParams {
     
     isSim = isSim                       ,  
 
-    multiField = true                   ,
     useHw = useHw                       ,
     nDepth = 4                          ,
     useDirect = false
