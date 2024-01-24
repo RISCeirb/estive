@@ -3,7 +3,7 @@
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2024-01-19 05:17:54 pm                                       *
+ * Last Modified: 2024-01-23 05:12:22 pm                                       *
  * Modified By: Mathieu Escouteloup                                            *
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
@@ -112,7 +112,7 @@ trait WAESP32AU1V210 extends EstiveParams {
         nL1INextDataByte = 8,
         nL1INextLatency = 1,
     
-        useL1IPftch = true,
+        useL1IPftch = false,
         nL1IPftchEntry = 4,
         nL1IPftchEntryAcc = 1,
         nL1IPftchMemRead = 1,
@@ -134,7 +134,7 @@ trait WAESP32AU1V210 extends EstiveParams {
         nL1DNextDataByte = 8,
         nL1DNextLatency = 1,
     
-        useL1DPftch = true,
+        useL1DPftch = false,
         nL1DPftchEntry = 4,
         nL1DPftchEntryAcc = 1,
         nL1DPftchMemRead = 1,
