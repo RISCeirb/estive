@@ -3,7 +3,7 @@
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2024-01-19 05:20:05 pm                                       *
+ * Last Modified: 2024-01-26 07:07:51 pm                                       *
  * Modified By: Mathieu Escouteloup                                            *
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
@@ -125,7 +125,7 @@ trait WAESP32AB1V201 extends EstiveParams {
             useCsr = true      
           ),
         ),
-        useExt = Array("M", "A", "B", "Zifencei", "Zicbo", "Zicond"),
+        useExt = Array("M", "A", "B", "C", "Zifencei", "Zicbo", "Zicond"),
 
         nLoadQueue = 8,
         useSpecLoad = true,
@@ -155,7 +155,7 @@ trait WAESP32AB1V201 extends EstiveParams {
         nL1INextDataByte = 8,
         nL1INextLatency = 1,
 
-        useL1IPftch = false,
+        useL1IPftch = true,
         nL1IPftchEntry = 4,
         nL1IPftchEntryAcc = 1,
         nL1IPftchMemRead = 1,
