@@ -3,7 +3,7 @@
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2024-01-19 05:18:01 pm                                       *
+ * Last Modified: 2024-01-31 09:01:47 am                                       *
  * Modified By: Mathieu Escouteloup                                            *
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
@@ -86,7 +86,7 @@ trait WAESP32AU1V211 extends EstiveParams {
         // ------------------------------
         //           BACK END
         // ------------------------------
-        useExt = Array("M", "A", "B", "C", "Zifencei", "Zicond"),
+        useExt = Array("M", "A", "B", "C", "Zifencei", "Zicbo", "Zicond"),
         nExStage = 1,
         useMemStage = true,
         useMulDivReg = true,
