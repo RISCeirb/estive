@@ -3,7 +3,7 @@
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2024-01-26 07:07:51 pm                                       *
+ * Last Modified: 2024-02-01 08:22:25 am                                       *
  * Modified By: Mathieu Escouteloup                                            *
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
@@ -53,7 +53,7 @@ trait WAESP32AB1V201 extends EstiveParams {
         // ------------------------------
         //            GLOBAL
         // ------------------------------
-        isSim = true,
+        isSim = isSim,
 
         pcBoot = pcBoot,
         nAddrBit = 32,
@@ -62,7 +62,7 @@ trait WAESP32AB1V201 extends EstiveParams {
         // ------------------------------
         //            GENERIC
         // ------------------------------
-        useHw = false,
+        useHw = true,
 
         // ------------------------------
         //           FRONT END

@@ -3,7 +3,7 @@
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2024-01-19 05:19:54 pm                                       *
+ * Last Modified: 2024-02-01 08:22:39 am                                       *
  * Modified By: Mathieu Escouteloup                                            *
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
@@ -62,7 +62,7 @@ trait WAESP32AB1V000 extends EstiveParams {
         // ------------------------------
         //            GENERIC
         // ------------------------------
-        useHw = false,
+        useHw = true,
     
         // ------------------------------
         //           FRONT END
