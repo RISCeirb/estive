@@ -3,7 +3,7 @@
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2024-01-23 05:12:22 pm                                       *
+ * Last Modified: 2024-03-21 11:59:39 am                                       *
  * Modified By: Mathieu Escouteloup                                            *
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
@@ -76,12 +76,12 @@ trait WAESP32AU1V210 extends EstiveParams {
         //       NEXT-LINE PREDICTOR
         // ------------------------------
         useNlp = true,
-        nBtbLine = 64,
+        nBtbLine = 16,
         nBhtSet = 8,
         nBhtSetEntry = 128,
         nBhtBit = 2,
         useRsbSpec = true,
-        nRsbDepth = 64,
+        nRsbDepth = 8,
     
         // ------------------------------
         //           BACK END
@@ -123,7 +123,7 @@ trait WAESP32AU1V210 extends EstiveParams {
         nL1IMemWritePort = 1,
     
         slctL1IPolicy = "BitPLRU",
-        nL1ISet = 4,
+        nL1ISet = 8,
         nL1ILine = 4,
         nL1IData = 4,
     
@@ -145,7 +145,7 @@ trait WAESP32AU1V210 extends EstiveParams {
         nL1DMemWritePort = 1,
     
         slctL1DPolicy = "BitPLRU",
-        nL1DSet = 4,
+        nL1DSet = 8,
         nL1DLine = 4,
         nL1DData = 4,
     
