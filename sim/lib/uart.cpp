@@ -3,11 +3,11 @@
  * Created Date: 2023-11-28 13:27:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2023-11-09 11:15:57 am
+ * Last Modified: 2024-03-27 05:31:41 pm
  * Modified By: Mathieu Escouteloup
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
- * Copyright (c) 2023 HerdWare                                                 *
+ * Copyright (c) 2024 HerdWare
  * -----                                                                       *
  * Description:                                                                *
  */
@@ -19,9 +19,11 @@ VUart::VUart(int cycle) {
   this->tx_fsm = S0_IDLE;
   this->tx_cnt = 0;
   this->tx_valid = 0;
+  this->tx_data = 0;
   this->rx_fsm = S0_IDLE;
   this->rx_cnt = 0;
   this->rx_valid = 0;
+  this->rx_data = 0;
 }
 
 char VUart::tx_up() {
@@ -272,13 +274,13 @@ void VUart::rx_up(char rx) {
 }
 
 bool VUart::rx_av() {
-  return this->tx_valid;
+  return this->rx_valid;
 
 }
 
 char VUart::rx_read() {
   this->rx_valid = 0;
-  return this->rx_valid;
+  return this->rx_data;
 }
 
 void VUart::display() {
