@@ -3,11 +3,11 @@
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2024-01-17 05:29:12 pm
+ * Last Modified: 2024-03-28 08:12:31 am
  * Modified By: Mathieu Escouteloup
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
- * Copyright (c) 2023 HerdWare                                                 *
+ * Copyright (c) 2024 HerdWare
  * -----                                                                       *
  * Description:                                                                *
  */
@@ -18,7 +18,7 @@
 
 #include <stdlib.h>
 #include <stdio.h>
-#include "VEstive.h"
+#include "VSim.h"
 
 #include <iostream>
 #include <iomanip>
@@ -67,7 +67,7 @@ if (dut->io_o_sbe_##commit##_done == 1) {                                       
 
 
 void sbe_init(char *file, bool full);
-void sbe_write(VEstive *dut, bool full);
+void sbe_write(VSim *dut, bool full);
 void sbe_close();
 
 #endif

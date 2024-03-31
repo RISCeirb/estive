@@ -3,7 +3,7 @@
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2024-03-21 11:59:39 am                                       *
+ * Last Modified: 2024-03-28 08:36:27 am                                       *
  * Modified By: Mathieu Escouteloup                                            *
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
@@ -250,21 +250,4 @@ trait WAESP32AU1V210 extends EstiveParams {
   def useiRam: Boolean
   def niRamAddrBase: String
   def niRamByte: String
-}
-
-class WAESP32AU1V210Sim extends WAESP32AU1V210
-                                with BoardSim
-
-object WAESP32AU1V210Sim extends App {
-  _root_.circt.stage.ChiselStage.emitSystemVerilog(
-    new Estive(new WAESP32AU1V210Sim()),
-    firtoolOpts = Array.concat(
-      Array(
-        "--disable-all-randomization",
-        "--strip-debug-info",
-        "--split-verilog"
-      ),
-      args
-    )      
-  )
 }

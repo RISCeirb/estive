@@ -3,11 +3,11 @@
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2024-01-17 05:29:46 pm
+ * Last Modified: 2024-03-28 08:12:26 am
  * Modified By: Mathieu Escouteloup
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
- * Copyright (c) 2023 HerdWare                                                 *
+ * Copyright (c) 2024 HerdWare
  * -----                                                                       *
  * Description:                                                                *
  */
@@ -39,7 +39,7 @@ void sbe_init(char *file, bool full) {
   f_sbe << "\n"; 
 }
 
-void sbe_write(VEstive *dut, bool full) {
+void sbe_write(VSim *dut, bool full) {
   SBE_NTRACE(NCOMMIT)
 }
 

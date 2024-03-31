@@ -3,7 +3,7 @@
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2024-03-28 07:27:08 am
+ * Last Modified: 2024-03-28 08:15:03 am
  * Modified By: Mathieu Escouteloup
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
@@ -15,11 +15,11 @@
 
 #include <stdlib.h>
 #include <stdio.h>
-#include "VEstive.h"
+#include "VSim.h"
 #include "verilated.h"
 #include "verilated_vcd_c.h"
 #include "svdpi.h"
-#include "VEstive__Dpi.h"
+#include "VSim__Dpi.h"
 #include <time.h>
 
 #include <iostream>
@@ -164,7 +164,7 @@ int main(int argc, char **argv) {
 	Verilated::commandArgs(argc, argv);
 
   // Create an instance of our module under test
-	VEstive *dut = new VEstive;
+	VSim *dut = new VSim;
 
   // Create other modules for test
   VUart uart(nuartcycle);
@@ -198,7 +198,7 @@ int main(int argc, char **argv) {
   // ------------------------------
   // BOOT
   // Call task to initialize memory
-  svSetScope(svGetScopeFromName("TOP.Estive.m_boot.m_ram.m_ram"));
+  svSetScope(svGetScopeFromName("TOP.Sim.m_estive.m_boot.m_ram.m_ram"));
   // Verilated::scopesDump();
   if (hex_byte) {
     dut->ext_readmemh_byte(bootfile);
@@ -210,7 +210,7 @@ int main(int argc, char **argv) {
   // iROM
   if (use_irom) {
     // Call task to initialize memory
-    svSetScope(svGetScopeFromName("TOP.Estive.m_irom.m_ram.m_ram"));
+    svSetScope(svGetScopeFromName("TOP.Sim.m_estive.m_irom.m_ram.m_ram"));
     // Verilated::scopesDump();
     if (hex_byte) {
       dut->ext_readmemh_byte(iromfile);
@@ -222,18 +222,38 @@ int main(int argc, char **argv) {
   // ------------------------------
   //             UART
   // ------------------------------
-  dut->io_b_uart_0_rx = uart.tx_up();
-  uart.rx_up(dut->io_b_uart_0_tx);
+  dut->io_i_host_uart_config_0_en = 1;
+  dut->io_i_host_uart_config_0_is8bit = 1;
+  dut->io_i_host_uart_config_0_parity = 1;
+  dut->io_i_host_uart_config_0_stop = 1;
+  dut->io_i_host_uart_config_0_cycle = nuartcycle;
 
-  ifstream f_uart;  
+  dut->io_b_host_uart_port_0_rx_0_ready = 1;
+
+  ifstream f_uart;   
 
   f_uart.open(uartfile);
+
   if (use_uart_in && f_uart.fail()) { 
     cout << "\033[1;31m";
     cout << "Error: UART file does not exist." << endl; 
     cout << "\033[0m";
     return 1;
   }
+
+
+//  dut->io_b_uart_0_rx = uart.tx_up();
+//  uart.rx_up(dut->io_b_uart_0_tx);
+//
+//  ifstream f_uart;  
+//
+//  f_uart.open(uartfile);
+//  if (use_uart_in && f_uart.fail()) { 
+//    cout << "\033[1;31m";
+//    cout << "Error: UART file does not exist." << endl; 
+//    cout << "\033[0m";
+//    return 1;
+//  }
 
   // ------------------------------
   //             MODE
@@ -319,29 +339,53 @@ int main(int argc, char **argv) {
     // ..............................
     //             WRITE
     // ..............................
-    if (use_uart_in) {          
-      if (uart.tx_av() && (dut->io_b_gpio_2_out & (1 << GPIOC_PIN_UARTW))) {
+    if (use_uart_in) {    
+      dut->io_b_host_uart_port_0_tx_0_valid = 0;
+      
+      if (dut->io_o_host_uart_status_0_idle && dut->io_b_host_uart_port_0_tx_0_ready && (dut->io_b_gpio_2_out & (1 << GPIOC_PIN_UARTW))) {
         string uart_swbyte;
         uint8_t uart_wbyte;
 
         f_uart >> uart_swbyte;
 
         if (!f_uart.eof()) {
-          uart.tx_write((char) stoul(uart_swbyte, nullptr, 16));
+          uart_wbyte = stoul(uart_swbyte, nullptr, 16);
+          dut->io_b_host_uart_port_0_tx_0_valid = 1;
+          dut->io_b_host_uart_port_0_tx_0_data = uart_wbyte;
         }
       }
-      dut->io_b_uart_0_rx = uart.tx_up();
     }
+
+
+//    if (use_uart_in) {          
+//      if (uart.tx_av() && (dut->io_b_gpio_2_out & (1 << GPIOC_PIN_UARTW))) {
+//        string uart_swbyte;
+//        uint8_t uart_wbyte;
+//
+//        f_uart >> uart_swbyte;
+//
+//        if (!f_uart.eof()) {
+//          uart.tx_write((char) stoul(uart_swbyte, nullptr, 16));
+//        }
+//      }
+//      dut->io_b_uart_0_rx = uart.tx_up();
+//    }
 
     // ..............................
     //             READ
     // ..............................
     if (use_uart_out) {    
-      uart.rx_up(dut->io_b_uart_0_tx);
-      if (uart.rx_av()) {
-        cout << uart.rx_read();
+      if (dut->io_b_host_uart_port_0_rx_0_valid) {
+        cout << dut->io_b_host_uart_port_0_rx_0_data;
       }
     }
+
+//    if (use_uart_out) {    
+//      uart.rx_up(dut->io_b_uart_0_tx);
+//      if (uart.rx_av()) {
+//        cout << uart.rx_read();
+//      }
+//    }
 
     // ------------------------------
     //             MODE

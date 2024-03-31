@@ -1,0 +1,169 @@
+/*
+ * File: sim.scala                                                             *
+ * Created Date: 2024-03-28 07:46:20 am                                        *
+ * Author: Mathieu Escouteloup                                                 *
+ * -----                                                                       *
+ * Last Modified: 2024-03-28 08:00:57 am                                       *
+ * Modified By: Mathieu Escouteloup                                            *
+ * Email: mathieu.escouteloup@ims-bordeaux.com                                 *
+ * -----                                                                       *
+ * License: See LICENSE.md                                                     *
+ * Copyright (c) 2024 HerdWare                                                 *
+ * -----                                                                       *
+ * Description:                                                                *
+ */
+
+
+package herd.pltf.estive
+
+import chisel3._
+import chisel3.util._
+import chisel3.util.random._
+
+import herd.common.bus._
+import herd.common.core.{SbeBus}
+import herd.io.periph.uart.{UartParams, UartConfig}
+import herd.io.periph.uart.{UartIO, UartStatusBus, UartConfigBus, UartPortIO, Uart}
+import herd.io.periph.ps2.{Ps2IO}
+import herd.io.periph.spi.{SpiIO}
+import herd.io.periph.i2c.{I2cIO}
+import herd.io.periph.eth.{EthMiiIO}
+import herd.io.periph.d32.{D32IO}
+
+
+class Sim (p: EstiveParams) extends Module {
+  def pHostUart: UartParams = new UartConfig (
+    isSim = true,
+    nDataByte = 8,
+    useMMap = false,
+    nBufferDepth = 8
+  )
+
+  val io = IO(new Bundle {
+    val b_gpio = Vec(p.nGpio32b, new BiDirectIO(UInt(32.W)))
+    val b_ps2_kb = if (p.usePs2Keyboard) Some(new Ps2IO()) else None
+    val b_spi = MixedVec(
+      for (ps <- p.pIO.pSpi) yield {
+        new SpiIO(ps.nSlave)
+      }
+    )
+    val b_i2c = Vec(p.nI2c, new I2cIO())
+    val b_mii = Vec(p.nEthMac, new EthMiiIO())
+    val o_pwm = Vec(p.nPwm, Output(Bool()))
+    val b_d32 = Vec(p.nD32, new D32IO())
+
+    val o_host_uart_status = Vec(p.nUart, Output(new UartStatusBus()))
+    val i_host_uart_config = Vec(p.nUart, Input(new UartConfigBus()))
+    val b_host_uart_port = Vec(p.nUart, new UartPortIO(p, 8))
+
+    val o_sim = Output(new EstiveSimBus(p))
+    val o_sbe = Output(Vec(p.nCommit, new SbeBus(p.nHart, p.nAddrBit, p.nInstrBit, p.nDataBit)))
+  })
+
+  val m_estive = Module(new Estive(p))
+
+  // ******************************
+  //              I/Os
+  // ******************************
+  for (g32 <- 0 until p.nGpio32b) {
+    io.b_gpio(g32) <> m_estive.io.b_gpio(g32)
+    io.b_gpio(g32).out := m_estive.io.b_gpio(g32).eno & m_estive.io.b_gpio(g32).out
+  }
+  
+  if (p.usePs2Keyboard) m_estive.io.b_ps2_kb.get <> io.b_ps2_kb.get
+  if (p.nSpi > 0) m_estive.io.b_spi <> io.b_spi  
+  if (p.nI2c > 0) m_estive.io.b_i2c <> io.b_i2c 
+  for (em <- 0 until p.nEthMac) {
+    m_estive.io.b_mii(em) <> io.b_mii(em)
+
+    m_estive.io.clk_mii_mdio(em) := clock
+    m_estive.io.rst_mii_mdio(em) := reset.asBool
+    m_estive.io.clk_mii_rx(em) := clock
+    m_estive.io.rst_mii_rx(em) := reset.asBool
+    m_estive.io.clk_mii_tx(em) := clock
+    m_estive.io.rst_mii_tx(em) := reset.asBool
+  }
+  if (p.nPwm > 0) io.o_pwm := m_estive.io.o_pwm
+  if (p.nD32 > 0) m_estive.io.b_d32 <> io.b_d32
+
+  // ******************************
+  //           INTERFACE
+  // ******************************
+  // ------------------------------
+  //             ASRAM
+  // ------------------------------
+  if (p.useASram) {
+    val w_long = LFSR(128, seed= Option(BigInt("fedcba9876543210", 16)))    
+
+    m_estive.io.b_asram.get.data.in := w_long
+  }
+
+  // ------------------------------
+  //             AXI4
+  // ------------------------------
+  if (p.useAxi4) {
+    val r_ar_ready = RegInit(0.B)
+    val r_aw_ready = RegInit(0.B)
+    val r_dw_ready = RegInit(0.B)
+
+    val w_long = Wire(UInt(128.W))
+
+    w_long := "hfedcba9876543210".U
+
+    r_ar_ready := m_estive.io.b_axi4.get.ar.valid
+    r_aw_ready := m_estive.io.b_axi4.get.aw.valid
+    r_dw_ready := m_estive.io.b_axi4.get.dw.valid
+
+    m_estive.io.b_axi4.get := DontCare
+
+    m_estive.io.b_axi4.get.ar.ready := r_ar_ready
+    m_estive.io.b_axi4.get.dr.valid := true.B
+    m_estive.io.b_axi4.get.dr.data := w_long
+    m_estive.io.b_axi4.get.aw.ready := r_aw_ready
+    m_estive.io.b_axi4.get.dw.ready := r_dw_ready
+    m_estive.io.b_axi4.get.bw.valid := true.B
+  }
+
+  // ******************************
+  //              HOST
+  // ******************************
+  if (p.nUart > 0) {
+    val m_host_uart = Seq.fill(p.nUart){Module(new Uart(pHostUart))}
+
+    for (u <- 0 until p.nUart) {
+      io.o_host_uart_status(u) := m_host_uart(u).io.o_status.get
+      m_host_uart(u).io.i_config.get := io.i_host_uart_config(u)
+      m_host_uart(u).io.b_port.get <> io.b_host_uart_port(u)
+      m_host_uart(u).io.b_uart.rx := m_estive.io.b_uart(u).tx
+      m_estive.io.b_uart(u).rx := m_host_uart(u).io.b_uart.tx 
+    }
+  }
+
+  // ******************************
+  //           SIMULATION
+  // ******************************  
+  // ------------------------------
+  //            SIGNALS
+  // ------------------------------
+  io.o_sim := m_estive.io.o_sim.get
+
+  // PS/2 Keyboard
+  if (p.usePs2Keyboard) {
+    dontTouch(m_estive.io.b_ps2_kb.get)
+  }
+
+  // ASRAM
+  if (p.useASram) {
+    dontTouch(m_estive.io.b_asram.get)
+  }
+
+  // AXI4
+  if (p.useAxi4) {
+    dontTouch(m_estive.io.b_axi4.get)
+  }
+
+  // ------------------------------
+  //       EXECUTION TRACKER
+  // ------------------------------
+  io.o_sbe := m_estive.io.o_sbe.get  
+}
