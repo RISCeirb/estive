@@ -3,7 +3,7 @@
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2024-01-19 05:18:28 pm                                       *
+ * Last Modified: 2024-04-02 03:15:51 pm                                       *
  * Modified By: Mathieu Escouteloup                                            *
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
@@ -87,6 +87,7 @@ trait WAESP32SA1V030 extends EstiveParams {
         // ------------------------------
         //           BACK END
         // ------------------------------
+        usePriv = Array("M"),
         useExt = Array("M", "Zifencei"),
         nBackPort = 2,
         nExStage = 3, 

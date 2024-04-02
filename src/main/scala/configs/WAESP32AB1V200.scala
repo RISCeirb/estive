@@ -3,7 +3,7 @@
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2024-02-01 08:22:21 am                                       *
+ * Last Modified: 2024-04-02 03:15:09 pm                                       *
  * Modified By: Mathieu Escouteloup                                            *
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
@@ -88,6 +88,7 @@ trait WAESP32AB1V200 extends EstiveParams {
         // ------------------------------
         //           BACK END
         // ------------------------------
+        usePriv = Array("M"),
         nBackPort = 2,
         nCommit = 2,
         nRobEntry = 32,
