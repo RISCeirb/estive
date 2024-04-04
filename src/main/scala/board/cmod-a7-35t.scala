@@ -3,11 +3,11 @@
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2024-01-17 10:15:26 pm                                       *
+ * Last Modified: 2024-04-04 03:34:33 pm                                       *
  * Modified By: Mathieu Escouteloup                                            *
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
- * Copyright (c) 2023 HerdWare                                                 *
+ * Copyright (c) 2024 HerdWare                                                 *
  * -----                                                                       *
  * Description:                                                                *
  */
@@ -77,6 +77,7 @@ trait BoardCmodA735T extends BoardParams {
   def nEthMacRxDepth: Int = 32
   def nEthMacTxDepth: Int = 32
   def nPwm: Int = 3
+  def nScan7s: Int = 1
   def nD32: Int = 0
   def nD32Depth: Int = 4
 

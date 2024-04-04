@@ -3,7 +3,7 @@
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2024-04-02 03:19:06 pm                                       *
+ * Last Modified: 2024-04-04 03:34:14 pm                                       *
  * Modified By: Mathieu Escouteloup                                            *
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
@@ -211,6 +211,7 @@ class EstiveConfigBase extends EstiveParams {
   def nEthMacRxDepth: Int = 32
   def nEthMacTxDepth: Int = 32
   def nPwm: Int = 6
+  def nScan7s: Int = 1
   def nD32: Int = 0
   def nD32Depth: Int = 4
 

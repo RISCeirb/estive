@@ -3,7 +3,7 @@
  * Created Date: 2024-03-28 07:46:20 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2024-03-28 08:00:57 am                                       *
+ * Last Modified: 2024-04-04 11:45:10 am                                       *
  * Modified By: Mathieu Escouteloup                                            *
  * Email: mathieu.escouteloup@ims-bordeaux.com                                 *
  * -----                                                                       *
@@ -50,6 +50,7 @@ class Sim (p: EstiveParams) extends Module {
     val b_i2c = Vec(p.nI2c, new I2cIO())
     val b_mii = Vec(p.nEthMac, new EthMiiIO())
     val o_pwm = Vec(p.nPwm, Output(Bool()))
+    val o_seg7 = Vec(p.nScan7s, Output(Vec(8, Output(UInt(9.W)))))
     val b_d32 = Vec(p.nD32, new D32IO())
 
     val o_host_uart_status = Vec(p.nUart, Output(new UartStatusBus()))
@@ -84,6 +85,7 @@ class Sim (p: EstiveParams) extends Module {
     m_estive.io.rst_mii_tx(em) := reset.asBool
   }
   if (p.nPwm > 0) io.o_pwm := m_estive.io.o_pwm
+  if (p.nScan7s > 0) io.o_seg7 := m_estive.io.o_seg7
   if (p.nD32 > 0) m_estive.io.b_d32 <> io.b_d32
 
   // ******************************

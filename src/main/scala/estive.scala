@@ -3,7 +3,7 @@
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2024-01-19 05:20:51 pm                                       *
+ * Last Modified: 2024-04-04 11:45:05 am                                       *
  * Modified By: Mathieu Escouteloup                                            *
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
@@ -57,6 +57,7 @@ class Estive (p: EstiveParams) extends Module {
     val b_mii = Vec(p.nEthMac, new EthMiiIO())
 
     val o_pwm = Vec(p.nPwm, Output(Bool()))
+    val o_seg7 = Vec(p.nScan7s, Output(Vec(8, Output(UInt(9.W)))))
     val b_d32 = Vec(p.nD32, new D32IO())
 
     val b_asram = if (p.useASram) Some(new ASramIO(p.pASram)) else None
@@ -243,6 +244,9 @@ class Estive (p: EstiveParams) extends Module {
 
   // PWM
   if (p.nPwm > 0) io.o_pwm := m_io.io.o_pwm
+
+  // Scan7s
+  if (p.nScan7s > 0) io.o_seg7 := m_io.io.o_seg7
 
   // Data 32
   if (p.nD32 > 0) m_io.io.b_d32 <> io.b_d32

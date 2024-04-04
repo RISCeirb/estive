@@ -3,7 +3,7 @@
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2024-01-19 05:44:02 pm                                       *
+ * Last Modified: 2024-04-04 03:33:59 pm                                       *
  * Modified By: Mathieu Escouteloup                                            *
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
@@ -205,6 +205,7 @@ trait EstiveParams extends GenParams {
   def nEthMacRxDepth: Int
   def nEthMacTxDepth: Int
   def nPwm: Int
+  def nScan7s: Int
   def nD32: Int
   def nD32Depth: Int
 
@@ -235,6 +236,7 @@ trait EstiveParams extends GenParams {
     nEthMacRxDepth      = nEthMacRxDepth      ,
     nEthMacTxDepth      = nEthMacTxDepth      ,
     nPwm                = nPwm                ,
+    nScan7s             = nScan7s             ,
     nD32                = nD32                ,
     nD32Depth           = nD32Depth
   )
@@ -441,6 +443,7 @@ case class EstiveConfig (
   nEthMacRxDepth: Int,
   nEthMacTxDepth: Int,
   nPwm: Int,
+  nScan7s: Int,
   nD32: Int,
   nD32Depth: Int,
 
