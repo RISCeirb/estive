@@ -3,11 +3,11 @@
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2024-01-17 10:15:43 pm                                       *
+ * Last Modified: 2024-04-05 05:24:41 pm                                       *
  * Modified By: Mathieu Escouteloup                                            *
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
- * Copyright (c) 2023 HerdWare                                                 *
+ * Copyright (c) 2024 HerdWare                                                 *
  * -----                                                                       *
  * Description:                                                                *
  */
@@ -74,9 +74,10 @@ trait BoardSim extends BoardParams {
   def nI2c: Int = 1
   def nI2cFifoDepth: Int = 8
   def nEthMac: Int = 1
-  def nEthMacRxDepth: Int = 64
-  def nEthMacTxDepth: Int = 64
+  def nEthMacRxDepth: Int = 256
+  def nEthMacTxDepth: Int = 256
   def nPwm: Int = 12
+  def nScan7s: Int = 1
   def nD32: Int = 1
   def nD32Depth: Int = 4
 

@@ -3,7 +3,7 @@
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2024-04-03 09:06:47 am                                       *
+ * Last Modified: 2024-04-05 05:21:11 pm                                       *
  * Modified By: Mathieu Escouteloup                                            *
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
@@ -210,7 +210,10 @@ trait WAESP32AU1V010 extends EstiveParams {
   def nEthMac: Int
   def nEthMacRxDepth: Int
   def nEthMacTxDepth: Int
-
+  def nPwm: Int
+  def nScan7s: Int
+  def nD32: Int
+  def nD32Depth: Int
 
   // ******************************
   //           INTERFACE
