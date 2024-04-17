@@ -3,7 +3,7 @@
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2024-04-05 05:21:08 pm                                       *
+ * Last Modified: 2024-04-17 11:11:57 am                                       *
  * Modified By: Mathieu Escouteloup                                            *
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
@@ -248,11 +248,13 @@ trait WAESP32AB1V201 extends EstiveParams {
   def nSpiFifoDepth: Int
   def nI2c: Int 
   def nI2cFifoDepth: Int
-  def nEthMac: Int
-  def nEthMacRxDepth: Int
-  def nEthMacTxDepth: Int
-  def nPwm: Int
   def nScan7s: Int
+  def nEthMac: Int
+  def hasEthMacFormat: Array[String]
+  def nEthMacTxFlowDepth: Int
+  def nEthMacTxBuffer : Int
+  def nEthMacTxBufferDepth: Int
+  def nEthMacRxDepth: Int
   def nD32: Int
   def nD32Depth: Int
 

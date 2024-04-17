@@ -3,7 +3,7 @@
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2024-04-05 05:24:41 pm                                       *
+ * Last Modified: 2024-04-17 11:15:40 am                                       *
  * Modified By: Mathieu Escouteloup                                            *
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
@@ -73,11 +73,14 @@ trait BoardSim extends BoardParams {
   def nSpiFifoDepth: Int = 8
   def nI2c: Int = 1
   def nI2cFifoDepth: Int = 8
-  def nEthMac: Int = 1
-  def nEthMacRxDepth: Int = 256
-  def nEthMacTxDepth: Int = 256
   def nPwm: Int = 12
   def nScan7s: Int = 1
+  def nEthMac: Int = 1
+  def hasEthMacFormat: Array[String] = Array("MII", "RMII")
+  def nEthMacTxFlowDepth: Int = 32
+  def nEthMacTxBuffer : Int = 2
+  def nEthMacTxBufferDepth: Int = 256
+  def nEthMacRxDepth: Int = 32
   def nD32: Int = 1
   def nD32Depth: Int = 4
 

@@ -3,7 +3,7 @@
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2024-04-04 03:33:59 pm                                       *
+ * Last Modified: 2024-04-17 11:12:53 am                                       *
  * Modified By: Mathieu Escouteloup                                            *
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
@@ -201,44 +201,50 @@ trait EstiveParams extends GenParams {
   def nSpiFifoDepth: Int
   def nI2c: Int 
   def nI2cFifoDepth: Int
-  def nEthMac: Int
-  def nEthMacRxDepth: Int
-  def nEthMacTxDepth: Int
   def nPwm: Int
   def nScan7s: Int
+  def nEthMac: Int
+  def hasEthMacFormat: Array[String]
+  def nEthMacTxFlowDepth: Int
+  def nEthMacTxBuffer : Int
+  def nEthMacTxBufferDepth: Int
+  def nEthMacRxDepth: Int
   def nD32: Int
   def nD32Depth: Int
 
   def pIO: IOPltfParams = new IOPltfConfig (
-    pPort               = Array(pBus)         ,
+    pPort                 = Array(pBus)         ,
 
-    isSim               = isSim               ,
+    isSim                 = isSim               ,
 
-    nAddrBit            = nAddrBit            ,
-    nAddrBase           = nIOAddrBase         ,
+    nAddrBit              = nAddrBit            ,
+    nAddrBase             = nIOAddrBase         ,
 
-    useHw               = useHw               ,
+    useHw                 = useHw               ,
 
-    useReqReg           = true                ,
-    nPlicPrio           = nPlicPrio           ,
-    nGpio               = nGpio               ,
-    useDma              = useDma              ,
-    nUart               = nUart               ,
-    nUartFifoDepth      = nUartDepth          ,
-    nPTimer             = nPTimer             ,
-    usePs2Keyboard      = usePs2Keyboard      ,
-    nSpi                = nSpi                ,
-    nSpiSlave           = nSpiSlave           ,
-    nSpiFifoDepth       = nSpiFifoDepth       ,
-    nI2c                = nI2c                ,
-    nI2cFifoDepth       = nI2cFifoDepth       ,
-    nEthMac             = nEthMac             ,
-    nEthMacRxDepth      = nEthMacRxDepth      ,
-    nEthMacTxDepth      = nEthMacTxDepth      ,
-    nPwm                = nPwm                ,
-    nScan7s             = nScan7s             ,
-    nD32                = nD32                ,
-    nD32Depth           = nD32Depth
+    useReqReg             = true                ,
+    nPlicPrio             = nPlicPrio           ,
+    nGpio                 = nGpio               ,
+    useDma                = useDma              ,
+    nUart                 = nUart               ,
+    nUartFifoDepth        = nUartDepth          ,
+    nPTimer               = nPTimer             ,
+    usePs2Keyboard        = usePs2Keyboard      ,
+    nSpi                  = nSpi                ,
+    nSpiSlave             = nSpiSlave           ,
+    nSpiFifoDepth         = nSpiFifoDepth       ,
+    nI2c                  = nI2c                ,
+    nI2cFifoDepth         = nI2cFifoDepth       ,
+    nEthMac               = nEthMac             ,
+    hasEthMacFormat       = hasEthMacFormat     ,
+    nEthMacTxFlowDepth    = nEthMacTxFlowDepth  ,
+    nEthMacTxBuffer       = nEthMacTxBuffer     ,
+    nEthMacTxBufferDepth  = nEthMacTxBufferDepth,
+    nEthMacRxDepth        = nEthMacRxDepth      ,
+    nPwm                  = nPwm                ,
+    nScan7s               = nScan7s             ,
+    nD32                  = nD32                ,
+    nD32Depth             = nD32Depth
   )
 
   // ******************************
@@ -439,11 +445,14 @@ case class EstiveConfig (
   nSpiFifoDepth: Int,
   nI2c: Int,
   nI2cFifoDepth: Int,
-  nEthMac: Int,
-  nEthMacRxDepth: Int,
-  nEthMacTxDepth: Int,
   nPwm: Int,
   nScan7s: Int,
+  nEthMac: Int,
+  hasEthMacFormat: Array[String],
+  nEthMacTxFlowDepth: Int,
+  nEthMacTxBuffer : Int,
+  nEthMacTxBufferDepth: Int,
+  nEthMacRxDepth: Int,
   nD32: Int,
   nD32Depth: Int,
 

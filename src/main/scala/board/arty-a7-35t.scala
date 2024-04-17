@@ -3,7 +3,7 @@
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2024-04-04 03:34:37 pm                                       *
+ * Last Modified: 2024-04-17 11:10:18 am                                       *
  * Modified By: Mathieu Escouteloup                                            *
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
@@ -73,11 +73,14 @@ trait BoardArtyA735T extends BoardParams {
   def nSpiFifoDepth: Int = 8
   def nI2c: Int = 1
   def nI2cFifoDepth: Int = 8
-  def nEthMac: Int = 1
-  def nEthMacRxDepth: Int = 64
-  def nEthMacTxDepth: Int = 64
   def nPwm: Int = 12
   def nScan7s: Int = 1
+  def nEthMac: Int = 1
+  def hasEthMacFormat: Array[String] = Array("MII")
+  def nEthMacTxFlowDepth: Int = 64
+  def nEthMacTxBuffer : Int = 2
+  def nEthMacTxBufferDepth: Int = 256
+  def nEthMacRxDepth: Int = 64
   def nD32: Int = 0
   def nD32Depth: Int = 4
 

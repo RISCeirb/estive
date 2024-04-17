@@ -3,11 +3,11 @@
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2024-01-17 10:15:38 pm                                       *
+ * Last Modified: 2024-04-17 11:10:54 am                                       *
  * Modified By: Mathieu Escouteloup                                            *
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
- * Copyright (c) 2023 HerdWare                                                 *
+ * Copyright (c) 2024 HerdWare                                                 *
  * -----                                                                       *
  * Description:                                                                *
  */
@@ -73,10 +73,14 @@ trait BoardParams {
   def nSpiFifoDepth: Int
   def nI2c: Int 
   def nI2cFifoDepth: Int
-  def nEthMac: Int
-  def nEthMacRxDepth: Int
-  def nEthMacTxDepth: Int
   def nPwm: Int
+  def nScan7s: Int
+  def nEthMac: Int
+  def hasEthMacFormat: Array[String]
+  def nEthMacTxFlowDepth: Int
+  def nEthMacTxBuffer : Int
+  def nEthMacTxBufferDepth: Int
+  def nEthMacRxDepth: Int
   def nD32: Int
   def nD32Depth: Int
 
