@@ -3,7 +3,7 @@
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2024-04-17 11:15:40 am                                       *
+ * Last Modified: 2024-04-18 12:59:12 pm                                       *
  * Modified By: Mathieu Escouteloup                                            *
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
@@ -76,7 +76,7 @@ trait BoardSim extends BoardParams {
   def nPwm: Int = 12
   def nScan7s: Int = 1
   def nEthMac: Int = 1
-  def hasEthMacFormat: Array[String] = Array("MII", "RMII")
+  def hasEthMacFormat: Array[String] = Array("MII", "RMII", "RGMII")
   def nEthMacTxFlowDepth: Int = 32
   def nEthMacTxBuffer : Int = 2
   def nEthMacTxBufferDepth: Int = 256
