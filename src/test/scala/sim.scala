@@ -3,7 +3,7 @@
  * Created Date: 2024-03-28 07:46:20 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2024-04-04 11:45:10 am                                       *
+ * Last Modified: 2024-04-19 01:54:41 pm                                       *
  * Modified By: Mathieu Escouteloup                                            *
  * Email: mathieu.escouteloup@ims-bordeaux.com                                 *
  * -----                                                                       *
@@ -40,6 +40,8 @@ class Sim (p: EstiveParams) extends Module {
   )
 
   val io = IO(new Bundle {
+    val i_clk = Input(Vec(3, Clock()))
+
     val b_gpio = Vec(p.nGpio32b, new BiDirectIO(UInt(32.W)))
     val b_ps2_kb = if (p.usePs2Keyboard) Some(new Ps2IO()) else None
     val b_spi = MixedVec(
@@ -61,6 +63,9 @@ class Sim (p: EstiveParams) extends Module {
     val o_sbe = Output(Vec(p.nCommit, new SbeBus(p.nHart, p.nAddrBit, p.nInstrBit, p.nDataBit)))
   })
 
+  // ******************************
+  //             MODULE
+  // ******************************
   val m_estive = Module(new Estive(p))
 
   // ******************************
@@ -77,11 +82,11 @@ class Sim (p: EstiveParams) extends Module {
   for (em <- 0 until p.nEthMac) {
     m_estive.io.b_mii(em) <> io.b_mii(em)
 
-    m_estive.io.clk_mii_mdio(em) := clock
+    m_estive.io.clk_mii_mdio(em) := io.i_clk(2)
     m_estive.io.rst_mii_mdio(em) := reset.asBool
-    m_estive.io.clk_mii_rx(em) := clock
+    m_estive.io.clk_mii_rx(em) := io.i_clk(0)
     m_estive.io.rst_mii_rx(em) := reset.asBool
-    m_estive.io.clk_mii_tx(em) := clock
+    m_estive.io.clk_mii_tx(em) := io.i_clk(0)
     m_estive.io.rst_mii_tx(em) := reset.asBool
   }
   if (p.nPwm > 0) io.o_pwm := m_estive.io.o_pwm
@@ -147,6 +152,7 @@ class Sim (p: EstiveParams) extends Module {
   // ------------------------------
   //            SIGNALS
   // ------------------------------
+  dontTouch(io.i_clk)
   io.o_sim := m_estive.io.o_sim.get
 
   // PS/2 Keyboard

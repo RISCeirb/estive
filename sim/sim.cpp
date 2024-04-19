@@ -1,9 +1,9 @@
 /*
- * File: sim.cpp
+ * File: simv2.cpp
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2024-03-28 08:15:03 am
+ * Last Modified: 2024-04-19 02:43:55 pm
  * Modified By: Mathieu Escouteloup
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
@@ -37,6 +37,31 @@ using namespace std;
 
 #define GPIOC_PIN_UARTW   27
 #define GPIOC_PIN_END     31
+
+#define CLK_N             3
+#define CLK_DIV_MAX       5
+#define CLK_MAIN_REDGE    (clk_cnt[clk_main] == clk_div[clk_main])
+#define CLK_EDGE_RISE(n)  (clk_cnt[n] == clk_div[n])   
+#define CLK_EDGE_FALL(n)  (clk_cnt[n] == 0)   
+#define CLK_LEVEL(n)      (!(clk_cnt[n] < clk_div[n])) 
+#define CLK_LEVEL_HIGH(n) (!(clk_cnt[n] < clk_div[n])) 
+#define CLK_LEVEL_LOW(n)  ((clk_cnt[n] < clk_div[n])) 
+#define clk_cycle         (clk_edge >> 1)
+#define CLK_CYCLE(n)      ((clk_edge >> 1)/clk_div[n])
+
+int clk_edge = 0;      
+int clk_div[CLK_N] = {
+  1,
+  2,
+  5
+};
+
+int clk_cnt[CLK_N] = {
+  0,
+  0,
+  0
+};
+int clk_main = 1;   
 
 ofstream f_csv;
 
@@ -153,6 +178,12 @@ int main(int argc, char **argv) {
       csvfile = val;
       a++;
     }
+    if (cmd == "--clk-main") {
+      if (atoi(val) < CLK_N) {
+        clk_main = atoi(val);
+      }
+      a++;
+    }
   }
 
   // ******************************
@@ -179,7 +210,6 @@ int main(int argc, char **argv) {
   }
 
 	// Test variables
-  int clock = 0;      // Clock cycle since start
   bool end = false;   // Test end
   int d32 = 0;
   int result = -1;    // SW result
@@ -241,20 +271,6 @@ int main(int argc, char **argv) {
     return 1;
   }
 
-
-//  dut->io_b_uart_0_rx = uart.tx_up();
-//  uart.rx_up(dut->io_b_uart_0_tx);
-//
-//  ifstream f_uart;  
-//
-//  f_uart.open(uartfile);
-//  if (use_uart_in && f_uart.fail()) { 
-//    cout << "\033[1;31m";
-//    cout << "Error: UART file does not exist." << endl; 
-//    cout << "\033[0m";
-//    return 1;
-//  }
-
   // ------------------------------
   //             MODE
   // ------------------------------
@@ -268,146 +284,75 @@ int main(int argc, char **argv) {
   dut->io_b_d32_0_out_ready = 1;
 
   // ******************************
-  //             RESET
-  // ******************************
-  for (int i = 0; i < 5; i++) {
-		dut->clock = 0;
-    dut->reset = 1;
-		dut->eval();
-    if (use_vcd) {
-      dut_trace->dump(clock * 10);
-    }  
-
-    dut->clock = 1;
-  	dut->eval();
-    if (use_vcd) {
-      dut_trace->dump(clock * 10 + 5);
-    }
-    clock = clock + 1;
-  }
-  dut->reset = 0;
-
-  // ******************************
   //           TEST LOOP
-  // ******************************
+  // ****************************** 
 	while ((!Verilated::gotFinish()) && (end == false)) {
-    test_time = time(NULL);
     // ------------------------------
-    //          FALLING EDGE
-    // ------------------------------
-		dut->clock = 0;
-		dut->eval();
-    if (use_vcd) {
-      dut_trace->dump(clock * 10);
-    }   
-
-    if (use_sbe) {
-      sbe_write(dut, sbe_full);
-    }      
-
-    // ------------------------------
-    //          RISING EDGE
-    // ------------------------------
-		dut->clock = 1;
-		dut->eval();
-    if (use_vcd) {
-      dut_trace->dump(clock * 10 + 5);
-    }   
-
-    // ------------------------------
-    //             RESET
-    // ------------------------------
-    if (use_reset && (clock > nreset) && (clock < (nreset + RESET_DELAY))) {
-      dut->reset = 1;
-    } else {
-      dut->reset = 0;
-    }
-
-    // ------------------------------
-    //             GPIO
-    // ------------------------------
-    // if (clock > 25000) {
-    //   dut->io_b_gpio_0_in |= 0x00000010;
-    // }
-    // if (clock > 75000) {
-    //   dut->io_b_gpio_0_in &= ~0x00000010;
-    // }
+    //         CLOCK & RESET
+    // ------------------------------ 
+    dut->reset = (CLK_CYCLE(0) < (5 * CLK_DIV_MAX)); 
+    dut->clock = CLK_LEVEL(clk_main);
+    dut->io_i_clk_0 = CLK_LEVEL(0);
+    dut->io_i_clk_1 = CLK_LEVEL(1);  
+    dut->io_i_clk_2 = CLK_LEVEL(2);  
 
     // ------------------------------
     //             UART
     // ------------------------------
-    // ..............................
-    //             WRITE
-    // ..............................
-    if (use_uart_in) {    
-      dut->io_b_host_uart_port_0_tx_0_valid = 0;
-      
-      if (dut->io_o_host_uart_status_0_idle && dut->io_b_host_uart_port_0_tx_0_ready && (dut->io_b_gpio_2_out & (1 << GPIOC_PIN_UARTW))) {
-        string uart_swbyte;
-        uint8_t uart_wbyte;
+    if (CLK_EDGE_RISE(clk_main)) {
+      // ..............................
+      //             WRITE
+      // ..............................
+      if (use_uart_in) {    
+        dut->io_b_host_uart_port_0_tx_0_valid = 0;
 
-        f_uart >> uart_swbyte;
+        if (dut->io_o_host_uart_status_0_idle && dut->io_b_host_uart_port_0_tx_0_ready && (dut->io_b_gpio_2_out & (1 << GPIOC_PIN_UARTW))) {
+          string uart_swbyte;
+          uint8_t uart_wbyte;
 
-        if (!f_uart.eof()) {
-          uart_wbyte = stoul(uart_swbyte, nullptr, 16);
-          dut->io_b_host_uart_port_0_tx_0_valid = 1;
-          dut->io_b_host_uart_port_0_tx_0_data = uart_wbyte;
+          f_uart >> uart_swbyte;
+
+          if (!f_uart.eof()) {
+            uart_wbyte = stoul(uart_swbyte, nullptr, 16);
+            dut->io_b_host_uart_port_0_tx_0_valid = 1;
+            dut->io_b_host_uart_port_0_tx_0_data = uart_wbyte;
+          }
+        }
+      }
+
+      // ..............................
+      //             READ
+      // ..............................
+      if (use_uart_out) {    
+        if (dut->io_b_host_uart_port_0_rx_0_valid) {
+          cout << dut->io_b_host_uart_port_0_rx_0_data;
         }
       }
     }
-
-
-//    if (use_uart_in) {          
-//      if (uart.tx_av() && (dut->io_b_gpio_2_out & (1 << GPIOC_PIN_UARTW))) {
-//        string uart_swbyte;
-//        uint8_t uart_wbyte;
-//
-//        f_uart >> uart_swbyte;
-//
-//        if (!f_uart.eof()) {
-//          uart.tx_write((char) stoul(uart_swbyte, nullptr, 16));
-//        }
-//      }
-//      dut->io_b_uart_0_rx = uart.tx_up();
-//    }
-
-    // ..............................
-    //             READ
-    // ..............................
-    if (use_uart_out) {    
-      if (dut->io_b_host_uart_port_0_rx_0_valid) {
-        cout << dut->io_b_host_uart_port_0_rx_0_data;
-      }
-    }
-
-//    if (use_uart_out) {    
-//      uart.rx_up(dut->io_b_uart_0_tx);
-//      if (uart.rx_av()) {
-//        cout << uart.rx_read();
-//      }
-//    }
 
     // ------------------------------
     //             MODE
     // ------------------------------
-    if (mode == "test") {
-      if (dut->io_b_d32_0_out_valid) {
-        switch (d32) {
-          case 0:
-            result = dut->io_b_d32_0_out_bits;
-            break;
-          case 1:
-            cycle = dut->io_b_d32_0_out_bits;
-            break;
-          case 2:
-            instret = dut->io_b_d32_0_out_bits;
-            break;
+    if (CLK_EDGE_RISE(clk_main)) {
+      if (mode == "test") {
+        if (dut->io_b_d32_0_out_valid) {
+          switch (d32) {
+            case 0:
+              result = dut->io_b_d32_0_out_bits;
+              break;
+            case 1:
+              cycle = dut->io_b_d32_0_out_bits;
+              break;
+            case 2:
+              instret = dut->io_b_d32_0_out_bits;
+              break;
+          }
+          d32 = d32 + 1;
         }
-        d32 = d32 + 1;
-      }
-    } else if (mode == "csv") {
-      if (dut->io_b_d32_0_out_valid) {
-        f_csv << dut->io_b_d32_0_out_bits << ", ";
+      } else if (mode == "csv") {
+        if (dut->io_b_d32_0_out_valid) {
+          f_csv << dut->io_b_d32_0_out_bits << ", ";
+        }
       }
     }
 
@@ -420,12 +365,27 @@ int main(int argc, char **argv) {
     }
 
     // Test trigger
-    if (clock > (ntrigger + TRIGGER_DELAY) && (ntrigger > 0)) {
+    if ((CLK_CYCLE(clk_main) > (ntrigger + TRIGGER_DELAY)) && (ntrigger > 0)) {
       end = true;
     }
-
-    clock = clock + 1;
-	}
+    
+    // ------------------------------
+    //             UPDATE
+    // ------------------------------ 
+  	dut->eval();
+    if (use_vcd) {
+      dut_trace->dump(clk_edge);
+    }   
+    
+    clk_edge = clk_edge + 1; 
+    for (int c = 0; c < CLK_N; c = c + 1) {
+      if (clk_cnt[c] == (clk_div[c] * 2) - 1) {
+        clk_cnt[c] = 0;
+      } else {
+        clk_cnt[c] = clk_cnt[c] + 1;
+      }
+    }
+  } 
 
   // ******************************
   //             REPORT
@@ -451,7 +411,7 @@ int main(int argc, char **argv) {
       cout << "\033[1;33m";
       cout << "TEST REPORT: WRONG INFOS.";
       cout << "\033[0m" << endl;
-    } else if (use_trigger && (clock >= (ntrigger + TRIGGER_DELAY))) {
+    } else if (use_trigger && ((clk_edge) >= ((ntrigger + TRIGGER_DELAY) * 2))) {
       cout << "\033[1;31m";
       cout << "TEST REPORT: TIMEOUT.";
       cout << "\033[0m" << endl;
@@ -491,7 +451,8 @@ int main(int argc, char **argv) {
   if (use_sbe) {
     cout << "SBE file: " << sbefile << endl;
   }
-  cout << "Simulation clock cycles: " << clock << endl;  
+  cout << "Simulation fast clock cycles (/" << clk_div[0] << "): " << CLK_CYCLE(0) << endl;  
+  cout << "Simulation main clock cycles (/" << clk_div[clk_main] << "): " << CLK_CYCLE(clk_main) << endl;  
   //cout << "\033[0m"; 
   cout << endl;
 
