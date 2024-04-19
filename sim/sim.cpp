@@ -1,9 +1,9 @@
 /*
- * File: simv2.cpp
+ * File: sim.cpp
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2024-04-19 02:43:55 pm
+ * Last Modified: 2024-04-19 04:13:20 pm
  * Modified By: Mathieu Escouteloup
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
@@ -48,6 +48,7 @@ using namespace std;
 #define CLK_LEVEL_LOW(n)  ((clk_cnt[n] < clk_div[n])) 
 #define clk_cycle         (clk_edge >> 1)
 #define CLK_CYCLE(n)      ((clk_edge >> 1)/clk_div[n])
+#define RST_CYCLE         5
 
 int clk_edge = 0;      
 int clk_div[CLK_N] = {
@@ -284,13 +285,44 @@ int main(int argc, char **argv) {
   dut->io_b_d32_0_out_ready = 1;
 
   // ******************************
-  //           TEST LOOP
+  //           RESET LOOP
+  // ****************************** 
+  while (CLK_CYCLE(clk_main) < RST_CYCLE) {
+    // ------------------------------
+    //         CLOCK & RESET
+    // ------------------------------ 
+    dut->reset = 1;
+    dut->clock = CLK_LEVEL(clk_main);
+    dut->io_i_clk_0 = CLK_LEVEL(0);
+    dut->io_i_clk_1 = CLK_LEVEL(1);  
+    dut->io_i_clk_2 = CLK_LEVEL(2);  
+    
+    // ------------------------------
+    //             UPDATE
+    // ------------------------------ 
+  	dut->eval();
+    if (use_vcd) {
+      dut_trace->dump(clk_edge);
+    }   
+    
+    clk_edge = clk_edge + 1; 
+    for (int c = 0; c < CLK_N; c = c + 1) {
+      if (clk_cnt[c] == (clk_div[c] * 2) - 1) {
+        clk_cnt[c] = 0;
+      } else {
+        clk_cnt[c] = clk_cnt[c] + 1;
+      }
+    }
+  }
+
+  // ******************************
+  //           MAIN LOOP
   // ****************************** 
 	while ((!Verilated::gotFinish()) && (end == false)) {
     // ------------------------------
     //         CLOCK & RESET
     // ------------------------------ 
-    dut->reset = (CLK_CYCLE(0) < (5 * CLK_DIV_MAX)); 
+    dut->reset = 0;
     dut->clock = CLK_LEVEL(clk_main);
     dut->io_i_clk_0 = CLK_LEVEL(0);
     dut->io_i_clk_1 = CLK_LEVEL(1);  
@@ -367,7 +399,7 @@ int main(int argc, char **argv) {
     // Test trigger
     if ((CLK_CYCLE(clk_main) > (ntrigger + TRIGGER_DELAY)) && (ntrigger > 0)) {
       end = true;
-    }
+    }    
     
     // ------------------------------
     //             UPDATE
