@@ -3,7 +3,7 @@
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2024-04-17 11:12:53 am                                       *
+ * Last Modified: 2024-04-22 10:23:14 am                                       *
  * Modified By: Mathieu Escouteloup                                            *
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
@@ -240,6 +240,9 @@ trait EstiveParams extends GenParams {
     nEthMacTxFlowDepth    = nEthMacTxFlowDepth  ,
     nEthMacTxBuffer       = nEthMacTxBuffer     ,
     nEthMacTxBufferDepth  = nEthMacTxBufferDepth,
+    nEthMacRxFlowDepth    = nEthMacTxFlowDepth  ,
+    nEthMacRxBuffer       = nEthMacTxBuffer     ,
+    nEthMacRxBufferDepth  = nEthMacTxBufferDepth,
     nEthMacRxDepth        = nEthMacRxDepth      ,
     nPwm                  = nPwm                ,
     nScan7s               = nScan7s             ,
