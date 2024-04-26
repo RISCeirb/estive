@@ -3,7 +3,7 @@
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2024-04-22 10:23:14 am                                       *
+ * Last Modified: 2024-04-24 04:35:32 pm                                       *
  * Modified By: Mathieu Escouteloup                                            *
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
@@ -208,7 +208,9 @@ trait EstiveParams extends GenParams {
   def nEthMacTxFlowDepth: Int
   def nEthMacTxBuffer : Int
   def nEthMacTxBufferDepth: Int
-  def nEthMacRxDepth: Int
+  def nEthMacRxFlowDepth: Int
+  def nEthMacRxBuffer : Int
+  def nEthMacRxBufferDepth: Int
   def nD32: Int
   def nD32Depth: Int
 
@@ -235,17 +237,16 @@ trait EstiveParams extends GenParams {
     nSpiFifoDepth         = nSpiFifoDepth       ,
     nI2c                  = nI2c                ,
     nI2cFifoDepth         = nI2cFifoDepth       ,
+    nPwm                  = nPwm                ,
+    nScan7s               = nScan7s             ,
     nEthMac               = nEthMac             ,
     hasEthMacFormat       = hasEthMacFormat     ,
     nEthMacTxFlowDepth    = nEthMacTxFlowDepth  ,
     nEthMacTxBuffer       = nEthMacTxBuffer     ,
     nEthMacTxBufferDepth  = nEthMacTxBufferDepth,
-    nEthMacRxFlowDepth    = nEthMacTxFlowDepth  ,
-    nEthMacRxBuffer       = nEthMacTxBuffer     ,
-    nEthMacRxBufferDepth  = nEthMacTxBufferDepth,
-    nEthMacRxDepth        = nEthMacRxDepth      ,
-    nPwm                  = nPwm                ,
-    nScan7s               = nScan7s             ,
+    nEthMacRxFlowDepth    = nEthMacRxFlowDepth  ,
+    nEthMacRxBuffer       = nEthMacRxBuffer     ,
+    nEthMacRxBufferDepth  = nEthMacRxBufferDepth,
     nD32                  = nD32                ,
     nD32Depth             = nD32Depth
   )
@@ -455,7 +456,9 @@ case class EstiveConfig (
   nEthMacTxFlowDepth: Int,
   nEthMacTxBuffer : Int,
   nEthMacTxBufferDepth: Int,
-  nEthMacRxDepth: Int,
+  nEthMacRxFlowDepth: Int,
+  nEthMacRxBuffer : Int,
+  nEthMacRxBufferDepth: Int,
   nD32: Int,
   nD32Depth: Int,
 

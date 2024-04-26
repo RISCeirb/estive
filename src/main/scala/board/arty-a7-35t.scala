@@ -3,7 +3,7 @@
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2024-04-17 11:10:18 am                                       *
+ * Last Modified: 2024-04-24 04:36:39 pm                                       *
  * Modified By: Mathieu Escouteloup                                            *
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
@@ -80,7 +80,9 @@ trait BoardArtyA735T extends BoardParams {
   def nEthMacTxFlowDepth: Int = 64
   def nEthMacTxBuffer : Int = 2
   def nEthMacTxBufferDepth: Int = 256
-  def nEthMacRxDepth: Int = 64
+  def nEthMacRxFlowDepth: Int = 64
+  def nEthMacRxBuffer : Int = 2
+  def nEthMacRxBufferDepth: Int = 256
   def nD32: Int = 0
   def nD32Depth: Int = 4
 

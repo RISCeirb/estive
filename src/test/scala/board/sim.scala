@@ -3,7 +3,7 @@
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2024-04-18 12:59:12 pm                                       *
+ * Last Modified: 2024-04-24 08:38:35 pm                                       *
  * Modified By: Mathieu Escouteloup                                            *
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
@@ -80,7 +80,9 @@ trait BoardSim extends BoardParams {
   def nEthMacTxFlowDepth: Int = 32
   def nEthMacTxBuffer : Int = 2
   def nEthMacTxBufferDepth: Int = 256
-  def nEthMacRxDepth: Int = 32
+  def nEthMacRxFlowDepth: Int = 32
+  def nEthMacRxBuffer : Int = 2
+  def nEthMacRxBufferDepth: Int = 256
   def nD32: Int = 1
   def nD32Depth: Int = 4
 

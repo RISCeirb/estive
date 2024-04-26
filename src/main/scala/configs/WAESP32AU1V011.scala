@@ -3,7 +3,7 @@
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2024-04-17 11:12:02 am                                       *
+ * Last Modified: 2024-04-24 04:39:00 pm                                       *
  * Modified By: Mathieu Escouteloup                                            *
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
@@ -213,7 +213,9 @@ trait WAESP32AU1V011 extends EstiveParams {
   def nEthMacTxFlowDepth: Int
   def nEthMacTxBuffer : Int
   def nEthMacTxBufferDepth: Int
-  def nEthMacRxDepth: Int
+  def nEthMacRxFlowDepth: Int
+  def nEthMacRxBuffer : Int
+  def nEthMacRxBufferDepth: Int
   def nD32: Int
   def nD32Depth: Int
 

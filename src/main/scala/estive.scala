@@ -3,7 +3,7 @@
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2024-04-04 11:45:05 am                                       *
+ * Last Modified: 2024-04-25 06:44:17 pm                                       *
  * Modified By: Mathieu Escouteloup                                            *
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
@@ -29,7 +29,7 @@ import herd.io.periph.uart.{UartIO}
 import herd.io.periph.ps2.{Ps2IO}
 import herd.io.periph.spi.{SpiIO}
 import herd.io.periph.i2c.{I2cIO}
-import herd.io.periph.eth.{EthMiiIO}
+import herd.io.periph.eth.{EthMiiIO,EthMacDebug}
 import herd.io.periph.d32.{D32IO}
 import herd.io.pltf._
 
@@ -65,6 +65,8 @@ class Estive (p: EstiveParams) extends Module {
 
     val o_sim = if (p.isSim) Some(Output(new EstiveSimBus(p))) else None
     val o_sbe = if (p.isSim) Some(Output(Vec(p.nCommit, new SbeBus(p.nHart, p.nAddrBit, p.nInstrBit, p.nDataBit)))) else None
+
+    val o_dbg = Output(new EthMacDebug())
   })  
 
   val m_cheptel = for (c <- p.pCheptel) yield {
@@ -318,7 +320,8 @@ class Estive (p: EstiveParams) extends Module {
 
   // ******************************
   //           SIMULATION
-  // ******************************  
+  // ****************************** 
+  io.o_dbg := m_io.io.o_dbg 
   if (p.isSim) {
     // ------------------------------
     //            SIGNALS
