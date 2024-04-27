@@ -1,10 +1,10 @@
 /*
- * File: nexys-a7-100t.scala                                                   *
+ * File: nexys-a7-100t.scala
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2024-04-24 04:37:34 pm                                       *
- * Modified By: Mathieu Escouteloup                                            *
+ * Last Modified: 2024-04-27 07:46:31 pm
+ * Modified By: Mathieu Escouteloup
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
  * Copyright (c) 2024 HerdWare                                                 *
@@ -78,11 +78,11 @@ trait BoardNexysA7100T extends BoardParams {
   def nEthMac: Int = 1
   def hasEthMacFormat: Array[String] = Array("RMII")
   def nEthMacTxFlowDepth: Int = 32
-  def nEthMacTxBuffer : Int = 2
-  def nEthMacTxBufferDepth: Int = 256
+  def nEthMacTxBuffer : Int = 4
+  def nEthMacTxBufferDepth: Int = 1024
   def nEthMacRxFlowDepth: Int = 32
-  def nEthMacRxBuffer : Int = 2
-  def nEthMacRxBufferDepth: Int = 256
+  def nEthMacRxBuffer : Int = 4
+  def nEthMacRxBufferDepth: Int = 1024
   def nD32: Int = 0
   def nD32Depth: Int = 4
 
