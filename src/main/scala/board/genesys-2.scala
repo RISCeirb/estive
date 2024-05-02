@@ -1,10 +1,10 @@
 /*
- * File: genesys-2.scala                                                       *
+ * File: genesys-2.scala
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2024-04-24 04:37:23 pm                                       *
- * Modified By: Mathieu Escouteloup                                            *
+ * Last Modified: 2024-05-01 10:30:52 pm
+ * Modified By: Mathieu Escouteloup
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
  * Copyright (c) 2024 HerdWare                                                 *
@@ -24,6 +24,7 @@ trait BoardGenesys2 extends BoardParams {
   //            GLOBAL
   // ******************************
   def isSim: Boolean = false
+  def hasSimMem : Boolean = false
   
   def pcBoot: String = "04000000"
 
@@ -54,6 +55,8 @@ trait BoardGenesys2 extends BoardParams {
   //          CORE MAPPING
   // ------------------------------
   def nIOCoreAddrBase: String = "10000000"
+  def nScratchAddrBase: String = "14000000"
+  def nScratchByte: String = "00000040"
   def nUnCacheAddrBase: String = "18000000"
   def nUnCacheByte: String = "08000000"
 

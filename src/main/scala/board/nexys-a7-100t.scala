@@ -3,7 +3,7 @@
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2024-04-27 07:46:31 pm
+ * Last Modified: 2024-05-01 10:30:55 pm
  * Modified By: Mathieu Escouteloup
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
@@ -24,6 +24,7 @@ trait BoardNexysA7100T extends BoardParams {
   //            GLOBAL
   // ******************************
   def isSim: Boolean = false
+  def hasSimMem : Boolean = false
   
   def pcBoot: String = "04000000"
 
@@ -54,6 +55,8 @@ trait BoardNexysA7100T extends BoardParams {
   //          CORE MAPPING
   // ------------------------------
   def nIOCoreAddrBase: String = "10000000"
+  def nScratchAddrBase: String = "14000000"
+  def nScratchByte: String = "00000040"
   def nUnCacheAddrBase: String = "18000000"
   def nUnCacheByte: String = "08000000"
 

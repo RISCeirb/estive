@@ -1,10 +1,10 @@
 /*
- * File: configs.scala                                                         *
+ * File: configs.scala
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2024-04-02 03:18:04 pm                                       *
- * Modified By: Mathieu Escouteloup                                            *
+ * Last Modified: 2024-05-01 10:34:27 pm
+ * Modified By: Mathieu Escouteloup
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
  * Copyright (c) 2024 HerdWare                                                 *
@@ -82,6 +82,9 @@ object CheptelConfigBase extends CheptelConfig (
     nCTimer = 2,
     isHpmAct = Array("ALL"),
     hasHpmMap = Array(),
+    useScratch = true,
+    nScratchAddrBase = "14000000",
+    nScratchByte = "00000040",
 
     nUnCacheBase = "18000000",
     nUnCacheByte = "08000000",

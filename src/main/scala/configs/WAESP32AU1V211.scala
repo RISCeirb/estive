@@ -1,10 +1,10 @@
 /*
- * File: WAESP32AU1V211.scala                                                  *
+ * File: WAESP32AU1V211.scala
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2024-04-24 04:39:12 pm                                       *
- * Modified By: Mathieu Escouteloup                                            *
+ * Last Modified: 2024-05-01 10:32:28 pm
+ * Modified By: Mathieu Escouteloup
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
  * Copyright (c) 2024 HerdWare                                                 *
@@ -31,7 +31,8 @@ trait WAESP32AU1V211 extends EstiveParams {
   // ------------------------------
   //            GLOBAL
   // ------------------------------
-  def isSim: Boolean  
+  def isSim: Boolean 
+  def hasSimMem : Boolean  
 
   def pcBoot: String
 
@@ -39,6 +40,8 @@ trait WAESP32AU1V211 extends EstiveParams {
   //          CORE MAPPING
   // ------------------------------
   def nIOCoreAddrBase: String
+  def nScratchAddrBase: String
+  def nScratchByte: String
   def nUnCacheAddrBase: String
   def nUnCacheByte: String
 
@@ -102,6 +105,9 @@ trait WAESP32AU1V211 extends EstiveParams {
         nCTimer = 2,
         isHpmAct = Array("ALL"),
         hasHpmMap = Array(),
+        useScratch = true,
+        nScratchAddrBase = nScratchAddrBase,
+        nScratchByte = nScratchByte,
     
         nUnCacheBase = nUnCacheAddrBase,
         nUnCacheByte = nUnCacheByte,

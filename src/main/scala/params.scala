@@ -1,10 +1,10 @@
 /*
- * File: params.scala                                                          *
+ * File: params.scala
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2024-04-24 04:35:32 pm                                       *
- * Modified By: Mathieu Escouteloup                                            *
+ * Last Modified: 2024-05-01 10:35:26 pm
+ * Modified By: Mathieu Escouteloup
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
  * Copyright (c) 2024 HerdWare                                                 *
@@ -39,6 +39,7 @@ trait EstiveParams extends GenParams {
   //            GLOBAL
   // ------------------------------
   def isSim: Boolean  
+  def hasSimMem : Boolean
 
   def pcBoot: String
 
@@ -46,6 +47,8 @@ trait EstiveParams extends GenParams {
   //          CORE MAPPING
   // ------------------------------
   def nIOCoreAddrBase: String
+  def nScratchAddrBase: String
+  def nScratchByte: String
   def nUnCacheAddrBase: String
   def nUnCacheByte: String
 
@@ -297,7 +300,6 @@ trait EstiveParams extends GenParams {
 
   def pAxi4: Axi4Params = pMilkAxi4.pAxi4
 
-
   // ******************************
   //            MEMORY
   // ******************************
@@ -311,6 +313,7 @@ trait EstiveParams extends GenParams {
     pPort     = Array(pBus, pBus)       ,
 
     isSim     = isSim                   ,
+    hasSimRam = hasSimMem               ,
 
     useHw     = useHw                   ,
     initFile  = "boot.mem"              ,
@@ -331,6 +334,7 @@ trait EstiveParams extends GenParams {
     pPort     = Array(pBus, pBus)       ,
 
     isSim     = isSim                   ,
+    hasSimRam = hasSimMem               ,
 
     useHw     = useHw                   ,
     initFile  = "irom.mem"              ,
@@ -351,6 +355,7 @@ trait EstiveParams extends GenParams {
     pPort     = Array(pBus, pBus)       ,
 
     isSim     = isSim                   ,
+    hasSimRam = hasSimMem               ,
 
     useHw     = useHw                   ,
     initFile  = ""                      ,
@@ -409,6 +414,7 @@ case class EstiveConfig (
   //            GLOBAL
   // ------------------------------
   isSim: Boolean,  
+  hasSimMem : Boolean,
 
   pcBoot: String,
 
@@ -416,6 +422,8 @@ case class EstiveConfig (
   //          CORE MAPPING
   // ------------------------------
   nIOCoreAddrBase: String,
+  nScratchAddrBase: String,
+  nScratchByte: String,
   nUnCacheAddrBase: String,
   nUnCacheByte: String,
 
