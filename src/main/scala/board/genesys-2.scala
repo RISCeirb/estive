@@ -1,10 +1,10 @@
 /*
- * File: genesys-2.scala
+ * File: genesys-2.scala                                                       *
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2024-05-01 10:30:52 pm
- * Modified By: Mathieu Escouteloup
+ * Last Modified: 2024-05-04 08:14:23 am                                       *
+ * Modified By: Mathieu Escouteloup                                            *
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
  * Copyright (c) 2024 HerdWare                                                 *
@@ -26,7 +26,7 @@ trait BoardGenesys2 extends BoardParams {
   def isSim: Boolean = false
   def hasSimMem : Boolean = false
   
-  def pcBoot: String = "04000000"
+  def pcBoot: String = "h04000000"
 
   // ******************************
   //            MEMORY
@@ -34,36 +34,36 @@ trait BoardGenesys2 extends BoardParams {
   // ------------------------------
   //             BOOT
   // ------------------------------
-  def nBootAddrBase: String = "04000000"
-  def nBootByte: String = "00002000"
+  def nBootAddrBase: String = "h04000000"
+  def nBootByte: String = "h00002000"
 
   // ------------------------------
   //             iROM
   // ------------------------------
   def useiRom: Boolean = true
-  def niRomAddrBase: String = "08000000"
-  def niRomByte: String = "00018000"
+  def niRomAddrBase: String = "h08000000"
+  def niRomByte: String = "h00018000"
 
   // ------------------------------
   //             iRAM
   // ------------------------------
   def useiRam: Boolean = true
-  def niRamAddrBase: String = "0c000000"
-  def niRamByte: String = "00010000" 
+  def niRamAddrBase: String = "h0c000000"
+  def niRamByte: String = "h00010000" 
 
   // ------------------------------
   //          CORE MAPPING
   // ------------------------------
-  def nIOCoreAddrBase: String = "10000000"
-  def nScratchAddrBase: String = "14000000"
-  def nScratchByte: String = "00000040"
-  def nUnCacheAddrBase: String = "18000000"
-  def nUnCacheByte: String = "08000000"
+  def nIOCoreAddrBase: String = "h10000000"
+  def nScratchAddrBase: String = "h14000000"
+  def nScratchByte: String = "h00000040"
+  def nUnCacheAddrBase: String = "h18000000"
+  def nUnCacheByte: String = "h08000000"
 
   // ******************************
   //              I/Os
   // ******************************
-  def nIOPltfAddrBase: String = "18000000"
+  def nIOPltfAddrBase: String = "h18000000"
   def nPlicPrio: Int = 8
   def nGpio: Int = 96
   def nUart: Int = 1
@@ -93,7 +93,7 @@ trait BoardGenesys2 extends BoardParams {
   //              DMA
   // ******************************
   def useDma: Boolean = true
-  def nDmaAddrBase: String = "1f000000"
+  def nDmaAddrBase: String = "h1f000000"
   def nDmaByte: Int = 4
   def nDmaMilkDepth: Int = 4
   def nDmaBufferDepth: Int = 8
@@ -105,14 +105,14 @@ trait BoardGenesys2 extends BoardParams {
   //             ASRAM
   // ------------------------------
   def useASram: Boolean = false
-  def nASramAddrBase: String = "80000000"
-  def nASramByte: String = "00080000"
+  def nASramAddrBase: String = "h80000000"
+  def nASramByte: String = "h00080000"
 
   // ------------------------------
   //             AXI4
   // ------------------------------
   def useAxi4: Boolean = false
-  def nAxi4AddrBase: String = "80000000"
-  def nAxi4Byte: String = "00080000"
+  def nAxi4AddrBase: String = "h80000000"
+  def nAxi4Byte: String = "h00080000"
 }
 

@@ -1,10 +1,10 @@
 /*
- * File: base.scala
+ * File: base.scala                                                            *
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2024-05-01 10:33:31 pm
- * Modified By: Mathieu Escouteloup
+ * Last Modified: 2024-05-04 08:14:13 am                                       *
+ * Modified By: Mathieu Escouteloup                                            *
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
  * Copyright (c) 2024 HerdWare                                                 *
@@ -34,16 +34,16 @@ class EstiveConfigBase extends EstiveParams {
   def isSim: Boolean = false
   def hasSimMem : Boolean = false
 
-  def pcBoot: String = "04001000"
+  def pcBoot: String = "h04000000"
 
   // ------------------------------
   //          CORE MAPPING
   // ------------------------------
-  def nIOCoreAddrBase: String = "10000000"
-  def nScratchAddrBase: String = "14000000"
-  def nScratchByte: String = "00000040"
-  def nUnCacheAddrBase: String = "18000000"
-  def nUnCacheByte: String = "08000000"
+  def nIOCoreAddrBase: String = "h10000000"
+  def nScratchAddrBase: String = "h14000000"
+  def nScratchByte: String = "h00000040"
+  def nUnCacheAddrBase: String = "h18000000"
+  def nUnCacheByte: String = "h08000000"
 
   // ******************************
   //            CHEPTEL
@@ -192,7 +192,7 @@ class EstiveConfigBase extends EstiveParams {
   //              DMA
   // ******************************
   def useDma: Boolean = true
-  def nDmaAddrBase: String = "1f000000"
+  def nDmaAddrBase: String = "h1f000000"
   def nDmaByte: Int = 8
   def nDmaMilkDepth: Int = 4
   def nDmaBufferDepth: Int = 8
@@ -200,7 +200,7 @@ class EstiveConfigBase extends EstiveParams {
   // ******************************
   //              I/Os
   // ******************************
-  def nIOPltfAddrBase: String = "18000000"
+  def nIOPltfAddrBase: String = "h18000000"
   def nPlicPrio: Int = 8
   def nGpio: Int = 64
   def nUart: Int = 1
@@ -233,15 +233,15 @@ class EstiveConfigBase extends EstiveParams {
   //             ASRAM
   // ------------------------------
   def useASram: Boolean = true
-  def nASramAddrBase: String = "80000000"
-  def nASramByte: String = "00080000"
+  def nASramAddrBase: String = "h80000000"
+  def nASramByte: String = "h00080000"
 
   // ------------------------------
   //             AXI4
   // ------------------------------
   def useAxi4: Boolean = false
-  def nAxi4AddrBase: String = "80000000"
-  def nAxi4Byte: String = "00080000"
+  def nAxi4AddrBase: String = "h80000000"
+  def nAxi4Byte: String = "h00080000"
 
   // ******************************
   //            MEMORY
@@ -249,22 +249,22 @@ class EstiveConfigBase extends EstiveParams {
   // ------------------------------
   //             BOOT
   // ------------------------------
-  def nBootAddrBase: String = "04000000"
-  def nBootByte: String = "00002000"
+  def nBootAddrBase: String = "h04000000"
+  def nBootByte: String = "h00002000"
 
   // ------------------------------
   //             iROM
   // ------------------------------
   def useiRom: Boolean = true
-  def niRomAddrBase: String = "08000000"
-  def niRomByte: String = "00010000"
+  def niRomAddrBase: String = "h08000000"
+  def niRomByte: String = "h00010000"
 
   // ------------------------------
   //             iRAM
   // ------------------------------
   def useiRam: Boolean = true
-  def niRamAddrBase: String = "0c000000"
-  def niRamByte: String = "00010000" 
+  def niRamAddrBase: String = "h0c000000"
+  def niRamByte: String = "h00010000" 
 }
 
 object EstiveConfigBase extends App {

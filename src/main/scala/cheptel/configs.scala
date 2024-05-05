@@ -1,10 +1,10 @@
 /*
- * File: configs.scala
+ * File: configs.scala                                                         *
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2024-05-01 10:34:27 pm
- * Modified By: Mathieu Escouteloup
+ * Last Modified: 2024-05-04 08:13:50 am                                       *
+ * Modified By: Mathieu Escouteloup                                            *
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
  * Copyright (c) 2024 HerdWare                                                 *
@@ -33,7 +33,7 @@ object CheptelConfigBase extends CheptelConfig (
     //            GLOBAL
     // ------------------------------
     isSim = true,
-    pcBoot = "04000000",
+    pcBoot = "h04000000",
     nAddrBit = 32,
     nDataBit = 32, 
     
@@ -77,17 +77,17 @@ object CheptelConfigBase extends CheptelConfig (
     // ------------------------------
     //              I/Os
     // ------------------------------
-    nIOAddrBase = "10000000",
+    nIOAddrBase = "h10000000",
     nScratch = 8,
     nCTimer = 2,
     isHpmAct = Array("ALL"),
     hasHpmMap = Array(),
     useScratch = true,
-    nScratchAddrBase = "14000000",
-    nScratchByte = "00000040",
+    nScratchAddrBase = "h14000000",
+    nScratchByte = "h00000040",
 
-    nUnCacheBase = "18000000",
-    nUnCacheByte = "08000000",
+    nUnCacheBase = "h18000000",
+    nUnCacheByte = "h08000000",
 
     // ------------------------------
     //           L1I CACHE
