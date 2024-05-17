@@ -3,7 +3,7 @@
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2024-05-04 08:14:26 am                                       *
+ * Last Modified: 2024-05-17 05:34:26 pm                                       *
  * Modified By: Mathieu Escouteloup                                            *
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
@@ -64,30 +64,54 @@ trait BoardNexysA7100T extends BoardParams {
   //              I/Os
   // ******************************
   def nIOPltfAddrBase: String = "h18000000"
-  def nPlicPrio: Int = 8
-  def nGpio: Int = 96
-  def nUart: Int = 1
-  def nUartDefCycle: Int = 50
-  def nUartDepth: Int = 16
-  def nPTimer: Int = 2
-  def usePs2Keyboard: Boolean = true
-  def nSpi: Int = 1
-  def nSpiSlave: Array[Int] = Array(1)
+  def nPAdvTimerOffset: Array[String] = Array(
+    "h04000000",
+    "h04000080"
+  )
+  def nPTimerOffset: Array[String] = Array(
+    "h04000100",
+    "h04000140"
+  )
+  def nGpio32Offset: Array[String] = Array(
+    "h04000400",
+    "h04000480",
+    "h04000500",
+    "h04000580"
+  )
+  def nSpiOffset: Array[String] = Array(
+    "h04011000"
+  )
+  def nSpiSlave: Array[Int] = Array(
+    1
+  )
   def nSpiFifoDepth: Int = 8
-  def nI2c: Int = 1
+  def nUartOffset: Array[String] = Array(
+    "h04011200"
+  )
+  def nUartFifoDepth: Int = 8
+  def nI2cOffset: Array[String] = Array(
+    "h04011400"
+  )
   def nI2cFifoDepth: Int = 8
-  def nPwm: Int = 6
-  def nScan7s: Int = 1
-  def nEthMac: Int = 1
+  def nScan7sOffset: Array[String] = Array(
+    "h04012000"
+  )
+  def nPs2KeyboardOffset: Array[String] = Array(
+    "h04010800"
+  )
+  def nPs2KeyboardFifoDepth: Int = 8
+  def nEthMacOffset: Array[String] = Array(
+    "h04080000"
+  )
   def hasEthMacFormat: Array[String] = Array("RMII")
   def nEthMacTxFlowDepth: Int = 32
-  def nEthMacTxBuffer : Int = 4
+  def nEthMacTxBuffer: Int = 4
   def nEthMacTxBufferDepth: Int = 1024
   def nEthMacRxFlowDepth: Int = 32
-  def nEthMacRxBuffer : Int = 4
+  def nEthMacRxBuffer: Int = 4
   def nEthMacRxBufferDepth: Int = 1024
-  def nD32: Int = 0
-  def nD32Depth: Int = 4
+  def nD32Offset: Array[String] = Array()
+  def nD32FifoDepth: Int = 8
 
   // ******************************
   //              DMA

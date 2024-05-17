@@ -3,7 +3,7 @@
  * Created Date: 2024-03-28 07:46:20 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2024-04-19 01:54:41 pm                                       *
+ * Last Modified: 2024-05-17 05:41:03 pm                                       *
  * Modified By: Mathieu Escouteloup                                            *
  * Email: mathieu.escouteloup@ims-bordeaux.com                                 *
  * -----                                                                       *
@@ -42,17 +42,17 @@ class Sim (p: EstiveParams) extends Module {
   val io = IO(new Bundle {
     val i_clk = Input(Vec(3, Clock()))
 
-    val b_gpio = Vec(p.nGpio32b, new BiDirectIO(UInt(32.W)))
-    val b_ps2_kb = if (p.usePs2Keyboard) Some(new Ps2IO()) else None
+    val o_pwm = Vec(p.nPAdvTimer, Output(Bool()))
+    val b_gpio32 = Vec(p.nGpio32, new BiDirectIO(UInt(32.W)))
     val b_spi = MixedVec(
-      for (ps <- p.pIO.pSpi) yield {
+      for (ps <- p.pSpi) yield {
         new SpiIO(ps.nSlave)
       }
     )
     val b_i2c = Vec(p.nI2c, new I2cIO())
-    val b_mii = Vec(p.nEthMac, new EthMiiIO())
-    val o_pwm = Vec(p.nPwm, Output(Bool()))
     val o_seg7 = Vec(p.nScan7s, Output(Vec(8, Output(UInt(9.W)))))
+    val b_ps2_kb = Vec(p.nPs2Keyboard, new Ps2IO())
+    val b_mii = Vec(p.nEthMac, new EthMiiIO())    
     val b_d32 = Vec(p.nD32, new D32IO())
 
     val o_host_uart_status = Vec(p.nUart, Output(new UartStatusBus()))
@@ -71,9 +71,9 @@ class Sim (p: EstiveParams) extends Module {
   // ******************************
   //              I/Os
   // ******************************
-  for (g32 <- 0 until p.nGpio32b) {
-    io.b_gpio(g32) <> m_estive.io.b_gpio(g32)
-    io.b_gpio(g32).out := m_estive.io.b_gpio(g32).eno & m_estive.io.b_gpio(g32).out
+  for (g32 <- 0 until p.nGpio32) {
+    io.b_gpio32(g32) <> m_estive.io.b_gpio32(g32)
+    io.b_gpio32(g32).out := m_estive.io.b_gpio32(g32).eno & m_estive.io.b_gpio32(g32).out
   }
   
   if (p.usePs2Keyboard) m_estive.io.b_ps2_kb.get <> io.b_ps2_kb.get

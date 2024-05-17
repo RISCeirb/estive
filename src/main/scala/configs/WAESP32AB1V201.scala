@@ -1,10 +1,10 @@
 /*
- * File: WAESP32AB1V201.scala
+ * File: WAESP32AB1V201.scala                                                  *
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2024-05-01 10:50:26 pm
- * Modified By: Mathieu Escouteloup
+ * Last Modified: 2024-05-17 05:27:47 pm                                       *
+ * Modified By: Mathieu Escouteloup                                            *
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
  * Copyright (c) 2024 HerdWare                                                 *
@@ -241,30 +241,30 @@ trait WAESP32AB1V201 extends EstiveParams {
   // ******************************
   //              I/Os
   // ******************************
-  def nIOAddrBase: String
-  def nPlicPrio: Int
-  def nGpio: Int
-  def nUart: Int
-  def nUartDefCycle: Int
-  def nUartDepth: Int
-  def nPTimer: Int
-  def usePs2Keyboard: Boolean
-  def nSpi: Int
+  def nIOPltfAddrBase: String
+  def nPAdvTimerOffset: Array[String]
+  def nPTimerOffset: Array[String]
+  def nGpio32Offset: Array[String]
+  def nSpiOffset: Array[String]
   def nSpiSlave: Array[Int]
   def nSpiFifoDepth: Int
-  def nI2c: Int 
+  def nUartOffset: Array[String]
+  def nUartFifoDepth: Int
+  def nI2cOffset: Array[String]
   def nI2cFifoDepth: Int
-  def nScan7s: Int
-  def nEthMac: Int
+  def nScan7sOffset: Array[String]
+  def nPs2KeyboardOffset: Array[String]
+  def nPs2KeyboardFifoDepth: Int
+  def nEthMacOffset: Array[String]
   def hasEthMacFormat: Array[String]
   def nEthMacTxFlowDepth: Int
-  def nEthMacTxBuffer : Int
+  def nEthMacTxBuffer: Int
   def nEthMacTxBufferDepth: Int
   def nEthMacRxFlowDepth: Int
-  def nEthMacRxBuffer : Int
+  def nEthMacRxBuffer: Int
   def nEthMacRxBufferDepth: Int
-  def nD32: Int
-  def nD32Depth: Int
+  def nD32Offset: Array[String]
+  def nD32FifoDepth: Int
 
   // ******************************
   //           INTERFACE

@@ -3,7 +3,7 @@
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2024-04-25 06:44:17 pm                                       *
+ * Last Modified: 2024-05-17 05:38:04 pm                                       *
  * Modified By: Mathieu Escouteloup                                            *
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
@@ -38,15 +38,17 @@ class Estive (p: EstiveParams) extends Module {
   require ((p.nCheptel == 1), "Only one cheptel is possible.")
   
   val io = IO(new Bundle {
-    val b_gpio = Vec(p.nGpio32b, new BiDirectIO(UInt(32.W)))
-    val b_ps2_kb = if (p.usePs2Keyboard) Some(new Ps2IO()) else None
-    val b_uart = Vec(p.nUart, new UartIO())
+    val o_pwm = Vec(p.nPAdvTimer, Output(Bool()))
+    val b_gpio32 = Vec(p.nGpio32, new BiDirectIO(UInt(32.W)))
     val b_spi = MixedVec(
-      for (ps <- p.pIO.pSpi) yield {
+      for (ps <- p.pSpi) yield {
         new SpiIO(ps.nSlave)
       }
     )
+    val b_uart = Vec(p.nUart, new UartIO())
     val b_i2c = Vec(p.nI2c, new I2cIO())
+    val o_seg7 = Vec(p.nScan7s, Output(Vec(8, Output(UInt(9.W)))))
+    val b_ps2_kb = Vec(p.nPs2Keyboard, new Ps2IO())
 
     val clk_mii_mdio = Input(Vec(p.nEthMac, Clock()))
     val rst_mii_mdio = Input(Vec(p.nEthMac, Bool()))
@@ -55,9 +57,7 @@ class Estive (p: EstiveParams) extends Module {
     val clk_mii_tx = Input(Vec(p.nEthMac, Clock()))
     val rst_mii_tx = Input(Vec(p.nEthMac, Bool()))
     val b_mii = Vec(p.nEthMac, new EthMiiIO())
-
-    val o_pwm = Vec(p.nPwm, Output(Bool()))
-    val o_seg7 = Vec(p.nScan7s, Output(Vec(8, Output(UInt(9.W)))))
+    
     val b_d32 = Vec(p.nD32, new D32IO())
 
     val b_asram = if (p.useASram) Some(new ASramIO(p.pASram)) else None
@@ -211,8 +211,8 @@ class Estive (p: EstiveParams) extends Module {
   m_io.io.b_port <> m_bus.io.b_s(sp)
   sp = sp + 1
 
-  // GPIO
-  m_io.io.b_gpio <> io.b_gpio
+  // GPIO32
+  m_io.io.b_gpio32 <> io.b_gpio32
 
   // DMA
   if (p.useDma) {
