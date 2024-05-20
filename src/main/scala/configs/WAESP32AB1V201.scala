@@ -1,10 +1,10 @@
 /*
- * File: WAESP32AB1V201.scala                                                  *
+ * File: WAESP32AB1V201.scala
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2024-05-17 05:27:47 pm                                       *
- * Modified By: Mathieu Escouteloup                                            *
+ * Last Modified: 2024-05-19 07:15:02 pm
+ * Modified By: Mathieu Escouteloup
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
  * Copyright (c) 2024 HerdWare                                                 *
@@ -141,17 +141,26 @@ trait WAESP32AB1V201 extends EstiveParams {
         nGprWritePhy = 2,
 
         // ------------------------------
-        //              I/Os
+        //              CORE
         // ------------------------------
         nIOAddrBase = nIOCoreAddrBase,
-        nScratch = 8,
-        nCTimer = 2,
+        nMTimerOffset = "h00000000",
+        nCTimerOffset = Array(
+          "h00000200",
+          "h00000240"
+        ),
+        nCTimerIrqId = Array(
+          16, 17
+        ),
+        nHpmOffset = "h00010000",
         isHpmAct = Array("ALL"),
         hasHpmMap = Array(),
+        nPltfIrqId = Array(),
+        
         useScratch = true,
         nScratchAddrBase = nScratchAddrBase,
         nScratchByte = nScratchByte,
-
+    
         nUnCacheBase = nUnCacheAddrBase,
         nUnCacheByte = nUnCacheByte,
 

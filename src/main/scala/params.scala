@@ -1,10 +1,10 @@
 /*
- * File: params.scala                                                          *
+ * File: params.scala
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2024-05-17 05:40:48 pm                                       *
- * Modified By: Mathieu Escouteloup                                            *
+ * Last Modified: 2024-05-19 07:31:27 pm
+ * Modified By: Mathieu Escouteloup
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
  * Copyright (c) 2024 HerdWare                                                 *
@@ -230,10 +230,11 @@ trait EstiveParams extends GenParams {
     isSim                 = isSim                 ,
 
     nAddrBit              = nAddrBit              ,
-    nAddrBase             = nIOAddrBase           ,
+    nAddrBase             = nIOPltfAddrBase       ,
 
     useHw                 = useHw                 ,
 
+    useReqReg             = true                  ,
     nPAdvTimerOffset      = nPAdvTimerOffset      ,
     nPTimerOffset         = nPTimerOffset         ,
     nGpio32Offset         = nGpio32Offset         ,
@@ -472,7 +473,7 @@ case class EstiveConfig (
   nEthMacRxBuffer: Int,
   nEthMacRxBufferDepth: Int,
   nD32Offset: Array[String],
-  nD32FifoDepth: Int
+  nD32FifoDepth: Int,
 
   // ******************************
   //           INTERFACE

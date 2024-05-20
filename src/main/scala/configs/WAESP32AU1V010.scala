@@ -1,10 +1,10 @@
 /*
- * File: WAESP32AU1V010.scala                                                  *
+ * File: WAESP32AU1V010.scala
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2024-05-17 05:27:51 pm                                       *
- * Modified By: Mathieu Escouteloup                                            *
+ * Last Modified: 2024-05-19 07:15:18 pm
+ * Modified By: Mathieu Escouteloup
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
  * Copyright (c) 2024 HerdWare                                                 *
@@ -98,13 +98,26 @@ trait WAESP32AU1V010 extends EstiveParams {
         useGprBypass = true,
 
         // ------------------------------
-        //              I/Os
+        //              CORE
         // ------------------------------
         nIOAddrBase = nIOCoreAddrBase,
-        nScratch = 8,
-        nCTimer = 2,
+//        nScratch = 8,
+//        nCTimer = 2,
+//        isHpmAct = Array("ALL"),
+//        hasHpmMap = Array(),
+        nMTimerOffset = "h00000000",
+        nCTimerOffset = Array(
+          "h00000200",
+          "h00000240"
+        ),
+        nCTimerIrqId = Array(
+          16, 17
+        ),
+        nHpmOffset = "h00010000",
         isHpmAct = Array("ALL"),
         hasHpmMap = Array(),
+        nPltfIrqId = Array(),
+
         useScratch = true,
         nScratchAddrBase = nScratchAddrBase,
         nScratchByte = nScratchByte,

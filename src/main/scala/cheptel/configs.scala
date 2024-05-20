@@ -1,10 +1,10 @@
 /*
- * File: configs.scala                                                         *
+ * File: configs.scala
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2024-05-04 08:13:50 am                                       *
- * Modified By: Mathieu Escouteloup                                            *
+ * Last Modified: 2024-05-19 02:46:18 pm
+ * Modified By: Mathieu Escouteloup
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
  * Copyright (c) 2024 HerdWare                                                 *
@@ -78,10 +78,22 @@ object CheptelConfigBase extends CheptelConfig (
     //              I/Os
     // ------------------------------
     nIOAddrBase = "h10000000",
-    nScratch = 8,
-    nCTimer = 2,
+//    nScratch = 8,
+//    nCTimer = 2,
+//    isHpmAct = Array("ALL"),
+//    hasHpmMap = Array(),
+    nMTimerOffset = "h00000000",
+    nCTimerOffset = Array(
+      "h00000200",
+      "h00000240"
+    ),
+    nCTimerIrqId = Array(
+      16, 17
+    ),
+    nHpmOffset = "h00010000",
     isHpmAct = Array("ALL"),
     hasHpmMap = Array(),
+    nPltfIrqId = Array(),
     useScratch = true,
     nScratchAddrBase = "h14000000",
     nScratchByte = "h00000040",

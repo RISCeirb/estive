@@ -1,10 +1,10 @@
 /*
- * File: estive.scala                                                          *
+ * File: estive.scala
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2024-05-17 05:38:04 pm                                       *
- * Modified By: Mathieu Escouteloup                                            *
+ * Last Modified: 2024-05-19 07:26:44 pm
+ * Modified By: Mathieu Escouteloup
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
  * Copyright (c) 2024 HerdWare                                                 *
@@ -41,8 +41,8 @@ class Estive (p: EstiveParams) extends Module {
     val o_pwm = Vec(p.nPAdvTimer, Output(Bool()))
     val b_gpio32 = Vec(p.nGpio32, new BiDirectIO(UInt(32.W)))
     val b_spi = MixedVec(
-      for (ps <- p.pSpi) yield {
-        new SpiIO(ps.nSlave)
+      for (s <- 0 until p.nSpi) yield {
+        new SpiIO(p.nSpiSlave(s))
       }
     )
     val b_uart = Vec(p.nUart, new UartIO())
@@ -88,8 +88,10 @@ class Estive (p: EstiveParams) extends Module {
   var ha: Int = 0
   for (ce <- 0 until p.nCheptel) {
     for (ch <- 0 until p.pCheptel(ce).nHart) {
-      m_cheptel(ce).io.i_irq_mei(ch) := m_io.io.o_irq_mei(ha)
-      m_cheptel(ce).io.i_irq_msi(ch) := m_io.io.o_irq_msi(ha)
+//      m_cheptel(ce).io.i_irq_mei(ch) := m_io.io.o_irq_mei(ha)
+//      m_cheptel(ce).io.i_irq_msi(ch) := m_io.io.o_irq_msi(ha)
+      m_cheptel(ce).io.i_irq_mei(ch) := 0.B
+      m_cheptel(ce).io.i_irq_msi(ch) := 0.B
       ha = ha + 1        
     }
   }  
@@ -216,13 +218,13 @@ class Estive (p: EstiveParams) extends Module {
 
   // DMA
   if (p.useDma) {
-    m_io.io.i_dma_irq.get := m_dma.get.io.o_irq
+//    m_io.io.i_dma_irq.get := m_dma.get.io.o_irq
     m_dma.get.io.b_port <> m_bus.io.b_s(sp)
     sp = sp + 1
   }
 
-  // PS/2 Keyboard
-  if (p.usePs2Keyboard) m_io.io.b_ps2_kb.get <> io.b_ps2_kb.get
+  // PS/2
+  if (p.nPs2Keyboard > 0) m_io.io.b_ps2_kb <> io.b_ps2_kb
 
   // UART
   if (p.nUart > 0) m_io.io.b_uart <> io.b_uart
@@ -245,7 +247,7 @@ class Estive (p: EstiveParams) extends Module {
   }
 
   // PWM
-  if (p.nPwm > 0) io.o_pwm := m_io.io.o_pwm
+  if (p.nPAdvTimer > 0) io.o_pwm := m_io.io.o_pwm
 
   // Scan7s
   if (p.nScan7s > 0) io.o_seg7 := m_io.io.o_seg7

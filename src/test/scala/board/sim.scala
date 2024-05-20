@@ -1,10 +1,10 @@
 /*
- * File: sim.scala                                                             *
+ * File: sim.scala
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2024-05-17 05:36:11 pm                                       *
- * Modified By: Mathieu Escouteloup                                            *
+ * Last Modified: 2024-05-19 09:20:31 pm
+ * Modified By: Mathieu Escouteloup
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
  * Copyright (c) 2024 HerdWare                                                 *
@@ -110,7 +110,9 @@ trait BoardSim extends BoardParams {
   def nEthMacRxFlowDepth: Int = 32
   def nEthMacRxBuffer: Int = 4
   def nEthMacRxBufferDepth: Int = 1024
-  def nD32Offset: Array[String] = Array()
+  def nD32Offset: Array[String] = Array(
+    "h04800000"
+  )
   def nD32FifoDepth: Int = 8
 
   // ******************************

@@ -1,10 +1,10 @@
 /*
- * File: sim.scala                                                             *
+ * File: sim.scala
  * Created Date: 2024-03-28 07:46:20 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2024-05-17 05:41:03 pm                                       *
- * Modified By: Mathieu Escouteloup                                            *
+ * Last Modified: 2024-05-19 07:33:09 pm
+ * Modified By: Mathieu Escouteloup
  * Email: mathieu.escouteloup@ims-bordeaux.com                                 *
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
@@ -45,8 +45,8 @@ class Sim (p: EstiveParams) extends Module {
     val o_pwm = Vec(p.nPAdvTimer, Output(Bool()))
     val b_gpio32 = Vec(p.nGpio32, new BiDirectIO(UInt(32.W)))
     val b_spi = MixedVec(
-      for (ps <- p.pSpi) yield {
-        new SpiIO(ps.nSlave)
+      for (s <- 0 until p.nSpi) yield {
+        new SpiIO(p.nSpiSlave(s))
       }
     )
     val b_i2c = Vec(p.nI2c, new I2cIO())
@@ -76,7 +76,7 @@ class Sim (p: EstiveParams) extends Module {
     io.b_gpio32(g32).out := m_estive.io.b_gpio32(g32).eno & m_estive.io.b_gpio32(g32).out
   }
   
-  if (p.usePs2Keyboard) m_estive.io.b_ps2_kb.get <> io.b_ps2_kb.get
+  if (p.nPs2Keyboard > 0) m_estive.io.b_ps2_kb <> io.b_ps2_kb
   if (p.nSpi > 0) m_estive.io.b_spi <> io.b_spi  
   if (p.nI2c > 0) m_estive.io.b_i2c <> io.b_i2c 
   for (em <- 0 until p.nEthMac) {
@@ -89,7 +89,7 @@ class Sim (p: EstiveParams) extends Module {
     m_estive.io.clk_mii_tx(em) := io.i_clk(0)
     m_estive.io.rst_mii_tx(em) := reset.asBool
   }
-  if (p.nPwm > 0) io.o_pwm := m_estive.io.o_pwm
+  if (p.nPAdvTimer > 0) io.o_pwm := m_estive.io.o_pwm
   if (p.nScan7s > 0) io.o_seg7 := m_estive.io.o_seg7
   if (p.nD32 > 0) m_estive.io.b_d32 <> io.b_d32
 
@@ -156,8 +156,8 @@ class Sim (p: EstiveParams) extends Module {
   io.o_sim := m_estive.io.o_sim.get
 
   // PS/2 Keyboard
-  if (p.usePs2Keyboard) {
-    dontTouch(m_estive.io.b_ps2_kb.get)
+  if (p.nPs2Keyboard > 0) {
+    dontTouch(m_estive.io.b_ps2_kb)
   }
 
   // ASRAM

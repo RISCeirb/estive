@@ -3,7 +3,7 @@
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2024-04-19 04:13:20 pm
+ * Last Modified: 2024-05-19 09:22:15 pm
  * Modified By: Mathieu Escouteloup
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
@@ -338,7 +338,7 @@ int main(int argc, char **argv) {
       if (use_uart_in) {    
         dut->io_b_host_uart_port_0_tx_0_valid = 0;
 
-        if (dut->io_o_host_uart_status_0_idle && dut->io_b_host_uart_port_0_tx_0_ready && (dut->io_b_gpio_2_out & (1 << GPIOC_PIN_UARTW))) {
+        if (dut->io_o_host_uart_status_0_tx_idle && dut->io_b_host_uart_port_0_tx_0_ready && (dut->io_b_gpio32_2_out & (1 << GPIOC_PIN_UARTW))) {
           string uart_swbyte;
           uint8_t uart_wbyte;
 
@@ -370,20 +370,20 @@ int main(int argc, char **argv) {
         if (dut->io_b_d32_0_out_valid) {
           switch (d32) {
             case 0:
-              result = dut->io_b_d32_0_out_bits;
+              result = dut->io_b_d32_0_out_data;
               break;
             case 1:
-              cycle = dut->io_b_d32_0_out_bits;
+              cycle = dut->io_b_d32_0_out_data;
               break;
             case 2:
-              instret = dut->io_b_d32_0_out_bits;
+              instret = dut->io_b_d32_0_out_data;
               break;
           }
           d32 = d32 + 1;
         }
       } else if (mode == "csv") {
         if (dut->io_b_d32_0_out_valid) {
-          f_csv << dut->io_b_d32_0_out_bits << ", ";
+          f_csv << dut->io_b_d32_0_out_data << ", ";
         }
       }
     }
@@ -392,7 +392,7 @@ int main(int argc, char **argv) {
     //             END
     // ------------------------------
     // SW Trigger
-    if (dut->io_b_gpio_2_out & (1 << GPIOC_PIN_END)) {
+    if (dut->io_b_gpio32_2_out & (1 << GPIOC_PIN_END)) {
       end = true;
     }
 
