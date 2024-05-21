@@ -1,10 +1,10 @@
 /*
- * File: base.scala
+ * File: base.scala                                                            *
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2024-05-19 07:19:34 pm
- * Modified By: Mathieu Escouteloup
+ * Last Modified: 2024-05-21 10:38:29 pm                                       *
+ * Modified By: Mathieu Escouteloup                                            *
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
  * Copyright (c) 2024 HerdWare                                                 *
@@ -22,6 +22,7 @@ import herd.core.aubrac.{AubracParams,AubracConfig}
 import herd.core.salers.{SalersParams,SalersConfig}
 import herd.core.abondance.{AbondanceParams,AbondanceConfig}
 import herd.core.abondance.int.{IntUnitIntf}
+import herd.io.pltf.{IOPltfParams,IOPltfConfig}
 
 
 class EstiveConfigBase extends EstiveParams {
@@ -212,55 +213,66 @@ class EstiveConfigBase extends EstiveParams {
   // ******************************
   //              I/Os
   // ******************************
-  def nIOPltfAddrBase: String = "h18000000"
-  def nPAdvTimerOffset: Array[String] = Array(
-    "h04000000",
-    "h04000080"
-  )
-  def nPTimerOffset: Array[String] = Array(
-    "h04000100",
-    "h04000140"
-  )
-  def nGpio32Offset: Array[String] = Array(
-    "h04000400",
-    "h04000480",
-    "h04000500",
-    "h04000580"
-  )
-  def nSpiOffset: Array[String] = Array(
-    "h04011000"
-  )
-  def nSpiSlave: Array[Int] = Array(
-    1
-  )
-  def nSpiFifoDepth: Int = 8
-  def nUartOffset: Array[String] = Array(
-    "h04011200"
-  )
-  def nUartFifoDepth: Int = 8
-  def nI2cOffset: Array[String] = Array(
-    "h04011400"
-  )
-  def nI2cFifoDepth: Int = 8
-  def nScan7sOffset: Array[String] = Array(
-    "h04012000"
-  )
-  def nPs2KeyboardOffset: Array[String] = Array(
-    "h04010800"
-  )
-  def nPs2KeyboardFifoDepth: Int = 8
-  def nEthMacOffset: Array[String] = Array(
-    "h04080000"
-  )
-  def hasEthMacFormat: Array[String] = Array("RMII")
-  def nEthMacTxFlowDepth: Int = 32
-  def nEthMacTxBuffer: Int = 4
-  def nEthMacTxBufferDepth: Int = 1024
-  def nEthMacRxFlowDepth: Int = 32
-  def nEthMacRxBuffer: Int = 4
-  def nEthMacRxBufferDepth: Int = 1024
-  def nD32Offset: Array[String] = Array()
-  def nD32FifoDepth: Int = 8
+  def pIOPltf: Array[IOPltfParams] = Array(new IOPltfConfig (
+    pPort                 = Array(pBus)           ,
+
+    isSim                 = isSim                 ,
+
+    nAddrBit              = nAddrBit              ,
+    nAddrBase             = "h18000000"           ,
+
+    useHw                 = useHw                 ,
+
+    useReqReg             = true                  ,
+    nPAdvTimerOffset      = Array(
+      "h04000000",
+      "h04000080"
+    )                                             ,
+    nPTimerOffset         = Array(
+      "h04000100",
+      "h04000140"
+    )                                             ,
+    nGpio32Offset         = Array(
+      "h04000400",
+      "h04000480",
+      "h04000500",
+      "h04000580"
+    )                                             ,
+    nSpiOffset            = Array(
+      "h04011000"
+    )                                             ,
+    nSpiSlave             = Array(
+      1
+    )                                             ,
+    nSpiFifoDepth         = 8                     ,
+      nUartOffset           = Array(
+      "h04011200"
+    )                                             ,
+    nUartFifoDepth        = 8                     ,
+      nI2cOffset            = Array(
+      "h04011400"
+    )                                             ,
+    nI2cFifoDepth         = 8                     ,
+      nScan7sOffset         = Array(
+      "h04012000"
+    )                                             ,
+    nPs2KeyboardOffset    = Array(
+      "h04010800"
+    )                                             ,
+    nPs2KeyboardFifoDepth = 8                     ,
+      nEthMacOffset         = Array(
+      "h04080000"
+    )                                             ,
+    hasEthMacFormat       = Array("RMII")         ,     
+    nEthMacTxFlowDepth    = 32                    ,    
+    nEthMacTxBuffer       = 4                     ,    
+    nEthMacTxBufferDepth  = 1024                  ,    
+    nEthMacRxFlowDepth    = 32                    ,    
+    nEthMacRxBuffer       = 4                     ,    
+    nEthMacRxBufferDepth  = 1024                  ,    
+    nD32Offset            = Array()               ,    
+    nD32FifoDepth         = 8             
+  ))
 
   // ******************************
   //           INTERFACE

@@ -1,10 +1,10 @@
 /*
- * File: WAESP32AU1V010.scala
+ * File: WAESP32AU1V010.scala                                                  *
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2024-05-19 07:15:18 pm
- * Modified By: Mathieu Escouteloup
+ * Last Modified: 2024-05-21 10:29:59 pm                                       *
+ * Modified By: Mathieu Escouteloup                                            *
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
  * Copyright (c) 2024 HerdWare                                                 *
@@ -22,6 +22,7 @@ import herd.core.aubrac.{AubracParams,AubracConfig}
 import herd.core.salers.{SalersParams,SalersConfig}
 import herd.core.abondance.{AbondanceParams,AbondanceConfig}
 import herd.core.abondance.int.{IntUnitIntf}
+import herd.io.pltf.{IOPltfParams,IOPltfConfig}
 
 
 trait WAESP32AU1V010 extends EstiveParams {
@@ -213,30 +214,31 @@ trait WAESP32AU1V010 extends EstiveParams {
   // ******************************
   //              I/Os
   // ******************************
-  def nIOPltfAddrBase: String
-  def nPAdvTimerOffset: Array[String]
-  def nPTimerOffset: Array[String]
-  def nGpio32Offset: Array[String]
-  def nSpiOffset: Array[String]
-  def nSpiSlave: Array[Int]
-  def nSpiFifoDepth: Int
-  def nUartOffset: Array[String]
-  def nUartFifoDepth: Int
-  def nI2cOffset: Array[String]
-  def nI2cFifoDepth: Int
-  def nScan7sOffset: Array[String]
-  def nPs2KeyboardOffset: Array[String]
-  def nPs2KeyboardFifoDepth: Int
-  def nEthMacOffset: Array[String]
-  def hasEthMacFormat: Array[String]
-  def nEthMacTxFlowDepth: Int
-  def nEthMacTxBuffer: Int
-  def nEthMacTxBufferDepth: Int
-  def nEthMacRxFlowDepth: Int
-  def nEthMacRxBuffer: Int
-  def nEthMacRxBufferDepth: Int
-  def nD32Offset: Array[String]
-  def nD32FifoDepth: Int
+  def pIOPltf: Array[IOPltfParams]
+//  def nIOPltfAddrBase: String
+//  def nPAdvTimerOffset: Array[String]
+//  def nPTimerOffset: Array[String]
+//  def nGpio32Offset: Array[String]
+//  def nSpiOffset: Array[String]
+//  def nSpiSlave: Array[Int]
+//  def nSpiFifoDepth: Int
+//  def nUartOffset: Array[String]
+//  def nUartFifoDepth: Int
+//  def nI2cOffset: Array[String]
+//  def nI2cFifoDepth: Int
+//  def nScan7sOffset: Array[String]
+//  def nPs2KeyboardOffset: Array[String]
+//  def nPs2KeyboardFifoDepth: Int
+//  def nEthMacOffset: Array[String]
+//  def hasEthMacFormat: Array[String]
+//  def nEthMacTxFlowDepth: Int
+//  def nEthMacTxBuffer: Int
+//  def nEthMacTxBufferDepth: Int
+//  def nEthMacRxFlowDepth: Int
+//  def nEthMacRxBuffer: Int
+//  def nEthMacRxBufferDepth: Int
+//  def nD32Offset: Array[String]
+//  def nD32FifoDepth: Int
 
   // ******************************
   //           INTERFACE

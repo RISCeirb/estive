@@ -1,10 +1,10 @@
 /*
- * File: estive.scala
+ * File: estive.scala                                                          *
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2024-05-19 07:26:44 pm
- * Modified By: Mathieu Escouteloup
+ * Last Modified: 2024-05-21 10:37:55 pm                                       *
+ * Modified By: Mathieu Escouteloup                                            *
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
  * Copyright (c) 2024 HerdWare                                                 *
@@ -69,8 +69,8 @@ class Estive (p: EstiveParams) extends Module {
     val o_dbg = Output(new EthMacDebug())
   })  
 
-  val m_cheptel = for (c <- p.pCheptel) yield {
-    val m_cheptel = Module(new Cheptel(c))
+  val m_cheptel = for (pc <- p.pCheptel) yield {
+    val m_cheptel = Module(new Cheptel(pc))
     m_cheptel
   } 
   val m_dma = if (p.useDma) Some(Module(new Dma(p.pDma))) else None
@@ -78,7 +78,11 @@ class Estive (p: EstiveParams) extends Module {
   val m_boot = Module(new MilkDataRam(p.pBoot))
   val m_irom = if (p.useiRom) Some(Module(new MilkDataRam(p.piRom))) else None 
   val m_iram = if (p.useiRam) Some(Module(new MilkDataRam(p.piRam))) else None 
-  val m_io = Module(new IOPltf(p.pIO))
+  val m_io = for (pio <- p.pIOPltf) yield {
+    val m_io = Module(new IOPltf(pio))
+    m_io
+  } 
+//  val m_io = Module(new IOPltf(p.pIO))
   val m_asram = if (p.useASram) Some(Module(new MilkASram(p.pMilkASram))) else None 
   val m_axi4 = if (p.useAxi4) Some(Module(new MilkAxi4(p.pMilkAxi4))) else None 
 
@@ -201,20 +205,20 @@ class Estive (p: EstiveParams) extends Module {
   // ------------------------------
   //             I/Os
   // ------------------------------
-  if (p.useHw) {
-    var ha: Int = 0
-    for (ce <- 0 until p.nCheptel) {
-      for (ch <- 0 until p.pCheptel(ce).nHart) {
-        m_io.io.b_hw.get(ha) <> m_cheptel(ce).io.b_hw.get(ch).mem
-        ha = ha + 1        
+  for (iop <- 0 until p.nIOPltf) {
+    if (p.useHw) {
+      var ha: Int = 0
+      for (ce <- 0 until p.nCheptel) {
+        for (ch <- 0 until p.pCheptel(ce).nHart) {
+          m_io(iop).io.b_hw.get(ha) <> m_cheptel(ce).io.b_hw.get(ch).mem
+          ha = ha + 1        
+        }
       }
-    }
-  } 
-  m_io.io.b_port <> m_bus.io.b_s(sp)
-  sp = sp + 1
+    }  
 
-  // GPIO32
-  m_io.io.b_gpio32 <> io.b_gpio32
+    m_io(iop).io.b_port <> m_bus.io.b_s(sp)
+    sp = sp + 1  
+  } 
 
   // DMA
   if (p.useDma) {
@@ -223,37 +227,101 @@ class Estive (p: EstiveParams) extends Module {
     sp = sp + 1
   }
 
+  // GPIO32
+  for (iop <- 0 until p.nIOPltf) {
+    var g32: Int = 0
+
+    for (iop_g32 <- 0 until p.pIOPltf(iop).nGpio32) {
+      m_io(iop).io.b_gpio32(iop_g32) <> io.b_gpio32(g32)
+      g32 = g32 + 1
+    }
+  }  
+
   // PS/2
-  if (p.nPs2Keyboard > 0) m_io.io.b_ps2_kb <> io.b_ps2_kb
+  for (iop <- 0 until p.nIOPltf) {
+    var pk: Int = 0
+
+    for (iop_pk <- 0 until p.pIOPltf(iop).nPs2Keyboard) {
+      m_io(iop).io.b_ps2_kb(iop_pk) <> io.b_ps2_kb(pk)
+      pk = pk + 1
+    }
+  } 
 
   // UART
-  if (p.nUart > 0) m_io.io.b_uart <> io.b_uart
+  for (iop <- 0 until p.nIOPltf) {
+    var u: Int = 0
+
+    for (iop_u <- 0 until p.pIOPltf(iop).nUart) {
+      m_io(iop).io.b_uart(iop_u) <> io.b_uart(u)
+      u = u + 1
+    }
+  } 
 
   // SPI Master
-  if (p.nSpi > 0) m_io.io.b_spi <> io.b_spi
+  for (iop <- 0 until p.nIOPltf) {
+    var s: Int = 0
+
+    for (iop_s <- 0 until p.pIOPltf(iop).nSpi) {
+      m_io(iop).io.b_spi(iop_s) <> io.b_spi(s)
+      s = s + 1
+    }
+  } 
 
   // I2C Master
-  if (p.nI2c > 0) m_io.io.b_i2c <> io.b_i2c
+  for (iop <- 0 until p.nIOPltf) {
+    var i: Int = 0
+
+    for (iop_i <- 0 until p.pIOPltf(iop).nI2c) {
+      m_io(iop).io.b_i2c(iop_i) <> io.b_i2c(i)
+      i = i + 1
+    }
+  } 
 
   // Ethernet MAC
-  if (p.nEthMac > 0) {
-    m_io.io.clk_mii_mdio := io.clk_mii_mdio
-    m_io.io.rst_mii_mdio := io.rst_mii_mdio
-    m_io.io.clk_mii_rx := io.clk_mii_rx  
-    m_io.io.rst_mii_rx := io.rst_mii_rx  
-    m_io.io.clk_mii_tx := io.clk_mii_tx  
-    m_io.io.rst_mii_tx := io.rst_mii_tx  
-    m_io.io.b_mii <> io.b_mii
-  }
+  for (iop <- 0 until p.nIOPltf) {
+    var em: Int = 0
+
+    for (iop_em <- 0 until p.pIOPltf(iop).nEthMac) {
+      m_io(iop).io.clk_mii_mdio(iop_em) := io.clk_mii_mdio(em)
+      m_io(iop).io.rst_mii_mdio(iop_em) := io.rst_mii_mdio(em)
+      m_io(iop).io.clk_mii_rx(iop_em) := io.clk_mii_rx(em)  
+      m_io(iop).io.rst_mii_rx(iop_em) := io.rst_mii_rx(em)  
+      m_io(iop).io.clk_mii_tx(iop_em) := io.clk_mii_tx(em)  
+      m_io(iop).io.rst_mii_tx(iop_em) := io.rst_mii_tx(em)  
+      m_io(iop).io.b_mii(iop_em) <> io.b_mii(em)
+      em = em + 1
+    }
+  } 
 
   // PWM
-  if (p.nPAdvTimer > 0) io.o_pwm := m_io.io.o_pwm
+  for (iop <- 0 until p.nIOPltf) {
+    var at: Int = 0
+
+    for (iop_at <- 0 until p.pIOPltf(iop).nPAdvTimer) {
+      io.o_pwm(at) := m_io(iop).io.o_pwm(iop_at)
+      at = at + 1
+    }
+  } 
 
   // Scan7s
-  if (p.nScan7s > 0) io.o_seg7 := m_io.io.o_seg7
+  for (iop <- 0 until p.nIOPltf) {
+    var s7: Int = 0
+
+    for (iop_s7 <- 0 until p.pIOPltf(iop).nScan7s) {
+      io.o_seg7(s7) := m_io(iop).io.o_seg7(iop_s7)
+      s7 = s7 + 1
+    }
+  } 
 
   // Data 32
-  if (p.nD32 > 0) m_io.io.b_d32 <> io.b_d32
+  for (iop <- 0 until p.nIOPltf) {
+    var d32: Int = 0
+
+    for (iop_d32 <- 0 until p.pIOPltf(iop).nD32) {
+      m_io(iop).io.b_d32(iop_d32) <> io.b_d32(d32)
+      d32 = d32 + 1
+    }
+  } 
 
   // ------------------------------
   //             ASRAM
@@ -290,13 +358,15 @@ class Estive (p: EstiveParams) extends Module {
     var ha: Int = 0
     for (ce <- 0 until p.nCheptel) {
       for (ch <- 0 until p.pCheptel(ce).nHart) {
-        val w_free = Wire(Vec(5, Bool()))
+        val w_free = Wire(Vec(4 + p.nIOPltf, Bool()))
 
         w_free(0) := m_boot.io.b_hw.get(ha).free
         if (p.useiRom) w_free(1) := m_irom.get.io.b_hw.get(ha).free else w_free(1) := true.B
         if (p.useiRam) w_free(2) := m_iram.get.io.b_hw.get(ha).free else w_free(2) := true.B
-        w_free(3) := m_io.io.b_hw.get(ha).free
-        if (p.useASram) w_free(4) := m_asram.get.io.b_hw.get(ha).free else w_free(4) := true.B
+        for (iop <- 0 until p.nIOPltf) {
+          w_free(3 + iop) := m_io(iop).io.b_hw.get(ha).free
+        }        
+        if (p.useASram) w_free(3 + p.nIOPltf) := m_asram.get.io.b_hw.get(ha).free else w_free(4) := true.B
 
         m_cheptel(ce).io.b_hw.get(ch).all.free := true.B
         m_cheptel(ce).io.b_hw.get(ch).mem.free := w_free.asUInt.andR
@@ -317,13 +387,15 @@ class Estive (p: EstiveParams) extends Module {
   m_boot.report("BOOT")  
   if (p.useiRom) m_irom.get.report("iROM") 
   if (p.useiRam) m_iram.get.report("iRAM") 
-  m_io.report()
+  for (iop <- 0 until p.nIOPltf) {
+    m_io(iop).report(iop)
+  }  
   println("******************************")
 
   // ******************************
   //           SIMULATION
   // ****************************** 
-  io.o_dbg := m_io.io.o_dbg 
+  io.o_dbg := m_io(0).io.o_dbg 
   if (p.isSim) {
     // ------------------------------
     //            SIGNALS
