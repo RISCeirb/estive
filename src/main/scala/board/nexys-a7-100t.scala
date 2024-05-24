@@ -3,7 +3,7 @@
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2024-05-21 10:49:53 pm                                       *
+ * Last Modified: 2024-05-24 09:19:01 am                                       *
  * Modified By: Mathieu Escouteloup                                            *
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
@@ -72,11 +72,15 @@ trait BoardNexysA7100T extends EstiveParams {
     useReqReg             = true                  ,
     nPAdvTimerOffset      = Array(
       "h04000000",
-      "h04000080"
+      "h04000080",
+      "h04000100",
+      "h04000180",
+      "h04000200",
+      "h04000280"
     )                                             ,
     nPTimerOffset         = Array(
-      "h04000100",
-      "h04000140"
+      "h04000300",
+      "h04000340"
     )                                             ,
     nGpio32Offset         = Array(
       "h04000400",
@@ -91,22 +95,22 @@ trait BoardNexysA7100T extends EstiveParams {
       1
     )                                             ,
     nSpiFifoDepth         = 8                     ,
-      nUartOffset           = Array(
+    nUartOffset           = Array(
       "h04011200"
     )                                             ,
     nUartFifoDepth        = 8                     ,
-      nI2cOffset            = Array(
+    nI2cOffset            = Array(
       "h04011400"
     )                                             ,
     nI2cFifoDepth         = 8                     ,
-      nScan7sOffset         = Array(
+    nScan7sOffset         = Array(
       "h04012000"
     )                                             ,
     nPs2KeyboardOffset    = Array(
       "h04010800"
     )                                             ,
     nPs2KeyboardFifoDepth = 8                     ,
-      nEthMacOffset         = Array(
+    nEthMacOffset         = Array(
       "h04080000"
     )                                             ,
     hasEthMacFormat       = Array("RMII")         ,     

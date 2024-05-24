@@ -44,8 +44,8 @@ riscv32-m-mul             299           962
 riscv32-m-mulh            297           974
 riscv32-m-mulhsu          298           975
 riscv32-m-mulhu           298           975
-riscv32-m-div             294           1101
-riscv32-m-divu            295           1155
+riscv32-m-div             294           1200        1101
+riscv32-m-divu            295           1200        1155
 riscv32-m-rem             293           1132
-riscv32-m-remu            294           1151
+riscv32-m-remu            294           1200        1151
 riscv32-zifencei-fencei   0             2000

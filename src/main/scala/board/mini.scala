@@ -1,0 +1,144 @@
+/*
+ * File: mini.scala                                                            *
+ * Created Date: 2023-02-26 09:45:59 am                                        *
+ * Author: Mathieu Escouteloup                                                 *
+ * -----                                                                       *
+ * Last Modified: 2024-05-24 09:23:20 am                                       *
+ * Modified By: Mathieu Escouteloup                                            *
+ * -----                                                                       *
+ * License: See LICENSE.md                                                     *
+ * Copyright (c) 2024 HerdWare                                                 *
+ * -----                                                                       *
+ * Description:                                                                *
+ */
+
+
+package herd.pltf.estive
+
+import chisel3._
+import chisel3.util._
+
+import herd.io.pltf.{IOPltfParams,IOPltfConfig}
+
+
+trait BoardMini extends EstiveParams {    
+  // ******************************
+  //            COMMON
+  // ****************************** 
+  // ------------------------------
+  //            GLOBAL
+  // ------------------------------
+  def isSim: Boolean = false
+  def hasSimMem : Boolean = false
+  
+  def pcBoot: String = "h04000000"
+
+  // ------------------------------
+  //          CORE MAPPING
+  // ------------------------------
+  def nIOCoreAddrBase: String = "h10000000"
+  def nScratchAddrBase: String = "h14000000"
+  def nScratchByte: String = "h00000040"
+  def nUnCacheAddrBase: String = "h18000000"
+  def nUnCacheByte: String = "h08000000"
+
+  // ******************************
+  //            CHEPTEL            
+  // ******************************
+  def pCheptel: Array[CheptelParams]
+
+  // ******************************
+  //              DMA
+  // ******************************
+  def useDma: Boolean = false
+  def nDmaAddrBase: String = "h1f000000"
+  def nDmaByte: Int = 4
+  def nDmaMilkDepth: Int = 4
+  def nDmaBufferDepth: Int = 8
+
+  // ******************************
+  //              I/Os
+  // ******************************
+  def pIOPltf: Array[IOPltfParams] = Array(new IOPltfConfig (
+    pPort                 = Array(pBus)           ,
+
+    isSim                 = isSim                 ,
+
+    nAddrBit              = nAddrBit              ,
+    nAddrBase             = "h18000000"           ,
+
+    useHw                 = useHw                 ,
+
+    useReqReg             = true                  ,
+    nPAdvTimerOffset      = Array(
+      "h04000000",
+      "h04000080"
+    )                                             ,
+    nPTimerOffset         = Array()               ,
+    nGpio32Offset         = Array(
+      "h04000400"
+    )                                             ,
+    nSpiOffset            = Array()               ,
+    nSpiSlave             = Array()               ,
+    nSpiFifoDepth         = 8                     ,
+    nUartOffset           = Array(
+      "h04011200"
+    )                                             ,
+    nUartFifoDepth        = 8                     ,
+    nI2cOffset            = Array()               ,
+    nI2cFifoDepth         = 8                     ,
+    nScan7sOffset         = Array()               ,
+    nPs2KeyboardOffset    = Array()               ,
+    nPs2KeyboardFifoDepth = 8                     ,
+    nEthMacOffset         = Array()               ,
+    hasEthMacFormat       = Array("RMII")         ,     
+    nEthMacTxFlowDepth    = 32                    ,    
+    nEthMacTxBuffer       = 4                     ,    
+    nEthMacTxBufferDepth  = 1024                  ,    
+    nEthMacRxFlowDepth    = 32                    ,    
+    nEthMacRxBuffer       = 4                     ,    
+    nEthMacRxBufferDepth  = 1024                  ,    
+    nD32Offset            = Array()               ,    
+    nD32FifoDepth         = 8             
+  ))
+
+  // ******************************
+  //           INTERFACE
+  // ******************************
+  // ------------------------------
+  //             ASRAM
+  // ------------------------------
+  def useASram: Boolean = false
+  def nASramAddrBase: String = "h80000000"
+  def nASramByte: String = "h00080000"
+
+  // ------------------------------
+  //             AXI4
+  // ------------------------------
+  def useAxi4: Boolean = false
+  def nAxi4AddrBase: String = "h80000000"
+  def nAxi4Byte: String = "h00080000"
+
+  // ******************************
+  //            MEMORY
+  // ******************************
+  // ------------------------------
+  //             BOOT
+  // ------------------------------
+  def nBootAddrBase: String = "h04000000"
+  def nBootByte: String = "h00002000"
+
+  // ------------------------------
+  //             iROM
+  // ------------------------------
+  def useiRom: Boolean = true
+  def niRomAddrBase: String = "h08000000"
+  def niRomByte: String = "h00018000"
+
+  // ------------------------------
+  //             iRAM
+  // ------------------------------
+  def useiRam: Boolean = true
+  def niRamAddrBase: String = "h0c000000"
+  def niRamByte: String = "h00010000" 
+}

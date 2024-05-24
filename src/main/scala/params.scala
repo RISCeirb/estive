@@ -3,7 +3,7 @@
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2024-05-21 10:37:08 pm                                       *
+ * Last Modified: 2024-05-23 01:36:48 pm                                       *
  * Modified By: Mathieu Escouteloup                                            *
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
@@ -192,77 +192,6 @@ trait EstiveParams extends GenParams {
   def pIOPltf: Array[IOPltfParams]
   def nIOPltf: Int = pIOPltf.size
 
-//  def nIOPltfAddrBase: String
-//  def nPAdvTimerOffset: Array[String]
-//  def nPAdvTimer: Int = nPAdvTimerOffset.size
-//  def nPTimerOffset: Array[String]
-//  def nPTimer: Int = nPTimerOffset.size
-//  def nGpio32Offset: Array[String]
-//  def nGpio32: Int = nGpio32Offset.size
-//  def nSpiOffset: Array[String]
-//  def nSpi: Int = nSpiOffset.size
-//  def nSpiSlave: Array[Int]
-//  def nSpiFifoDepth: Int
-//  def nUartOffset: Array[String]
-//  def nUart: Int = nUartOffset.size
-//  def nUartFifoDepth: Int
-//  def nI2cOffset: Array[String]
-//  def nI2c: Int = nI2cOffset.size
-//  def nI2cFifoDepth: Int
-//  def nScan7sOffset: Array[String]
-//  def nScan7s: Int = nScan7sOffset.size
-//  def nPs2KeyboardOffset: Array[String]
-//  def nPs2Keyboard: Int = nPs2KeyboardOffset.size
-//  def nPs2KeyboardFifoDepth: Int
-//  def nEthMacOffset: Array[String]
-//  def nEthMac: Int = nEthMacOffset.size
-//  def hasEthMacFormat: Array[String]
-//  def nEthMacTxFlowDepth: Int
-//  def nEthMacTxBuffer : Int
-//  def nEthMacTxBufferDepth: Int
-//  def nEthMacRxFlowDepth: Int
-//  def nEthMacRxBuffer : Int
-//  def nEthMacRxBufferDepth: Int
-//  def nD32Offset: Array[String]
-//  def nD32: Int = nD32Offset.size
-//  def nD32FifoDepth: Int
-//
-//  def pIO: IOPltfParams = new IOPltfConfig (
-//    pPort                 = Array(pBus)           ,
-//
-//    isSim                 = isSim                 ,
-//
-//    nAddrBit              = nAddrBit              ,
-//    nAddrBase             = nIOPltfAddrBase       ,
-//
-//    useHw                 = useHw                 ,
-//
-//    useReqReg             = true                  ,
-//    nPAdvTimerOffset      = nPAdvTimerOffset      ,
-//    nPTimerOffset         = nPTimerOffset         ,
-//    nGpio32Offset         = nGpio32Offset         ,
-//    nSpiOffset            = nSpiOffset            ,
-//    nSpiSlave             = nSpiSlave             ,
-//    nSpiFifoDepth         = nSpiFifoDepth         ,
-//    nUartOffset           = nUartOffset           ,
-//    nUartFifoDepth        = nUartFifoDepth        ,
-//    nI2cOffset            = nI2cOffset            ,
-//    nI2cFifoDepth         = nI2cFifoDepth         ,
-//    nScan7sOffset         = nScan7sOffset         ,
-//    nPs2KeyboardOffset    = nPs2KeyboardOffset    ,
-//    nPs2KeyboardFifoDepth = nPs2KeyboardFifoDepth ,
-//    nEthMacOffset         = nEthMacOffset         ,
-//    hasEthMacFormat       = hasEthMacFormat       ,     
-//    nEthMacTxFlowDepth    = nEthMacTxFlowDepth    ,    
-//    nEthMacTxBuffer       = nEthMacTxBuffer       ,    
-//    nEthMacTxBufferDepth  = nEthMacTxBufferDepth  ,    
-//    nEthMacRxFlowDepth    = nEthMacRxFlowDepth    ,    
-//    nEthMacRxBuffer       = nEthMacRxBuffer       ,    
-//    nEthMacRxBufferDepth  = nEthMacRxBufferDepth  ,    
-//    nD32Offset            = nD32Offset            ,    
-//    nD32FifoDepth         = nD32FifoDepth             
-//  )
-
   def nPAdvTimer: Int = {
     var at: Int = 0
 
@@ -291,6 +220,16 @@ trait EstiveParams extends GenParams {
     }
 
     return g32
+  }
+  
+  def nGpio: Int = {
+    var g: Int = 0
+
+    for (pio <- pIOPltf) {
+      g = g + pio.nGpio
+    }
+
+    return g
   }
   
   def nSpi: Int = {

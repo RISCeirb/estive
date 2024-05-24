@@ -44,10 +44,10 @@ riscv32-m-mul             299           844
 riscv32-m-mulh            297           865
 riscv32-m-mulhsu          298           862
 riscv32-m-mulhu           298           862
-riscv32-m-div             294           928
-riscv32-m-divu            295           975
-riscv32-m-rem             293           948
-riscv32-m-remu            294           983
+riscv32-m-div             294           1200        928
+riscv32-m-divu            295           1200        975
+riscv32-m-rem             293           1200        948
+riscv32-m-remu            294           1200        983
 riscv32-a-lr-sc-w         488           1230
 riscv32-a-amoswap-w       374           1061         
 riscv32-a-amoadd-w        401           1118 
