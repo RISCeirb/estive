@@ -3,11 +3,11 @@
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2024-01-17 04:26:29 pm
+ * Last Modified: 2024-05-26 02:32:57 pm
  * Modified By: Mathieu Escouteloup
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
- * Copyright (c) 2023 HerdWare                                                 *
+ * Copyright (c) 2024 HerdWare
  * -----                                                                       *
  * Description:                                                                *
  */
@@ -32,18 +32,6 @@
   #define NCOMMIT 1
   #define NCORECOMMIT 1
 // ------------------------------
-//       CONFIG WAESC32AU1V010
-// ------------------------------
-#elif defined(CONFIG_WAESC32AU1V010)
-  #define CORE_MAIN aubrac
-  #define CORE_AUBRAC 1
-  #define CORE_SALERS 0
-  #define CORE_ABONDANCE 0
-  #define NHART 1
-  #define NDATABIT 32
-  #define NCOMMIT 1
-  #define NCORECOMMIT 1
-// ------------------------------
 //       CONFIG WAESP32AU1V030
 // ------------------------------
 #elif defined(CONFIG_WAESP32AU1V030)
@@ -59,18 +47,6 @@
 //       CONFIG WAESP32AU1V210
 // ------------------------------
 #elif defined(CONFIG_WAESP32AU1V210)
-  #define CORE_MAIN aubrac
-  #define CORE_AUBRAC 1
-  #define CORE_SALERS 0
-  #define CORE_ABONDANCE 0
-  #define NHART 1
-  #define NDATABIT 32
-  #define NCOMMIT 1
-  #define NCORECOMMIT 1
-// ------------------------------
-//       CONFIG WAESC32AU1V210
-// ------------------------------
-#elif defined(CONFIG_WAESC32AU1V210)
   #define CORE_MAIN aubrac
   #define CORE_AUBRAC 1
   #define CORE_SALERS 0
@@ -128,33 +104,9 @@
   #define NCOMMIT 2
   #define NCORECOMMIT 2
 // ------------------------------
-//       CONFIG WAESC32AB1V000
-// ------------------------------
-#elif defined(CONFIG_WAESC32AB1V000)
-  #define CORE_MAIN abondance
-  #define CORE_AUBRAC 0
-  #define CORE_SALERS 0
-  #define CORE_ABONDANCE 1
-  #define NHART 1
-  #define NDATABIT 32
-  #define NCOMMIT 2
-  #define NCORECOMMIT 2
-// ------------------------------
 //       CONFIG WAESP32AB1V200
 // ------------------------------
 #elif defined(CONFIG_WAESP32AB1V200)
-  #define CORE_MAIN abondance
-  #define CORE_AUBRAC 0
-  #define CORE_SALERS 0
-  #define CORE_ABONDANCE 1
-  #define NHART 1
-  #define NDATABIT 32
-  #define NCOMMIT 2
-  #define NCORECOMMIT 2
-// ------------------------------
-//       CONFIG WAESC32AB1V200
-// ------------------------------
-#elif defined(CONFIG_WAESC32AB1V200)
   #define CORE_MAIN abondance
   #define CORE_AUBRAC 0
   #define CORE_SALERS 0
