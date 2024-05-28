@@ -1,10 +1,10 @@
 /*
- * File: configs.scala
+ * File: configs.scala                                                         *
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2024-05-19 02:46:18 pm
- * Modified By: Mathieu Escouteloup
+ * Last Modified: 2024-05-28 09:12:56 pm                                       *
+ * Modified By: Mathieu Escouteloup                                            *
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
  * Copyright (c) 2024 HerdWare                                                 *
@@ -62,6 +62,7 @@ object CheptelConfigBase extends CheptelConfig (
     nBhtBit = 2,
     useRsbSpec = true,
     nRsbDepth = 8,
+    useNlpBack = false,
 
     // ------------------------------
     //           BACK END

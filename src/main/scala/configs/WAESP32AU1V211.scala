@@ -3,7 +3,7 @@
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2024-05-26 02:24:04 pm                                       *
+ * Last Modified: 2024-05-28 09:13:57 pm                                       *
  * Modified By: Mathieu Escouteloup                                            *
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
@@ -86,6 +86,7 @@ trait WAESP32AU1V211 extends EstiveParams {
         nBhtBit = 2,
         useRsbSpec = true,
         nRsbDepth = 8,
+        useNlpBack = false,
     
         // ------------------------------
         //           BACK END
