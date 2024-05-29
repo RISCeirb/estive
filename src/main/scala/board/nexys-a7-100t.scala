@@ -3,7 +3,7 @@
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2024-05-24 09:19:01 am                                       *
+ * Last Modified: 2024-05-28 04:18:11 pm                                       *
  * Modified By: Mathieu Escouteloup                                            *
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
@@ -110,14 +110,15 @@ trait BoardNexysA7100T extends EstiveParams {
       "h04010800"
     )                                             ,
     nPs2KeyboardFifoDepth = 8                     ,
-    nEthMacOffset         = Array(
-      "h04080000"
-    )                                             ,
+//    nEthMacOffset         = Array(
+//      "h04080000"
+//    )                                             ,
+    nEthMacOffset         = Array()               ,
     hasEthMacFormat       = Array("RMII")         ,     
-    nEthMacTxFlowDepth    = 32                    ,    
+    nEthMacTxFlowDepth    = 8                     ,    
     nEthMacTxBuffer       = 4                     ,    
     nEthMacTxBufferDepth  = 1024                  ,    
-    nEthMacRxFlowDepth    = 32                    ,    
+    nEthMacRxFlowDepth    = 8                     ,    
     nEthMacRxBuffer       = 4                     ,    
     nEthMacRxBufferDepth  = 1024                  ,    
     nD32Offset            = Array()               ,    

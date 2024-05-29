@@ -3,7 +3,7 @@
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2024-05-21 10:30:03 pm                                       *
+ * Last Modified: 2024-05-28 05:29:38 pm                                       *
  * Modified By: Mathieu Escouteloup                                            *
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
@@ -102,10 +102,6 @@ trait WAESP32AU1V030 extends EstiveParams {
         //              I/Os
         // ------------------------------
         nIOAddrBase = nIOCoreAddrBase,
-//        nScratch = 8,
-//        nCTimer = 2,
-//        isHpmAct = Array("ALL"),
-//        hasHpmMap = Array(),
         nMTimerOffset = "h00000000",
         nCTimerOffset = Array(
           "h00000200",
