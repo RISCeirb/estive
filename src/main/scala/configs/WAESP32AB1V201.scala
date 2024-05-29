@@ -3,7 +3,7 @@
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2024-05-21 10:29:56 pm                                       *
+ * Last Modified: 2024-05-28 09:13:20 pm                                       *
  * Modified By: Mathieu Escouteloup                                            *
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
@@ -88,6 +88,7 @@ trait WAESP32AB1V201 extends EstiveParams {
         nBhtBit = 2,
         useRsbSpec = true,
         nRsbDepth = 8,
+        useNlpBack = false,
 
         // ------------------------------
         //           BACK END
@@ -252,30 +253,6 @@ trait WAESP32AB1V201 extends EstiveParams {
   //              I/Os
   // ******************************
   def pIOPltf: Array[IOPltfParams]
-//  def nIOPltfAddrBase: String
-//  def nPAdvTimerOffset: Array[String]
-//  def nPTimerOffset: Array[String]
-//  def nGpio32Offset: Array[String]
-//  def nSpiOffset: Array[String]
-//  def nSpiSlave: Array[Int]
-//  def nSpiFifoDepth: Int
-//  def nUartOffset: Array[String]
-//  def nUartFifoDepth: Int
-//  def nI2cOffset: Array[String]
-//  def nI2cFifoDepth: Int
-//  def nScan7sOffset: Array[String]
-//  def nPs2KeyboardOffset: Array[String]
-//  def nPs2KeyboardFifoDepth: Int
-//  def nEthMacOffset: Array[String]
-//  def hasEthMacFormat: Array[String]
-//  def nEthMacTxFlowDepth: Int
-//  def nEthMacTxBuffer: Int
-//  def nEthMacTxBufferDepth: Int
-//  def nEthMacRxFlowDepth: Int
-//  def nEthMacRxBuffer: Int
-//  def nEthMacRxBufferDepth: Int
-//  def nD32Offset: Array[String]
-//  def nD32FifoDepth: Int
 
   // ******************************
   //           INTERFACE
