@@ -3,7 +3,7 @@
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2024-05-29 08:41:24 am                                       *
+ * Last Modified: 2024-05-29 11:46:51 am                                       *
  * Modified By: Mathieu Escouteloup                                            *
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
@@ -95,14 +95,19 @@ trait WAESP32AU1V030 extends EstiveParams {
         useExt = Array("M", "Zifencei"),
         nExStage = 3,
         useMemStage = true,
+        useMulFast = true,
+        nMulFastBit = 32,
         useMulDivReg = true,
         useBranchReg = true,
+        useDMemReadReg = true,
+        useDMemWriteReg = true,
         useGprBypass = true,
 
         // ------------------------------
         //              I/Os
         // ------------------------------
         nIOAddrBase = nIOCoreAddrBase,
+        useIOReqReg = true,
         nMTimerOffset = "h00000000",
         nCTimerOffset = Array(
           "h00000200",

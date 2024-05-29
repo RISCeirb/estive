@@ -3,7 +3,7 @@
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2024-05-28 09:12:56 pm                                       *
+ * Last Modified: 2024-05-29 11:46:08 am                                       *
  * Modified By: Mathieu Escouteloup                                            *
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
@@ -71,18 +71,19 @@ object CheptelConfigBase extends CheptelConfig (
     useExt = Array("M", "Zifencei"),
     nExStage = 1,
     useMemStage = true,
+    useMulFast = true,
+    nMulFastBit = 32,
     useMulDivReg = true,
     useBranchReg = true,
+    useDMemReadReg = true,
+    useDMemWriteReg = true,
     useGprBypass = true,
 
     // ------------------------------
     //              I/Os
     // ------------------------------
     nIOAddrBase = "h10000000",
-//    nScratch = 8,
-//    nCTimer = 2,
-//    isHpmAct = Array("ALL"),
-//    hasHpmMap = Array(),
+    useIOReqReg = true,
     nMTimerOffset = "h00000000",
     nCTimerOffset = Array(
       "h00000200",

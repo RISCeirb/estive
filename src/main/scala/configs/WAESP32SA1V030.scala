@@ -3,7 +3,7 @@
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2024-05-28 09:14:12 pm                                       *
+ * Last Modified: 2024-05-29 11:47:17 am                                       *
  * Modified By: Mathieu Escouteloup                                            *
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
@@ -102,6 +102,8 @@ trait WAESP32SA1V030 extends EstiveParams {
         isBAlu = Array(false, false),
         isCondAlu = Array(false, false),
         isClMul = Array(false),
+        useMulFast = true,
+        nMulFastBit = 32,
         useMulDivReg = true,
         useBranchReg = true,
         nLsuMemDepth = 2,
@@ -113,6 +115,7 @@ trait WAESP32SA1V030 extends EstiveParams {
         //              CORE
         // ------------------------------
         nIOAddrBase = nIOCoreAddrBase,
+        useIOReqReg = true,
         nMTimerOffset = "h00000000",
         nCTimerOffset = Array(
           "h00000200",

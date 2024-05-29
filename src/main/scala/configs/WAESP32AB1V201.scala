@@ -3,7 +3,7 @@
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2024-05-28 09:13:20 pm                                       *
+ * Last Modified: 2024-05-29 11:46:28 am                                       *
  * Modified By: Mathieu Escouteloup                                            *
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
@@ -146,6 +146,7 @@ trait WAESP32AB1V201 extends EstiveParams {
         //              CORE
         // ------------------------------
         nIOAddrBase = nIOCoreAddrBase,
+        useIOReqReg = true,
         nMTimerOffset = "h00000000",
         nCTimerOffset = Array(
           "h00000200",
