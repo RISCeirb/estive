@@ -3,7 +3,7 @@
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2024-05-28 04:18:11 pm                                       *
+ * Last Modified: 2024-05-30 03:40:54 pm                                       *
  * Modified By: Mathieu Escouteloup                                            *
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
@@ -50,7 +50,7 @@ trait BoardNexysA7100T extends EstiveParams {
   // ******************************
   //              DMA
   // ******************************
-  def useDma: Boolean = true
+  def useDma: Boolean = false
   def nDmaAddrBase: String = "h1f000000"
   def nDmaByte: Int = 4
   def nDmaMilkDepth: Int = 4
