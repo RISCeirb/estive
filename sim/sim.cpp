@@ -3,7 +3,7 @@
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2024-06-03 10:32:20 am
+ * Last Modified: 2024-06-03 04:30:59 pm
  * Modified By: Mathieu Escouteloup
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
@@ -83,6 +83,7 @@ int main(int argc, char **argv) {
   int ninst = 0;
 
   string mode = "exec";
+  bool has_name = false;
   bool use_irom = false;
   bool use_vcd = false;
   bool use_trigger = false;
@@ -112,6 +113,7 @@ int main(int argc, char **argv) {
       a++;
     }
     if (cmd == "--name") {
+      has_name = true;
       exec_name = val;
       a++;
     }
@@ -429,7 +431,9 @@ int main(int argc, char **argv) {
     check_ninst = !use_ninst || ((instret >= ninst) && (instret < ninst + NCORECOMMIT));
     check_trigger = !use_trigger || (cycle == ntrigger);
 
-    cout << "EXEC NAME: " << exec_name << endl;
+    if (has_name) {
+      cout << "EXEC NAME: " << exec_name << endl;
+    }    
     if (check_result && check_trigger && check_ninst) {
       cout << "\033[1;32m";
       cout << "TEST REPORT: SUCCESS.";
