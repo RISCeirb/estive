@@ -3,7 +3,7 @@
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2024-05-19 09:22:15 pm
+ * Last Modified: 2024-06-03 10:32:20 am
  * Modified By: Mathieu Escouteloup
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
@@ -27,8 +27,7 @@
 #include <fstream>
 using namespace std;
 
-#include "lib/uart.h"
-#include "lib/configs.h"
+#include "lib/hw.h"
 #include "lib/sbe.h"
 #include "lib/hpc.h"
 
@@ -197,10 +196,6 @@ int main(int argc, char **argv) {
 
   // Create an instance of our module under test
 	VSim *dut = new VSim;
-
-  // Create other modules for test
-  VUart uart(nuartcycle);
-  uart.tx_write(0xba);
 
   // Generate VCD
   Verilated::traceEverOn(true);

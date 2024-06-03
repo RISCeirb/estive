@@ -3,7 +3,7 @@
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2024-03-28 08:12:38 am
+ * Last Modified: 2024-06-03 10:35:59 am
  * Modified By: Mathieu Escouteloup
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
@@ -20,7 +20,7 @@
 #include <stdio.h>
 #include "VSim.h"
 
-#include "configs.h"
+#include "hw.h"
 
 
 #define HPC_DISPLAY(num) \
