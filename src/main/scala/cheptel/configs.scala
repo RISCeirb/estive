@@ -3,7 +3,7 @@
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2024-05-29 11:46:08 am                                       *
+ * Last Modified: 2024-06-03 10:00:28 am                                       *
  * Modified By: Mathieu Escouteloup                                            *
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
@@ -71,8 +71,9 @@ object CheptelConfigBase extends CheptelConfig (
     useExt = Array("M", "Zifencei"),
     nExStage = 1,
     useMemStage = true,
-    useMulFast = true,
-    nMulFastBit = 32,
+    useMulMode = "MUL1H1L1",
+    nMulAddLevel = 3,
+    nClMulXorLevel = 3,
     useMulDivReg = true,
     useBranchReg = true,
     useDMemReadReg = true,

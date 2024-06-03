@@ -3,7 +3,7 @@
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2024-05-29 11:47:17 am                                       *
+ * Last Modified: 2024-06-03 10:03:30 am                                       *
  * Modified By: Mathieu Escouteloup                                            *
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
@@ -102,8 +102,9 @@ trait WAESP32SA1V030 extends EstiveParams {
         isBAlu = Array(false, false),
         isCondAlu = Array(false, false),
         isClMul = Array(false),
-        useMulFast = true,
-        nMulFastBit = 32,
+        useMulMode = "MUL1H1L1",
+        nMulAddLevel = 3,
+        nClMulXorLevel = 3,
         useMulDivReg = true,
         useBranchReg = true,
         nLsuMemDepth = 2,
