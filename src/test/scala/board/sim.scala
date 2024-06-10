@@ -3,7 +3,7 @@
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2024-05-21 10:56:28 pm                                       *
+ * Last Modified: 2024-06-10 01:20:47 pm                                       *
  * Modified By: Mathieu Escouteloup                                            *
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
@@ -148,19 +148,19 @@ trait BoardSim extends EstiveParams {
   //             BOOT
   // ------------------------------
   def nBootAddrBase: String = "h04000000"
-  def nBootByte: String = "h00002000"
+  def nBootByte: String = "h00040000"
 
   // ------------------------------
   //             iROM
   // ------------------------------
   def useiRom: Boolean = true
   def niRomAddrBase: String = "h08000000"
-  def niRomByte: String = "h00018000"
+  def niRomByte: String = "h00040000"
 
   // ------------------------------
   //             iRAM
   // ------------------------------
   def useiRam: Boolean = true
   def niRamAddrBase: String = "h0c000000"
-  def niRamByte: String = "h00010000" 
+  def niRamByte: String = "h00040000" 
 }
