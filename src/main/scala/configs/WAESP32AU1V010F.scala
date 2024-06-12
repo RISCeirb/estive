@@ -3,7 +3,7 @@
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2024-06-05 05:01:09 pm                                       *
+ * Last Modified: 2024-06-12 02:31:23 pm                                       *
  * Modified By: Mathieu Escouteloup                                            *
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
@@ -79,7 +79,7 @@ trait WAESP32AU1V010F extends EstiveParams {
         // ------------------------------
         //       NEXT-LINE PREDICTOR
         // ------------------------------
-        useNlp = true,
+        useNlp = false,
         nBtbLine = 16,
         nBhtSet = 8,
         nBhtSetEntry = 128,
@@ -92,14 +92,15 @@ trait WAESP32AU1V010F extends EstiveParams {
         //           BACK END
         // ------------------------------
         usePriv = Array("M"),
-        useExt = Array("M", "Zifencei"),
+        useExt = Array("Zifencei"),
         nExStage = 1,
         useMemStage = true,
-        useMulMode = "MUL1H1L1",
+        useMulMode = "MUL3H2L1",
         nMulAddLevel = 3,
         nClMulXorLevel = 3,
         useMulDivReg = true,
         useBranchReg = true,
+        useDMemReqReg = true,
         useDMemReadReg = true,
         useDMemWriteReg = true,
         useGprBypass = true,
@@ -118,7 +119,7 @@ trait WAESP32AU1V010F extends EstiveParams {
           16, 17
         ),
         nHpmOffset = "h00010000",
-        isHpmAct = Array("ALL"),
+        isHpmAct = Array(),
         hasHpmMap = Array(),
         nPltfIrqId = Array(),
 
@@ -266,6 +267,23 @@ class WAESP32AU1V010FNexysA7100T extends WAESP32AU1V010F
 object WAESP32AU1V010FNexysA7100T extends App {
   _root_.circt.stage.ChiselStage.emitSystemVerilog(
     new Estive(new WAESP32AU1V010FNexysA7100T()),
+    firtoolOpts = Array.concat(
+      Array(
+        "--disable-all-randomization",
+        "--strip-debug-info",
+        "--split-verilog"
+      ),
+      args
+    )      
+  )
+}
+
+class WAESP32AU1V010FMini extends WAESP32AU1V010F
+                                with BoardMini
+
+object WAESP32AU1V010FMini extends App {
+  _root_.circt.stage.ChiselStage.emitSystemVerilog(
+    new Estive(new WAESP32AU1V010FMini()),
     firtoolOpts = Array.concat(
       Array(
         "--disable-all-randomization",

@@ -3,7 +3,7 @@
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2024-06-03 10:00:53 am                                       *
+ * Last Modified: 2024-06-12 02:31:30 pm                                       *
  * Modified By: Mathieu Escouteloup                                            *
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
@@ -100,6 +100,7 @@ trait WAESP32AU1V011 extends EstiveParams {
         nClMulXorLevel = 3,
         useMulDivReg = true,
         useBranchReg = true,
+        useDMemReqReg = false,
         useDMemReadReg = false,
         useDMemWriteReg = false,
         useGprBypass = true,
