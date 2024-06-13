@@ -3,7 +3,7 @@
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2024-06-12 02:31:23 pm                                       *
+ * Last Modified: 2024-06-13 10:12:05 am                                       *
  * Modified By: Mathieu Escouteloup                                            *
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
@@ -103,7 +103,7 @@ trait WAESP32AU1V010F extends EstiveParams {
         useDMemReqReg = true,
         useDMemReadReg = true,
         useDMemWriteReg = true,
-        useGprBypass = true,
+        useGprBypass = false,
 
         // ------------------------------
         //              CORE
