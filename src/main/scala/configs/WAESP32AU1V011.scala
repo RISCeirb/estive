@@ -3,7 +3,7 @@
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2024-06-12 02:31:30 pm                                       *
+ * Last Modified: 2024-06-17 01:37:39 pm                                       *
  * Modified By: Mathieu Escouteloup                                            *
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
@@ -80,12 +80,12 @@ trait WAESP32AU1V011 extends EstiveParams {
         //       NEXT-LINE PREDICTOR
         // ------------------------------
         useNlp = true,
-        nBtbLine = 8,
+        nBtbLine = 32,
         nBhtSet = 8,
         nBhtSetEntry = 128,
         nBhtBit = 2,
         useRsbSpec = true,
-        nRsbDepth = 8,
+        nRsbDepth = 32,
         useNlpBack = false,
     
         // ------------------------------
