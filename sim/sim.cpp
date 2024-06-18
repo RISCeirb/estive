@@ -3,7 +3,7 @@
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2024-06-03 04:30:59 pm
+ * Last Modified: 2024-06-17 06:13:22 pm
  * Modified By: Mathieu Escouteloup
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
@@ -422,6 +422,10 @@ int main(int argc, char **argv) {
   bool check_result = true;
   bool check_ninst = true;
   bool check_trigger = true;
+
+  if (use_uart_out) {    
+    cout << endl;
+  }
 
   // ------------------------------
   //              TEST
