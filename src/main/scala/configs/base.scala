@@ -3,7 +3,7 @@
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2024-06-12 02:31:54 pm                                       *
+ * Last Modified: 2024-06-19 09:57:05 am                                       *
  * Modified By: Mathieu Escouteloup                                            *
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
@@ -60,11 +60,6 @@ class EstiveConfigBase extends EstiveParams {
         pcBoot = pcBoot,
         nAddrBit = 32,
         nDataBit = 32, 
-
-        // ------------------------------
-        //            GENERIC
-        // ------------------------------
-        useHw = false,
 
         // ------------------------------
         //           FRONT END
@@ -224,8 +219,6 @@ class EstiveConfigBase extends EstiveParams {
 
     nAddrBit              = nAddrBit              ,
     nAddrBase             = "h18000000"           ,
-
-    useHw                 = useHw                 ,
 
     useReqReg             = true                  ,
     nPAdvTimerOffset      = Array(

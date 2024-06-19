@@ -3,7 +3,7 @@
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2024-01-19 05:16:34 pm                                       *
+ * Last Modified: 2024-06-19 09:56:55 am                                       *
  * Modified By: Mathieu Escouteloup                                            *
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
@@ -118,19 +118,6 @@ trait CheptelParams extends GenParams {
       co = co + pCore(c).nCommit
     }
     return co
-  }
-
-  // ******************************
-  //            GENERIC
-  // ******************************
-  def useHw: Boolean = {
-    var use: Boolean = false
-    for (c <- 0 until nCore) {
-      if (pCore(c).useHw) {
-        use = true
-      }
-    }
-    return use 
   }
 }
 

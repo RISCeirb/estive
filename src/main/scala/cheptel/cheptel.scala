@@ -3,7 +3,7 @@
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2024-01-19 05:21:47 pm                                       *
+ * Last Modified: 2024-06-19 09:56:41 am                                       *
  * Modified By: Mathieu Escouteloup                                            *
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
@@ -31,12 +31,6 @@ class Cheptel (p: CheptelParams) extends Module {
   require ((p.nCore == 1), "Only one core is possible.")
 
   val io = IO(new Bundle {
-    val b_hw = if (p.useHw) Some(MixedVec(
-      for (h <- p.pHart) yield {        
-        Flipped(new HwCoreIO(p))
-      }
-    )) else None
-
     val b_mem = MixedVec(
       for (mp <- p.pMPort) yield {
         new MilkIO(mp)
@@ -145,25 +139,6 @@ class Cheptel (p: CheptelParams) extends Module {
     m_aubrac(a).io.i_irq_msi := io.i_irq_msi(h)
     h = h + 1
   }  
-
-  // ******************************
-  //               HW
-  // ******************************  
-  if (p.useHw) {
-    var h: Int = 0
-    for (a <- 0 until p.nAbondance) {
-      m_abondance(a).io.b_hw.get <> io.b_hw.get(h)
-      h = h + 1
-    }
-    for (s <- 0 until p.nSalers) {
-      m_salers(s).io.b_hw.get <> io.b_hw.get(h)
-      h = h + 1
-    }
-    for (a <- 0 until p.nAubrac) {
-      m_aubrac(a).io.b_hw.get <> io.b_hw.get(h)
-      h = h + 1
-    }
-  }
 
   // ******************************
   //             REPORT
