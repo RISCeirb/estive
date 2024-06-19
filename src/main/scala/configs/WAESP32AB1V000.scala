@@ -3,7 +3,7 @@
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2024-06-19 09:57:11 am                                       *
+ * Last Modified: 2024-05-29 11:46:19 am                                       *
  * Modified By: Mathieu Escouteloup                                            *
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
@@ -62,6 +62,11 @@ trait WAESP32AB1V000 extends EstiveParams {
         pcBoot = pcBoot,
         nAddrBit = 32,
         nDataBit = 32,    
+        
+        // ------------------------------
+        //            GENERIC
+        // ------------------------------
+        useHw = true,
     
         // ------------------------------
         //           FRONT END

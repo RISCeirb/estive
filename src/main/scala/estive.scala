@@ -3,7 +3,7 @@
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2024-06-19 09:58:58 am                                       *
+ * Last Modified: 2024-05-24 09:26:03 am                                       *
  * Modified By: Mathieu Escouteloup                                            *
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
@@ -104,10 +104,31 @@ class Estive (p: EstiveParams) extends Module {
   // ******************************
   //              DMA
   // ******************************  
+  if (p.useDma) {
+    if (p.useHw) {
+      var ha: Int = 0
+      for (ce <- 0 until p.nCheptel) {
+        for (ch <- 0 until p.pCheptel(ce).nHart) {
+          m_dma.get.io.b_hw.get(ha) <> m_cheptel(ce).io.b_hw.get(ch).mem
+          ha = ha + 1        
+        }
+      }
+    }
+  }
   
   // ******************************
   //        BUS INTERCONNECT
   // ******************************  
+  if (p.useHw) {
+    var ha: Int = 0
+    for (ce <- 0 until p.nCheptel) {
+      for (ch <- 0 until p.pCheptel(ce).nHart) {
+        m_bus.io.b_hw.get(ha) <> m_cheptel(ce).io.b_hw.get(ch).mem
+        ha = ha + 1        
+      }
+    }
+  }
+
   var mp: Int = 0
   var sp: Int = 0
 
@@ -130,6 +151,16 @@ class Estive (p: EstiveParams) extends Module {
   // ------------------------------
   //              BOOT
   // ------------------------------
+  if (p.useHw) {
+    var ha: Int = 0
+    for (ce <- 0 until p.nCheptel) {
+      for (ch <- 0 until p.pCheptel(ce).nHart) {
+        m_boot.io.b_hw.get(ha) <> m_cheptel(ce).io.b_hw.get(ch).mem
+        ha = ha + 1        
+      }
+    }
+  }
+
   m_boot.io.b_port(0) <> m_bus.io.b_s(sp + 0)
   m_boot.io.b_port(1) <> m_bus.io.b_s(sp + 1)
   sp = sp + 2  
@@ -138,6 +169,16 @@ class Estive (p: EstiveParams) extends Module {
   //             iROM
   // ------------------------------
   if (p.useiRom) {
+    if (p.useHw) {
+      var ha: Int = 0
+      for (ce <- 0 until p.nCheptel) {
+        for (ch <- 0 until p.pCheptel(ce).nHart) {
+          m_irom.get.io.b_hw.get(ha) <> m_cheptel(ce).io.b_hw.get(ch).mem
+          ha = ha + 1        
+        }
+      }
+    }
+
     m_irom.get.io.b_port(0) <> m_bus.io.b_s(sp + 0)
     m_irom.get.io.b_port(1) <> m_bus.io.b_s(sp + 1)
     sp = sp + 2
@@ -147,6 +188,16 @@ class Estive (p: EstiveParams) extends Module {
   //             iRAM
   // ------------------------------
   if (p.useiRam) {
+    if (p.useHw) {
+      var ha: Int = 0
+      for (ce <- 0 until p.nCheptel) {
+        for (ch <- 0 until p.pCheptel(ce).nHart) {
+          m_iram.get.io.b_hw.get(ha) <> m_cheptel(ce).io.b_hw.get(ch).mem
+          ha = ha + 1        
+        }
+      }
+    }
+
     m_iram.get.io.b_port(0) <> m_bus.io.b_s(sp + 0)
     m_iram.get.io.b_port(1) <> m_bus.io.b_s(sp + 1)
     sp = sp + 2
@@ -156,6 +207,16 @@ class Estive (p: EstiveParams) extends Module {
   //             I/Os
   // ------------------------------
   for (iop <- 0 until p.nIOPltf) {
+    if (p.useHw) {
+      var ha: Int = 0
+      for (ce <- 0 until p.nCheptel) {
+        for (ch <- 0 until p.pCheptel(ce).nHart) {
+          m_io(iop).io.b_hw.get(ha) <> m_cheptel(ce).io.b_hw.get(ch).mem
+          ha = ha + 1        
+        }
+      }
+    }  
+
     m_io(iop).io.b_port <> m_bus.io.b_s(sp)
     sp = sp + 1  
   } 
@@ -287,7 +348,17 @@ class Estive (p: EstiveParams) extends Module {
   // ------------------------------
   //             ASRAM
   // ------------------------------
-  if (p.useASram) {  
+  if (p.useASram) {
+    if (p.useHw) {
+      var ha: Int = 0
+      for (ce <- 0 until p.nCheptel) {
+        for (ch <- 0 until p.pCheptel(ce).nHart) {
+          m_asram.get.io.b_hw.get(ha) <> m_cheptel(ce).io.b_hw.get(ch).mem
+          ha = ha + 1        
+        }
+      }
+    }
+  
     m_asram.get.io.b_milk <> m_bus.io.b_s(sp)
     m_asram.get.io.b_asram <> io.b_asram.get
     sp = sp + 1
@@ -300,6 +371,30 @@ class Estive (p: EstiveParams) extends Module {
     m_axi4.get.io.b_milk <> m_bus.io.b_s(sp)
     m_axi4.get.io.b_axi4 <> io.b_axi4.get
     sp = sp + 1
+  }
+
+  // ******************************
+  //               HW
+  // ******************************
+  if (p.useHw) {
+    var ha: Int = 0
+    for (ce <- 0 until p.nCheptel) {
+      for (ch <- 0 until p.pCheptel(ce).nHart) {
+        val w_free = Wire(Vec(4 + p.nIOPltf, Bool()))
+
+        w_free(0) := m_boot.io.b_hw.get(ha).free
+        if (p.useiRom) w_free(1) := m_irom.get.io.b_hw.get(ha).free else w_free(1) := true.B
+        if (p.useiRam) w_free(2) := m_iram.get.io.b_hw.get(ha).free else w_free(2) := true.B
+        for (iop <- 0 until p.nIOPltf) {
+          w_free(3 + iop) := m_io(iop).io.b_hw.get(ha).free
+        }        
+        if (p.useASram) w_free(3 + p.nIOPltf) := m_asram.get.io.b_hw.get(ha).free else w_free(4) := true.B
+
+        m_cheptel(ce).io.b_hw.get(ch).all.free := true.B
+        m_cheptel(ce).io.b_hw.get(ch).mem.free := w_free.asUInt.andR
+        ha = ha + 1        
+      }
+    }
   }
 
   // ******************************

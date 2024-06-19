@@ -3,7 +3,7 @@
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2024-06-19 09:59:26 am                                       *
+ * Last Modified: 2024-05-23 01:36:48 pm                                       *
  * Modified By: Mathieu Escouteloup                                            *
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
@@ -122,6 +122,19 @@ trait EstiveParams extends GenParams {
   }
 
   // ******************************
+  //            GENERIC
+  // ******************************
+  def useHw: Boolean = {
+    var use: Boolean = false
+    for (ce <- 0 until nCheptel) {
+      if (pCheptel(ce).useHw) {
+        use = true
+      }
+    }
+    return use 
+  }
+
+  // ******************************
   //              DMA
   // ******************************
   def useDma: Boolean
@@ -137,7 +150,9 @@ trait EstiveParams extends GenParams {
     nHart = nHart,
     nAddrBit = nAddrBit,
     useAmo = false,
-    nDataByte = nDmaByte
+    nDataByte = nDmaByte,
+
+    useHw = useHw
   )
 
   def pDma: DmaParams = new DmaConfig (
@@ -145,6 +160,8 @@ trait EstiveParams extends GenParams {
     pPort = Array(pBus),
 
     nAddrBase = nDmaAddrBase,
+
+    useHw = useHw,
 
     useReqReg = true,
     nSpi = nSpi,
@@ -313,6 +330,8 @@ trait EstiveParams extends GenParams {
     nAddrBase = nASramAddrBase,
     nByte = nASramByte,
 
+    useHw = useHw,
+
     nASramDataBit = 8,
     nASramReqDepth = 2,
     nASramOpDepth = 2,
@@ -334,6 +353,8 @@ trait EstiveParams extends GenParams {
     nAddrBase = nAxi4AddrBase ,
     nByte = nAxi4Byte         ,
 
+    useHw = useHw             ,
+
     nDepth = 4
   )
 
@@ -354,6 +375,7 @@ trait EstiveParams extends GenParams {
     isSim     = isSim                   ,
     hasSimRam = hasSimMem               ,
 
+    useHw     = useHw                   ,
     initFile  = "boot.mem"              ,
     isRom     = true                    ,
     nAddrBase = nBootAddrBase           ,
@@ -374,6 +396,7 @@ trait EstiveParams extends GenParams {
     isSim     = isSim                   ,
     hasSimRam = hasSimMem               ,
 
+    useHw     = useHw                   ,
     initFile  = "irom.mem"              ,
     isRom     = true                    ,
     nAddrBase = niRomAddrBase           ,
@@ -394,6 +417,7 @@ trait EstiveParams extends GenParams {
     isSim     = isSim                   ,
     hasSimRam = hasSimMem               ,
 
+    useHw     = useHw                   ,
     initFile  = ""                      ,
     isRom     = false                   ,
     nAddrBase = niRamAddrBase           ,
@@ -438,6 +462,7 @@ trait EstiveParams extends GenParams {
     
     isSim = isSim                       ,  
 
+    useHw = useHw                       ,
     nDepth = 4                          ,
     useDirect = false
   )

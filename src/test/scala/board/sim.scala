@@ -3,7 +3,7 @@
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2024-06-19 09:59:39 am                                       *
+ * Last Modified: 2024-06-10 01:20:47 pm                                       *
  * Modified By: Mathieu Escouteloup                                            *
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
@@ -66,6 +66,8 @@ trait BoardSim extends EstiveParams {
 
     nAddrBit              = nAddrBit              ,
     nAddrBase             = "h18000000"           ,
+
+    useHw                 = useHw                 ,
 
     useReqReg             = true                  ,
     nPAdvTimerOffset      = Array(
