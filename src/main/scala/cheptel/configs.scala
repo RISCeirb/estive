@@ -3,7 +3,7 @@
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2024-06-12 02:32:05 pm                                       *
+ * Last Modified: 2024-06-19 09:56:47 am                                       *
  * Modified By: Mathieu Escouteloup                                            *
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
@@ -36,11 +36,6 @@ object CheptelConfigBase extends CheptelConfig (
     pcBoot = "h04000000",
     nAddrBit = 32,
     nDataBit = 32, 
-    
-    // ------------------------------
-    //            GENERIC
-    // ------------------------------
-    useHw = true,
 
     // ------------------------------
     //           FRONT END
