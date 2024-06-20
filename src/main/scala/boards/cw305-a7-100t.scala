@@ -3,7 +3,7 @@
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2024-06-18 02:50:14 pm                                       *
+ * Last Modified: 2024-06-20 09:45:06 am                                       *
  * Modified By: Mathieu Escouteloup                                            *
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
@@ -67,8 +67,6 @@ trait BoardCW305A7100T extends EstiveParams {
     nAddrBit              = nAddrBit              ,
     nAddrBase             = "h18000000"           ,
 
-    useHw                 = useHw                 ,
-
     useReqReg             = true                  ,
     nPAdvTimerOffset      = Array(
       "h04000000",
@@ -78,8 +76,7 @@ trait BoardCW305A7100T extends EstiveParams {
     nGpio32Offset         = Array(
       "h04000400",
       "h04000480",
-      "h04000500",
-      "h04000580"
+      "h04000500"
     )                                             ,
     nSpiOffset            = Array(
       "h04011000"
