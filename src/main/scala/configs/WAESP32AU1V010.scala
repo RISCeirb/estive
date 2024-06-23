@@ -3,7 +3,7 @@
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2024-06-21 08:36:38 am                                       *
+ * Last Modified: 2024-06-21 09:55:26 am                                       *
  * Modified By: Mathieu Escouteloup                                            *
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
@@ -65,6 +65,7 @@ trait WAESP32AU1V010 extends EstiveParams {
         //            GENERIC
         // ------------------------------
         useHw = true,
+        hasPlow = "NO",
 
         // ------------------------------
         //           FRONT END

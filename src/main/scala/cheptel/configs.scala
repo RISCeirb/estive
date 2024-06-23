@@ -3,7 +3,7 @@
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2024-06-12 02:32:05 pm                                       *
+ * Last Modified: 2024-06-21 09:42:22 am                                       *
  * Modified By: Mathieu Escouteloup                                            *
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
@@ -41,6 +41,7 @@ object CheptelConfigBase extends CheptelConfig (
     //            GENERIC
     // ------------------------------
     useHw = true,
+    hasPlow = "NO",
 
     // ------------------------------
     //           FRONT END

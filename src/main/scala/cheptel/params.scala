@@ -3,7 +3,7 @@
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2024-01-19 05:16:34 pm                                       *
+ * Last Modified: 2024-06-21 09:42:01 am                                       *
  * Modified By: Mathieu Escouteloup                                            *
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
@@ -132,6 +132,7 @@ trait CheptelParams extends GenParams {
     }
     return use 
   }
+  def hasPlow: String = "NO"
 }
 
 case class CheptelConfig (  

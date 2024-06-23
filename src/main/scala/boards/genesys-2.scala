@@ -3,7 +3,7 @@
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2024-05-24 09:19:12 am                                       *
+ * Last Modified: 2024-06-21 09:54:25 am                                       *
  * Modified By: Mathieu Escouteloup                                            *
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
@@ -68,6 +68,7 @@ trait BoardGenesys2 extends EstiveParams {
     nAddrBase             = "h18000000"           ,
 
     useHw                 = useHw                 ,
+    hasPlow               = hasPlow               ,
 
     useReqReg             = true                  ,
     nPAdvTimerOffset      = Array(

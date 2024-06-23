@@ -3,7 +3,7 @@
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2024-05-23 01:36:48 pm                                       *
+ * Last Modified: 2024-06-21 09:59:11 am                                       *
  * Modified By: Mathieu Escouteloup                                            *
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
@@ -133,6 +133,7 @@ trait EstiveParams extends GenParams {
     }
     return use 
   }
+  def hasPlow: String = "NO"
 
   // ******************************
   //              DMA
@@ -152,7 +153,8 @@ trait EstiveParams extends GenParams {
     useAmo = false,
     nDataByte = nDmaByte,
 
-    useHw = useHw
+    useHw = useHw,
+    hasPlow = hasPlow
   )
 
   def pDma: DmaParams = new DmaConfig (
@@ -162,6 +164,7 @@ trait EstiveParams extends GenParams {
     nAddrBase = nDmaAddrBase,
 
     useHw = useHw,
+    hasPlow = hasPlow,
 
     useReqReg = true,
     nSpi = nSpi,
@@ -331,6 +334,7 @@ trait EstiveParams extends GenParams {
     nByte = nASramByte,
 
     useHw = useHw,
+    hasPlow = hasPlow,
 
     nASramDataBit = 8,
     nASramReqDepth = 2,
@@ -354,6 +358,7 @@ trait EstiveParams extends GenParams {
     nByte = nAxi4Byte         ,
 
     useHw = useHw             ,
+    hasPlow = hasPlow         ,
 
     nDepth = 4
   )
@@ -376,6 +381,8 @@ trait EstiveParams extends GenParams {
     hasSimRam = hasSimMem               ,
 
     useHw     = useHw                   ,
+    hasPlow   = hasPlow                 ,
+
     initFile  = "boot.mem"              ,
     isRom     = true                    ,
     nAddrBase = nBootAddrBase           ,
@@ -397,6 +404,8 @@ trait EstiveParams extends GenParams {
     hasSimRam = hasSimMem               ,
 
     useHw     = useHw                   ,
+    hasPlow   = hasPlow                 ,
+
     initFile  = "irom.mem"              ,
     isRom     = true                    ,
     nAddrBase = niRomAddrBase           ,
@@ -418,6 +427,8 @@ trait EstiveParams extends GenParams {
     hasSimRam = hasSimMem               ,
 
     useHw     = useHw                   ,
+    hasPlow   = hasPlow                 ,
+
     initFile  = ""                      ,
     isRom     = false                   ,
     nAddrBase = niRamAddrBase           ,
@@ -463,6 +474,8 @@ trait EstiveParams extends GenParams {
     isSim = isSim                       ,  
 
     useHw = useHw                       ,
+    hasPlow = hasPlow                   ,
+
     nDepth = 4                          ,
     useDirect = false
   )
@@ -507,31 +520,6 @@ case class EstiveConfig (
   //              I/Os
   // ******************************
   pIOPltf: Array[IOPltfParams],
-
-//  nIOPltfAddrBase: String,
-//  nPAdvTimerOffset: Array[String],
-//  nPTimerOffset: Array[String],
-//  nGpio32Offset: Array[String],
-//  nSpiOffset: Array[String],
-//  nSpiSlave: Array[Int],
-//  nSpiFifoDepth: Int,
-//  nUartOffset: Array[String],
-//  nUartFifoDepth: Int,
-//  nI2cOffset: Array[String],
-//  nI2cFifoDepth: Int,
-//  nScan7sOffset: Array[String],
-//  nPs2KeyboardOffset: Array[String],
-//  nPs2KeyboardFifoDepth: Int,
-//  nEthMacOffset: Array[String],
-//  hasEthMacFormat: Array[String],
-//  nEthMacTxFlowDepth: Int,
-//  nEthMacTxBuffer: Int,
-//  nEthMacTxBufferDepth: Int,
-//  nEthMacRxFlowDepth: Int,
-//  nEthMacRxBuffer: Int,
-//  nEthMacRxBufferDepth: Int,
-//  nD32Offset: Array[String],
-//  nD32FifoDepth: Int,
 
   // ******************************
   //           INTERFACE

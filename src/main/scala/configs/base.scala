@@ -3,7 +3,7 @@
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2024-06-12 02:31:54 pm                                       *
+ * Last Modified: 2024-06-21 10:07:11 am                                       *
  * Modified By: Mathieu Escouteloup                                            *
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
@@ -65,6 +65,7 @@ class EstiveConfigBase extends EstiveParams {
         //            GENERIC
         // ------------------------------
         useHw = false,
+        hasPlow = "NO",
 
         // ------------------------------
         //           FRONT END
@@ -226,6 +227,7 @@ class EstiveConfigBase extends EstiveParams {
     nAddrBase             = "h18000000"           ,
 
     useHw                 = useHw                 ,
+    hasPlow               = hasPlow               ,
 
     useReqReg             = true                  ,
     nPAdvTimerOffset      = Array(
