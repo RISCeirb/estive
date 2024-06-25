@@ -3,7 +3,7 @@
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2024-06-25 09:54:22 am
+ * Last Modified: 2024-06-25 02:19:13 pm
  * Modified By: Mathieu Escouteloup
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
@@ -22,7 +22,7 @@
 // ------------------------------
 //         WAESP32AU1V010
 // ------------------------------
-#if defined(HW_WAESP32AU1V010) || defined(HW_WAESP32AU1V010F) || defined(HW_WAESP32AU1V010S0) || defined(HW_WAESP32AU1V011)
+#if defined(HW_WAESP32AU1V010) || defined(HW_WAESP32AU1V010F) || defined(HW_WAESP32AU1V010S0) || defined(HW_WAESP32AU1V010S1) || defined(HW_WAESP32AU1V011)
   #define CORE_MAIN aubrac
   #define CORE_AUBRAC 1
   #define CORE_SALERS 0
