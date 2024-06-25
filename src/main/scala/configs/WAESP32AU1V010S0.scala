@@ -1,9 +1,9 @@
 /*
- * File: WAESP32AU1V010S.scala                                                 *
+ * File: WAESP32AU1V010S0.scala                                                *
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2024-06-21 10:20:58 am                                       *
+ * Last Modified: 2024-06-25 09:54:53 am                                       *
  * Modified By: Mathieu Escouteloup                                            *
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
@@ -25,7 +25,7 @@ import herd.core.abondance.int.{IntUnitIntf}
 import herd.io.pltf.{IOPltfParams,IOPltfConfig}
 
 
-trait WAESP32AU1V010S extends EstiveParams {
+trait WAESP32AU1V010S0 extends EstiveParams {
   // ******************************
   //            COMMON
   // ****************************** 
@@ -262,12 +262,12 @@ trait WAESP32AU1V010S extends EstiveParams {
   def niRamByte: String
 }
 
-class WAESP32AU1V010SCW305A7100T extends WAESP32AU1V010S
+class WAESP32AU1V010S0CW305A7100T extends WAESP32AU1V010S0
                                 with BoardCW305A7100T
 
-object WAESP32AU1V010SCW305A7100T extends App {
+object WAESP32AU1V010S0CW305A7100T extends App {
   _root_.circt.stage.ChiselStage.emitSystemVerilog(
-    new Estive(new WAESP32AU1V010SCW305A7100T()),
+    new Estive(new WAESP32AU1V010S0CW305A7100T()),
     firtoolOpts = Array.concat(
       Array(
         "--disable-all-randomization",
