@@ -3,7 +3,7 @@
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2024-06-24 01:24:07 pm
+ * Last Modified: 2024-06-26 10:26:38 am
  * Modified By: Mathieu Escouteloup
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
@@ -320,6 +320,12 @@ int main(int argc, char **argv) {
     //         CLOCK & RESET
     // ------------------------------ 
     dut->reset = 0;
+    if (use_reset) {
+      if ((CLK_CYCLE(clk_main) >= nreset) && (CLK_CYCLE(clk_main) < (nreset + RST_CYCLE))) {
+        dut->reset = 1;
+      }
+    }
+
     dut->clock = CLK_LEVEL(clk_main);
     dut->io_i_clk_0 = CLK_LEVEL(0);
     dut->io_i_clk_1 = CLK_LEVEL(1);  
