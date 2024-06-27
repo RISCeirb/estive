@@ -3,7 +3,7 @@
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2024-06-21 09:55:50 am                                       *
+ * Last Modified: 2024-06-27 08:42:58 am                                       *
  * Modified By: Mathieu Escouteloup                                            *
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
@@ -266,4 +266,38 @@ trait WAESP32SA1V020 extends EstiveParams {
   def useiRam: Boolean
   def niRamAddrBase: String
   def niRamByte: String
+}
+
+class WAESP32SA1V020NexysA7100T extends WAESP32SA1V020
+                                with BoardNexysA7100T
+
+object WAESP32SA1V020NexysA7100T extends App {
+  _root_.circt.stage.ChiselStage.emitSystemVerilog(
+    new Estive(new WAESP32SA1V020NexysA7100T()),
+    firtoolOpts = Array.concat(
+      Array(
+        "--disable-all-randomization",
+        "--strip-debug-info",
+        "--split-verilog"
+      ),
+      args
+    )      
+  )
+}
+
+class WAESP32SA1V020CW305A7100T extends WAESP32SA1V020
+                                with BoardCW305A7100T
+
+object WAESP32SA1V020CW305A7100T extends App {
+  _root_.circt.stage.ChiselStage.emitSystemVerilog(
+    new Estive(new WAESP32SA1V020CW305A7100T()),
+    firtoolOpts = Array.concat(
+      Array(
+        "--disable-all-randomization",
+        "--strip-debug-info",
+        "--split-verilog"
+      ),
+      args
+    )      
+  )
 }
