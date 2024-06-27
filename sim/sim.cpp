@@ -3,7 +3,7 @@
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2024-06-17 06:13:22 pm
+ * Last Modified: 2024-06-26 10:26:38 am
  * Modified By: Mathieu Escouteloup
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
@@ -34,7 +34,7 @@ using namespace std;
 #define TRIGGER_DELAY 100
 #define RESET_DELAY 50
 
-#define GPIOC_PIN_UARTW   27
+#define GPIOC_PIN_UART0W  24
 #define GPIOC_PIN_END     31
 
 #define CLK_N             3
@@ -320,6 +320,12 @@ int main(int argc, char **argv) {
     //         CLOCK & RESET
     // ------------------------------ 
     dut->reset = 0;
+    if (use_reset) {
+      if ((CLK_CYCLE(clk_main) >= nreset) && (CLK_CYCLE(clk_main) < (nreset + RST_CYCLE))) {
+        dut->reset = 1;
+      }
+    }
+
     dut->clock = CLK_LEVEL(clk_main);
     dut->io_i_clk_0 = CLK_LEVEL(0);
     dut->io_i_clk_1 = CLK_LEVEL(1);  
@@ -335,7 +341,7 @@ int main(int argc, char **argv) {
       if (use_uart_in) {    
         dut->io_b_host_uart_port_0_tx_0_valid = 0;
 
-        if (dut->io_o_host_uart_status_0_tx_idle && dut->io_b_host_uart_port_0_tx_0_ready && (dut->io_b_gpio32_2_out & (1 << GPIOC_PIN_UARTW))) {
+        if (dut->io_o_host_uart_status_0_tx_idle && dut->io_b_host_uart_port_0_tx_0_ready && (dut->io_b_gpio32_2_out & (1 << GPIOC_PIN_UART0W))) {
           string uart_swbyte;
           uint8_t uart_wbyte;
 

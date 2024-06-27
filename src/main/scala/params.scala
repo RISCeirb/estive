@@ -3,7 +3,7 @@
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2024-05-23 01:36:48 pm                                       *
+ * Last Modified: 2024-06-27 07:04:57 pm                                       *
  * Modified By: Mathieu Escouteloup                                            *
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
@@ -507,31 +507,6 @@ case class EstiveConfig (
   //              I/Os
   // ******************************
   pIOPltf: Array[IOPltfParams],
-
-//  nIOPltfAddrBase: String,
-//  nPAdvTimerOffset: Array[String],
-//  nPTimerOffset: Array[String],
-//  nGpio32Offset: Array[String],
-//  nSpiOffset: Array[String],
-//  nSpiSlave: Array[Int],
-//  nSpiFifoDepth: Int,
-//  nUartOffset: Array[String],
-//  nUartFifoDepth: Int,
-//  nI2cOffset: Array[String],
-//  nI2cFifoDepth: Int,
-//  nScan7sOffset: Array[String],
-//  nPs2KeyboardOffset: Array[String],
-//  nPs2KeyboardFifoDepth: Int,
-//  nEthMacOffset: Array[String],
-//  hasEthMacFormat: Array[String],
-//  nEthMacTxFlowDepth: Int,
-//  nEthMacTxBuffer: Int,
-//  nEthMacTxBufferDepth: Int,
-//  nEthMacRxFlowDepth: Int,
-//  nEthMacRxBuffer: Int,
-//  nEthMacRxBufferDepth: Int,
-//  nD32Offset: Array[String],
-//  nD32FifoDepth: Int,
 
   // ******************************
   //           INTERFACE
