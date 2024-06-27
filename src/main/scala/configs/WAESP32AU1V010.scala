@@ -3,7 +3,7 @@
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2024-06-19 09:57:26 am                                       *
+ * Last Modified: 2024-06-19 12:07:56 pm                                       *
  * Modified By: Mathieu Escouteloup                                            *
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
@@ -313,6 +313,23 @@ class WAESP32AU1V010Genesys2 extends WAESP32AU1V010
 object WAESP32AU1V010Genesys2 extends App {
   _root_.circt.stage.ChiselStage.emitSystemVerilog(
     new Estive(new WAESP32AU1V010Genesys2()),
+    firtoolOpts = Array.concat(
+      Array(
+        "--disable-all-randomization",
+        "--strip-debug-info",
+        "--split-verilog"
+      ),
+      args
+    )      
+  )
+}
+
+class WAESP32AU1V010CW305A7100T extends WAESP32AU1V010
+                                with BoardCW305A7100T
+
+object WAESP32AU1V010CW305A7100T extends App {
+  _root_.circt.stage.ChiselStage.emitSystemVerilog(
+    new Estive(new WAESP32AU1V010CW305A7100T()),
     firtoolOpts = Array.concat(
       Array(
         "--disable-all-randomization",
