@@ -3,7 +3,7 @@
  * Created Date: 2024-03-28 07:46:20 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2024-05-22 09:04:38 am                                       *
+ * Last Modified: 2024-07-08 01:51:14 pm                                       *
  * Modified By: Mathieu Escouteloup                                            *
  * Email: mathieu.escouteloup@ims-bordeaux.com                                 *
  * -----                                                                       *
@@ -133,6 +133,26 @@ class Sim (p: EstiveParams) extends Module {
     m_estive.io.b_axi4.get.aw.ready := r_aw_ready
     m_estive.io.b_axi4.get.dw.ready := r_dw_ready
     m_estive.io.b_axi4.get.bw.valid := true.B
+  }
+
+  // ------------------------------
+  //              MIG
+  // ------------------------------
+  if (p.useMig) {
+    val r_mig_read = RegInit(0.U(3.W))
+
+    m_estive.io.clk_mig.get := clock
+    m_estive.io.rst_mig.get := reset
+
+    m_estive.io.b_mig.get.req.ready := true.B
+    m_estive.io.b_mig.get.write.ready := true.B
+    m_estive.io.b_mig.get.read.valid := (r_mig_read === 0.U)
+    m_estive.io.b_mig.get.read.end := true.B
+    m_estive.io.b_mig.get.read.data := "h1010101010101010fedcba9876543210".U
+
+    r_mig_read := r_mig_read + 1.U
+
+    dontTouch(m_estive.io.b_mig.get)
   }
 
   // ******************************

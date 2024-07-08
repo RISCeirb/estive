@@ -3,7 +3,7 @@
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2024-06-19 09:58:58 am                                       *
+ * Last Modified: 2024-07-08 11:21:31 am                                       *
  * Modified By: Mathieu Escouteloup                                            *
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
@@ -23,6 +23,7 @@ import herd.common.core.{SbeBus}
 import herd.common.mem.milk._
 import herd.common.mem.asram._
 import herd.common.mem.axi4._
+import herd.common.mem.mig._
 import herd.common.mem.ram._
 import herd.io.dma._
 import herd.io.periph.uart.{UartIO}
@@ -62,7 +63,11 @@ class Estive (p: EstiveParams) extends Module {
     val b_d32 = Vec(p.nD32, new D32IO())
 
     val b_asram = if (p.useASram) Some(new ASramIO(p.pASram)) else None
-    val b_axi4 = if (p.useAxi4) Some(new Axi4IO(p.pAxi4)) else None    
+    val b_axi4 = if (p.useAxi4) Some(new Axi4IO(p.pAxi4)) else None  
+
+    val clk_mig = if (p.useMig) Some(Input(Clock())) else None
+    val rst_mig = if (p.useMig) Some(Input(Bool())) else None
+    val b_mig = if (p.useMig) Some(new MigIO(p.pMig)) else None     
 
     val o_sim = if (p.isSim) Some(Output(new EstiveSimBus(p))) else None
     val o_sbe = if (p.isSim) Some(Output(Vec(p.nCommit, new SbeBus(p.nHart, p.nAddrBit, p.nInstrBit, p.nDataBit)))) else None
@@ -83,9 +88,9 @@ class Estive (p: EstiveParams) extends Module {
     val m_io = Module(new IOPltf(pio))
     m_io
   } 
-//  val m_io = Module(new IOPltf(p.pIO))
   val m_asram = if (p.useASram) Some(Module(new MilkASram(p.pMilkASram))) else None 
   val m_axi4 = if (p.useAxi4) Some(Module(new MilkAxi4(p.pMilkAxi4))) else None 
+  val m_mig = if (p.useMig) Some(Module(new MilkMig(p.pMilkMig))) else None 
 
   // ******************************
   //           INTERRUPTS
@@ -294,11 +299,25 @@ class Estive (p: EstiveParams) extends Module {
   }
 
   // ------------------------------
-  //             AXI
+  //              AXI
   // ------------------------------
   if (p.useAxi4) {
     m_axi4.get.io.b_milk <> m_bus.io.b_s(sp)
     m_axi4.get.io.b_axi4 <> io.b_axi4.get
+    sp = sp + 1
+  }
+
+  // ------------------------------
+  //              MIG
+  // ------------------------------
+  if (p.useMig) {
+    m_mig.get.io.clk_milk(0) := clock
+    m_mig.get.io.rst_milk(0) := reset
+    m_mig.get.io.b_milk(0) <> m_bus.io.b_s(sp)
+
+    m_mig.get.io.clk_mig := io.clk_mig.get
+    m_mig.get.io.rst_mig := io.rst_mig.get
+    m_mig.get.io.b_mig <> io.b_mig.get
     sp = sp + 1
   }
 

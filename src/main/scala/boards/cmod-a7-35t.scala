@@ -3,7 +3,7 @@
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2024-06-19 09:56:09 am                                       *
+ * Last Modified: 2024-07-08 11:07:30 am                                       *
  * Modified By: Mathieu Escouteloup                                            *
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
@@ -134,6 +134,17 @@ trait BoardCmodA735T extends EstiveParams {
   def useAxi4: Boolean = false
   def nAxi4AddrBase: String = "h80000000"
   def nAxi4Byte: String = "h00080000"
+
+  // ------------------------------
+  //              MIG
+  // ------------------------------
+  def useMig: Boolean = false
+  def nMigAddrBase: String = "h80000000"
+  def nMigByte: String = "h08000000"
+  def nMigDataByte: Int = 16
+  def nMigReqFifoDepth: Int = 8
+  def nMigAckFifoDepth: Int = 8
+  def nMigReadFifoDepth: Int = 8
 
   // ******************************
   //            MEMORY
