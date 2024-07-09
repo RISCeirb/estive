@@ -3,7 +3,7 @@
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2024-07-08 11:07:28 am                                       *
+ * Last Modified: 2024-07-09 11:34:12 am                                       *
  * Modified By: Mathieu Escouteloup                                            *
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
@@ -117,6 +117,21 @@ trait BoardArtyA735T extends EstiveParams {
     nD32Offset            = Array()               ,    
     nD32FifoDepth         = 8             
   ))
+
+  // ******************************
+  //            DISPLAY
+  // ******************************
+  def useDisplay: Boolean = false
+  def nDisplayAddrBase: String = "h1e000000"
+  def nDisplayDataByte: Int = 16
+  def nDisplayMilkDepth: Int = 16
+  def hasDisplayVgaRes: Array[String] = Array(
+    "640x480p 60Hz",
+    "800x600p 60Hz",
+    "1280x720p 60Hz", 
+    "1920x1080p 60Hz"
+  )
+  def nDisplayVgaDepth: Int = 16
 
   // ******************************
   //           INTERFACE

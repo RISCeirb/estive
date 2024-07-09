@@ -3,7 +3,7 @@
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2024-07-08 11:09:00 am                                       *
+ * Last Modified: 2024-07-09 11:59:21 am                                       *
  * Modified By: Mathieu Escouteloup                                            *
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
@@ -30,6 +30,7 @@ import herd.core.salers._
 import herd.core.abondance._
 import herd.io.pltf._
 import herd.io.dma._
+import herd.io.display._
 
 
 trait EstiveParams extends GenParams {    
@@ -131,7 +132,7 @@ trait EstiveParams extends GenParams {
   def nDmaMilkDepth: Int
   def nDmaBufferDepth: Int
 
-  def pDmaPort: MilkParams = new MilkConfig(
+  def pDmaMilk: MilkParams = new MilkConfig(
     isSim = isSim,
 
     readOnly = false,
@@ -142,7 +143,7 @@ trait EstiveParams extends GenParams {
   )
 
   def pDma: DmaParams = new DmaConfig (
-    pMilk = pDmaPort,
+    pMilk = pDmaMilk,
     pPort = Array(pBus),
 
     nAddrBase = nDmaAddrBase,
@@ -154,14 +155,48 @@ trait EstiveParams extends GenParams {
   ) 
 
   // ******************************
+  //            DISPLAY
+  // ******************************
+  def useDisplay: Boolean
+  def nDisplayAddrBase: String
+  def nDisplayDataByte: Int
+  def nDisplayMilkDepth: Int
+  def useVga: Boolean = useDisplay
+  def hasDisplayVgaRes: Array[String]
+  def nDisplayVgaDepth: Int
+
+  def pDisplayMilk: MilkParams = new MilkConfig(
+    isSim = isSim,
+
+    readOnly = true,
+    nHart = 1,
+    nAddrBit = nAddrBit,
+    useAmo = false,
+    nDataByte = nDisplayDataByte
+  )
+
+  def pDisplay: DisplayParams = new DisplayConfig (
+    pMilk = pDisplayMilk,
+    pPort = Array(pBus),
+
+    nAddrBase = nDisplayAddrBase,
+
+    useReqReg = true,
+    nVdmaMemFifoDepth = nDisplayMilkDepth,
+    hasVgaRes = hasDisplayVgaRes,
+    nVgaFifoDepth = nDisplayVgaDepth,
+    nVgaFifoSync = 2
+  ) 
+
+  // ******************************
   //              BUS
   // ******************************
   def pBPort: Array[MilkParams] = {
     var pb = Array[MilkParams]()
 
     if (useDma) {
-      pb = pb :+ pDmaPort
-      pb = pb :+ pDmaPort
+      pb = pb :+ pDmaMilk
+      pb = pb :+ pDmaMilk
     }
     pb = Array.concat(pb, pMPort)
 
@@ -352,7 +387,11 @@ trait EstiveParams extends GenParams {
   def nMigReadFifoDepth: Int
 
   def pMilkMig: MilkMigParams = new MilkMigConfig (
-    pPort = Array(pBus)                 ,
+    pPort = if (useDisplay) {
+      Array(pBus, pDisplayMilk)      
+    } else {
+      Array(pBus)
+    }                                   ,
 
     nAddrBase = nMigAddrBase            ,
     nByte = nMigByte                    ,
@@ -447,10 +486,13 @@ trait EstiveParams extends GenParams {
       }
       for (pio <- pIOPltf) {
         pmem = pmem :+ pio
-      }      
+      }     
+      if (useDisplay) {
+        pmem = pmem :+ pDisplay
+      }  
       if (useDma) {
         pmem = pmem :+ pDma
-      }
+      }   
       if (useASram) {
         pmem = pmem :+ pMilkASram
       }
@@ -506,6 +548,16 @@ case class EstiveConfig (
   nDmaByte: Int,
   nDmaMilkDepth: Int,
   nDmaBufferDepth: Int,
+
+  // ******************************
+  //            DISPLAY
+  // ******************************
+  useDisplay: Boolean,
+  nDisplayAddrBase: String,
+  nDisplayDataByte: Int,
+  nDisplayMilkDepth: Int,
+  hasDisplayVgaRes: Array[String],
+  nDisplayVgaDepth: Int,
 
   // ******************************
   //              I/Os

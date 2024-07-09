@@ -3,7 +3,7 @@
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2024-07-08 11:07:19 am                                       *
+ * Last Modified: 2024-07-09 11:38:36 am                                       *
  * Modified By: Mathieu Escouteloup                                            *
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
@@ -220,6 +220,16 @@ trait WAESP32SA1V021 extends EstiveParams {
   //              I/Os
   // ******************************
   def pIOPltf: Array[IOPltfParams]
+
+  // ******************************
+  //            DISPLAY
+  // ******************************
+  def useDisplay: Boolean
+  def nDisplayAddrBase: String
+  def nDisplayDataByte: Int
+  def nDisplayMilkDepth: Int
+  def hasDisplayVgaRes: Array[String]
+  def nDisplayVgaDepth: Int
 
   // ******************************
   //           INTERFACE

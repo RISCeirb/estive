@@ -3,7 +3,7 @@
  * Created Date: 2024-03-28 07:46:20 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2024-07-08 01:51:14 pm                                       *
+ * Last Modified: 2024-07-09 02:07:01 pm                                       *
  * Modified By: Mathieu Escouteloup                                            *
  * Email: mathieu.escouteloup@ims-bordeaux.com                                 *
  * -----                                                                       *
@@ -29,6 +29,7 @@ import herd.io.periph.spi.{SpiIO}
 import herd.io.periph.i2c.{I2cIO}
 import herd.io.periph.eth.{EthMiiIO}
 import herd.io.periph.d32.{D32IO}
+import herd.io.display.vga.{VgaIO, RES}
 
 
 class Sim (p: EstiveParams) extends Module {
@@ -55,6 +56,9 @@ class Sim (p: EstiveParams) extends Module {
     val b_ps2_kb = Vec(p.nPs2Keyboard, new Ps2IO())
     val b_mii = Vec(p.nEthMac, new EthMiiIO())    
     val b_d32 = Vec(p.nD32, new D32IO())
+
+    val o_vga_res = if (p.useVga) Some(Output(UInt(RES.NBIT.W))) else None
+    val b_vga = if (p.useVga) Some(new VgaIO()) else None
 
     val o_host_uart_status = Vec(p.nUart, Output(new UartStatusBus()))
     val i_host_uart_config = Vec(p.nUart, Input(new UartConfigBus()))
@@ -96,6 +100,19 @@ class Sim (p: EstiveParams) extends Module {
   if (p.nPAdvTimer > 0) io.o_pwm := m_estive.io.o_pwm
   if (p.nScan7s > 0) io.o_seg7 := m_estive.io.o_seg7
   if (p.nD32 > 0) m_estive.io.b_d32 <> io.b_d32
+
+  // ******************************
+  //            DISPLAY
+  // ******************************
+  if (p.useVga) {
+    m_estive.io.clk_vdma.get := clock 
+    m_estive.io.rst_vdma.get := reset 
+
+    m_estive.io.clk_vga.get := clock 
+    m_estive.io.rst_vga.get := reset 
+    io.o_vga_res.get := m_estive.get.io.o_vga_res
+    m_estive.io.b_vga.get <> io.b_vga.get
+  }
 
   // ******************************
   //           INTERFACE
