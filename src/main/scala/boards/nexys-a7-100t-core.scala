@@ -1,9 +1,9 @@
 /*
- * File: mini.scala                                                            *
+ * File: nexys-a7-100t-core.scala                                              *
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2024-07-09 11:34:45 am                                       *
+ * Last Modified: 2024-07-10 11:57:04 am                                       *
  * Modified By: Mathieu Escouteloup                                            *
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
@@ -21,7 +21,7 @@ import chisel3.util._
 import herd.io.pltf.{IOPltfParams,IOPltfConfig}
 
 
-trait BoardMini extends EstiveParams {    
+trait BoardNexysA7100TCore extends EstiveParams {    
   // ******************************
   //            COMMON
   // ****************************** 

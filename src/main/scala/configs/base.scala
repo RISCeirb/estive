@@ -3,7 +3,7 @@
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2024-07-09 11:36:52 am                                       *
+ * Last Modified: 2024-07-11 11:15:04 am                                       *
  * Modified By: Mathieu Escouteloup                                            *
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
@@ -65,6 +65,7 @@ class EstiveConfigBase extends EstiveParams {
         //           FRONT END
         // ------------------------------
         nFetchBit = 32,
+        usePcBranchReg = false,
         useIf1Stage = false,
         useIf2Stage = false,
         nFetchBufferDepth = 2,
@@ -75,12 +76,16 @@ class EstiveConfigBase extends EstiveParams {
         //       NEXT-LINE PREDICTOR
         // ------------------------------
         useNlp = true,
-        nBtbLine = 8,
+        nBtbLine = 16,
+        useBht = true,
         nBhtSet = 8,
         nBhtSetEntry = 128,
         nBhtBit = 2,
+        useRsb = true,
         useRsbSpec = true,
+        useRsbSpecReg = true,
         nRsbDepth = 8,
+        useNlpInfoReg = false,
         useNlpBack = false,
 
         // ------------------------------
@@ -94,7 +99,8 @@ class EstiveConfigBase extends EstiveParams {
         nMulAddLevel = 3,
         nClMulXorLevel = 3,
         useMulDivReg = true,
-        useBranchReg = true,
+        useBruBranchReg = true,
+        useDMemReqBack = false,
         useDMemReqReg = false,
         useDMemReadReg = true,
         useDMemWriteReg = true,

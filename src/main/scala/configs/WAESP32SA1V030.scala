@@ -3,7 +3,7 @@
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2024-07-09 11:38:40 am                                       *
+ * Last Modified: 2024-07-11 11:14:08 am                                       *
  * Modified By: Mathieu Escouteloup                                            *
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
@@ -66,6 +66,7 @@ trait WAESP32SA1V030 extends EstiveParams {
         //           FRONT END
         // ------------------------------
         nFetchBit = 64,
+        usePcBranchReg = false,
         useIf1Stage = false,
         useIf2Stage = true,
         nFetchBufferDepth = 8,  
@@ -77,11 +78,15 @@ trait WAESP32SA1V030 extends EstiveParams {
         // ------------------------------
         useNlp = true,
         nBtbLine = 32,
-        nBhtSet = 32,
+        useBht = true,
+        nBhtSet = 8,
         nBhtSetEntry = 128,
         nBhtBit = 2,
+        useRsb = true,
         useRsbSpec = true,
+        useRsbSpecReg = true,
         nRsbDepth = 32,
+        useNlpInfoReg = false,
         useNlpBack = false,
 
         // ------------------------------
@@ -101,7 +106,7 @@ trait WAESP32SA1V030 extends EstiveParams {
         nMulAddLevel = 3,
         nClMulXorLevel = 3,
         useMulDivReg = true,
-        useBranchReg = true,
+        useBruBranchReg = true,
         nLsuMemDepth = 2,
         nGprReadPhy = 4,
         nGprWritePhy = 2,
