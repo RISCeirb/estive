@@ -3,7 +3,7 @@
  * Created Date: 2024-03-28 07:46:20 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2024-07-09 02:07:01 pm                                       *
+ * Last Modified: 2024-07-09 08:48:20 pm                                       *
  * Modified By: Mathieu Escouteloup                                            *
  * Email: mathieu.escouteloup@ims-bordeaux.com                                 *
  * -----                                                                       *
@@ -110,7 +110,7 @@ class Sim (p: EstiveParams) extends Module {
 
     m_estive.io.clk_vga.get := clock 
     m_estive.io.rst_vga.get := reset 
-    io.o_vga_res.get := m_estive.get.io.o_vga_res
+    io.o_vga_res.get := m_estive.io.o_vga_res.get
     m_estive.io.b_vga.get <> io.b_vga.get
   }
 
