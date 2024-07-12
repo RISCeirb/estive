@@ -3,7 +3,7 @@
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2024-07-12 08:21:11 am                                       *
+ * Last Modified: 2024-07-12 08:55:50 am                                       *
  * Modified By: Mathieu Escouteloup                                            *
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
@@ -104,7 +104,7 @@ trait WAESP32AU1V010F extends EstiveParams {
         useDMemReqReg = true,
         useDMemReadReg = true,
         useDMemWriteReg = true,
-        useGprBypass = false,
+        useGprBypass = true,
 
         // ------------------------------
         //              CORE
@@ -120,7 +120,7 @@ trait WAESP32AU1V010F extends EstiveParams {
           16, 17
         ),
         nHpmOffset = "h00010000",
-        isHpmAct = Array(),
+        isHpmAct = Array("ALL"),
         hasHpmMap = Array(),
         nPltfIrqId = Array(),
 
