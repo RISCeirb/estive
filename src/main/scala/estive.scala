@@ -3,7 +3,7 @@
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2024-07-09 02:06:06 pm                                       *
+ * Last Modified: 2024-07-12 10:09:37 am                                       *
  * Modified By: Mathieu Escouteloup                                            *
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
@@ -371,6 +371,11 @@ class Estive (p: EstiveParams) extends Module {
   for (iop <- 0 until p.nIOPltf) {
     m_io(iop).report(iop)
   }  
+  if (p.useDisplay) m_display.get.report()
+  if (p.useDma) m_dma.get.report()
+  if (p.useASram) m_asram.get.report()
+  if (p.useAxi4) m_axi4.get.report()
+  if (p.useMig) m_mig.get.report()
   println("******************************")
 
   // ******************************

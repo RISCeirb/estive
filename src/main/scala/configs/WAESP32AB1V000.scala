@@ -3,7 +3,7 @@
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2024-07-09 11:37:48 am                                       *
+ * Last Modified: 2024-07-11 11:13:06 am                                       *
  * Modified By: Mathieu Escouteloup                                            *
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
@@ -67,6 +67,7 @@ trait WAESP32AB1V000 extends EstiveParams {
         //           FRONT END
         // ------------------------------
         nFetchBit = 64,
+        usePcBranchReg = false,
         useIf1Stage = false,
         useIf2Stage = true,
         nFetchBufferDepth = 8,  
@@ -77,12 +78,16 @@ trait WAESP32AB1V000 extends EstiveParams {
         //       NEXT-LINE PREDICTOR
         // ------------------------------
         useNlp = true,
-        nBtbLine = 8,
+        nBtbLine = 32,
+        useBht = true,
         nBhtSet = 8,
         nBhtSetEntry = 128,
         nBhtBit = 2,
+        useRsb = true,
         useRsbSpec = true,
-        nRsbDepth = 8,
+        useRsbSpecReg = true,
+        nRsbDepth = 32,
+        useNlpInfoReg = false,
         useNlpBack = false,
     
         // ------------------------------
