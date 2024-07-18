@@ -3,7 +3,7 @@
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2024-06-26 10:26:38 am
+ * Last Modified: 2024-07-18 10:29:42 am
  * Modified By: Mathieu Escouteloup
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
@@ -329,7 +329,16 @@ int main(int argc, char **argv) {
     dut->clock = CLK_LEVEL(clk_main);
     dut->io_i_clk_0 = CLK_LEVEL(0);
     dut->io_i_clk_1 = CLK_LEVEL(1);  
-    dut->io_i_clk_2 = CLK_LEVEL(2);  
+    dut->io_i_clk_2 = CLK_LEVEL(2); 
+
+    // ------------------------------
+    //             SBE
+    // ------------------------------ 
+    if (CLK_EDGE_FALL(clk_main)) {
+      if (use_sbe) {
+        sbe_write(dut, sbe_full);
+      }
+    }
 
     // ------------------------------
     //             UART
