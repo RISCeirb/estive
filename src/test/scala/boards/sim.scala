@@ -29,7 +29,7 @@ trait BoardSim extends EstiveParams {
   //            GLOBAL
   // ------------------------------
   def isSim: Boolean = true
-  def hasSimMem : Boolean = false
+  def hasSimMem: Boolean = false
   
   def pcBoot: String = "h04000000"
 
