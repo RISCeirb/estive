@@ -1,10 +1,10 @@
 /*
- * File: base.scala                                                            *
+ * File: base.scala
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2024-07-11 11:15:04 am                                       *
- * Modified By: Mathieu Escouteloup                                            *
+ * Last Modified: 2024-07-19 02:51:29 pm
+ * Modified By: Mathieu Escouteloup
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
  * Copyright (c) 2024 HerdWare                                                 *
@@ -33,7 +33,7 @@ class EstiveConfigBase extends EstiveParams {
   //            GLOBAL
   // ------------------------------
   def isSim: Boolean = false
-  def hasSimMem : Boolean = false
+  def hasSimMem: Boolean = false
 
   def pcBoot: String = "h04000000"
 

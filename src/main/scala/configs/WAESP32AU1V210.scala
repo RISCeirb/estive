@@ -1,10 +1,10 @@
 /*
- * File: WAESP32AU1V210.scala                                                  *
+ * File: WAESP32AU1V210.scala
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2024-07-11 11:15:38 am                                       *
- * Modified By: Mathieu Escouteloup                                            *
+ * Last Modified: 2024-07-19 12:23:22 pm
+ * Modified By: Mathieu Escouteloup
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
  * Copyright (c) 2024 HerdWare                                                 *
@@ -33,7 +33,7 @@ trait WAESP32AU1V210 extends EstiveParams {
   //            GLOBAL
   // ------------------------------
   def isSim: Boolean 
-  def hasSimMem : Boolean 
+  def hasSimMem: Boolean 
 
   def pcBoot: String
 

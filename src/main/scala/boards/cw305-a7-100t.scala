@@ -1,10 +1,10 @@
 /*
- * File: cw305-a7-100t.scala                                                   *
+ * File: cw305-a7-100t.scala
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2024-07-09 11:34:33 am                                       *
- * Modified By: Mathieu Escouteloup                                            *
+ * Last Modified: 2024-07-19 02:51:10 pm
+ * Modified By: Mathieu Escouteloup
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
  * Copyright (c) 2024 HerdWare                                                 *
@@ -29,7 +29,7 @@ trait BoardCW305A7100T extends EstiveParams {
   //            GLOBAL
   // ------------------------------
   def isSim: Boolean = false
-  def hasSimMem : Boolean = false
+  def hasSimMem: Boolean = false
   
   def pcBoot: String = "h04000000"
 

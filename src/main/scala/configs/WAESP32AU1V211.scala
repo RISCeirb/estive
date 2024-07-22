@@ -33,7 +33,7 @@ trait WAESP32AU1V211 extends EstiveParams {
   //            GLOBAL
   // ------------------------------
   def isSim: Boolean 
-  def hasSimMem : Boolean  
+  def hasSimMem: Boolean  
 
   def pcBoot: String
 

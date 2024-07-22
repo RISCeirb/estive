@@ -41,7 +41,7 @@ trait EstiveParams extends GenParams {
   //            GLOBAL
   // ------------------------------
   def isSim: Boolean  
-  def hasSimMem : Boolean
+  def hasSimMem: Boolean
 
   def pcBoot: String
 
@@ -522,7 +522,7 @@ case class EstiveConfig (
   //            GLOBAL
   // ------------------------------
   isSim: Boolean,  
-  hasSimMem : Boolean,
+  hasSimMem: Boolean,
 
   pcBoot: String,
 
