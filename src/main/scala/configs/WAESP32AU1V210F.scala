@@ -1,10 +1,10 @@
 /*
- * File: WAESP32AU1V210F.scala
+ * File: WAESP32AU1V210F.scala                                                 *
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2024-07-19 01:21:19 pm
- * Modified By: Mathieu Escouteloup
+ * Last Modified: 2024-07-22 12:45:48 pm                                       *
+ * Modified By: Mathieu Escouteloup                                            *
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
  * Copyright (c) 2024 HerdWare                                                 *
@@ -65,7 +65,7 @@ trait WAESP32AU1V210F extends EstiveParams {
         //           FRONT END
         // ------------------------------
         nFetchBit = 32,
-        usePcBranchReg = false,
+        usePcBranchReg = true,
         useIf1Stage = false,
         useIf2Stage = false,
         nFetchBufferDepth = 2,
@@ -95,22 +95,22 @@ trait WAESP32AU1V210F extends EstiveParams {
         useExt = Array("M", "Zifencei", "Zicbo"),
         nExStage = 1,
         useMemStage = true,
-        useMulMode = "MUL1H1L1",
+        useMulMode = "MUL1H3L3",
         nMulAddLevel = 3,
         nClMulXorLevel = 3,
         useMulDivReg = true,
         useBruBranchReg = true,
-        useDMemReqBack = false,
+        useDMemReqBack = true,
         useDMemReqReg = false,
-        useDMemReadReg = false,
-        useDMemWriteReg = false,
+        useDMemReadReg = true,
+        useDMemWriteReg = true,
         useGprBypass = true,
     
         // ------------------------------
         //              I/Os
         // ------------------------------
         nIOAddrBase = nIOCoreAddrBase,
-        useIOReqReg = false,
+        useIOReqReg = true,
         nMTimerOffset = "h00000000",
         nCTimerOffset = Array(
           "h00000200",
