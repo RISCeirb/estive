@@ -3,7 +3,7 @@
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2024-06-19 09:56:41 am                                       *
+ * Last Modified: 2024-07-26 07:30:52 am                                       *
  * Modified By: Mathieu Escouteloup                                            *
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
@@ -37,8 +37,9 @@ class Cheptel (p: CheptelParams) extends Module {
       }
     )
 
-    val i_irq_mei = Input(Vec(p.nHart, Bool()))
-    val i_irq_msi = Input(Vec(p.nHart, Bool()))
+    val i_irq_sw = Input(UInt(p.nContext.W))
+    val i_irq_ext = Input(UInt(p.nContext.W))
+    val i_irq_bus = Input(Vec(p.nIrqBusBit, Bool()))
 
     val o_sim = if (p.isSim) Some(MixedVec(
       for (h <- p.pHart) yield {        
@@ -123,22 +124,26 @@ class Cheptel (p: CheptelParams) extends Module {
   // ******************************
   //           INTERRUPTS
   // ******************************  
-  var h: Int = 0
+  var v_xirq: Int = 0
+
   for (a <- 0 until p.nAbondance) {
-    m_abondance(a).io.i_irq_mei := io.i_irq_mei(h)
-    m_abondance(a).io.i_irq_msi := io.i_irq_msi(h)
-    h = h + 1
+    m_abondance(a).io.i_irq_sw := io.i_irq_sw(v_xirq + p.pAbondance(a).nContext - 1, v_xirq)
+    m_abondance(a).io.i_irq_ext := io.i_irq_ext(v_xirq + p.pAbondance(a).nContext - 1, v_xirq)
+    m_abondance(a).io.i_irq_bus := io.i_irq_bus
+    v_xirq = v_xirq + p.pAbondance(a).nContext
   }
   for (s <- 0 until p.nSalers) {
-    m_salers(s).io.i_irq_mei := io.i_irq_mei(h)
-    m_salers(s).io.i_irq_msi := io.i_irq_msi(h)
-    h = h + 1
+    m_salers(s).io.i_irq_sw := io.i_irq_sw(v_xirq + p.pSalers(s).nContext - 1, v_xirq)
+    m_salers(s).io.i_irq_ext := io.i_irq_ext(v_xirq + p.pSalers(s).nContext - 1, v_xirq)
+    m_salers(s).io.i_irq_bus := io.i_irq_bus
+    v_xirq = v_xirq + p.pSalers(s).nContext
   }
   for (a <- 0 until p.nAubrac) {
-    m_aubrac(a).io.i_irq_mei := io.i_irq_mei(h)
-    m_aubrac(a).io.i_irq_msi := io.i_irq_msi(h)
-    h = h + 1
-  }  
+    m_aubrac(a).io.i_irq_sw := io.i_irq_sw(v_xirq + p.pAubrac(a).nContext - 1, v_xirq)
+    m_aubrac(a).io.i_irq_ext := io.i_irq_ext(v_xirq + p.pAubrac(a).nContext - 1, v_xirq)
+    m_aubrac(a).io.i_irq_bus := io.i_irq_bus
+    v_xirq = v_xirq + p.pAubrac(a).nContext
+  }
 
   // ******************************
   //             REPORT

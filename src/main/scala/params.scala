@@ -3,7 +3,7 @@
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2024-07-09 11:59:21 am                                       *
+ * Last Modified: 2024-07-25 05:36:08 pm                                       *
  * Modified By: Mathieu Escouteloup                                            *
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
@@ -17,6 +17,7 @@ package herd.pltf.estive
 
 import chisel3._
 import chisel3.util._
+import Array._
 
 import herd.common.core._
 import herd.common.gen._
@@ -75,6 +76,13 @@ trait EstiveParams extends GenParams {
     return a
   }  
   def nHart: Int = pHart.size
+  def nContext: Int = {
+    var x: Int = 0
+    for (ce <- 0 until nCheptel) {
+      x = x + pCheptel(ce).nContext
+    }
+    return x
+  }
   
   def pMPort: Array[MilkParams] = {
     var php: Array[MilkParams] = Array()
@@ -210,6 +218,28 @@ trait EstiveParams extends GenParams {
   // ******************************
   def pIOPltf: Array[IOPltfParams]
   def nIOPltf: Int = pIOPltf.size
+
+  def nIrqBusBit: Int = {
+    var bit: Int = 0
+    for (ce <- 0 until nCheptel) {
+      if (pCheptel(ce).nIrqBusBit > bit) {
+        bit = pCheptel(ce).nIrqBusBit
+      }
+    }
+    return bit
+  }
+
+  def nPlic: Int = {
+    var pl: Int = 0
+
+    for (pio <- pIOPltf) {
+      if (pio.usePlic) {
+        pl = pl + 1
+      }
+    }
+
+    return pl
+  }
 
   def nPAdvTimer: Int = {
     var at: Int = 0

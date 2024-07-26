@@ -3,7 +3,7 @@
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2024-07-09 11:35:11 am                                       *
+ * Last Modified: 2024-07-26 07:49:34 am                                       *
  * Modified By: Mathieu Escouteloup                                            *
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
@@ -64,17 +64,29 @@ trait BoardSim extends EstiveParams {
 
     isSim                 = isSim                 ,
 
+    nContext              = nContext              ,
     nAddrBit              = nAddrBit              ,
     nAddrBase             = "h18000000"           ,
 
     useReqReg             = true                  ,
+    nIrqBusBit            = nIrqBusBit            ,
+    nPlicOffset           = "h00000000"           ,
+    nPlicPrio             = 8                     ,
+    nSwIrqOffset          = "h04013000"           ,
     nPAdvTimerOffset      = Array(
       "h04000000",
-      "h04000080"
+      "h04000080",
+      "h04000100",
+      "h04000180",
+      "h04000200",
+      "h04000280"
+    )                                             ,
+    nPAdvTimerIrqBus      = Array(
+      1, 2, 3, 4, 5, 6
     )                                             ,
     nPTimerOffset         = Array(
-      "h04000100",
-      "h04000140"
+      "h04000300",
+      "h04000340"
     )                                             ,
     nGpio32Offset         = Array(
       "h04000400",
@@ -89,7 +101,7 @@ trait BoardSim extends EstiveParams {
       1
     )                                             ,
     nSpiFifoDepth         = 8                     ,
-      nUartOffset           = Array(
+    nUartOffset           = Array(
       "h04011200"
     )                                             ,
     nUartFifoDepth        = 8                     ,

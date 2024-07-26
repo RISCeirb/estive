@@ -3,7 +3,7 @@
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2024-07-12 10:09:37 am                                       *
+ * Last Modified: 2024-07-26 07:50:26 am                                       *
  * Modified By: Mathieu Escouteloup                                            *
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
@@ -40,6 +40,7 @@ import herd.io.pltf._
 class Estive (p: EstiveParams) extends Module {
   require ((p.nCheptel == 1), "Only one cheptel is possible.")
   require ((!p.useDisplay || p.useMig), "MIG interface is necesary to use Display.")
+  require ((p.nPlic == 1), "Only one PLIC is possible.")
   
   val io = IO(new Bundle {
     val o_pwm = Vec(p.nPAdvTimer, Output(Bool()))
@@ -107,16 +108,30 @@ class Estive (p: EstiveParams) extends Module {
   // ******************************
   //           INTERRUPTS
   // ******************************  
-  var ha: Int = 0
+  var v_xirq: Int = 0
+
+  val w_irq_bus = Wire(Vec(p.nIrqBusBit, Bool()))
+
+  for (ib <- 0 until p.nIrqBusBit) {
+    w_irq_bus(ib) := 0.B
+  }
+
   for (ce <- 0 until p.nCheptel) {
-    for (ch <- 0 until p.pCheptel(ce).nHart) {
-//      m_cheptel(ce).io.i_irq_mei(ch) := m_io.io.o_irq_mei(ha)
-//      m_cheptel(ce).io.i_irq_msi(ch) := m_io.io.o_irq_msi(ha)
-      m_cheptel(ce).io.i_irq_mei(ch) := 0.B
-      m_cheptel(ce).io.i_irq_msi(ch) := 0.B
-      ha = ha + 1        
+    m_cheptel(ce).io.i_irq_sw := 0.U
+    m_cheptel(ce).io.i_irq_ext := 0.U
+    for (iop <- 0 until p.nIOPltf) {
+      if (p.pIOPltf(iop).useSwIrq) {
+        m_cheptel(ce).io.i_irq_sw := m_io(0).io.o_irq_sw.get(v_xirq + p.pCheptel(ce).nContext - 1, v_xirq)
+      } 
+      if (p.pIOPltf(iop).usePlic) {
+        m_cheptel(ce).io.i_irq_ext := m_io(0).io.o_irq_ext.get(v_xirq + p.pCheptel(ce).nContext - 1, v_xirq)
+      }      
     }
-  }  
+
+    v_xirq = v_xirq + p.pCheptel(ce).nContext
+
+    m_cheptel(ce).io.i_irq_bus := w_irq_bus
+  } 
   
   // ******************************
   //        BUS INTERCONNECT
@@ -172,6 +187,21 @@ class Estive (p: EstiveParams) extends Module {
     m_io(iop).io.b_port <> m_bus.io.b_s(sp)
     sp = sp + 1  
   } 
+
+  // PLIC / IRQ
+  for (ib <- 0 until p.nIrqBusBit) {
+    for (iop <- 0 until p.nIOPltf) {
+      when (m_io(iop).io.o_irq_bus(ib)) {
+        w_irq_bus(ib) := true.B
+      }
+    }
+  }
+
+  for (iop <- 0 until p.nIOPltf) {
+    if (p.pIOPltf(iop).usePlic) {
+      m_io(iop).io.i_irq_bus.get := w_irq_bus
+    }
+  }
 
 //  // GPIO
 //  val w_gpio_eno = Wire(Vec(p.nGpio, Bool()))

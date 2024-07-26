@@ -3,7 +3,7 @@
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2024-06-19 09:56:55 am                                       *
+ * Last Modified: 2024-07-25 05:04:16 pm                                       *
  * Modified By: Mathieu Escouteloup                                            *
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
@@ -61,6 +61,13 @@ trait CheptelParams extends GenParams {
   def nAbondance: Int = pAbondance.size
   def nCore: Int = pCore.size
   def nHart: Int = pHart.size
+  def nContext: Int = {
+    var x: Int = 0
+    for (c <- 0 until nCore) {
+      x = x + pCore(c).nContext
+    }
+    return x
+  }
   def pMPort: Array[MilkParams] = {
     var pcp: Array[MilkParams] = Array()
     for (c <- 0 until nCore) {
@@ -118,6 +125,15 @@ trait CheptelParams extends GenParams {
       co = co + pCore(c).nCommit
     }
     return co
+  }  
+  def nIrqBusBit: Int = {
+    var bit: Int = 0
+    for (c <- 0 until nCore) {
+      if (pCore(c).nIrqBusBit > bit) {
+        bit = pCore(c).nIrqBusBit
+      }
+    }
+    return bit
   }
 }
 

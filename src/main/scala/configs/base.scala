@@ -3,7 +3,7 @@
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2024-07-11 11:15:04 am                                       *
+ * Last Modified: 2024-07-26 07:53:34 am                                       *
  * Modified By: Mathieu Escouteloup                                            *
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
@@ -116,13 +116,14 @@ class EstiveConfigBase extends EstiveParams {
           "h00000200",
           "h00000240"
         ),
-        nCTimerIrqId = Array(
+        nCTimerIrqMap = Array(
           16, 17
         ),
         nHpmOffset = "h00010000",
         isHpmAct = Array("ALL"),
         hasHpmMap = Array(),
-        nPltfIrqId = Array(),
+        nIrqBusBit = 32,
+        nIrqBusMap = Array(),
         useScratch = true,
         nScratchAddrBase = nScratchAddrBase,
         nScratchByte = nScratchByte,
@@ -223,17 +224,29 @@ class EstiveConfigBase extends EstiveParams {
 
     isSim                 = isSim                 ,
 
+    nContext              = nContext              ,
     nAddrBit              = nAddrBit              ,
     nAddrBase             = "h18000000"           ,
 
     useReqReg             = true                  ,
+    nIrqBusBit            = nIrqBusBit            ,
+    nPlicOffset           = "h00000000"           ,
+    nPlicPrio             = 8                     ,
+    nSwIrqOffset          = "h04013000"           ,
     nPAdvTimerOffset      = Array(
       "h04000000",
-      "h04000080"
+      "h04000080",
+      "h04000100",
+      "h04000180",
+      "h04000200",
+      "h04000280"
+    )                                             ,
+    nPAdvTimerIrqBus      = Array(
+      1, 2, 3, 4, 5, 6
     )                                             ,
     nPTimerOffset         = Array(
-      "h04000100",
-      "h04000140"
+      "h04000300",
+      "h04000340"
     )                                             ,
     nGpio32Offset         = Array(
       "h04000400",
