@@ -3,7 +3,7 @@
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2024-07-26 07:49:12 am                                       *
+ * Last Modified: 2024-07-26 02:49:22 pm                                       *
  * Modified By: Mathieu Escouteloup                                            *
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
@@ -72,23 +72,23 @@ trait BoardNexysA7100TCore extends EstiveParams {
     nIrqBusBit            = nIrqBusBit            ,
     nPlicOffset           = "h00000000"           ,
     nPlicPrio             = 8                     ,
-    nSwIrqOffset          = "h04013000"           ,
+    nSwIrqOffset          = "h04000000"           ,
     nPAdvTimerOffset      = Array(
-      "h04000000",
-      "h04000080"
+      "h04010000",
+      "h04010080"
     )                                             ,
     nPAdvTimerIrqBus      = Array(
       1, 2
     )                                             ,
     nPTimerOffset         = Array()               ,
     nGpio32Offset         = Array(
-      "h04000400"
+      "h04011000"
     )                                             ,
     nSpiOffset            = Array()               ,
     nSpiSlave             = Array()               ,
     nSpiFifoDepth         = 8                     ,
     nUartOffset           = Array(
-      "h04011200"
+      "h04012400"
     )                                             ,
     nUartFifoDepth        = 8                     ,
     nI2cOffset            = Array()               ,

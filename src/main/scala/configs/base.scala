@@ -3,7 +3,7 @@
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2024-07-26 07:53:34 am                                       *
+ * Last Modified: 2024-07-26 02:50:39 pm                                       *
  * Modified By: Mathieu Escouteloup                                            *
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
@@ -232,7 +232,7 @@ class EstiveConfigBase extends EstiveParams {
     nIrqBusBit            = nIrqBusBit            ,
     nPlicOffset           = "h00000000"           ,
     nPlicPrio             = 8                     ,
-    nSwIrqOffset          = "h04013000"           ,
+    nSwIrqOffset          = "h04000000"           ,
     nPAdvTimerOffset      = Array(
       "h04000000",
       "h04000080",
@@ -245,38 +245,38 @@ class EstiveConfigBase extends EstiveParams {
       1, 2, 3, 4, 5, 6
     )                                             ,
     nPTimerOffset         = Array(
-      "h04000300",
-      "h04000340"
+      "h04010c00",
+      "h04010c40"
     )                                             ,
     nGpio32Offset         = Array(
-      "h04000400",
-      "h04000480",
-      "h04000500",
-      "h04000580"
+      "h04011000",
+      "h04011080",
+      "h04011100",
+      "h04011180"
     )                                             ,
     nSpiOffset            = Array(
-      "h04011000"
+      "h04012000"
     )                                             ,
     nSpiSlave             = Array(
       1
     )                                             ,
     nSpiFifoDepth         = 8                     ,
-      nUartOffset           = Array(
-      "h04011200"
+    nUartOffset           = Array(
+      "h04012400"
     )                                             ,
     nUartFifoDepth        = 8                     ,
-      nI2cOffset            = Array(
-      "h04011400"
+    nI2cOffset            = Array(
+      "h04012800"
     )                                             ,
     nI2cFifoDepth         = 8                     ,
-      nScan7sOffset         = Array(
-      "h04012000"
+    nScan7sOffset         = Array(
+      "h04013000"
     )                                             ,
     nPs2KeyboardOffset    = Array(
-      "h04010800"
+      "h04013400"
     )                                             ,
     nPs2KeyboardFifoDepth = 8                     ,
-      nEthMacOffset         = Array(
+    nEthMacOffset         = Array(
       "h04080000"
     )                                             ,
     hasEthMacFormat       = Array("RMII")         ,     

@@ -3,7 +3,7 @@
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2024-07-26 07:48:57 am                                       *
+ * Last Modified: 2024-07-26 02:49:17 pm                                       *
  * Modified By: Mathieu Escouteloup                                            *
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
@@ -72,32 +72,29 @@ trait BoardCW305A7100T extends EstiveParams {
     nIrqBusBit            = nIrqBusBit            ,
     nPlicOffset           = "h00000000"           ,
     nPlicPrio             = 8                     ,
-    nSwIrqOffset          = "h04013000"           ,
+    nSwIrqOffset          = "h04000000"           ,
     nPAdvTimerOffset      = Array(
-      "h04000000",
-      "h04000080"
+      "h04010000",
+      "h04010080"
     )                                             ,
     nPAdvTimerIrqBus      = Array(
       1, 2
     )                                             ,
-    nPTimerOffset         = Array(
-      "h04000300",
-      "h04000340"
-    )                                             ,
+    nPTimerOffset         = Array()               ,
     nGpio32Offset         = Array(
-      "h04000400",
-      "h04000480",
-      "h04000500"
+      "h04011000",
+      "h04011080",
+      "h04011100"
     )                                             ,
     nSpiOffset            = Array(
-      "h04011000"
+      "h04012000"
     )                                             ,
     nSpiSlave             = Array(
       1
     )                                             ,
     nSpiFifoDepth         = 8                     ,
     nUartOffset           = Array(
-      "h04011200"
+      "h04012400"
     )                                             ,
     nUartFifoDepth        = 8                     ,
     nI2cOffset            = Array()               ,
