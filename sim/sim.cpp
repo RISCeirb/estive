@@ -3,7 +3,7 @@
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2024-07-18 10:29:42 am
+ * Last Modified: 2024-08-21 08:25:09 am
  * Modified By: Mathieu Escouteloup
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
@@ -251,7 +251,7 @@ int main(int argc, char **argv) {
   //             UART
   // ------------------------------
   dut->io_i_host_uart_config_0_en = 1;
-  dut->io_i_host_uart_config_0_is8bit = 1;
+  dut->io_i_host_uart_config_0_d8 = 1;
   dut->io_i_host_uart_config_0_parity = 1;
   dut->io_i_host_uart_config_0_stop = 1;
   dut->io_i_host_uart_config_0_cycle = nuartcycle;
