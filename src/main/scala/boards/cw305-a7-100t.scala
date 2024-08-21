@@ -3,7 +3,7 @@
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2024-07-26 02:49:17 pm                                       *
+ * Last Modified: 2024-08-21 09:47:55 am                                       *
  * Modified By: Mathieu Escouteloup                                            *
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
@@ -67,6 +67,8 @@ trait BoardCW305A7100T extends EstiveParams {
     nContext              = nContext              ,
     nAddrBit              = nAddrBit              ,
     nAddrBase             = "h18000000"           ,
+
+    useHw                 = useHw                 ,
 
     useReqReg             = true                  ,
     nIrqBusBit            = nIrqBusBit            ,

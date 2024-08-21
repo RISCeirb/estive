@@ -3,7 +3,7 @@
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2024-08-21 09:38:03 am                                       *
+ * Last Modified: 2024-08-21 10:05:22 am                                       *
  * Modified By: Mathieu Escouteloup                                            *
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
@@ -197,7 +197,9 @@ trait EstiveParams extends GenParams {
     nHart = 1,
     nAddrBit = nAddrBit,
     useAmo = false,
-    nDataByte = nDisplayDataByte
+    nDataByte = nDisplayDataByte,
+
+    useHw = false
   )
 
   def pDisplay: DisplayParams = new DisplayConfig (
@@ -205,6 +207,8 @@ trait EstiveParams extends GenParams {
     pPort = Array(pBus),
 
     nAddrBase = nDisplayAddrBase,
+
+    useHw = useHw,
 
     useReqReg = true,
     nVdmaMemFifoDepth = nDisplayMilkDepth,
@@ -447,6 +451,8 @@ trait EstiveParams extends GenParams {
     nAddrBase = nMigAddrBase            ,
     nByte = nMigByte                    ,
     nDataByte = nMigDataByte            ,
+
+    useHw = useHw                       ,
 
     nReqFifoDepth = nMigReqFifoDepth    ,
     nAckFifoDepth = nMigAckFifoDepth    ,

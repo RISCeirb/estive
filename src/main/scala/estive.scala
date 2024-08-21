@@ -3,7 +3,7 @@
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2024-08-21 09:37:56 am                                       *
+ * Last Modified: 2024-08-21 10:02:39 am                                       *
  * Modified By: Mathieu Escouteloup                                            *
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
@@ -374,6 +374,16 @@ class Estive (p: EstiveParams) extends Module {
   //            DISPLAY
   // ******************************  
   if (p.useDisplay) {
+    if (p.useHw) {
+      var ha: Int = 0
+      for (ce <- 0 until p.nCheptel) {
+        for (ch <- 0 until p.pCheptel(ce).nHart) {
+          m_display.get.io.b_hw.get(ha) <> m_cheptel(ce).io.b_hw.get(ch).mem
+          ha = ha + 1        
+        }
+      }
+    } 
+
     m_display.get.io.b_port <> m_bus.io.b_s(sp)
     sp = sp + 1
 
@@ -463,7 +473,7 @@ class Estive (p: EstiveParams) extends Module {
     var ha: Int = 0
     for (ce <- 0 until p.nCheptel) {
       for (ch <- 0 until p.pCheptel(ce).nHart) {
-        val w_free = Wire(Vec(4 + p.nIOPltf, Bool()))
+        val w_free = Wire(Vec(5 + p.nIOPltf, Bool()))
 
         w_free(0) := m_boot.io.b_hw.get(ha).free
         if (p.useiRom) w_free(1) := m_irom.get.io.b_hw.get(ha).free else w_free(1) := true.B
@@ -471,7 +481,8 @@ class Estive (p: EstiveParams) extends Module {
         for (iop <- 0 until p.nIOPltf) {
           w_free(3 + iop) := m_io(iop).io.b_hw.get(ha).free
         }        
-        if (p.useASram) w_free(3 + p.nIOPltf) := m_asram.get.io.b_hw.get(ha).free else w_free(4) := true.B
+        if (p.useASram) w_free(3 + p.nIOPltf) := m_asram.get.io.b_hw.get(ha).free else w_free(3 + p.nIOPltf) := true.B
+        if (p.useDisplay) w_free(4 + p.nIOPltf) := m_display.get.io.b_hw.get(ha).free else w_free(4 + p.nIOPltf) := true.B
 
         m_cheptel(ce).io.b_hw.get(ch).all.free := true.B
         m_cheptel(ce).io.b_hw.get(ch).mem.free := w_free.asUInt.andR
