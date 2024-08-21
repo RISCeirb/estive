@@ -3,7 +3,7 @@
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2024-06-20 09:45:06 am                                       *
+ * Last Modified: 2024-07-26 02:49:17 pm                                       *
  * Modified By: Mathieu Escouteloup                                            *
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
@@ -64,29 +64,37 @@ trait BoardCW305A7100T extends EstiveParams {
 
     isSim                 = isSim                 ,
 
+    nContext              = nContext              ,
     nAddrBit              = nAddrBit              ,
     nAddrBase             = "h18000000"           ,
 
     useReqReg             = true                  ,
+    nIrqBusBit            = nIrqBusBit            ,
+    nPlicOffset           = "h00000000"           ,
+    nPlicPrio             = 8                     ,
+    nSwIrqOffset          = "h04000000"           ,
     nPAdvTimerOffset      = Array(
-      "h04000000",
-      "h04000080"
+      "h04010000",
+      "h04010080"
+    )                                             ,
+    nPAdvTimerIrqBus      = Array(
+      1, 2
     )                                             ,
     nPTimerOffset         = Array()               ,
     nGpio32Offset         = Array(
-      "h04000400",
-      "h04000480",
-      "h04000500"
+      "h04011000",
+      "h04011080",
+      "h04011100"
     )                                             ,
     nSpiOffset            = Array(
-      "h04011000"
+      "h04012000"
     )                                             ,
     nSpiSlave             = Array(
       1
     )                                             ,
     nSpiFifoDepth         = 8                     ,
     nUartOffset           = Array(
-      "h04011200"
+      "h04012400"
     )                                             ,
     nUartFifoDepth        = 8                     ,
     nI2cOffset            = Array()               ,
@@ -107,6 +115,21 @@ trait BoardCW305A7100T extends EstiveParams {
   ))
 
   // ******************************
+  //            DISPLAY
+  // ******************************
+  def useDisplay: Boolean = false
+  def nDisplayAddrBase: String = "h1e000000"
+  def nDisplayDataByte: Int = 16
+  def nDisplayMilkDepth: Int = 16
+  def hasDisplayVgaRes: Array[String] = Array(
+    "640x480p 60Hz",
+    "800x600p 60Hz",
+    "1280x720p 60Hz", 
+    "1920x1080p 60Hz"
+  )
+  def nDisplayVgaDepth: Int = 16
+
+  // ******************************
   //           INTERFACE
   // ******************************
   // ------------------------------
@@ -122,6 +145,17 @@ trait BoardCW305A7100T extends EstiveParams {
   def useAxi4: Boolean = false
   def nAxi4AddrBase: String = "h80000000"
   def nAxi4Byte: String = "h00080000"
+
+  // ------------------------------
+  //              MIG
+  // ------------------------------
+  def useMig: Boolean = false
+  def nMigAddrBase: String = "h80000000"
+  def nMigByte: String = "h08000000"
+  def nMigDataByte: Int = 16
+  def nMigReqFifoDepth: Int = 8
+  def nMigAckFifoDepth: Int = 8
+  def nMigReadFifoDepth: Int = 8
 
   // ******************************
   //            MEMORY

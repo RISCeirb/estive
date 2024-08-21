@@ -3,7 +3,7 @@
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2024-06-12 02:32:05 pm                                       *
+ * Last Modified: 2024-08-21 09:33:47 am                                       *
  * Modified By: Mathieu Escouteloup                                            *
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
@@ -46,6 +46,7 @@ object CheptelConfigBase extends CheptelConfig (
     //           FRONT END
     // ------------------------------
     nFetchBit = 32,
+    usePcBranchReg = false,
     useIf1Stage = false,
     useIf2Stage = false,
     nFetchBufferDepth = 2,
@@ -57,11 +58,15 @@ object CheptelConfigBase extends CheptelConfig (
     // ------------------------------
     useNlp = true,
     nBtbLine = 8,
+    useBht = true,
     nBhtSet = 8,
     nBhtSetEntry = 128,
     nBhtBit = 2,
+    useRsb = true,
     useRsbSpec = true,
+    useRsbSpecReg = true,
     nRsbDepth = 8,
+    useNlpInfoReg = false,
     useNlpBack = false,
 
     // ------------------------------
@@ -75,7 +80,8 @@ object CheptelConfigBase extends CheptelConfig (
     nMulAddLevel = 3,
     nClMulXorLevel = 3,
     useMulDivReg = true,
-    useBranchReg = true,
+    useBruBranchReg = true,
+    useDMemReqBack = false,
     useDMemReqReg = false,
     useDMemReadReg = true,
     useDMemWriteReg = true,
@@ -91,13 +97,14 @@ object CheptelConfigBase extends CheptelConfig (
       "h00000200",
       "h00000240"
     ),
-    nCTimerIrqId = Array(
+    nCTimerIrqMap = Array(
       16, 17
     ),
     nHpmOffset = "h00010000",
     isHpmAct = Array("ALL"),
     hasHpmMap = Array(),
-    nPltfIrqId = Array(),
+    nIrqBusBit = 32,
+    nIrqBusMap = Array(),
     useScratch = true,
     nScratchAddrBase = "h14000000",
     nScratchByte = "h00000040",

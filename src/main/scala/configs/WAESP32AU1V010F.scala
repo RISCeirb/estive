@@ -3,7 +3,7 @@
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2024-06-17 01:37:31 pm                                       *
+ * Last Modified: 2024-08-21 09:34:13 am                                       *
  * Modified By: Mathieu Escouteloup                                            *
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
@@ -70,6 +70,7 @@ trait WAESP32AU1V010F extends EstiveParams {
         //           FRONT END
         // ------------------------------
         nFetchBit = 32,
+        usePcBranchReg = true,
         useIf1Stage = false,
         useIf2Stage = false,
         nFetchBufferDepth = 2,
@@ -79,31 +80,36 @@ trait WAESP32AU1V010F extends EstiveParams {
         // ------------------------------
         //       NEXT-LINE PREDICTOR
         // ------------------------------
-        useNlp = false,
-        nBtbLine = 32,
+        useNlp = true,
+        nBtbLine = 8,
+        useBht = true,
         nBhtSet = 8,
         nBhtSetEntry = 128,
         nBhtBit = 2,
+        useRsb = true,
         useRsbSpec = true,
+        useRsbSpecReg = true,
         nRsbDepth = 32,
+        useNlpInfoReg = true,
         useNlpBack = true,
 
         // ------------------------------
         //           BACK END
         // ------------------------------
         usePriv = Array("M"),
-        useExt = Array("Zifencei"),
+        useExt = Array("M", "Zifencei"),
         nExStage = 1,
         useMemStage = true,
-        useMulMode = "MUL3H2L1",
+        useMulMode = "MUL1H3L3",
         nMulAddLevel = 3,
         nClMulXorLevel = 3,
         useMulDivReg = true,
-        useBranchReg = true,
+        useBruBranchReg = true,
+        useDMemReqBack = true,
         useDMemReqReg = true,
         useDMemReadReg = true,
         useDMemWriteReg = true,
-        useGprBypass = false,
+        useGprBypass = true,
 
         // ------------------------------
         //              CORE
@@ -115,13 +121,14 @@ trait WAESP32AU1V010F extends EstiveParams {
           "h00000200",
           "h00000240"
         ),
-        nCTimerIrqId = Array(
+        nCTimerIrqMap = Array(
           16, 17
         ),
         nHpmOffset = "h00010000",
-        isHpmAct = Array(),
+        isHpmAct = Array("ALL"),
         hasHpmMap = Array(),
-        nPltfIrqId = Array(),
+        nIrqBusBit = 32,
+        nIrqBusMap = Array(),
 
         useScratch = true,
         nScratchAddrBase = nScratchAddrBase,
@@ -221,6 +228,16 @@ trait WAESP32AU1V010F extends EstiveParams {
   def pIOPltf: Array[IOPltfParams]
 
   // ******************************
+  //            DISPLAY
+  // ******************************
+  def useDisplay: Boolean
+  def nDisplayAddrBase: String
+  def nDisplayDataByte: Int
+  def nDisplayMilkDepth: Int
+  def hasDisplayVgaRes: Array[String]
+  def nDisplayVgaDepth: Int
+
+  // ******************************
   //           INTERFACE
   // ******************************
   // ------------------------------
@@ -236,6 +253,17 @@ trait WAESP32AU1V010F extends EstiveParams {
   def useAxi4: Boolean
   def nAxi4AddrBase: String
   def nAxi4Byte: String
+
+  // ------------------------------
+  //              MIG
+  // ------------------------------
+  def useMig: Boolean
+  def nMigAddrBase: String
+  def nMigByte: String
+  def nMigDataByte: Int
+  def nMigReqFifoDepth: Int
+  def nMigAckFifoDepth: Int
+  def nMigReadFifoDepth: Int
 
   // ******************************
   //            MEMORY
@@ -278,12 +306,12 @@ object WAESP32AU1V010FNexysA7100T extends App {
   )
 }
 
-class WAESP32AU1V010FMini extends WAESP32AU1V010F
-                                with BoardMini
+class WAESP32AU1V010FNexysA7100TCore extends WAESP32AU1V010F
+                                with BoardNexysA7100TCore
 
-object WAESP32AU1V010FMini extends App {
+object WAESP32AU1V010FNexysA7100TCore extends App {
   _root_.circt.stage.ChiselStage.emitSystemVerilog(
-    new Estive(new WAESP32AU1V010FMini()),
+    new Estive(new WAESP32AU1V010FNexysA7100TCore()),
     firtoolOpts = Array.concat(
       Array(
         "--disable-all-randomization",

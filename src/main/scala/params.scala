@@ -3,7 +3,7 @@
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2024-06-27 07:04:57 pm                                       *
+ * Last Modified: 2024-08-21 09:38:03 am                                       *
  * Modified By: Mathieu Escouteloup                                            *
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
@@ -17,18 +17,21 @@ package herd.pltf.estive
 
 import chisel3._
 import chisel3.util._
+import Array._
 
 import herd.common.core._
 import herd.common.gen._
 import herd.common.mem.milk._
 import herd.common.mem.axi4._
 import herd.common.mem.asram._
+import herd.common.mem.mig._
 import herd.common.mem.ram._
 import herd.core.aubrac._
 import herd.core.salers._
 import herd.core.abondance._
 import herd.io.pltf._
 import herd.io.dma._
+import herd.io.display._
 
 
 trait EstiveParams extends GenParams {    
@@ -73,6 +76,13 @@ trait EstiveParams extends GenParams {
     return a
   }  
   def nHart: Int = pHart.size
+  def nContext: Int = {
+    var x: Int = 0
+    for (ce <- 0 until nCheptel) {
+      x = x + pCheptel(ce).nContext
+    }
+    return x
+  }
   
   def pMPort: Array[MilkParams] = {
     var php: Array[MilkParams] = Array()
@@ -143,7 +153,7 @@ trait EstiveParams extends GenParams {
   def nDmaMilkDepth: Int
   def nDmaBufferDepth: Int
 
-  def pDmaPort: MilkParams = new MilkConfig(
+  def pDmaMilk: MilkParams = new MilkConfig(
     isSim = isSim,
 
     readOnly = false,
@@ -156,7 +166,7 @@ trait EstiveParams extends GenParams {
   )
 
   def pDma: DmaParams = new DmaConfig (
-    pMilk = pDmaPort,
+    pMilk = pDmaMilk,
     pPort = Array(pBus),
 
     nAddrBase = nDmaAddrBase,
@@ -170,14 +180,48 @@ trait EstiveParams extends GenParams {
   ) 
 
   // ******************************
+  //            DISPLAY
+  // ******************************
+  def useDisplay: Boolean
+  def nDisplayAddrBase: String
+  def nDisplayDataByte: Int
+  def nDisplayMilkDepth: Int
+  def useVga: Boolean = useDisplay
+  def hasDisplayVgaRes: Array[String]
+  def nDisplayVgaDepth: Int
+
+  def pDisplayMilk: MilkParams = new MilkConfig(
+    isSim = isSim,
+
+    readOnly = true,
+    nHart = 1,
+    nAddrBit = nAddrBit,
+    useAmo = false,
+    nDataByte = nDisplayDataByte
+  )
+
+  def pDisplay: DisplayParams = new DisplayConfig (
+    pMilk = pDisplayMilk,
+    pPort = Array(pBus),
+
+    nAddrBase = nDisplayAddrBase,
+
+    useReqReg = true,
+    nVdmaMemFifoDepth = nDisplayMilkDepth,
+    hasVgaRes = hasDisplayVgaRes,
+    nVgaFifoDepth = nDisplayVgaDepth,
+    nVgaFifoSync = 2
+  ) 
+
+  // ******************************
   //              BUS
   // ******************************
   def pBPort: Array[MilkParams] = {
     var pb = Array[MilkParams]()
 
     if (useDma) {
-      pb = pb :+ pDmaPort
-      pb = pb :+ pDmaPort
+      pb = pb :+ pDmaMilk
+      pb = pb :+ pDmaMilk
     }
     pb = Array.concat(pb, pMPort)
 
@@ -191,6 +235,28 @@ trait EstiveParams extends GenParams {
   // ******************************
   def pIOPltf: Array[IOPltfParams]
   def nIOPltf: Int = pIOPltf.size
+
+  def nIrqBusBit: Int = {
+    var bit: Int = 0
+    for (ce <- 0 until nCheptel) {
+      if (pCheptel(ce).nIrqBusBit > bit) {
+        bit = pCheptel(ce).nIrqBusBit
+      }
+    }
+    return bit
+  }
+
+  def nPlic: Int = {
+    var pl: Int = 0
+
+    for (pio <- pIOPltf) {
+      if (pio.usePlic) {
+        pl = pl + 1
+      }
+    }
+
+    return pl
+  }
 
   def nPAdvTimer: Int = {
     var at: Int = 0
@@ -360,6 +426,35 @@ trait EstiveParams extends GenParams {
 
   def pAxi4: Axi4Params = pMilkAxi4.pAxi4
 
+  // ------------------------------
+  //              MIG
+  // ------------------------------
+  def useMig: Boolean
+  def nMigAddrBase: String
+  def nMigByte: String
+  def nMigDataByte: Int
+  def nMigReqFifoDepth: Int
+  def nMigAckFifoDepth: Int
+  def nMigReadFifoDepth: Int
+
+  def pMilkMig: MilkMigParams = new MilkMigConfig (
+    pPort = if (useDisplay) {
+      Array(pBus, pDisplayMilk)      
+    } else {
+      Array(pBus)
+    }                                   ,
+
+    nAddrBase = nMigAddrBase            ,
+    nByte = nMigByte                    ,
+    nDataByte = nMigDataByte            ,
+
+    nReqFifoDepth = nMigReqFifoDepth    ,
+    nAckFifoDepth = nMigAckFifoDepth    ,
+    nReadFifoDepth = nMigReadFifoDepth
+  )
+
+  def pMig: MigParams = pMilkMig.pMig
+
   // ******************************
   //            MEMORY
   // ******************************
@@ -445,15 +540,21 @@ trait EstiveParams extends GenParams {
       }
       for (pio <- pIOPltf) {
         pmem = pmem :+ pio
-      }      
+      }     
+      if (useDisplay) {
+        pmem = pmem :+ pDisplay
+      }  
       if (useDma) {
         pmem = pmem :+ pDma
-      }
+      }   
       if (useASram) {
         pmem = pmem :+ pMilkASram
       }
       if (useAxi4) {
         pmem = pmem :+ pMilkAxi4
+      }
+      if (useMig) {
+        pmem = pmem :+ pMilkMig
       }
       pmem
     }                                   ,
@@ -504,6 +605,16 @@ case class EstiveConfig (
   nDmaBufferDepth: Int,
 
   // ******************************
+  //            DISPLAY
+  // ******************************
+  useDisplay: Boolean,
+  nDisplayAddrBase: String,
+  nDisplayDataByte: Int,
+  nDisplayMilkDepth: Int,
+  hasDisplayVgaRes: Array[String],
+  nDisplayVgaDepth: Int,
+
+  // ******************************
   //              I/Os
   // ******************************
   pIOPltf: Array[IOPltfParams],
@@ -524,6 +635,17 @@ case class EstiveConfig (
   useAxi4: Boolean,
   nAxi4AddrBase: String,
   nAxi4Byte: String,
+
+  // ------------------------------
+  //              MIG
+  // ------------------------------
+  useMig: Boolean,
+  nMigAddrBase: String,
+  nMigByte: String,
+  nMigDataByte: Int,
+  nMigReqFifoDepth: Int,
+  nMigAckFifoDepth: Int,
+  nMigReadFifoDepth: Int,
 
   // ******************************
   //             MEMORY

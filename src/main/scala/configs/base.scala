@@ -3,7 +3,7 @@
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2024-06-12 02:31:54 pm                                       *
+ * Last Modified: 2024-08-21 09:33:52 am                                       *
  * Modified By: Mathieu Escouteloup                                            *
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
@@ -70,6 +70,7 @@ class EstiveConfigBase extends EstiveParams {
         //           FRONT END
         // ------------------------------
         nFetchBit = 32,
+        usePcBranchReg = false,
         useIf1Stage = false,
         useIf2Stage = false,
         nFetchBufferDepth = 2,
@@ -80,12 +81,16 @@ class EstiveConfigBase extends EstiveParams {
         //       NEXT-LINE PREDICTOR
         // ------------------------------
         useNlp = true,
-        nBtbLine = 8,
+        nBtbLine = 16,
+        useBht = true,
         nBhtSet = 8,
         nBhtSetEntry = 128,
         nBhtBit = 2,
+        useRsb = true,
         useRsbSpec = true,
+        useRsbSpecReg = true,
         nRsbDepth = 8,
+        useNlpInfoReg = false,
         useNlpBack = false,
 
         // ------------------------------
@@ -99,7 +104,8 @@ class EstiveConfigBase extends EstiveParams {
         nMulAddLevel = 3,
         nClMulXorLevel = 3,
         useMulDivReg = true,
-        useBranchReg = true,
+        useBruBranchReg = true,
+        useDMemReqBack = false,
         useDMemReqReg = false,
         useDMemReadReg = true,
         useDMemWriteReg = true,
@@ -115,13 +121,14 @@ class EstiveConfigBase extends EstiveParams {
           "h00000200",
           "h00000240"
         ),
-        nCTimerIrqId = Array(
+        nCTimerIrqMap = Array(
           16, 17
         ),
         nHpmOffset = "h00010000",
         isHpmAct = Array("ALL"),
         hasHpmMap = Array(),
-        nPltfIrqId = Array(),
+        nIrqBusBit = 32,
+        nIrqBusMap = Array(),
         useScratch = true,
         nScratchAddrBase = nScratchAddrBase,
         nScratchByte = nScratchByte,
@@ -222,49 +229,61 @@ class EstiveConfigBase extends EstiveParams {
 
     isSim                 = isSim                 ,
 
+    nContext              = nContext              ,
     nAddrBit              = nAddrBit              ,
     nAddrBase             = "h18000000"           ,
 
     useHw                 = useHw                 ,
 
     useReqReg             = true                  ,
+    nIrqBusBit            = nIrqBusBit            ,
+    nPlicOffset           = "h00000000"           ,
+    nPlicPrio             = 8                     ,
+    nSwIrqOffset          = "h04000000"           ,
     nPAdvTimerOffset      = Array(
       "h04000000",
-      "h04000080"
+      "h04000080",
+      "h04000100",
+      "h04000180",
+      "h04000200",
+      "h04000280"
+    )                                             ,
+    nPAdvTimerIrqBus      = Array(
+      1, 2, 3, 4, 5, 6
     )                                             ,
     nPTimerOffset         = Array(
-      "h04000100",
-      "h04000140"
+      "h04010c00",
+      "h04010c40"
     )                                             ,
     nGpio32Offset         = Array(
-      "h04000400",
-      "h04000480",
-      "h04000500",
-      "h04000580"
+      "h04011000",
+      "h04011080",
+      "h04011100",
+      "h04011180"
     )                                             ,
     nSpiOffset            = Array(
-      "h04011000"
+      "h04012000"
     )                                             ,
     nSpiSlave             = Array(
       1
     )                                             ,
     nSpiFifoDepth         = 8                     ,
-      nUartOffset           = Array(
-      "h04011200"
+    nUartOffset           = Array(
+      "h04012400"
     )                                             ,
     nUartFifoDepth        = 8                     ,
-      nI2cOffset            = Array(
-      "h04011400"
+    nI2cOffset            = Array(
+      "h04012800"
     )                                             ,
     nI2cFifoDepth         = 8                     ,
-      nScan7sOffset         = Array(
-      "h04012000"
+    nScan7sOffset         = Array(
+      "h04013000"
     )                                             ,
     nPs2KeyboardOffset    = Array(
-      "h04010800"
+      "h04013400"
     )                                             ,
     nPs2KeyboardFifoDepth = 8                     ,
-      nEthMacOffset         = Array(
+    nEthMacOffset         = Array(
       "h04080000"
     )                                             ,
     hasEthMacFormat       = Array("RMII")         ,     
@@ -277,6 +296,21 @@ class EstiveConfigBase extends EstiveParams {
     nD32Offset            = Array()               ,    
     nD32FifoDepth         = 8             
   ))
+
+  // ******************************
+  //            DISPLAY
+  // ******************************
+  def useDisplay: Boolean = true
+  def nDisplayAddrBase: String = "h1e000000"
+  def nDisplayDataByte: Int = 16
+  def nDisplayMilkDepth: Int = 16
+  def hasDisplayVgaRes: Array[String] = Array(
+    "640x480p 60Hz",
+    "800x600p 60Hz",
+    "1280x720p 60Hz", 
+    "1920x1080p 60Hz"
+  )
+  def nDisplayVgaDepth: Int = 16
 
   // ******************************
   //           INTERFACE
@@ -294,6 +328,17 @@ class EstiveConfigBase extends EstiveParams {
   def useAxi4: Boolean = false
   def nAxi4AddrBase: String = "h80000000"
   def nAxi4Byte: String = "h00080000"
+
+  // ------------------------------
+  //              MIG
+  // ------------------------------
+  def useMig: Boolean = false
+  def nMigAddrBase: String = "h80000000"
+  def nMigByte: String = "h08000000"
+  def nMigDataByte: Int = 16
+  def nMigReqFifoDepth: Int = 8
+  def nMigAckFifoDepth: Int = 8
+  def nMigReadFifoDepth: Int = 8
 
   // ******************************
   //            MEMORY

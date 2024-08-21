@@ -3,7 +3,7 @@
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2024-05-24 09:26:03 am                                       *
+ * Last Modified: 2024-08-21 09:37:56 am                                       *
  * Modified By: Mathieu Escouteloup                                            *
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
@@ -23,8 +23,11 @@ import herd.common.core.{SbeBus}
 import herd.common.mem.milk._
 import herd.common.mem.asram._
 import herd.common.mem.axi4._
+import herd.common.mem.mig._
 import herd.common.mem.ram._
 import herd.io.dma._
+import herd.io.display._
+import herd.io.display.vga.{VgaIO, RES}
 import herd.io.periph.uart.{UartIO}
 import herd.io.periph.ps2.{Ps2IO}
 import herd.io.periph.spi.{SpiIO}
@@ -36,6 +39,8 @@ import herd.io.pltf._
 
 class Estive (p: EstiveParams) extends Module {
   require ((p.nCheptel == 1), "Only one cheptel is possible.")
+  require ((!p.useDisplay || p.useMig), "MIG interface is necesary to use Display.")
+  require ((p.nPlic == 1), "Only one PLIC is possible.")
   
   val io = IO(new Bundle {
     val o_pwm = Vec(p.nPAdvTimer, Output(Bool()))
@@ -62,7 +67,19 @@ class Estive (p: EstiveParams) extends Module {
     val b_d32 = Vec(p.nD32, new D32IO())
 
     val b_asram = if (p.useASram) Some(new ASramIO(p.pASram)) else None
-    val b_axi4 = if (p.useAxi4) Some(new Axi4IO(p.pAxi4)) else None    
+    val b_axi4 = if (p.useAxi4) Some(new Axi4IO(p.pAxi4)) else None  
+
+    val clk_mig = if (p.useMig) Some(Input(Clock())) else None
+    val rst_mig = if (p.useMig) Some(Input(Bool())) else None
+    val b_mig = if (p.useMig) Some(new MigIO(p.pMig)) else None   
+
+    val clk_vdma = if (p.useDisplay) Some(Input(Clock())) else None
+    val rst_vdma = if (p.useDisplay) Some(Input(Bool())) else None
+
+    val clk_vga = if (p.useVga) Some(Input(Clock())) else None
+    val rst_vga = if (p.useVga) Some(Input(Bool())) else None
+    val o_vga_res = if (p.useVga) Some(Output(UInt(RES.NBIT.W))) else None
+    val b_vga = if (p.useVga) Some(new VgaIO()) else None
 
     val o_sim = if (p.isSim) Some(Output(new EstiveSimBus(p))) else None
     val o_sbe = if (p.isSim) Some(Output(Vec(p.nCommit, new SbeBus(p.nHart, p.nAddrBit, p.nInstrBit, p.nDataBit)))) else None
@@ -83,38 +100,38 @@ class Estive (p: EstiveParams) extends Module {
     val m_io = Module(new IOPltf(pio))
     m_io
   } 
-//  val m_io = Module(new IOPltf(p.pIO))
+  val m_display = if (p.useDisplay) Some(Module(new Display(p.pDisplay))) else None
   val m_asram = if (p.useASram) Some(Module(new MilkASram(p.pMilkASram))) else None 
   val m_axi4 = if (p.useAxi4) Some(Module(new MilkAxi4(p.pMilkAxi4))) else None 
+  val m_mig = if (p.useMig) Some(Module(new MilkMig(p.pMilkMig))) else None 
 
   // ******************************
   //           INTERRUPTS
   // ******************************  
-  var ha: Int = 0
-  for (ce <- 0 until p.nCheptel) {
-    for (ch <- 0 until p.pCheptel(ce).nHart) {
-//      m_cheptel(ce).io.i_irq_mei(ch) := m_io.io.o_irq_mei(ha)
-//      m_cheptel(ce).io.i_irq_msi(ch) := m_io.io.o_irq_msi(ha)
-      m_cheptel(ce).io.i_irq_mei(ch) := 0.B
-      m_cheptel(ce).io.i_irq_msi(ch) := 0.B
-      ha = ha + 1        
-    }
-  }  
+  var v_xirq: Int = 0
 
-  // ******************************
-  //              DMA
-  // ******************************  
-  if (p.useDma) {
-    if (p.useHw) {
-      var ha: Int = 0
-      for (ce <- 0 until p.nCheptel) {
-        for (ch <- 0 until p.pCheptel(ce).nHart) {
-          m_dma.get.io.b_hw.get(ha) <> m_cheptel(ce).io.b_hw.get(ch).mem
-          ha = ha + 1        
-        }
-      }
-    }
+  val w_irq_bus = Wire(Vec(p.nIrqBusBit, Bool()))
+
+  for (ib <- 0 until p.nIrqBusBit) {
+    w_irq_bus(ib) := 0.B
   }
+
+  for (ce <- 0 until p.nCheptel) {
+    m_cheptel(ce).io.i_irq_sw := 0.U
+    m_cheptel(ce).io.i_irq_ext := 0.U
+    for (iop <- 0 until p.nIOPltf) {
+      if (p.pIOPltf(iop).useSwIrq) {
+        m_cheptel(ce).io.i_irq_sw := m_io(0).io.o_irq_sw.get(v_xirq + p.pCheptel(ce).nContext - 1, v_xirq)
+      } 
+      if (p.pIOPltf(iop).usePlic) {
+        m_cheptel(ce).io.i_irq_ext := m_io(0).io.o_irq_ext.get(v_xirq + p.pCheptel(ce).nContext - 1, v_xirq)
+      }      
+    }
+
+    v_xirq = v_xirq + p.pCheptel(ce).nContext
+
+    m_cheptel(ce).io.i_irq_bus := w_irq_bus
+  } 
   
   // ******************************
   //        BUS INTERCONNECT
@@ -221,11 +238,19 @@ class Estive (p: EstiveParams) extends Module {
     sp = sp + 1  
   } 
 
-  // DMA
-  if (p.useDma) {
-//    m_io.io.i_dma_irq.get := m_dma.get.io.o_irq
-    m_dma.get.io.b_port <> m_bus.io.b_s(sp)
-    sp = sp + 1
+  // PLIC / IRQ
+  for (ib <- 0 until p.nIrqBusBit) {
+    for (iop <- 0 until p.nIOPltf) {
+      when (m_io(iop).io.o_irq_bus(ib)) {
+        w_irq_bus(ib) := true.B
+      }
+    }
+  }
+
+  for (iop <- 0 until p.nIOPltf) {
+    if (p.pIOPltf(iop).usePlic) {
+      m_io(iop).io.i_irq_bus.get := w_irq_bus
+    }
   }
 
 //  // GPIO
@@ -345,6 +370,44 @@ class Estive (p: EstiveParams) extends Module {
     }
   } 
 
+  // ******************************
+  //            DISPLAY
+  // ******************************  
+  if (p.useDisplay) {
+    m_display.get.io.b_port <> m_bus.io.b_s(sp)
+    sp = sp + 1
+
+    m_display.get.io.clk_vdma := io.clk_vdma.get
+    m_display.get.io.rst_vdma := io.rst_vdma.get
+
+    m_display.get.io.clk_vga := io.clk_vga.get
+    m_display.get.io.rst_vga := io.rst_vga.get
+    io.o_vga_res.get := m_display.get.io.o_vga_res
+    m_display.get.io.b_vga <> io.b_vga.get
+  }
+
+  // ******************************
+  //              DMA
+  // ****************************** 
+  if (p.useDma) {
+    if (p.useHw) {
+      var ha: Int = 0
+      for (ce <- 0 until p.nCheptel) {
+        for (ch <- 0 until p.pCheptel(ce).nHart) {
+          m_dma.get.io.b_hw.get(ha) <> m_cheptel(ce).io.b_hw.get(ch).mem
+          ha = ha + 1        
+        }
+      }
+    }
+
+//    m_io.io.i_dma_irq.get := m_dma.get.io.o_irq
+    m_dma.get.io.b_port <> m_bus.io.b_s(sp)
+    sp = sp + 1
+  }
+
+  // ******************************
+  //           INTERFACE
+  // ****************************** 
   // ------------------------------
   //             ASRAM
   // ------------------------------
@@ -365,11 +428,31 @@ class Estive (p: EstiveParams) extends Module {
   }
 
   // ------------------------------
-  //             AXI
+  //              AXI
   // ------------------------------
   if (p.useAxi4) {
     m_axi4.get.io.b_milk <> m_bus.io.b_s(sp)
     m_axi4.get.io.b_axi4 <> io.b_axi4.get
+    sp = sp + 1
+  }
+
+  // ------------------------------
+  //              MIG
+  // ------------------------------
+  if (p.useMig) {
+    m_mig.get.io.clk_milk(0) := clock
+    m_mig.get.io.rst_milk(0) := reset
+    m_mig.get.io.b_milk(0) <> m_bus.io.b_s(sp)
+
+    if (p.useDisplay) {
+      m_mig.get.io.clk_milk(1) := io.clk_vdma.get
+      m_mig.get.io.rst_milk(1) := io.rst_vdma.get
+      m_mig.get.io.b_milk(1) <> m_display.get.io.b_milk
+    }
+
+    m_mig.get.io.clk_mig := io.clk_mig.get
+    m_mig.get.io.rst_mig := io.rst_mig.get
+    m_mig.get.io.b_mig <> io.b_mig.get
     sp = sp + 1
   }
 
@@ -412,6 +495,11 @@ class Estive (p: EstiveParams) extends Module {
   for (iop <- 0 until p.nIOPltf) {
     m_io(iop).report(iop)
   }  
+  if (p.useDisplay) m_display.get.report()
+  if (p.useDma) m_dma.get.report()
+  if (p.useASram) m_asram.get.report()
+  if (p.useAxi4) m_axi4.get.report()
+  if (p.useMig) m_mig.get.report()
   println("******************************")
 
   // ******************************

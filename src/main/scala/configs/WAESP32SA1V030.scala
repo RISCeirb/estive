@@ -3,7 +3,7 @@
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2024-06-27 07:04:42 pm                                       *
+ * Last Modified: 2024-08-21 09:34:35 am                                       *
  * Modified By: Mathieu Escouteloup                                            *
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
@@ -71,6 +71,7 @@ trait WAESP32SA1V030 extends EstiveParams {
         //           FRONT END
         // ------------------------------
         nFetchBit = 64,
+        usePcBranchReg = false,
         useIf1Stage = false,
         useIf2Stage = true,
         nFetchBufferDepth = 8,  
@@ -82,11 +83,15 @@ trait WAESP32SA1V030 extends EstiveParams {
         // ------------------------------
         useNlp = true,
         nBtbLine = 32,
-        nBhtSet = 32,
+        useBht = true,
+        nBhtSet = 8,
         nBhtSetEntry = 128,
         nBhtBit = 2,
+        useRsb = true,
         useRsbSpec = true,
+        useRsbSpecReg = true,
         nRsbDepth = 32,
+        useNlpInfoReg = false,
         useNlpBack = false,
 
         // ------------------------------
@@ -106,7 +111,7 @@ trait WAESP32SA1V030 extends EstiveParams {
         nMulAddLevel = 3,
         nClMulXorLevel = 3,
         useMulDivReg = true,
-        useBranchReg = true,
+        useBruBranchReg = true,
         nLsuMemDepth = 2,
         nGprReadPhy = 4,
         nGprWritePhy = 2,
@@ -122,13 +127,14 @@ trait WAESP32SA1V030 extends EstiveParams {
           "h00000200",
           "h00000240"
         ),
-        nCTimerIrqId = Array(
+        nCTimerIrqMap = Array(
           16, 17
         ),
         nHpmOffset = "h00010000",
         isHpmAct = Array("ALL"),
         hasHpmMap = Array(),
-        nPltfIrqId = Array(),
+        nIrqBusBit = 32,
+        nIrqBusMap = Array(),
         
         useScratch = true,
         nScratchAddrBase = nScratchAddrBase,
@@ -227,6 +233,16 @@ trait WAESP32SA1V030 extends EstiveParams {
   def pIOPltf: Array[IOPltfParams]
 
   // ******************************
+  //            DISPLAY
+  // ******************************
+  def useDisplay: Boolean
+  def nDisplayAddrBase: String
+  def nDisplayDataByte: Int
+  def nDisplayMilkDepth: Int
+  def hasDisplayVgaRes: Array[String]
+  def nDisplayVgaDepth: Int
+
+  // ******************************
   //           INTERFACE
   // ******************************
   // ------------------------------
@@ -242,6 +258,17 @@ trait WAESP32SA1V030 extends EstiveParams {
   def useAxi4: Boolean
   def nAxi4AddrBase: String
   def nAxi4Byte: String
+
+  // ------------------------------
+  //              MIG
+  // ------------------------------
+  def useMig: Boolean
+  def nMigAddrBase: String
+  def nMigByte: String
+  def nMigDataByte: Int
+  def nMigReqFifoDepth: Int
+  def nMigAckFifoDepth: Int
+  def nMigReadFifoDepth: Int
 
   // ******************************
   //            MEMORY
