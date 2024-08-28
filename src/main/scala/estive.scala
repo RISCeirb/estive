@@ -3,7 +3,7 @@
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2024-07-12 10:09:37 am                                       *
+ * Last Modified: 2024-08-28 11:57:25 am                                       *
  * Modified By: Mathieu Escouteloup                                            *
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
@@ -92,9 +92,9 @@ class Estive (p: EstiveParams) extends Module {
   } 
   val m_dma = if (p.useDma) Some(Module(new Dma(p.pDma))) else None
   val m_bus = Module(new MilkCrossbar(p.pBusCross))
-  val m_boot = Module(new MilkDataRam(p.pBoot))
-  val m_irom = if (p.useiRom) Some(Module(new MilkDataRam(p.piRom))) else None 
-  val m_iram = if (p.useiRam) Some(Module(new MilkDataRam(p.piRam))) else None 
+  val m_boot = Module(new MilkByteRam(p.pBoot))
+  val m_irom = if (p.useiRom) Some(Module(new MilkByteRam(p.piRom))) else None 
+  val m_iram = if (p.useiRam) Some(Module(new MilkByteRam(p.piRam))) else None 
   val m_io = for (pio <- p.pIOPltf) yield {
     val m_io = Module(new IOPltf(pio))
     m_io

@@ -3,7 +3,7 @@
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2024-07-09 11:59:21 am                                       *
+ * Last Modified: 2024-08-28 02:52:58 pm                                       *
  * Modified By: Mathieu Escouteloup                                            *
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
@@ -184,8 +184,8 @@ trait EstiveParams extends GenParams {
     useReqReg = true,
     nVdmaMemFifoDepth = nDisplayMilkDepth,
     hasVgaRes = hasDisplayVgaRes,
-    nVgaFifoDepth = nDisplayVgaDepth,
-    nVgaFifoSync = 2
+    nVgaBufferDepth = nDisplayVgaDepth,
+    nVgaBufferSync = 2
   ) 
 
   // ******************************
