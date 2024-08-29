@@ -3,7 +3,7 @@
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2024-07-25 05:14:59 pm                                       *
+ * Last Modified: 2024-08-29 09:50:49 am                                       *
  * Modified By: Mathieu Escouteloup                                            *
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
@@ -33,7 +33,7 @@ trait WAESP32AU1V010F extends EstiveParams {
   //            GLOBAL
   // ------------------------------
   def isSim: Boolean 
-  def hasSimMem : Boolean  
+  def hasSimMem: Boolean  
 
   def pcBoot: String
 
@@ -75,8 +75,8 @@ trait WAESP32AU1V010F extends EstiveParams {
         // ------------------------------
         //       NEXT-LINE PREDICTOR
         // ------------------------------
-        useNlp = true,
-        nBtbLine = 8,
+        useNlp = false,
+        nBtbLine = 32,
         useBht = true,
         nBhtSet = 8,
         nBhtSetEntry = 128,
@@ -93,7 +93,7 @@ trait WAESP32AU1V010F extends EstiveParams {
         // ------------------------------
         usePriv = Array("M"),
         useExt = Array("M", "Zifencei"),
-        nExStage = 1,
+        nExStage = 2,
         useMemStage = true,
         useMulMode = "MUL1H3L3",
         nMulAddLevel = 3,
