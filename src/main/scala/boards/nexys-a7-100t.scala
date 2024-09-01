@@ -3,7 +3,7 @@
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2024-08-28 03:49:42 pm                                       *
+ * Last Modified: 2024-08-30 08:53:34 am                                       *
  * Modified By: Mathieu Escouteloup                                            *
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
@@ -98,7 +98,8 @@ trait BoardNexysA7100T extends EstiveParams {
     )                                             ,
     nUartFifoDepth        = 8                     ,
     nI2cOffset            = Array(
-      "h04011400"
+      "h04011400",
+      "h04011480"
     )                                             ,
     nI2cFifoDepth         = 8                     ,
     nScan7sOffset         = Array(

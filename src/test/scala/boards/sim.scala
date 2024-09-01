@@ -3,7 +3,7 @@
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2024-07-09 11:35:11 am                                       *
+ * Last Modified: 2024-09-01 07:02:41 pm                                       *
  * Modified By: Mathieu Escouteloup                                            *
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
@@ -93,18 +93,19 @@ trait BoardSim extends EstiveParams {
       "h04011200"
     )                                             ,
     nUartFifoDepth        = 8                     ,
-      nI2cOffset            = Array(
-      "h04011400"
+    nI2cOffset            = Array(
+      "h04011400",
+      "h04011480"
     )                                             ,
     nI2cFifoDepth         = 8                     ,
-      nScan7sOffset         = Array(
+    nScan7sOffset         = Array(
       "h04012000"
     )                                             ,
     nPs2KeyboardOffset    = Array(
       "h04010800"
     )                                             ,
     nPs2KeyboardFifoDepth = 8                     ,
-      nEthMacOffset         = Array(
+      nEthMacOffset       = Array(
       "h04080000"
     )                                             ,
     hasEthMacFormat       = Array(
