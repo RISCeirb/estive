@@ -1,10 +1,10 @@
 /*
- * File: base.scala
+ * File: base.scala                                                            *
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2024-07-19 02:51:29 pm
- * Modified By: Mathieu Escouteloup
+ * Last Modified: 2024-09-04 08:16:42 am                                       *
+ * Modified By: Mathieu Escouteloup                                            *
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
  * Copyright (c) 2024 HerdWare                                                 *
@@ -252,11 +252,14 @@ class EstiveConfigBase extends EstiveParams {
       "h04011200"
     )                                             ,
     nUartFifoDepth        = 8                     ,
-      nI2cOffset            = Array(
+    nI2cOffset            = Array(
       "h04011400"
     )                                             ,
     nI2cFifoDepth         = 8                     ,
-      nScan7sOffset         = Array(
+    nI2cTarget            = Array(
+      1
+    )                                             ,
+    nScan7sOffset         = Array(
       "h04012000"
     )                                             ,
     nPs2KeyboardOffset    = Array(

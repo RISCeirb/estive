@@ -1,10 +1,10 @@
 /*
- * File: cmod-a7-35t.scala
+ * File: cmod-a7-35t.scala                                                     *
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2024-07-19 02:51:13 pm
- * Modified By: Mathieu Escouteloup
+ * Last Modified: 2024-09-04 08:17:26 am                                       *
+ * Modified By: Mathieu Escouteloup                                            *
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
  * Copyright (c) 2024 HerdWare                                                 *
@@ -97,6 +97,9 @@ trait BoardCmodA735T extends EstiveParams {
       "h04011400"
     )                                             ,
     nI2cFifoDepth         = 8                     ,
+    nI2cTarget            = Array(
+      1
+    )                                             ,
     nScan7sOffset         = Array(
       "h04012000"
     )                                             ,

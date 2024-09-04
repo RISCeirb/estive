@@ -3,7 +3,7 @@
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2024-08-28 02:52:58 pm                                       *
+ * Last Modified: 2024-09-04 08:21:35 am                                       *
  * Modified By: Mathieu Escouteloup                                            *
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
@@ -291,6 +291,18 @@ trait EstiveParams extends GenParams {
     }
 
     return i
+  }
+  
+  def nI2cTarget: Array[Int] = {
+    var target: Array[Int] = Array()
+
+    for (pio <- pIOPltf) {
+      for (i <- 0 until pio.nI2c) {
+        target = target :+ pio.nI2cTarget(i)
+      }
+    }
+
+    return target
   }
   
   def nScan7s: Int = {

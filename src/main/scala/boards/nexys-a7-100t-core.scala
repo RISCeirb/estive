@@ -1,10 +1,10 @@
 /*
- * File: nexys-a7-100t-core.scala
+ * File: nexys-a7-100t-core.scala                                              *
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2024-07-19 02:50:54 pm
- * Modified By: Mathieu Escouteloup
+ * Last Modified: 2024-09-04 08:17:10 am                                       *
+ * Modified By: Mathieu Escouteloup                                            *
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
  * Copyright (c) 2024 HerdWare                                                 *
@@ -85,6 +85,7 @@ trait BoardNexysA7100TCore extends EstiveParams {
     nUartFifoDepth        = 8                     ,
     nI2cOffset            = Array()               ,
     nI2cFifoDepth         = 8                     ,
+    nI2cTarget            = Array()               ,
     nScan7sOffset         = Array()               ,
     nPs2KeyboardOffset    = Array()               ,
     nPs2KeyboardFifoDepth = 8                     ,

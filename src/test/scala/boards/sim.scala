@@ -3,7 +3,7 @@
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2024-09-01 07:02:41 pm                                       *
+ * Last Modified: 2024-09-04 08:15:57 am                                       *
  * Modified By: Mathieu Escouteloup                                            *
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
@@ -98,6 +98,9 @@ trait BoardSim extends EstiveParams {
       "h04011480"
     )                                             ,
     nI2cFifoDepth         = 8                     ,
+    nI2cTarget            = Array(
+      1, 2
+    )                                             ,
     nScan7sOffset         = Array(
       "h04012000"
     )                                             ,
