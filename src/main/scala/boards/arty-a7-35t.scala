@@ -3,7 +3,7 @@
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2024-09-04 08:17:44 am                                       *
+ * Last Modified: 2024-09-04 08:29:30 pm                                       *
  * Modified By: Mathieu Escouteloup                                            *
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
@@ -97,7 +97,7 @@ trait BoardArtyA735T extends EstiveParams {
       "h04011400"
     )                                             ,
     nI2cFifoDepth         = 8                     ,
-    nI2cTarget            = Array(
+    nI2cChannel           = Array(
       1
     )                                             ,
     nScan7sOffset         = Array(

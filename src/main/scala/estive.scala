@@ -3,7 +3,7 @@
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2024-09-04 10:06:42 am                                       *
+ * Last Modified: 2024-09-04 08:30:42 pm                                       *
  * Modified By: Mathieu Escouteloup                                            *
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
@@ -53,7 +53,7 @@ class Estive (p: EstiveParams) extends Module {
     val b_uart = Vec(p.nUart, new UartIO())
     val b_i2c = MixedVec(
       for (i <- 0 until p.nI2c) yield {
-        Vec(p.nI2cTarget(i) ,new I2cIO())
+        Vec(p.nI2cChannel(i) ,new I2cIO())
       }
     )
     val o_seg7 = Vec(p.nScan7s, Output(Vec(8, Output(UInt(9.W)))))
@@ -88,7 +88,6 @@ class Estive (p: EstiveParams) extends Module {
     val o_sbe = if (p.isSim) Some(Output(Vec(p.nCommit, new SbeBus(p.nHart, p.nAddrBit, p.nInstrBit, p.nDataBit)))) else None
 
     val o_dbg = if (p.nEthMac > 0) Some(Output(new EthMacDebug())) else None
-    val o_dbg_i2c = Output(Vec(p.nI2c, UInt(6.W)))
   })  
 
   val m_cheptel = for (pc <- p.pCheptel) yield {
@@ -245,7 +244,6 @@ class Estive (p: EstiveParams) extends Module {
 
     for (iop_i <- 0 until p.pIOPltf(iop).nI2c) {
       m_io(iop).io.b_i2c(iop_i) <> io.b_i2c(i)
-      io.o_dbg_i2c(i) := m_io(iop).io.o_dbg_i2c(iop_i)
       i = i + 1
     }
   } 

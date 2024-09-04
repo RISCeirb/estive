@@ -3,7 +3,7 @@
  * Created Date: 2024-03-28 07:46:20 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2024-09-04 08:22:48 am                                       *
+ * Last Modified: 2024-09-04 08:30:59 pm                                       *
  * Modified By: Mathieu Escouteloup                                            *
  * Email: mathieu.escouteloup@ims-bordeaux.com                                 *
  * -----                                                                       *
@@ -53,7 +53,7 @@ class Sim (p: EstiveParams) extends Module {
     )
     val b_i2c = MixedVec(
       for (i <- 0 until p.nI2c) yield {
-        Vec(p.nI2cTarget(i) ,new I2cIO())
+        Vec(p.nI2cChannel(i) ,new I2cIO())
       }
     )
     val o_seg7 = Vec(p.nScan7s, Output(Vec(8, Output(UInt(9.W)))))
