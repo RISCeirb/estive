@@ -3,7 +3,7 @@
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2024-07-25 05:36:08 pm                                       *
+ * Last Modified: 2024-09-08 09:06:44 am                                       *
  * Modified By: Mathieu Escouteloup                                            *
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
@@ -42,7 +42,7 @@ trait EstiveParams extends GenParams {
   //            GLOBAL
   // ------------------------------
   def isSim: Boolean  
-  def hasSimMem : Boolean
+  def hasSimMem: Boolean
 
   def pcBoot: String
 
@@ -192,8 +192,8 @@ trait EstiveParams extends GenParams {
     useReqReg = true,
     nVdmaMemFifoDepth = nDisplayMilkDepth,
     hasVgaRes = hasDisplayVgaRes,
-    nVgaFifoDepth = nDisplayVgaDepth,
-    nVgaFifoSync = 2
+    nVgaBufferDepth = nDisplayVgaDepth,
+    nVgaBufferSync = 2
   ) 
 
   // ******************************
@@ -321,6 +321,18 @@ trait EstiveParams extends GenParams {
     }
 
     return i
+  }
+  
+  def nI2cChannel: Array[Int] = {
+    var target: Array[Int] = Array()
+
+    for (pio <- pIOPltf) {
+      for (i <- 0 until pio.nI2c) {
+        target = target :+ pio.nI2cChannel(i)
+      }
+    }
+
+    return target
   }
   
   def nScan7s: Int = {
@@ -552,7 +564,7 @@ case class EstiveConfig (
   //            GLOBAL
   // ------------------------------
   isSim: Boolean,  
-  hasSimMem : Boolean,
+  hasSimMem: Boolean,
 
   pcBoot: String,
 

@@ -3,7 +3,7 @@
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2024-07-26 02:49:15 pm                                       *
+ * Last Modified: 2024-09-08 08:59:42 am                                       *
  * Modified By: Mathieu Escouteloup                                            *
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
@@ -29,7 +29,7 @@ trait BoardArtyA735T extends EstiveParams {
   //            GLOBAL
   // ------------------------------
   def isSim: Boolean = false
-  def hasSimMem : Boolean = false
+  def hasSimMem: Boolean = false
   
   def pcBoot: String = "h04000000"
 
@@ -109,6 +109,9 @@ trait BoardArtyA735T extends EstiveParams {
       "h04012800"
     )                                             ,
     nI2cFifoDepth         = 8                     ,
+    nI2cChannel           = Array(
+      1
+    )                                             ,
     nScan7sOffset         = Array(
       "h04013000"
     )                                             ,

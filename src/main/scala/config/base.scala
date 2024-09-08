@@ -1,9 +1,9 @@
 /*
- * File: WAESP32AU1V010.scala                                                  *
+ * File: base.scala                                                            *
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2024-07-25 05:14:55 pm                                       *
+ * Last Modified: 2024-09-08 09:05:43 am                                       *
  * Modified By: Mathieu Escouteloup                                            *
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
@@ -25,26 +25,26 @@ import herd.core.abondance.int.{IntUnitIntf}
 import herd.io.pltf.{IOPltfParams,IOPltfConfig}
 
 
-trait WAESP32AU1V010 extends EstiveParams {
+class EstiveConfigBase extends EstiveParams {
   // ******************************
   //            COMMON
   // ****************************** 
   // ------------------------------
   //            GLOBAL
   // ------------------------------
-  def isSim: Boolean 
-  def hasSimMem : Boolean  
+  def isSim: Boolean = false
+  def hasSimMem: Boolean = false
 
-  def pcBoot: String
+  def pcBoot: String = "h04000000"
 
   // ------------------------------
   //          CORE MAPPING
   // ------------------------------
-  def nIOCoreAddrBase: String
-  def nScratchAddrBase: String
-  def nScratchByte: String
-  def nUnCacheAddrBase: String
-  def nUnCacheByte: String
+  def nIOCoreAddrBase: String = "h10000000"
+  def nScratchAddrBase: String = "h14000000"
+  def nScratchByte: String = "h00000040"
+  def nUnCacheAddrBase: String = "h18000000"
+  def nUnCacheByte: String = "h08000000"
 
   // ******************************
   //            CHEPTEL
@@ -76,7 +76,7 @@ trait WAESP32AU1V010 extends EstiveParams {
         //       NEXT-LINE PREDICTOR
         // ------------------------------
         useNlp = true,
-        nBtbLine = 32,
+        nBtbLine = 16,
         useBht = true,
         nBhtSet = 8,
         nBhtSetEntry = 128,
@@ -84,7 +84,7 @@ trait WAESP32AU1V010 extends EstiveParams {
         useRsb = true,
         useRsbSpec = true,
         useRsbSpecReg = true,
-        nRsbDepth = 32,
+        nRsbDepth = 8,
         useNlpInfoReg = false,
         useNlpBack = false,
 
@@ -102,15 +102,15 @@ trait WAESP32AU1V010 extends EstiveParams {
         useBruBranchReg = true,
         useDMemReqBack = false,
         useDMemReqReg = false,
-        useDMemReadReg = false,
-        useDMemWriteReg = false,
+        useDMemReadReg = true,
+        useDMemWriteReg = true,
         useGprBypass = true,
 
         // ------------------------------
-        //              CORE
+        //              I/Os
         // ------------------------------
         nIOAddrBase = nIOCoreAddrBase,
-        useIOReqReg = false,
+        useIOReqReg = true,
         nMTimerOffset = "h00000000",
         nCTimerOffset = Array(
           "h00000200",
@@ -124,7 +124,6 @@ trait WAESP32AU1V010 extends EstiveParams {
         hasHpmMap = Array(),
         nIrqBusBit = 32,
         nIrqBusMap = Array(),
-
         useScratch = true,
         nScratchAddrBase = nScratchAddrBase,
         nScratchByte = nScratchByte,
@@ -211,26 +210,103 @@ trait WAESP32AU1V010 extends EstiveParams {
   // ******************************
   //              DMA
   // ******************************
-  def useDma: Boolean
-  def nDmaAddrBase: String
-  def nDmaByte: Int
-  def nDmaMilkDepth: Int
-  def nDmaBufferDepth: Int
+  def useDma: Boolean = true
+  def nDmaAddrBase: String = "h1f000000"
+  def nDmaByte: Int = 8
+  def nDmaMilkDepth: Int = 4
+  def nDmaBufferDepth: Int = 8
 
   // ******************************
   //              I/Os
   // ******************************
-  def pIOPltf: Array[IOPltfParams]
+  def pIOPltf: Array[IOPltfParams] = Array(new IOPltfConfig (
+    pPort                 = Array(pBus)           ,
+
+    isSim                 = isSim                 ,
+
+    nContext              = nContext              ,
+    nAddrBit              = nAddrBit              ,
+    nAddrBase             = "h18000000"           ,
+
+    useReqReg             = true                  ,
+    nIrqBusBit            = nIrqBusBit            ,
+    nPlicOffset           = "h00000000"           ,
+    nPlicPrio             = 8                     ,
+    nSwIrqOffset          = "h04000000"           ,
+    nPAdvTimerOffset      = Array(
+      "h04000000",
+      "h04000080",
+      "h04000100",
+      "h04000180",
+      "h04000200",
+      "h04000280"
+    )                                             ,
+    nPAdvTimerIrqBus      = Array(
+      1, 2, 3, 4, 5, 6
+    )                                             ,
+    nPTimerOffset         = Array(
+      "h04010c00",
+      "h04010c40"
+    )                                             ,
+    nGpio32Offset         = Array(
+      "h04011000",
+      "h04011080",
+      "h04011100",
+      "h04011180"
+    )                                             ,
+    nSpiOffset            = Array(
+      "h04012000"
+    )                                             ,
+    nSpiSlave             = Array(
+      1
+    )                                             ,
+    nSpiFifoDepth         = 8                     ,
+    nUartOffset           = Array(
+      "h04012400"
+    )                                             ,
+    nUartFifoDepth        = 8                     ,
+    nI2cOffset            = Array(
+      "h04012800"
+    )                                             ,
+    nI2cFifoDepth         = 8                     ,
+    nI2cChannel           = Array(
+      1
+    )                                             ,
+    nScan7sOffset         = Array(
+      "h04013000"
+    )                                             ,
+    nPs2KeyboardOffset    = Array(
+      "h04013400"
+    )                                             ,
+    nPs2KeyboardFifoDepth = 8                     ,
+    nEthMacOffset         = Array(
+      "h04080000"
+    )                                             ,
+    hasEthMacFormat       = Array("RMII")         ,     
+    nEthMacTxFlowDepth    = 32                    ,    
+    nEthMacTxBuffer       = 4                     ,    
+    nEthMacTxBufferDepth  = 1024                  ,    
+    nEthMacRxFlowDepth    = 32                    ,    
+    nEthMacRxBuffer       = 4                     ,    
+    nEthMacRxBufferDepth  = 1024                  ,    
+    nD32Offset            = Array()               ,    
+    nD32FifoDepth         = 8             
+  ))
 
   // ******************************
   //            DISPLAY
   // ******************************
-  def useDisplay: Boolean
-  def nDisplayAddrBase: String
-  def nDisplayDataByte: Int
-  def nDisplayMilkDepth: Int
-  def hasDisplayVgaRes: Array[String]
-  def nDisplayVgaDepth: Int
+  def useDisplay: Boolean = true
+  def nDisplayAddrBase: String = "h1e000000"
+  def nDisplayDataByte: Int = 16
+  def nDisplayMilkDepth: Int = 16
+  def hasDisplayVgaRes: Array[String] = Array(
+    "640x480p 60Hz",
+    "800x600p 60Hz",
+    "1280x720p 60Hz", 
+    "1920x1080p 60Hz"
+  )
+  def nDisplayVgaDepth: Int = 16
 
   // ******************************
   //           INTERFACE
@@ -238,27 +314,27 @@ trait WAESP32AU1V010 extends EstiveParams {
   // ------------------------------
   //             ASRAM
   // ------------------------------
-  def useASram: Boolean
-  def nASramAddrBase: String
-  def nASramByte: String
+  def useASram: Boolean = true
+  def nASramAddrBase: String = "h80000000"
+  def nASramByte: String = "h00080000"
 
   // ------------------------------
   //             AXI4
   // ------------------------------
-  def useAxi4: Boolean
-  def nAxi4AddrBase: String
-  def nAxi4Byte: String
+  def useAxi4: Boolean = false
+  def nAxi4AddrBase: String = "h80000000"
+  def nAxi4Byte: String = "h00080000"
 
   // ------------------------------
   //              MIG
   // ------------------------------
-  def useMig: Boolean
-  def nMigAddrBase: String
-  def nMigByte: String
-  def nMigDataByte: Int
-  def nMigReqFifoDepth: Int
-  def nMigAckFifoDepth: Int
-  def nMigReadFifoDepth: Int
+  def useMig: Boolean = false
+  def nMigAddrBase: String = "h80000000"
+  def nMigByte: String = "h08000000"
+  def nMigDataByte: Int = 16
+  def nMigReqFifoDepth: Int = 8
+  def nMigAckFifoDepth: Int = 8
+  def nMigReadFifoDepth: Int = 8
 
   // ******************************
   //            MEMORY
@@ -266,30 +342,27 @@ trait WAESP32AU1V010 extends EstiveParams {
   // ------------------------------
   //             BOOT
   // ------------------------------
-  def nBootAddrBase: String
-  def nBootByte: String
+  def nBootAddrBase: String = "h04000000"
+  def nBootByte: String = "h00002000"
 
   // ------------------------------
   //             iROM
   // ------------------------------
-  def useiRom: Boolean
-  def niRomAddrBase: String
-  def niRomByte: String
+  def useiRom: Boolean = true
+  def niRomAddrBase: String = "h08000000"
+  def niRomByte: String = "h00010000"
 
   // ------------------------------
   //             iRAM
   // ------------------------------
-  def useiRam: Boolean
-  def niRamAddrBase: String
-  def niRamByte: String
+  def useiRam: Boolean = true
+  def niRamAddrBase: String = "h0c000000"
+  def niRamByte: String = "h00010000" 
 }
 
-class WAESP32AU1V010CmodA735T extends WAESP32AU1V010
-                                with BoardCmodA735T
-
-object WAESP32AU1V010CmodA735T extends App {
+object EstiveConfigBase extends App {
   _root_.circt.stage.ChiselStage.emitSystemVerilog(
-    new Estive(new WAESP32AU1V010CmodA735T()),
+    new Estive(new EstiveConfigBase()),
     firtoolOpts = Array.concat(
       Array(
         "--disable-all-randomization",
@@ -300,89 +373,3 @@ object WAESP32AU1V010CmodA735T extends App {
     )      
   )
 }
-
-class WAESP32AU1V010ArtyA735T extends WAESP32AU1V010
-                                with BoardArtyA735T
-
-object WAESP32AU1V010ArtyA735T extends App {
-  _root_.circt.stage.ChiselStage.emitSystemVerilog(
-    new Estive(new WAESP32AU1V010ArtyA735T()),
-    firtoolOpts = Array.concat(
-      Array(
-        "--disable-all-randomization",
-        "--strip-debug-info",
-        "--split-verilog"
-      ),
-      args
-    )      
-  )
-}
-
-class WAESP32AU1V010NexysA7100T extends WAESP32AU1V010
-                                with BoardNexysA7100T
-
-object WAESP32AU1V010NexysA7100T extends App {
-  _root_.circt.stage.ChiselStage.emitSystemVerilog(
-    new Estive(new WAESP32AU1V010NexysA7100T()),
-    firtoolOpts = Array.concat(
-      Array(
-        "--disable-all-randomization",
-        "--strip-debug-info",
-        "--split-verilog"
-      ),
-      args
-    )      
-  )
-}
-
-class WAESP32AU1V010Genesys2 extends WAESP32AU1V010
-                                with BoardGenesys2
-
-object WAESP32AU1V010Genesys2 extends App {
-  _root_.circt.stage.ChiselStage.emitSystemVerilog(
-    new Estive(new WAESP32AU1V010Genesys2()),
-    firtoolOpts = Array.concat(
-      Array(
-        "--disable-all-randomization",
-        "--strip-debug-info",
-        "--split-verilog"
-      ),
-      args
-    )      
-  )
-}
-
-class WAESP32AU1V010CW305A7100T extends WAESP32AU1V010
-                                with BoardCW305A7100T
-
-object WAESP32AU1V010CW305A7100T extends App {
-  _root_.circt.stage.ChiselStage.emitSystemVerilog(
-    new Estive(new WAESP32AU1V010CW305A7100T()),
-    firtoolOpts = Array.concat(
-      Array(
-        "--disable-all-randomization",
-        "--strip-debug-info",
-        "--split-verilog"
-      ),
-      args
-    )      
-  )
-}
-
-class WAESP32AU1V010NexysA7100TCore extends WAESP32AU1V010
-                                with BoardNexysA7100TCore
-
-object WAESP32AU1V010NexysA7100TCore extends App {
-  _root_.circt.stage.ChiselStage.emitSystemVerilog(
-    new Estive(new WAESP32AU1V010NexysA7100TCore()),
-    firtoolOpts = Array.concat(
-      Array(
-        "--disable-all-randomization",
-        "--strip-debug-info",
-        "--split-verilog"
-      ),
-      args
-    )      
-  )
-}
-

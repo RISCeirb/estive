@@ -1,9 +1,9 @@
 /*
- * File: WAESP32AU1V210.scala                                                  *
+ * File: WAESP32AU1V030.scala                                                  *
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2024-07-25 05:15:09 pm                                       *
+ * Last Modified: 2024-07-25 05:15:06 pm                                       *
  * Modified By: Mathieu Escouteloup                                            *
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
@@ -25,7 +25,7 @@ import herd.core.abondance.int.{IntUnitIntf}
 import herd.io.pltf.{IOPltfParams,IOPltfConfig}
 
 
-trait WAESP32AU1V210 extends EstiveParams {
+trait WAESP32AU1V030 extends EstiveParams {
   // ******************************
   //            COMMON
   // ****************************** 
@@ -33,7 +33,7 @@ trait WAESP32AU1V210 extends EstiveParams {
   //            GLOBAL
   // ------------------------------
   def isSim: Boolean 
-  def hasSimMem : Boolean 
+  def hasSimMem: Boolean  
 
   def pcBoot: String
 
@@ -60,18 +60,18 @@ trait WAESP32AU1V210 extends EstiveParams {
         pcBoot = pcBoot,
         nAddrBit = 32,
         nDataBit = 32, 
-    
+
         // ------------------------------
         //           FRONT END
         // ------------------------------
         nFetchBit = 32,
         usePcBranchReg = false,
         useIf1Stage = false,
-        useIf2Stage = false,
+        useIf2Stage = true,
         nFetchBufferDepth = 2,
-        usePreJal = false,
-        usePreBr = false,
-    
+        usePreJal = true,
+        usePreBr = true,
+
         // ------------------------------
         //       NEXT-LINE PREDICTOR
         // ------------------------------
@@ -87,13 +87,13 @@ trait WAESP32AU1V210 extends EstiveParams {
         nRsbDepth = 32,
         useNlpInfoReg = false,
         useNlpBack = false,
-    
+
         // ------------------------------
         //           BACK END
         // ------------------------------
         usePriv = Array("M"),
-        useExt = Array("M", "Zifencei", "Zicbo"),
-        nExStage = 1,
+        useExt = Array("M", "Zifencei"),
+        nExStage = 3,
         useMemStage = true,
         useMulMode = "MUL1H1L1",
         nMulAddLevel = 3,
@@ -102,15 +102,15 @@ trait WAESP32AU1V210 extends EstiveParams {
         useBruBranchReg = true,
         useDMemReqBack = false,
         useDMemReqReg = false,
-        useDMemReadReg = false,
-        useDMemWriteReg = false,
+        useDMemReadReg = true,
+        useDMemWriteReg = true,
         useGprBypass = true,
-    
+
         // ------------------------------
         //              I/Os
         // ------------------------------
         nIOAddrBase = nIOCoreAddrBase,
-        useIOReqReg = false,
+        useIOReqReg = true,
         nMTimerOffset = "h00000000",
         nCTimerOffset = Array(
           "h00000200",
@@ -128,58 +128,58 @@ trait WAESP32AU1V210 extends EstiveParams {
         useScratch = true,
         nScratchAddrBase = nScratchAddrBase,
         nScratchByte = nScratchByte,
-    
+
         nUnCacheBase = nUnCacheAddrBase,
         nUnCacheByte = nUnCacheByte,
-    
+
         // ------------------------------
         //           L1I CACHE
         // ------------------------------
-        useL1I = true,
+        useL1I = false,
         nL1INextDataByte = 8,
         nL1INextLatency = 1,
-    
+
         useL1IPftch = false,
         nL1IPftchEntry = 4,
         nL1IPftchEntryAcc = 1,
         nL1IPftchMemRead = 1,
         nL1IPftchMemWrite = 1,
-    
+
         nL1IMem = 1,
         nL1IMemReadPort = 1,
         nL1IMemWritePort = 1,
-    
+
         slctL1IPolicy = "BitPLRU",
-        nL1ISet = 8,
+        nL1ISet = 4,
         nL1ILine = 4,
         nL1IData = 4,
-    
+
         // ------------------------------
         //           L1D CACHE
         // ------------------------------
-        useL1D = true,
+        useL1D = false,
         nL1DNextDataByte = 8,
         nL1DNextLatency = 1,
-    
+
         useL1DPftch = false,
         nL1DPftchEntry = 4,
         nL1DPftchEntryAcc = 1,
         nL1DPftchMemRead = 1,
         nL1DPftchMemWrite = 1,
-    
+
         nL1DMem = 1,
         nL1DMemReadPort = 1,
         nL1DMemWritePort = 1,
-    
+
         slctL1DPolicy = "BitPLRU",
-        nL1DSet = 8,
+        nL1DSet = 4,
         nL1DLine = 4,
         nL1DData = 4,
-    
+
         // ------------------------------
         //           L2 CACHE
         // ------------------------------
-        useL2 = true,
+        useL2 = false,
         nL2NextDataByte = 8,
         useL2ReqReg = true,
         useL2AccReg = false,
@@ -187,20 +187,20 @@ trait WAESP32AU1V210 extends EstiveParams {
         nL2WriteFifoDepth = 2,
         nL2NextFifoDepth = 2,
         nL2NextLatency = 1,
-    
+
         useL2Pftch = false,
         nL2PftchEntry = 4,
         nL2PftchEntryAcc = 1,
         nL2PftchMemRead = 1,
         nL2PftchMemWrite = 1,
-    
+
         nL2Mem = 2,
         nL2MemReadPort = 2,
         nL2MemWritePort = 1,
-    
+
         slctL2Policy = "BitPLRU",
-        nL2Set = 8,
-        nL2Line = 8,
+        nL2Set = 4,
+        nL2Line = 4,
         nL2Data = 4
       )),
       pSalers = Array[SalersParams](),

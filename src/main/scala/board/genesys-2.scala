@@ -1,9 +1,9 @@
 /*
- * File: cmod-a7-35t.scala                                                     *
+ * File: genesys-2.scala                                                       *
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2024-07-26 02:49:16 pm                                       *
+ * Last Modified: 2024-09-08 08:59:47 am                                       *
  * Modified By: Mathieu Escouteloup                                            *
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
@@ -21,7 +21,7 @@ import chisel3.util._
 import herd.io.pltf.{IOPltfParams,IOPltfConfig}
 
 
-trait BoardCmodA735T extends EstiveParams {    
+trait BoardGenesys2 extends EstiveParams {    
   // ******************************
   //            COMMON
   // ****************************** 
@@ -29,7 +29,7 @@ trait BoardCmodA735T extends EstiveParams {
   //            GLOBAL
   // ------------------------------
   def isSim: Boolean = false
-  def hasSimMem : Boolean = false
+  def hasSimMem: Boolean = false
   
   def pcBoot: String = "h04000000"
 
@@ -75,12 +75,19 @@ trait BoardCmodA735T extends EstiveParams {
     nSwIrqOffset          = "h04000000"           ,
     nPAdvTimerOffset      = Array(
       "h04010000",
-      "h04010080"
+      "h04010080",
+      "h04010100",
+      "h04010180",
+      "h04010200",
+      "h04010280"
     )                                             ,
     nPAdvTimerIrqBus      = Array(
-      1, 2
+      1, 2, 3, 4, 5, 6
     )                                             ,
-    nPTimerOffset         = Array()               ,
+    nPTimerOffset         = Array(
+      "h04010c00",
+      "h04010c40"
+    )                                             ,
     nGpio32Offset         = Array(
       "h04011000",
       "h04011080",
@@ -102,13 +109,20 @@ trait BoardCmodA735T extends EstiveParams {
       "h04012800"
     )                                             ,
     nI2cFifoDepth         = 8                     ,
+    nI2cChannel           = Array(
+      1
+    )                                             ,
     nScan7sOffset         = Array(
       "h04013000"
     )                                             ,
-    nPs2KeyboardOffset    = Array()               ,
+    nPs2KeyboardOffset    = Array(
+      "h04013400"
+    )                                             ,
     nPs2KeyboardFifoDepth = 8                     ,
-    nEthMacOffset         = Array()               ,
-    hasEthMacFormat       = Array()               ,     
+    nEthMacOffset         = Array(
+      "h04080000"
+    )                                             ,
+    hasEthMacFormat       = Array("RGMII")        ,     
     nEthMacTxFlowDepth    = 32                    ,    
     nEthMacTxBuffer       = 4                     ,    
     nEthMacTxBufferDepth  = 1024                  ,    

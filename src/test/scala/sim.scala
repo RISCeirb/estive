@@ -3,7 +3,7 @@
  * Created Date: 2024-03-28 07:46:20 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2024-07-15 04:54:50 pm                                       *
+ * Last Modified: 2024-09-04 08:30:59 pm                                       *
  * Modified By: Mathieu Escouteloup                                            *
  * Email: mathieu.escouteloup@ims-bordeaux.com                                 *
  * -----                                                                       *
@@ -51,7 +51,11 @@ class Sim (p: EstiveParams) extends Module {
         new SpiIO(p.nSpiSlave(s))
       }
     )
-    val b_i2c = Vec(p.nI2c, new I2cIO())
+    val b_i2c = MixedVec(
+      for (i <- 0 until p.nI2c) yield {
+        Vec(p.nI2cChannel(i) ,new I2cIO())
+      }
+    )
     val o_seg7 = Vec(p.nScan7s, Output(Vec(8, Output(UInt(9.W)))))
     val b_ps2_kb = Vec(p.nPs2Keyboard, new Ps2IO())
     val b_mii = Vec(p.nEthMac, new EthMiiIO())    

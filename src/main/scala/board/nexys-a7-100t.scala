@@ -1,9 +1,9 @@
 /*
- * File: genesys-2.scala                                                       *
+ * File: nexys-a7-100t.scala                                                   *
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2024-07-26 02:49:18 pm                                       *
+ * Last Modified: 2024-09-08 09:04:40 am                                       *
  * Modified By: Mathieu Escouteloup                                            *
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
@@ -21,7 +21,7 @@ import chisel3.util._
 import herd.io.pltf.{IOPltfParams,IOPltfConfig}
 
 
-trait BoardGenesys2 extends EstiveParams {    
+trait BoardNexysA7100T extends EstiveParams {    
   // ******************************
   //            COMMON
   // ****************************** 
@@ -29,7 +29,7 @@ trait BoardGenesys2 extends EstiveParams {
   //            GLOBAL
   // ------------------------------
   def isSim: Boolean = false
-  def hasSimMem : Boolean = false
+  def hasSimMem: Boolean = false
   
   def pcBoot: String = "h04000000"
 
@@ -50,7 +50,7 @@ trait BoardGenesys2 extends EstiveParams {
   // ******************************
   //              DMA
   // ******************************
-  def useDma: Boolean = true
+  def useDma: Boolean = false
   def nDmaAddrBase: String = "h1f000000"
   def nDmaByte: Int = 4
   def nDmaMilkDepth: Int = 4
@@ -106,9 +106,13 @@ trait BoardGenesys2 extends EstiveParams {
     )                                             ,
     nUartFifoDepth        = 8                     ,
     nI2cOffset            = Array(
-      "h04012800"
+      "h04012800",
+      "h04012880"
     )                                             ,
     nI2cFifoDepth         = 8                     ,
+    nI2cChannel           = Array(
+      1, 2
+    )                                             ,
     nScan7sOffset         = Array(
       "h04013000"
     )                                             ,
@@ -119,11 +123,12 @@ trait BoardGenesys2 extends EstiveParams {
     nEthMacOffset         = Array(
       "h04080000"
     )                                             ,
-    hasEthMacFormat       = Array("RGMII")        ,     
-    nEthMacTxFlowDepth    = 32                    ,    
+//    nEthMacOffset         = Array()               ,
+    hasEthMacFormat       = Array("RMII")         ,     
+    nEthMacTxFlowDepth    = 8                     ,    
     nEthMacTxBuffer       = 4                     ,    
     nEthMacTxBufferDepth  = 1024                  ,    
-    nEthMacRxFlowDepth    = 32                    ,    
+    nEthMacRxFlowDepth    = 8                     ,    
     nEthMacRxBuffer       = 4                     ,    
     nEthMacRxBufferDepth  = 1024                  ,    
     nD32Offset            = Array()               ,    
@@ -133,7 +138,7 @@ trait BoardGenesys2 extends EstiveParams {
   // ******************************
   //            DISPLAY
   // ******************************
-  def useDisplay: Boolean = false
+  def useDisplay: Boolean = true
   def nDisplayAddrBase: String = "h1e000000"
   def nDisplayDataByte: Int = 16
   def nDisplayMilkDepth: Int = 16
@@ -165,7 +170,7 @@ trait BoardGenesys2 extends EstiveParams {
   // ------------------------------
   //              MIG
   // ------------------------------
-  def useMig: Boolean = false
+  def useMig: Boolean = true
   def nMigAddrBase: String = "h80000000"
   def nMigByte: String = "h08000000"
   def nMigDataByte: Int = 16
@@ -187,7 +192,7 @@ trait BoardGenesys2 extends EstiveParams {
   // ------------------------------
   def useiRom: Boolean = true
   def niRomAddrBase: String = "h08000000"
-  def niRomByte: String = "h00018000"
+  def niRomByte: String = "h00020000"
 
   // ------------------------------
   //             iRAM
