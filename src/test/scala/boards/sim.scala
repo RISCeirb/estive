@@ -3,7 +3,7 @@
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2024-06-19 09:59:39 am                                       *
+ * Last Modified: 2024-09-04 08:31:05 pm                                       *
  * Modified By: Mathieu Escouteloup                                            *
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
@@ -29,7 +29,7 @@ trait BoardSim extends EstiveParams {
   //            GLOBAL
   // ------------------------------
   def isSim: Boolean = true
-  def hasSimMem : Boolean = false
+  def hasSimMem: Boolean = false
   
   def pcBoot: String = "h04000000"
 
@@ -93,18 +93,22 @@ trait BoardSim extends EstiveParams {
       "h04011200"
     )                                             ,
     nUartFifoDepth        = 8                     ,
-      nI2cOffset            = Array(
-      "h04011400"
+    nI2cOffset            = Array(
+      "h04011400",
+      "h04011480"
     )                                             ,
     nI2cFifoDepth         = 8                     ,
-      nScan7sOffset         = Array(
+    nI2cChannel           = Array(
+      1, 2
+    )                                             ,
+    nScan7sOffset         = Array(
       "h04012000"
     )                                             ,
     nPs2KeyboardOffset    = Array(
       "h04010800"
     )                                             ,
     nPs2KeyboardFifoDepth = 8                     ,
-      nEthMacOffset         = Array(
+      nEthMacOffset       = Array(
       "h04080000"
     )                                             ,
     hasEthMacFormat       = Array(
@@ -123,6 +127,21 @@ trait BoardSim extends EstiveParams {
   ))
 
   // ******************************
+  //            DISPLAY
+  // ******************************
+  def useDisplay: Boolean = true
+  def nDisplayAddrBase: String = "h1e000000"
+  def nDisplayDataByte: Int = 16
+  def nDisplayMilkDepth: Int = 16
+  def hasDisplayVgaRes: Array[String] = Array(
+    "640x480p 60Hz",
+    "800x600p 60Hz",
+    "1280x720p 60Hz", 
+    "1920x1080p 60Hz"
+  )
+  def nDisplayVgaDepth: Int = 16
+
+  // ******************************
   //           INTERFACE
   // ******************************
   // ------------------------------
@@ -138,6 +157,17 @@ trait BoardSim extends EstiveParams {
   def useAxi4: Boolean = false
   def nAxi4AddrBase: String = "h80000000"
   def nAxi4Byte: String = "h00080000"
+
+  // ------------------------------
+  //              MIG
+  // ------------------------------
+  def useMig = true
+  def nMigAddrBase: String = "h80000000"
+  def nMigByte: String = "h08000000"
+  def nMigDataByte: Int = 16
+  def nMigReqFifoDepth: Int = 8
+  def nMigAckFifoDepth: Int = 8
+  def nMigReadFifoDepth: Int = 8
 
   // ******************************
   //            MEMORY

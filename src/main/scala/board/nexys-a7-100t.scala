@@ -1,9 +1,9 @@
 /*
- * File: mini.scala                                                            *
+ * File: nexys-a7-100t.scala                                                   *
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2024-06-19 09:56:21 am                                       *
+ * Last Modified: 2024-09-04 08:29:51 pm                                       *
  * Modified By: Mathieu Escouteloup                                            *
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
@@ -21,7 +21,7 @@ import chisel3.util._
 import herd.io.pltf.{IOPltfParams,IOPltfConfig}
 
 
-trait BoardMini extends EstiveParams {    
+trait BoardNexysA7100T extends EstiveParams {    
   // ******************************
   //            COMMON
   // ****************************** 
@@ -29,7 +29,7 @@ trait BoardMini extends EstiveParams {
   //            GLOBAL
   // ------------------------------
   def isSim: Boolean = false
-  def hasSimMem : Boolean = false
+  def hasSimMem: Boolean = false
   
   def pcBoot: String = "h04000000"
 
@@ -70,35 +70,77 @@ trait BoardMini extends EstiveParams {
     useReqReg             = true                  ,
     nPAdvTimerOffset      = Array(
       "h04000000",
-      "h04000080"
+      "h04000080",
+      "h04000100",
+      "h04000180",
+      "h04000200",
+      "h04000280"
     )                                             ,
-    nPTimerOffset         = Array()               ,
+    nPTimerOffset         = Array(
+      "h04000300",
+      "h04000340"
+    )                                             ,
     nGpio32Offset         = Array(
-      "h04000400"
+      "h04000400",
+      "h04000480",
+      "h04000500",
+      "h04000580"
     )                                             ,
-    nSpiOffset            = Array()               ,
-    nSpiSlave             = Array()               ,
+    nSpiOffset            = Array(
+      "h04011000"
+    )                                             ,
+    nSpiSlave             = Array(
+      1
+    )                                             ,
     nSpiFifoDepth         = 8                     ,
     nUartOffset           = Array(
       "h04011200"
     )                                             ,
     nUartFifoDepth        = 8                     ,
-    nI2cOffset            = Array()               ,
+    nI2cOffset            = Array(
+      "h04011400",
+      "h04011480"
+    )                                             ,
     nI2cFifoDepth         = 8                     ,
-    nScan7sOffset         = Array()               ,
-    nPs2KeyboardOffset    = Array()               ,
+    nI2cChannel           = Array(
+      1, 2
+    )                                             ,
+    nScan7sOffset         = Array(
+      "h04012000"
+    )                                             ,
+    nPs2KeyboardOffset    = Array(
+      "h04010800"
+    )                                             ,
     nPs2KeyboardFifoDepth = 8                     ,
-    nEthMacOffset         = Array()               ,
+    nEthMacOffset         = Array(
+      "h04080000"
+    )                                             ,
+//    nEthMacOffset         = Array()               ,
     hasEthMacFormat       = Array("RMII")         ,     
-    nEthMacTxFlowDepth    = 32                    ,    
+    nEthMacTxFlowDepth    = 8                     ,    
     nEthMacTxBuffer       = 4                     ,    
     nEthMacTxBufferDepth  = 1024                  ,    
-    nEthMacRxFlowDepth    = 32                    ,    
+    nEthMacRxFlowDepth    = 8                     ,    
     nEthMacRxBuffer       = 4                     ,    
     nEthMacRxBufferDepth  = 1024                  ,    
     nD32Offset            = Array()               ,    
     nD32FifoDepth         = 8             
   ))
+
+  // ******************************
+  //            DISPLAY
+  // ******************************
+  def useDisplay: Boolean = true
+  def nDisplayAddrBase: String = "h1e000000"
+  def nDisplayDataByte: Int = 16
+  def nDisplayMilkDepth: Int = 16
+  def hasDisplayVgaRes: Array[String] = Array(
+    "640x480p 60Hz",
+    "800x600p 60Hz",
+    "1280x720p 60Hz", 
+    "1920x1080p 60Hz"
+  )
+  def nDisplayVgaDepth: Int = 16
 
   // ******************************
   //           INTERFACE
@@ -117,6 +159,17 @@ trait BoardMini extends EstiveParams {
   def nAxi4AddrBase: String = "h80000000"
   def nAxi4Byte: String = "h00080000"
 
+  // ------------------------------
+  //              MIG
+  // ------------------------------
+  def useMig: Boolean = true
+  def nMigAddrBase: String = "h80000000"
+  def nMigByte: String = "h08000000"
+  def nMigDataByte: Int = 16
+  def nMigReqFifoDepth: Int = 8
+  def nMigAckFifoDepth: Int = 8
+  def nMigReadFifoDepth: Int = 8
+
   // ******************************
   //            MEMORY
   // ******************************
@@ -131,7 +184,7 @@ trait BoardMini extends EstiveParams {
   // ------------------------------
   def useiRom: Boolean = true
   def niRomAddrBase: String = "h08000000"
-  def niRomByte: String = "h00018000"
+  def niRomByte: String = "h00020000"
 
   // ------------------------------
   //             iRAM

@@ -1,9 +1,9 @@
 /*
- * File: cw305-a7-100t.scala                                                   *
+ * File: nexys-a7-100t-core.scala                                              *
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2024-06-20 09:45:06 am                                       *
+ * Last Modified: 2024-09-04 08:29:43 pm                                       *
  * Modified By: Mathieu Escouteloup                                            *
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
@@ -21,7 +21,7 @@ import chisel3.util._
 import herd.io.pltf.{IOPltfParams,IOPltfConfig}
 
 
-trait BoardCW305A7100T extends EstiveParams {    
+trait BoardNexysA7100TCore extends EstiveParams {    
   // ******************************
   //            COMMON
   // ****************************** 
@@ -29,7 +29,7 @@ trait BoardCW305A7100T extends EstiveParams {
   //            GLOBAL
   // ------------------------------
   def isSim: Boolean = false
-  def hasSimMem : Boolean = false
+  def hasSimMem: Boolean = false
   
   def pcBoot: String = "h04000000"
 
@@ -74,16 +74,10 @@ trait BoardCW305A7100T extends EstiveParams {
     )                                             ,
     nPTimerOffset         = Array()               ,
     nGpio32Offset         = Array(
-      "h04000400",
-      "h04000480",
-      "h04000500"
+      "h04000400"
     )                                             ,
-    nSpiOffset            = Array(
-      "h04011000"
-    )                                             ,
-    nSpiSlave             = Array(
-      1
-    )                                             ,
+    nSpiOffset            = Array()               ,
+    nSpiSlave             = Array()               ,
     nSpiFifoDepth         = 8                     ,
     nUartOffset           = Array(
       "h04011200"
@@ -91,20 +85,36 @@ trait BoardCW305A7100T extends EstiveParams {
     nUartFifoDepth        = 8                     ,
     nI2cOffset            = Array()               ,
     nI2cFifoDepth         = 8                     ,
+    nI2cChannel           = Array()               ,
     nScan7sOffset         = Array()               ,
     nPs2KeyboardOffset    = Array()               ,
     nPs2KeyboardFifoDepth = 8                     ,
     nEthMacOffset         = Array()               ,
     hasEthMacFormat       = Array("RMII")         ,     
-    nEthMacTxFlowDepth    = 8                     ,    
+    nEthMacTxFlowDepth    = 32                    ,    
     nEthMacTxBuffer       = 4                     ,    
     nEthMacTxBufferDepth  = 1024                  ,    
-    nEthMacRxFlowDepth    = 8                     ,    
+    nEthMacRxFlowDepth    = 32                    ,    
     nEthMacRxBuffer       = 4                     ,    
     nEthMacRxBufferDepth  = 1024                  ,    
     nD32Offset            = Array()               ,    
     nD32FifoDepth         = 8             
   ))
+
+  // ******************************
+  //            DISPLAY
+  // ******************************
+  def useDisplay: Boolean = false
+  def nDisplayAddrBase: String = "h1e000000"
+  def nDisplayDataByte: Int = 16
+  def nDisplayMilkDepth: Int = 16
+  def hasDisplayVgaRes: Array[String] = Array(
+    "640x480p 60Hz",
+    "800x600p 60Hz",
+    "1280x720p 60Hz", 
+    "1920x1080p 60Hz"
+  )
+  def nDisplayVgaDepth: Int = 16
 
   // ******************************
   //           INTERFACE
@@ -123,6 +133,17 @@ trait BoardCW305A7100T extends EstiveParams {
   def nAxi4AddrBase: String = "h80000000"
   def nAxi4Byte: String = "h00080000"
 
+  // ------------------------------
+  //              MIG
+  // ------------------------------
+  def useMig: Boolean = false
+  def nMigAddrBase: String = "h80000000"
+  def nMigByte: String = "h08000000"
+  def nMigDataByte: Int = 16
+  def nMigReqFifoDepth: Int = 8
+  def nMigAckFifoDepth: Int = 8
+  def nMigReadFifoDepth: Int = 8
+
   // ******************************
   //            MEMORY
   // ******************************
@@ -137,7 +158,7 @@ trait BoardCW305A7100T extends EstiveParams {
   // ------------------------------
   def useiRom: Boolean = true
   def niRomAddrBase: String = "h08000000"
-  def niRomByte: String = "h00020000"
+  def niRomByte: String = "h00018000"
 
   // ------------------------------
   //             iRAM

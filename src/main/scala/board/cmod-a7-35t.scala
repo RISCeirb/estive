@@ -1,9 +1,9 @@
 /*
- * File: arty-a7-35t.scala                                                     *
+ * File: cmod-a7-35t.scala                                                     *
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2024-06-19 09:56:02 am                                       *
+ * Last Modified: 2024-09-04 08:29:26 pm                                       *
  * Modified By: Mathieu Escouteloup                                            *
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
@@ -21,7 +21,7 @@ import chisel3.util._
 import herd.io.pltf.{IOPltfParams,IOPltfConfig}
 
 
-trait BoardArtyA735T extends EstiveParams {    
+trait BoardCmodA735T extends EstiveParams {    
   // ******************************
   //            COMMON
   // ****************************** 
@@ -29,7 +29,7 @@ trait BoardArtyA735T extends EstiveParams {
   //            GLOBAL
   // ------------------------------
   def isSim: Boolean = false
-  def hasSimMem : Boolean = false
+  def hasSimMem: Boolean = false
   
   def pcBoot: String = "h04000000"
 
@@ -97,6 +97,9 @@ trait BoardArtyA735T extends EstiveParams {
       "h04011400"
     )                                             ,
     nI2cFifoDepth         = 8                     ,
+    nI2cChannel           = Array(
+      1
+    )                                             ,
     nScan7sOffset         = Array(
       "h04012000"
     )                                             ,
@@ -107,7 +110,7 @@ trait BoardArtyA735T extends EstiveParams {
     nEthMacOffset         = Array(
       "h04080000"
     )                                             ,
-    hasEthMacFormat       = Array("MII")          ,     
+    hasEthMacFormat       = Array()               ,     
     nEthMacTxFlowDepth    = 32                    ,    
     nEthMacTxBuffer       = 4                     ,    
     nEthMacTxBufferDepth  = 1024                  ,    
@@ -117,6 +120,21 @@ trait BoardArtyA735T extends EstiveParams {
     nD32Offset            = Array()               ,    
     nD32FifoDepth         = 8             
   ))
+
+  // ******************************
+  //            DISPLAY
+  // ******************************
+  def useDisplay: Boolean = false
+  def nDisplayAddrBase: String = "h1e000000"
+  def nDisplayDataByte: Int = 16
+  def nDisplayMilkDepth: Int = 16
+  def hasDisplayVgaRes: Array[String] = Array(
+    "640x480p 60Hz",
+    "800x600p 60Hz",
+    "1280x720p 60Hz", 
+    "1920x1080p 60Hz"
+  )
+  def nDisplayVgaDepth: Int = 16
 
   // ******************************
   //           INTERFACE
@@ -134,6 +152,17 @@ trait BoardArtyA735T extends EstiveParams {
   def useAxi4: Boolean = false
   def nAxi4AddrBase: String = "h80000000"
   def nAxi4Byte: String = "h00080000"
+
+  // ------------------------------
+  //              MIG
+  // ------------------------------
+  def useMig: Boolean = false
+  def nMigAddrBase: String = "h80000000"
+  def nMigByte: String = "h08000000"
+  def nMigDataByte: Int = 16
+  def nMigReqFifoDepth: Int = 8
+  def nMigAckFifoDepth: Int = 8
+  def nMigReadFifoDepth: Int = 8
 
   // ******************************
   //            MEMORY

@@ -1,9 +1,9 @@
 /*
- * File: WAESP32AU1V010.scala                                                  *
+ * File: WAESP32AU1V030.scala                                                  *
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2024-06-19 12:07:56 pm                                       *
+ * Last Modified: 2024-09-20 08:45:23 am                                       *
  * Modified By: Mathieu Escouteloup                                            *
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
@@ -25,7 +25,7 @@ import herd.core.abondance.int.{IntUnitIntf}
 import herd.io.pltf.{IOPltfParams,IOPltfConfig}
 
 
-trait WAESP32AU1V010 extends EstiveParams {
+trait WAESP32AU1V030 extends EstiveParams {
   // ******************************
   //            COMMON
   // ****************************** 
@@ -33,7 +33,7 @@ trait WAESP32AU1V010 extends EstiveParams {
   //            GLOBAL
   // ------------------------------
   def isSim: Boolean 
-  def hasSimMem : Boolean  
+  def hasSimMem: Boolean  
 
   def pcBoot: String
 
@@ -65,22 +65,27 @@ trait WAESP32AU1V010 extends EstiveParams {
         //           FRONT END
         // ------------------------------
         nFetchBit = 32,
+        usePcBranchReg = false,
         useIf1Stage = false,
-        useIf2Stage = false,
+        useIf2Stage = true,
         nFetchBufferDepth = 2,
-        usePreJal = false,
-        usePreBr = false,
+        usePreJal = true,
+        usePreBr = true,
 
         // ------------------------------
         //       NEXT-LINE PREDICTOR
         // ------------------------------
         useNlp = true,
         nBtbLine = 32,
+        useBht = true,
         nBhtSet = 8,
         nBhtSetEntry = 128,
         nBhtBit = 2,
+        useRsb = true,
         useRsbSpec = true,
+        useRsbSpecReg = true,
         nRsbDepth = 32,
+        useNlpInfoReg = false,
         useNlpBack = false,
 
         // ------------------------------
@@ -88,23 +93,24 @@ trait WAESP32AU1V010 extends EstiveParams {
         // ------------------------------
         usePriv = Array("M"),
         useExt = Array("M", "Zifencei"),
-        nExStage = 1,
+        nExStage = 3,
         useMemStage = true,
         useMulMode = "MUL1H1L1",
         nMulAddLevel = 3,
         nClMulXorLevel = 3,
         useMulDivReg = true,
-        useBranchReg = true,
+        useBruBranchReg = true,
+        useDMemReqBack = false,
         useDMemReqReg = false,
-        useDMemReadReg = false,
-        useDMemWriteReg = false,
+        useDMemReadReg = true,
+        useDMemWriteReg = true,
         useGprBypass = true,
 
         // ------------------------------
-        //              CORE
+        //              I/Os
         // ------------------------------
         nIOAddrBase = nIOCoreAddrBase,
-        useIOReqReg = false,
+        useIOReqReg = true,
         nMTimerOffset = "h00000000",
         nCTimerOffset = Array(
           "h00000200",
@@ -117,7 +123,7 @@ trait WAESP32AU1V010 extends EstiveParams {
         isHpmAct = Array("ALL"),
         hasHpmMap = Array(),
         nPltfIrqId = Array(),
-
+        
         useScratch = true,
         nScratchAddrBase = nScratchAddrBase,
         nScratchByte = nScratchByte,
@@ -216,6 +222,16 @@ trait WAESP32AU1V010 extends EstiveParams {
   def pIOPltf: Array[IOPltfParams]
 
   // ******************************
+  //            DISPLAY
+  // ******************************
+  def useDisplay: Boolean
+  def nDisplayAddrBase: String
+  def nDisplayDataByte: Int
+  def nDisplayMilkDepth: Int
+  def hasDisplayVgaRes: Array[String]
+  def nDisplayVgaDepth: Int
+
+  // ******************************
   //           INTERFACE
   // ******************************
   // ------------------------------
@@ -231,6 +247,17 @@ trait WAESP32AU1V010 extends EstiveParams {
   def useAxi4: Boolean
   def nAxi4AddrBase: String
   def nAxi4Byte: String
+
+  // ------------------------------
+  //              MIG
+  // ------------------------------
+  def useMig: Boolean
+  def nMigAddrBase: String
+  def nMigByte: String
+  def nMigDataByte: Int
+  def nMigReqFifoDepth: Int
+  def nMigAckFifoDepth: Int
+  def nMigReadFifoDepth: Int
 
   // ******************************
   //            MEMORY
@@ -256,80 +283,12 @@ trait WAESP32AU1V010 extends EstiveParams {
   def niRamByte: String
 }
 
-class WAESP32AU1V010CmodA735T extends WAESP32AU1V010
-                                with BoardCmodA735T
-
-object WAESP32AU1V010CmodA735T extends App {
-  _root_.circt.stage.ChiselStage.emitSystemVerilog(
-    new Estive(new WAESP32AU1V010CmodA735T()),
-    firtoolOpts = Array.concat(
-      Array(
-        "--disable-all-randomization",
-        "--strip-debug-info",
-        "--split-verilog"
-      ),
-      args
-    )      
-  )
-}
-
-class WAESP32AU1V010ArtyA735T extends WAESP32AU1V010
-                                with BoardArtyA735T
-
-object WAESP32AU1V010ArtyA735T extends App {
-  _root_.circt.stage.ChiselStage.emitSystemVerilog(
-    new Estive(new WAESP32AU1V010ArtyA735T()),
-    firtoolOpts = Array.concat(
-      Array(
-        "--disable-all-randomization",
-        "--strip-debug-info",
-        "--split-verilog"
-      ),
-      args
-    )      
-  )
-}
-
-class WAESP32AU1V010NexysA7100T extends WAESP32AU1V010
-                                with BoardNexysA7100T
-
-object WAESP32AU1V010NexysA7100T extends App {
-  _root_.circt.stage.ChiselStage.emitSystemVerilog(
-    new Estive(new WAESP32AU1V010NexysA7100T()),
-    firtoolOpts = Array.concat(
-      Array(
-        "--disable-all-randomization",
-        "--strip-debug-info",
-        "--split-verilog"
-      ),
-      args
-    )      
-  )
-}
-
-class WAESP32AU1V010Genesys2 extends WAESP32AU1V010
-                                with BoardGenesys2
-
-object WAESP32AU1V010Genesys2 extends App {
-  _root_.circt.stage.ChiselStage.emitSystemVerilog(
-    new Estive(new WAESP32AU1V010Genesys2()),
-    firtoolOpts = Array.concat(
-      Array(
-        "--disable-all-randomization",
-        "--strip-debug-info",
-        "--split-verilog"
-      ),
-      args
-    )      
-  )
-}
-
-class WAESP32AU1V010CW305A7100T extends WAESP32AU1V010
+class WAESP32AU1V030CW305A7100T extends WAESP32AU1V030
                                 with BoardCW305A7100T
 
-object WAESP32AU1V010CW305A7100T extends App {
+object WAESP32AU1V030CW305A7100T extends App {
   _root_.circt.stage.ChiselStage.emitSystemVerilog(
-    new Estive(new WAESP32AU1V010CW305A7100T()),
+    new Estive(new WAESP32AU1V030CW305A7100T()),
     firtoolOpts = Array.concat(
       Array(
         "--disable-all-randomization",
@@ -340,21 +299,3 @@ object WAESP32AU1V010CW305A7100T extends App {
     )      
   )
 }
-
-class WAESP32AU1V010Mini extends WAESP32AU1V010
-                                with BoardMini
-
-object WAESP32AU1V010Mini extends App {
-  _root_.circt.stage.ChiselStage.emitSystemVerilog(
-    new Estive(new WAESP32AU1V010Mini()),
-    firtoolOpts = Array.concat(
-      Array(
-        "--disable-all-randomization",
-        "--strip-debug-info",
-        "--split-verilog"
-      ),
-      args
-    )      
-  )
-}
-

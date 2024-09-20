@@ -1,9 +1,9 @@
 /*
- * File: configs.scala                                                         *
+ * File: config.scala                                                          *
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2024-06-19 09:56:47 am                                       *
+ * Last Modified: 2024-09-05 02:00:26 pm                                       *
  * Modified By: Mathieu Escouteloup                                            *
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
@@ -41,6 +41,7 @@ object CheptelConfigBase extends CheptelConfig (
     //           FRONT END
     // ------------------------------
     nFetchBit = 32,
+    usePcBranchReg = false,
     useIf1Stage = false,
     useIf2Stage = false,
     nFetchBufferDepth = 2,
@@ -52,11 +53,15 @@ object CheptelConfigBase extends CheptelConfig (
     // ------------------------------
     useNlp = true,
     nBtbLine = 8,
+    useBht = true,
     nBhtSet = 8,
     nBhtSetEntry = 128,
     nBhtBit = 2,
+    useRsb = true,
     useRsbSpec = true,
+    useRsbSpecReg = true,
     nRsbDepth = 8,
+    useNlpInfoReg = false,
     useNlpBack = false,
 
     // ------------------------------
@@ -70,7 +75,8 @@ object CheptelConfigBase extends CheptelConfig (
     nMulAddLevel = 3,
     nClMulXorLevel = 3,
     useMulDivReg = true,
-    useBranchReg = true,
+    useBruBranchReg = true,
+    useDMemReqBack = false,
     useDMemReqReg = false,
     useDMemReadReg = true,
     useDMemWriteReg = true,

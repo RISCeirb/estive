@@ -1,9 +1,9 @@
 /*
- * File: base.scala                                                            *
+ * File: WAESP32SA1V020.scala                                                  *
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2024-06-19 09:57:05 am                                       *
+ * Last Modified: 2024-07-11 11:14:02 am                                       *
  * Modified By: Mathieu Escouteloup                                            *
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
@@ -25,33 +25,34 @@ import herd.core.abondance.int.{IntUnitIntf}
 import herd.io.pltf.{IOPltfParams,IOPltfConfig}
 
 
-class EstiveConfigBase extends EstiveParams {
+trait WAESP32SA1V020 extends EstiveParams {
   // ******************************
   //            COMMON
   // ****************************** 
   // ------------------------------
   //            GLOBAL
   // ------------------------------
-  def isSim: Boolean = false
-  def hasSimMem : Boolean = false
+  def isSim: Boolean 
+  def hasSimMem: Boolean  
 
-  def pcBoot: String = "h04000000"
+  def pcBoot: String
 
   // ------------------------------
   //          CORE MAPPING
   // ------------------------------
-  def nIOCoreAddrBase: String = "h10000000"
-  def nScratchAddrBase: String = "h14000000"
-  def nScratchByte: String = "h00000040"
-  def nUnCacheAddrBase: String = "h18000000"
-  def nUnCacheByte: String = "h08000000"
+  def nIOCoreAddrBase: String
+  def nScratchAddrBase: String
+  def nScratchByte: String
+  def nUnCacheAddrBase: String
+  def nUnCacheByte: String
 
   // ******************************
   //            CHEPTEL
   // ******************************
   def pCheptel: Array[CheptelParams] = Array(
     new CheptelConfig(
-      pAubrac = Array[AubracParams](new AubracConfig(
+      pAubrac = Array[AubracParams](),
+      pSalers = Array[SalersParams](new SalersConfig(
         // ------------------------------
         //            GLOBAL
         // ------------------------------
@@ -60,48 +61,59 @@ class EstiveConfigBase extends EstiveParams {
         pcBoot = pcBoot,
         nAddrBit = 32,
         nDataBit = 32, 
-
+    
         // ------------------------------
         //           FRONT END
         // ------------------------------
-        nFetchBit = 32,
+        nFetchBit = 64,
+        usePcBranchReg = false,
         useIf1Stage = false,
         useIf2Stage = false,
-        nFetchBufferDepth = 2,
+        nFetchBufferDepth = 8,  
         usePreJal = false,
         usePreBr = false,
-
+    
         // ------------------------------
         //       NEXT-LINE PREDICTOR
         // ------------------------------
         useNlp = true,
-        nBtbLine = 8,
+        nBtbLine = 32,
+        useBht = true,
         nBhtSet = 8,
         nBhtSetEntry = 128,
         nBhtBit = 2,
+        useRsb = true,
         useRsbSpec = true,
-        nRsbDepth = 8,
+        useRsbSpecReg = true,
+        nRsbDepth = 32,
+        useNlpInfoReg = false,
         useNlpBack = false,
-
+    
         // ------------------------------
         //           BACK END
         // ------------------------------
         usePriv = Array("M"),
         useExt = Array("M", "Zifencei"),
-        nExStage = 1,
-        useMemStage = true,
+        nBackPort = 2,
+        nExStage = 2, 
+        nAlu = 2,
+        nMul = 0,
+        nMulDiv = 1,
+        isBAlu = Array(false, false),
+        isCondAlu = Array(false, false),
+        isClMul = Array(false),
         useMulMode = "MUL1H1L1",
         nMulAddLevel = 3,
         nClMulXorLevel = 3,
         useMulDivReg = true,
-        useBranchReg = true,
-        useDMemReqReg = false,
-        useDMemReadReg = true,
-        useDMemWriteReg = true,
+        useBruBranchReg = false,
+        nLsuMemDepth = 2,
+        nGprReadPhy = 4,
+        nGprWritePhy = 2,
         useGprBypass = true,
-
+    
         // ------------------------------
-        //              I/Os
+        //              CORE
         // ------------------------------
         nIOAddrBase = nIOCoreAddrBase,
         useIOReqReg = true,
@@ -117,57 +129,58 @@ class EstiveConfigBase extends EstiveParams {
         isHpmAct = Array("ALL"),
         hasHpmMap = Array(),
         nPltfIrqId = Array(),
+        
         useScratch = true,
         nScratchAddrBase = nScratchAddrBase,
         nScratchByte = nScratchByte,
-
+    
         nUnCacheBase = nUnCacheAddrBase,
         nUnCacheByte = nUnCacheByte,
-
+    
         // ------------------------------
         //           L1I CACHE
         // ------------------------------
         useL1I = false,
         nL1INextDataByte = 8,
         nL1INextLatency = 1,
-
+    
         useL1IPftch = false,
         nL1IPftchEntry = 4,
         nL1IPftchEntryAcc = 1,
         nL1IPftchMemRead = 1,
         nL1IPftchMemWrite = 1,
-
+    
         nL1IMem = 1,
         nL1IMemReadPort = 1,
         nL1IMemWritePort = 1,
-
+    
         slctL1IPolicy = "BitPLRU",
         nL1ISet = 4,
         nL1ILine = 4,
         nL1IData = 4,
-
+    
         // ------------------------------
         //           L1D CACHE
         // ------------------------------
         useL1D = false,
         nL1DNextDataByte = 8,
         nL1DNextLatency = 1,
-
+    
         useL1DPftch = false,
         nL1DPftchEntry = 4,
         nL1DPftchEntryAcc = 1,
         nL1DPftchMemRead = 1,
         nL1DPftchMemWrite = 1,
-
+    
         nL1DMem = 1,
         nL1DMemReadPort = 1,
         nL1DMemWritePort = 1,
-
+    
         slctL1DPolicy = "BitPLRU",
         nL1DSet = 4,
         nL1DLine = 4,
         nL1DData = 4,
-
+    
         // ------------------------------
         //           L2 CACHE
         // ------------------------------
@@ -179,23 +192,22 @@ class EstiveConfigBase extends EstiveParams {
         nL2WriteFifoDepth = 2,
         nL2NextFifoDepth = 2,
         nL2NextLatency = 1,
-
+    
         useL2Pftch = false,
         nL2PftchEntry = 4,
         nL2PftchEntryAcc = 1,
         nL2PftchMemRead = 1,
         nL2PftchMemWrite = 1,
-
+    
         nL2Mem = 2,
         nL2MemReadPort = 2,
         nL2MemWritePort = 1,
-
+    
         slctL2Policy = "BitPLRU",
         nL2Set = 4,
         nL2Line = 4,
         nL2Data = 4
       )),
-      pSalers = Array[SalersParams](),
       pAbondance = Array[AbondanceParams]()
     )    
   )
@@ -203,73 +215,26 @@ class EstiveConfigBase extends EstiveParams {
   // ******************************
   //              DMA
   // ******************************
-  def useDma: Boolean = true
-  def nDmaAddrBase: String = "h1f000000"
-  def nDmaByte: Int = 8
-  def nDmaMilkDepth: Int = 4
-  def nDmaBufferDepth: Int = 8
+  def useDma: Boolean
+  def nDmaAddrBase: String
+  def nDmaByte: Int
+  def nDmaMilkDepth: Int
+  def nDmaBufferDepth: Int
 
   // ******************************
   //              I/Os
   // ******************************
-  def pIOPltf: Array[IOPltfParams] = Array(new IOPltfConfig (
-    pPort                 = Array(pBus)           ,
+  def pIOPltf: Array[IOPltfParams]
 
-    isSim                 = isSim                 ,
-
-    nAddrBit              = nAddrBit              ,
-    nAddrBase             = "h18000000"           ,
-
-    useReqReg             = true                  ,
-    nPAdvTimerOffset      = Array(
-      "h04000000",
-      "h04000080"
-    )                                             ,
-    nPTimerOffset         = Array(
-      "h04000100",
-      "h04000140"
-    )                                             ,
-    nGpio32Offset         = Array(
-      "h04000400",
-      "h04000480",
-      "h04000500",
-      "h04000580"
-    )                                             ,
-    nSpiOffset            = Array(
-      "h04011000"
-    )                                             ,
-    nSpiSlave             = Array(
-      1
-    )                                             ,
-    nSpiFifoDepth         = 8                     ,
-      nUartOffset           = Array(
-      "h04011200"
-    )                                             ,
-    nUartFifoDepth        = 8                     ,
-      nI2cOffset            = Array(
-      "h04011400"
-    )                                             ,
-    nI2cFifoDepth         = 8                     ,
-      nScan7sOffset         = Array(
-      "h04012000"
-    )                                             ,
-    nPs2KeyboardOffset    = Array(
-      "h04010800"
-    )                                             ,
-    nPs2KeyboardFifoDepth = 8                     ,
-      nEthMacOffset         = Array(
-      "h04080000"
-    )                                             ,
-    hasEthMacFormat       = Array("RMII")         ,     
-    nEthMacTxFlowDepth    = 32                    ,    
-    nEthMacTxBuffer       = 4                     ,    
-    nEthMacTxBufferDepth  = 1024                  ,    
-    nEthMacRxFlowDepth    = 32                    ,    
-    nEthMacRxBuffer       = 4                     ,    
-    nEthMacRxBufferDepth  = 1024                  ,    
-    nD32Offset            = Array()               ,    
-    nD32FifoDepth         = 8             
-  ))
+  // ******************************
+  //            DISPLAY
+  // ******************************
+  def useDisplay: Boolean
+  def nDisplayAddrBase: String
+  def nDisplayDataByte: Int
+  def nDisplayMilkDepth: Int
+  def hasDisplayVgaRes: Array[String]
+  def nDisplayVgaDepth: Int
 
   // ******************************
   //           INTERFACE
@@ -277,16 +242,27 @@ class EstiveConfigBase extends EstiveParams {
   // ------------------------------
   //             ASRAM
   // ------------------------------
-  def useASram: Boolean = true
-  def nASramAddrBase: String = "h80000000"
-  def nASramByte: String = "h00080000"
+  def useASram: Boolean
+  def nASramAddrBase: String
+  def nASramByte: String
 
   // ------------------------------
   //             AXI4
   // ------------------------------
-  def useAxi4: Boolean = false
-  def nAxi4AddrBase: String = "h80000000"
-  def nAxi4Byte: String = "h00080000"
+  def useAxi4: Boolean
+  def nAxi4AddrBase: String
+  def nAxi4Byte: String
+
+  // ------------------------------
+  //              MIG
+  // ------------------------------
+  def useMig: Boolean
+  def nMigAddrBase: String
+  def nMigByte: String
+  def nMigDataByte: Int
+  def nMigReqFifoDepth: Int
+  def nMigAckFifoDepth: Int
+  def nMigReadFifoDepth: Int
 
   // ******************************
   //            MEMORY
@@ -294,27 +270,47 @@ class EstiveConfigBase extends EstiveParams {
   // ------------------------------
   //             BOOT
   // ------------------------------
-  def nBootAddrBase: String = "h04000000"
-  def nBootByte: String = "h00002000"
+  def nBootAddrBase: String
+  def nBootByte: String
 
   // ------------------------------
   //             iROM
   // ------------------------------
-  def useiRom: Boolean = true
-  def niRomAddrBase: String = "h08000000"
-  def niRomByte: String = "h00010000"
+  def useiRom: Boolean
+  def niRomAddrBase: String
+  def niRomByte: String
 
   // ------------------------------
   //             iRAM
   // ------------------------------
-  def useiRam: Boolean = true
-  def niRamAddrBase: String = "h0c000000"
-  def niRamByte: String = "h00010000" 
+  def useiRam: Boolean
+  def niRamAddrBase: String
+  def niRamByte: String
 }
 
-object EstiveConfigBase extends App {
+class WAESP32SA1V020NexysA7100T extends WAESP32SA1V020
+                                with BoardNexysA7100T
+
+object WAESP32SA1V020NexysA7100T extends App {
   _root_.circt.stage.ChiselStage.emitSystemVerilog(
-    new Estive(new EstiveConfigBase()),
+    new Estive(new WAESP32SA1V020NexysA7100T()),
+    firtoolOpts = Array.concat(
+      Array(
+        "--disable-all-randomization",
+        "--strip-debug-info",
+        "--split-verilog"
+      ),
+      args
+    )      
+  )
+}
+
+class WAESP32SA1V020CW305A7100T extends WAESP32SA1V020
+                                with BoardCW305A7100T
+
+object WAESP32SA1V020CW305A7100T extends App {
+  _root_.circt.stage.ChiselStage.emitSystemVerilog(
+    new Estive(new WAESP32SA1V020CW305A7100T()),
     firtoolOpts = Array.concat(
       Array(
         "--disable-all-randomization",

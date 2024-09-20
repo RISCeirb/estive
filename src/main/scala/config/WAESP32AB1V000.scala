@@ -1,10 +1,10 @@
 /*
- * File: WAESP32AU1V010F.scala                                                 *
+ * File: WAESP32AB1V000.scala
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2024-06-19 09:57:32 am                                       *
- * Modified By: Mathieu Escouteloup                                            *
+ * Last Modified: 2024-07-19 02:51:26 pm
+ * Modified By: Mathieu Escouteloup
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
  * Copyright (c) 2024 HerdWare                                                 *
@@ -25,7 +25,7 @@ import herd.core.abondance.int.{IntUnitIntf}
 import herd.io.pltf.{IOPltfParams,IOPltfConfig}
 
 
-trait WAESP32AU1V010F extends EstiveParams {
+trait WAESP32AB1V000 extends EstiveParams {
   // ******************************
   //            COMMON
   // ****************************** 
@@ -33,7 +33,7 @@ trait WAESP32AU1V010F extends EstiveParams {
   //            GLOBAL
   // ------------------------------
   def isSim: Boolean 
-  def hasSimMem : Boolean  
+  def hasSimMem: Boolean 
 
   def pcBoot: String
 
@@ -51,7 +51,9 @@ trait WAESP32AU1V010F extends EstiveParams {
   // ******************************
   def pCheptel: Array[CheptelParams] = Array(
     new CheptelConfig(
-      pAubrac = Array[AubracParams](new AubracConfig(
+      pAubrac = Array[AubracParams](),
+      pSalers = Array[SalersParams](),
+      pAbondance = Array[AbondanceParams](new AbondanceConfig(
         // ------------------------------
         //            GLOBAL
         // ------------------------------
@@ -59,47 +61,87 @@ trait WAESP32AU1V010F extends EstiveParams {
 
         pcBoot = pcBoot,
         nAddrBit = 32,
-        nDataBit = 32, 
-
+        nDataBit = 32,    
+    
         // ------------------------------
         //           FRONT END
         // ------------------------------
-        nFetchBit = 32,
+        nFetchBit = 64,
+        usePcBranchReg = false,
         useIf1Stage = false,
-        useIf2Stage = false,
-        nFetchBufferDepth = 2,
-        usePreJal = false,
-        usePreBr = false,
-
+        useIf2Stage = true,
+        nFetchBufferDepth = 8,  
+        usePreJal = true,
+        usePreBr = true,
+    
         // ------------------------------
         //       NEXT-LINE PREDICTOR
         // ------------------------------
-        useNlp = false,
+        useNlp = true,
         nBtbLine = 32,
+        useBht = true,
         nBhtSet = 8,
         nBhtSetEntry = 128,
         nBhtBit = 2,
+        useRsb = true,
         useRsbSpec = true,
+        useRsbSpecReg = true,
         nRsbDepth = 32,
-        useNlpBack = true,
-
+        useNlpInfoReg = false,
+        useNlpBack = false,
+    
         // ------------------------------
         //           BACK END
         // ------------------------------
         usePriv = Array("M"),
-        useExt = Array("Zifencei"),
-        nExStage = 1,
-        useMemStage = true,
-        useMulMode = "MUL3H2L1",
-        nMulAddLevel = 3,
-        nClMulXorLevel = 3,
-        useMulDivReg = true,
-        useBranchReg = true,
-        useDMemReqReg = true,
-        useDMemReadReg = true,
-        useDMemWriteReg = true,
-        useGprBypass = false,
-
+        nBackPort = 2,
+        nCommit = 2,
+        nRobEntry = 32,
+        nSpecBranch = 2,
+        useIdStage = true,
+    
+        nIntQueue = 16,
+        iIntUnit = Array(
+          new IntUnitIntf (
+            useAlu = true,
+            useBAlu = false,
+            useCondAlu = false,
+            useAluBypass = true,
+            useBru = true,
+            useFencei = true,
+            useCbo = false,
+            useMul = true,
+            useClMul = false,
+            nMulAddLvl = 4,
+            useDiv = false,
+            useCsr = false      
+          ),
+          new IntUnitIntf (
+            useAlu = true,
+            useBAlu = false,
+            useCondAlu = false,
+            useAluBypass = false,
+            useBru = false,
+            useFencei = false,
+            useCbo = false,
+            useMul = false,
+            useClMul = false,
+            nMulAddLvl = 3,
+            useDiv = true,
+            useCsr = true      
+          ),
+        ),
+        useExt = Array("M", "Zifencei"),
+    
+        nLoadQueue = 8,
+        useSpecLoad = true,
+        nStoreQueue = 8,
+        nMemQueue = 4,
+    
+        nGprPhy = 64,
+        nGprReadPhy = 4,
+        nGprWritePhy = 2,
+    
         // ------------------------------
         //              CORE
         // ------------------------------
@@ -114,61 +156,61 @@ trait WAESP32AU1V010F extends EstiveParams {
           16, 17
         ),
         nHpmOffset = "h00010000",
-        isHpmAct = Array(),
+        isHpmAct = Array("ALL"),
         hasHpmMap = Array(),
         nPltfIrqId = Array(),
-
+        
         useScratch = true,
         nScratchAddrBase = nScratchAddrBase,
         nScratchByte = nScratchByte,
-
+    
         nUnCacheBase = nUnCacheAddrBase,
         nUnCacheByte = nUnCacheByte,
-
+    
         // ------------------------------
         //           L1I CACHE
         // ------------------------------
         useL1I = false,
         nL1INextDataByte = 8,
         nL1INextLatency = 1,
-
+    
         useL1IPftch = false,
         nL1IPftchEntry = 4,
         nL1IPftchEntryAcc = 1,
         nL1IPftchMemRead = 1,
         nL1IPftchMemWrite = 1,
-
+    
         nL1IMem = 1,
-        nL1IMemReadPort = 1,
+        nL1IMemReadPort = 2,
         nL1IMemWritePort = 1,
-
+    
         slctL1IPolicy = "BitPLRU",
         nL1ISet = 4,
         nL1ILine = 4,
         nL1IData = 4,
-
+    
         // ------------------------------
         //           L1D CACHE
         // ------------------------------
         useL1D = false,
         nL1DNextDataByte = 8,
         nL1DNextLatency = 1,
-
+    
         useL1DPftch = false,
         nL1DPftchEntry = 4,
         nL1DPftchEntryAcc = 1,
         nL1DPftchMemRead = 1,
         nL1DPftchMemWrite = 1,
-
+    
         nL1DMem = 1,
-        nL1DMemReadPort = 1,
+        nL1DMemReadPort = 2,
         nL1DMemWritePort = 1,
-
+    
         slctL1DPolicy = "BitPLRU",
         nL1DSet = 4,
         nL1DLine = 4,
         nL1DData = 4,
-
+    
         // ------------------------------
         //           L2 CACHE
         // ------------------------------
@@ -180,24 +222,22 @@ trait WAESP32AU1V010F extends EstiveParams {
         nL2WriteFifoDepth = 2,
         nL2NextFifoDepth = 2,
         nL2NextLatency = 1,
-
+    
         useL2Pftch = false,
         nL2PftchEntry = 4,
         nL2PftchEntryAcc = 1,
         nL2PftchMemRead = 1,
         nL2PftchMemWrite = 1,
-
+    
         nL2Mem = 2,
         nL2MemReadPort = 2,
         nL2MemWritePort = 1,
-
+    
         slctL2Policy = "BitPLRU",
         nL2Set = 4,
         nL2Line = 4,
         nL2Data = 4
-      )),
-      pSalers = Array[SalersParams](),
-      pAbondance = Array[AbondanceParams]()
+      ))
     )    
   )
 
@@ -216,6 +256,16 @@ trait WAESP32AU1V010F extends EstiveParams {
   def pIOPltf: Array[IOPltfParams]
 
   // ******************************
+  //            DISPLAY
+  // ******************************
+  def useDisplay: Boolean
+  def nDisplayAddrBase: String
+  def nDisplayDataByte: Int
+  def nDisplayMilkDepth: Int
+  def hasDisplayVgaRes: Array[String]
+  def nDisplayVgaDepth: Int
+
+  // ******************************
   //           INTERFACE
   // ******************************
   // ------------------------------
@@ -231,6 +281,17 @@ trait WAESP32AU1V010F extends EstiveParams {
   def useAxi4: Boolean
   def nAxi4AddrBase: String
   def nAxi4Byte: String
+
+  // ------------------------------
+  //              MIG
+  // ------------------------------
+  def useMig: Boolean
+  def nMigAddrBase: String
+  def nMigByte: String
+  def nMigDataByte: Int
+  def nMigReqFifoDepth: Int
+  def nMigAckFifoDepth: Int
+  def nMigReadFifoDepth: Int
 
   // ******************************
   //            MEMORY
@@ -255,38 +316,3 @@ trait WAESP32AU1V010F extends EstiveParams {
   def niRamAddrBase: String
   def niRamByte: String
 }
-
-class WAESP32AU1V010FNexysA7100T extends WAESP32AU1V010F
-                                with BoardNexysA7100T
-
-object WAESP32AU1V010FNexysA7100T extends App {
-  _root_.circt.stage.ChiselStage.emitSystemVerilog(
-    new Estive(new WAESP32AU1V010FNexysA7100T()),
-    firtoolOpts = Array.concat(
-      Array(
-        "--disable-all-randomization",
-        "--strip-debug-info",
-        "--split-verilog"
-      ),
-      args
-    )      
-  )
-}
-
-class WAESP32AU1V010FMini extends WAESP32AU1V010F
-                                with BoardMini
-
-object WAESP32AU1V010FMini extends App {
-  _root_.circt.stage.ChiselStage.emitSystemVerilog(
-    new Estive(new WAESP32AU1V010FMini()),
-    firtoolOpts = Array.concat(
-      Array(
-        "--disable-all-randomization",
-        "--strip-debug-info",
-        "--split-verilog"
-      ),
-      args
-    )      
-  )
-}
-

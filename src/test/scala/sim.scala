@@ -3,7 +3,7 @@
  * Created Date: 2024-03-28 07:46:20 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2024-05-22 09:04:38 am                                       *
+ * Last Modified: 2024-09-04 08:30:59 pm                                       *
  * Modified By: Mathieu Escouteloup                                            *
  * Email: mathieu.escouteloup@ims-bordeaux.com                                 *
  * -----                                                                       *
@@ -29,6 +29,7 @@ import herd.io.periph.spi.{SpiIO}
 import herd.io.periph.i2c.{I2cIO}
 import herd.io.periph.eth.{EthMiiIO}
 import herd.io.periph.d32.{D32IO}
+import herd.io.display.vga.{VgaIO, RES}
 
 
 class Sim (p: EstiveParams) extends Module {
@@ -50,11 +51,18 @@ class Sim (p: EstiveParams) extends Module {
         new SpiIO(p.nSpiSlave(s))
       }
     )
-    val b_i2c = Vec(p.nI2c, new I2cIO())
+    val b_i2c = MixedVec(
+      for (i <- 0 until p.nI2c) yield {
+        Vec(p.nI2cChannel(i) ,new I2cIO())
+      }
+    )
     val o_seg7 = Vec(p.nScan7s, Output(Vec(8, Output(UInt(9.W)))))
     val b_ps2_kb = Vec(p.nPs2Keyboard, new Ps2IO())
     val b_mii = Vec(p.nEthMac, new EthMiiIO())    
     val b_d32 = Vec(p.nD32, new D32IO())
+
+    val o_vga_res = if (p.useVga) Some(Output(UInt(RES.NBIT.W))) else None
+    val b_vga = if (p.useVga) Some(new VgaIO()) else None
 
     val o_host_uart_status = Vec(p.nUart, Output(new UartStatusBus()))
     val i_host_uart_config = Vec(p.nUart, Input(new UartConfigBus()))
@@ -98,6 +106,19 @@ class Sim (p: EstiveParams) extends Module {
   if (p.nD32 > 0) m_estive.io.b_d32 <> io.b_d32
 
   // ******************************
+  //            DISPLAY
+  // ******************************
+  if (p.useVga) {
+    m_estive.io.clk_vdma.get := clock 
+    m_estive.io.rst_vdma.get := reset 
+
+    m_estive.io.clk_vga.get := clock 
+    m_estive.io.rst_vga.get := reset 
+    io.o_vga_res.get := m_estive.io.o_vga_res.get
+    m_estive.io.b_vga.get <> io.b_vga.get
+  }
+
+  // ******************************
   //           INTERFACE
   // ******************************
   // ------------------------------
@@ -133,6 +154,26 @@ class Sim (p: EstiveParams) extends Module {
     m_estive.io.b_axi4.get.aw.ready := r_aw_ready
     m_estive.io.b_axi4.get.dw.ready := r_dw_ready
     m_estive.io.b_axi4.get.bw.valid := true.B
+  }
+
+  // ------------------------------
+  //              MIG
+  // ------------------------------
+  if (p.useMig) {
+    val r_mig_read = RegInit(0.U(3.W))
+
+    m_estive.io.clk_mig.get := clock
+    m_estive.io.rst_mig.get := reset
+
+    m_estive.io.b_mig.get.req.ready := true.B
+    m_estive.io.b_mig.get.write.ready := true.B
+    m_estive.io.b_mig.get.read.valid := (r_mig_read === 0.U)
+    m_estive.io.b_mig.get.read.end := true.B
+    m_estive.io.b_mig.get.read.data := "h1010101010101010fedcba9876543210".U
+
+    r_mig_read := r_mig_read + 1.U
+
+    dontTouch(m_estive.io.b_mig.get)
   }
 
   // ******************************
