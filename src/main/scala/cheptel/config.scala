@@ -3,7 +3,7 @@
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2024-09-08 08:59:55 am                                       *
+ * Last Modified: 2024-10-11 06:52:06 am                                       *
  * Modified By: Mathieu Escouteloup                                            *
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
@@ -98,11 +98,13 @@ object CheptelConfigBase extends CheptelConfig (
     nHpmOffset = "h00010000",
     isHpmAct = Array("ALL"),
     hasHpmMap = Array(),
+    nScratchRegOffset = "h00018000",
+    nScratchReg = 8,
     nIrqBusBit = 32,
     nIrqBusMap = Array(),
-    useScratch = true,
-    nScratchAddrBase = "h14000000",
-    nScratchByte = "h00000040",
+    useScratchMem = true,
+    nScratchMemAddrBase = "h14000000",
+    nScratchMemByte = "h00000040",
 
     nUnCacheBase = "h18000000",
     nUnCacheByte = "h08000000",
