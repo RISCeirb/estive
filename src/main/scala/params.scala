@@ -3,7 +3,7 @@
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2024-09-08 09:06:44 am                                       *
+ * Last Modified: 2024-10-10 08:04:36 pm                                       *
  * Modified By: Mathieu Escouteloup                                            *
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
@@ -50,8 +50,8 @@ trait EstiveParams extends GenParams {
   //          CORE MAPPING
   // ------------------------------
   def nIOCoreAddrBase: String
-  def nScratchAddrBase: String
-  def nScratchByte: String
+  def nScratchMemAddrBase: String
+  def nScratchMemByte: String
   def nUnCacheAddrBase: String
   def nUnCacheByte: String
 
@@ -572,8 +572,8 @@ case class EstiveConfig (
   //          CORE MAPPING
   // ------------------------------
   nIOCoreAddrBase: String,
-  nScratchAddrBase: String,
-  nScratchByte: String,
+  nScratchMemAddrBase: String,
+  nScratchMemByte: String,
   nUnCacheAddrBase: String,
   nUnCacheByte: String,
 
