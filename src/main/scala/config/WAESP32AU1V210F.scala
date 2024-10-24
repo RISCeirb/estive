@@ -3,7 +3,7 @@
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2024-10-11 06:53:26 am                                       *
+ * Last Modified: 2024-10-24 08:52:00 am                                       *
  * Modified By: Mathieu Escouteloup                                            *
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
@@ -152,7 +152,7 @@ trait WAESP32AU1V210F extends EstiveParams {
         nL1IMemWritePort = 1,
     
         slctL1IPolicy = "BitPLRU",
-        nL1ISet = 4,
+        nL1ISet = 8,
         nL1ILine = 4,
         nL1IData = 4,
     
@@ -174,7 +174,7 @@ trait WAESP32AU1V210F extends EstiveParams {
         nL1DMemWritePort = 1,
     
         slctL1DPolicy = "BitPLRU",
-        nL1DSet = 4,
+        nL1DSet = 8,
         nL1DLine = 4,
         nL1DData = 4,
     
@@ -201,8 +201,8 @@ trait WAESP32AU1V210F extends EstiveParams {
         nL2MemWritePort = 1,
     
         slctL2Policy = "BitPLRU",
-        nL2Set = 4,
-        nL2Line = 4,
+        nL2Set = 8,
+        nL2Line = 8,
         nL2Data = 4
       )),
       pSalers = Array[SalersParams](),
