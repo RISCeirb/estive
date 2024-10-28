@@ -20,8 +20,6 @@ import chisel3.util._
 
 import herd.core.aubrac.{AubracParams,AubracConfig}
 import herd.core.salers.{SalersParams,SalersConfig}
-import herd.core.abondance.{AbondanceParams,AbondanceConfig}
-import herd.core.abondance.int.{IntUnitIntf}
 
 
 object CheptelConfigBase extends CheptelConfig (
@@ -180,6 +178,5 @@ object CheptelConfigBase extends CheptelConfig (
     nL2Line = 4,
     nL2Data = 4
   )),
-  pSalers = Array[SalersParams](),
-  pAbondance = Array[AbondanceParams]()
+  pSalers = Array[SalersParams]()
 )

@@ -20,8 +20,6 @@ import chisel3.util._
 
 import herd.core.aubrac.{AubracParams,AubracConfig}
 import herd.core.salers.{SalersParams,SalersConfig}
-import herd.core.abondance.{AbondanceParams,AbondanceConfig}
-import herd.core.abondance.int.{IntUnitIntf}
 import herd.io.pltf.{IOPltfParams,IOPltfConfig}
 
 
@@ -210,8 +208,7 @@ trait WAESP32SA1V020 extends EstiveParams {
         nL2Set = 4,
         nL2Line = 4,
         nL2Data = 4
-      )),
-      pAbondance = Array[AbondanceParams]()
+      ))
     )    
   )
 

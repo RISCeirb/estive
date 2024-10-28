@@ -28,7 +28,6 @@ import herd.common.mem.mig._
 import herd.common.mem.ram._
 import herd.core.aubrac._
 import herd.core.salers._
-import herd.core.abondance._
 import herd.io.pltf._
 import herd.io.dma._
 import herd.io.display._
