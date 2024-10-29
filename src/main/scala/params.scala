@@ -3,7 +3,7 @@
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2024-09-08 09:06:44 am                                       *
+ * Last Modified: 2024-10-24 08:51:37 am                                       *
  * Modified By: Mathieu Escouteloup                                            *
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
@@ -28,7 +28,6 @@ import herd.common.mem.mig._
 import herd.common.mem.ram._
 import herd.core.aubrac._
 import herd.core.salers._
-import herd.core.abondance._
 import herd.io.pltf._
 import herd.io.dma._
 import herd.io.display._
@@ -50,8 +49,8 @@ trait EstiveParams extends GenParams {
   //          CORE MAPPING
   // ------------------------------
   def nIOCoreAddrBase: String
-  def nScratchAddrBase: String
-  def nScratchByte: String
+  def nScratchMemAddrBase: String
+  def nScratchMemByte: String
   def nUnCacheAddrBase: String
   def nUnCacheByte: String
 
@@ -572,8 +571,8 @@ case class EstiveConfig (
   //          CORE MAPPING
   // ------------------------------
   nIOCoreAddrBase: String,
-  nScratchAddrBase: String,
-  nScratchByte: String,
+  nScratchMemAddrBase: String,
+  nScratchMemByte: String,
   nUnCacheAddrBase: String,
   nUnCacheByte: String,
 

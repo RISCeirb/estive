@@ -3,7 +3,11 @@
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
+<<<<<<< HEAD
  * Last Modified: 2024-09-20 10:38:42 am                                       *
+=======
+ * Last Modified: 2024-10-24 09:32:32 am                                       *
+>>>>>>> 36adfffd972105a059eebd5a2ba6bcda6e46b3fc
  * Modified By: Mathieu Escouteloup                                            *
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
@@ -20,8 +24,6 @@ import chisel3.util._
 
 import herd.core.aubrac.{AubracParams,AubracConfig}
 import herd.core.salers.{SalersParams,SalersConfig}
-import herd.core.abondance.{AbondanceParams,AbondanceConfig}
-import herd.core.abondance.int.{IntUnitIntf}
 import herd.io.pltf.{IOPltfParams,IOPltfConfig}
 
 
@@ -41,8 +43,8 @@ trait WAESP32AU1V030 extends EstiveParams {
   //          CORE MAPPING
   // ------------------------------
   def nIOCoreAddrBase: String
-  def nScratchAddrBase: String
-  def nScratchByte: String
+  def nScratchMemAddrBase: String
+  def nScratchMemByte: String
   def nUnCacheAddrBase: String
   def nUnCacheByte: String
 
@@ -122,12 +124,14 @@ trait WAESP32AU1V030 extends EstiveParams {
         nHpmOffset = "h00010000",
         isHpmAct = Array("ALL"),
         hasHpmMap = Array(),
+        nScratchRegOffset = "h00018000",
+        nScratchReg = 8,
         nIrqBusBit = 32,
         nIrqBusMap = Array(),
         
-        useScratch = true,
-        nScratchAddrBase = nScratchAddrBase,
-        nScratchByte = nScratchByte,
+        useScratchMem = true,
+        nScratchMemAddrBase = nScratchMemAddrBase,
+        nScratchMemByte = nScratchMemByte,
 
         nUnCacheBase = nUnCacheAddrBase,
         nUnCacheByte = nUnCacheByte,
@@ -203,8 +207,7 @@ trait WAESP32AU1V030 extends EstiveParams {
         nL2Line = 4,
         nL2Data = 4
       )),
-      pSalers = Array[SalersParams](),
-      pAbondance = Array[AbondanceParams]()
+      pSalers = Array[SalersParams]()
     )    
   )
 

@@ -3,7 +3,7 @@
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2024-09-08 09:24:17 am                                       *
+ * Last Modified: 2024-10-24 08:52:00 am                                       *
  * Modified By: Mathieu Escouteloup                                            *
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
@@ -20,8 +20,6 @@ import chisel3.util._
 
 import herd.core.aubrac.{AubracParams,AubracConfig}
 import herd.core.salers.{SalersParams,SalersConfig}
-import herd.core.abondance.{AbondanceParams,AbondanceConfig}
-import herd.core.abondance.int.{IntUnitIntf}
 import herd.io.pltf.{IOPltfParams,IOPltfConfig}
 
 
@@ -41,8 +39,8 @@ trait WAESP32AU1V210F extends EstiveParams {
   //          CORE MAPPING
   // ------------------------------
   def nIOCoreAddrBase: String
-  def nScratchAddrBase: String
-  def nScratchByte: String
+  def nScratchMemAddrBase: String
+  def nScratchMemByte: String
   def nUnCacheAddrBase: String
   def nUnCacheByte: String
 
@@ -122,12 +120,14 @@ trait WAESP32AU1V210F extends EstiveParams {
         nHpmOffset = "h00010000",
         isHpmAct = Array("ALL"),
         hasHpmMap = Array(),
+        nScratchRegOffset = "h00018000",
+        nScratchReg = 8,
         nIrqBusBit = 32,
         nIrqBusMap = Array(),
         
-        useScratch = true,
-        nScratchAddrBase = nScratchAddrBase,
-        nScratchByte = nScratchByte,
+        useScratchMem = true,
+        nScratchMemAddrBase = nScratchMemAddrBase,
+        nScratchMemByte = nScratchMemByte,
     
         nUnCacheBase = nUnCacheAddrBase,
         nUnCacheByte = nUnCacheByte,
@@ -150,7 +150,7 @@ trait WAESP32AU1V210F extends EstiveParams {
         nL1IMemWritePort = 1,
     
         slctL1IPolicy = "BitPLRU",
-        nL1ISet = 4,
+        nL1ISet = 8,
         nL1ILine = 4,
         nL1IData = 4,
     
@@ -172,7 +172,7 @@ trait WAESP32AU1V210F extends EstiveParams {
         nL1DMemWritePort = 1,
     
         slctL1DPolicy = "BitPLRU",
-        nL1DSet = 4,
+        nL1DSet = 8,
         nL1DLine = 4,
         nL1DData = 4,
     
@@ -199,12 +199,11 @@ trait WAESP32AU1V210F extends EstiveParams {
         nL2MemWritePort = 1,
     
         slctL2Policy = "BitPLRU",
-        nL2Set = 4,
-        nL2Line = 4,
+        nL2Set = 8,
+        nL2Line = 8,
         nL2Data = 4
       )),
-      pSalers = Array[SalersParams](),
-      pAbondance = Array[AbondanceParams]()
+      pSalers = Array[SalersParams]()
     )    
   )
 

@@ -3,7 +3,7 @@
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2024-09-08 09:05:43 am                                       *
+ * Last Modified: 2024-10-24 08:51:08 am                                       *
  * Modified By: Mathieu Escouteloup                                            *
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
@@ -20,8 +20,6 @@ import chisel3.util._
 
 import herd.core.aubrac.{AubracParams,AubracConfig}
 import herd.core.salers.{SalersParams,SalersConfig}
-import herd.core.abondance.{AbondanceParams,AbondanceConfig}
-import herd.core.abondance.int.{IntUnitIntf}
 import herd.io.pltf.{IOPltfParams,IOPltfConfig}
 
 
@@ -41,8 +39,8 @@ class EstiveConfigBase extends EstiveParams {
   //          CORE MAPPING
   // ------------------------------
   def nIOCoreAddrBase: String = "h10000000"
-  def nScratchAddrBase: String = "h14000000"
-  def nScratchByte: String = "h00000040"
+  def nScratchMemAddrBase: String = "h14000000"
+  def nScratchMemByte: String = "h00000040"
   def nUnCacheAddrBase: String = "h18000000"
   def nUnCacheByte: String = "h08000000"
 
@@ -122,11 +120,13 @@ class EstiveConfigBase extends EstiveParams {
         nHpmOffset = "h00010000",
         isHpmAct = Array("ALL"),
         hasHpmMap = Array(),
+        nScratchRegOffset = "h00018000",
+        nScratchReg = 8,
         nIrqBusBit = 32,
         nIrqBusMap = Array(),
-        useScratch = true,
-        nScratchAddrBase = nScratchAddrBase,
-        nScratchByte = nScratchByte,
+        useScratchMem = true,
+        nScratchMemAddrBase = nScratchMemAddrBase,
+        nScratchMemByte = nScratchMemByte,
 
         nUnCacheBase = nUnCacheAddrBase,
         nUnCacheByte = nUnCacheByte,
@@ -202,8 +202,7 @@ class EstiveConfigBase extends EstiveParams {
         nL2Line = 4,
         nL2Data = 4
       )),
-      pSalers = Array[SalersParams](),
-      pAbondance = Array[AbondanceParams]()
+      pSalers = Array[SalersParams]()
     )    
   )
 
