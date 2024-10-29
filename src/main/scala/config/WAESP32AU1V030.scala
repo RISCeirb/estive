@@ -3,7 +3,7 @@
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2024-09-20 08:45:23 am                                       *
+ * Last Modified: 2024-09-20 10:38:42 am                                       *
  * Modified By: Mathieu Escouteloup                                            *
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
@@ -116,13 +116,14 @@ trait WAESP32AU1V030 extends EstiveParams {
           "h00000200",
           "h00000240"
         ),
-        nCTimerIrqId = Array(
+        nCTimerIrqMap = Array(
           16, 17
         ),
         nHpmOffset = "h00010000",
         isHpmAct = Array("ALL"),
         hasHpmMap = Array(),
-        nPltfIrqId = Array(),
+        nIrqBusBit = 32,
+        nIrqBusMap = Array(),
         
         useScratch = true,
         nScratchAddrBase = nScratchAddrBase,

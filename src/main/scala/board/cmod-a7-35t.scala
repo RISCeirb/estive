@@ -3,7 +3,7 @@
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2024-09-04 08:29:26 pm                                       *
+ * Last Modified: 2024-09-08 08:59:43 am                                       *
  * Modified By: Mathieu Escouteloup                                            *
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
@@ -64,52 +64,53 @@ trait BoardCmodA735T extends EstiveParams {
 
     isSim                 = isSim                 ,
 
+    nContext              = nContext              ,
     nAddrBit              = nAddrBit              ,
     nAddrBase             = "h18000000"           ,
 
     useReqReg             = true                  ,
+    nIrqBusBit            = nIrqBusBit            ,
+    nPlicOffset           = "h00000000"           ,
+    nPlicPrio             = 8                     ,
+    nSwIrqOffset          = "h04000000"           ,
     nPAdvTimerOffset      = Array(
-      "h04000000",
-      "h04000080"
+      "h04010000",
+      "h04010080"
     )                                             ,
-    nPTimerOffset         = Array(
-      "h04000100",
-      "h04000140"
+    nPAdvTimerIrqBus      = Array(
+      1, 2
     )                                             ,
+    nPTimerOffset         = Array()               ,
     nGpio32Offset         = Array(
-      "h04000400",
-      "h04000480",
-      "h04000500",
-      "h04000580"
+      "h04011000",
+      "h04011080",
+      "h04011100",
+      "h04011180"
     )                                             ,
     nSpiOffset            = Array(
-      "h04011000"
+      "h04012000"
     )                                             ,
     nSpiSlave             = Array(
       1
     )                                             ,
     nSpiFifoDepth         = 8                     ,
     nUartOffset           = Array(
-      "h04011200"
+      "h04012400"
     )                                             ,
     nUartFifoDepth        = 8                     ,
     nI2cOffset            = Array(
-      "h04011400"
+      "h04012800"
     )                                             ,
     nI2cFifoDepth         = 8                     ,
     nI2cChannel           = Array(
       1
     )                                             ,
     nScan7sOffset         = Array(
-      "h04012000"
+      "h04013000"
     )                                             ,
-    nPs2KeyboardOffset    = Array(
-      "h04010800"
-    )                                             ,
+    nPs2KeyboardOffset    = Array()               ,
     nPs2KeyboardFifoDepth = 8                     ,
-    nEthMacOffset         = Array(
-      "h04080000"
-    )                                             ,
+    nEthMacOffset         = Array()               ,
     hasEthMacFormat       = Array()               ,     
     nEthMacTxFlowDepth    = 32                    ,    
     nEthMacTxBuffer       = 4                     ,    
