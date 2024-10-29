@@ -3,11 +3,7 @@
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
-<<<<<<< HEAD
- * Last Modified: 2024-09-20 10:38:42 am                                       *
-=======
- * Last Modified: 2024-10-24 09:32:32 am                                       *
->>>>>>> 36adfffd972105a059eebd5a2ba6bcda6e46b3fc
+ * Last Modified: 2024-10-29 11:23:09 am                                       *
  * Modified By: Mathieu Escouteloup                                            *
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
