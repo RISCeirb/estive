@@ -1,9 +1,9 @@
 /*
- * File: nexys-a7-100t.scala                                                   *
+ * File: arty-a7-35t.scala                                                     *
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2024-08-21 09:33:40 am                                       *
+ * Last Modified: 2024-11-06 04:37:54 pm                                       *
  * Modified By: Mathieu Escouteloup                                            *
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
@@ -21,7 +21,7 @@ import chisel3.util._
 import herd.io.pltf.{IOPltfParams,IOPltfConfig}
 
 
-trait BoardNexysA7100T extends EstiveParams {    
+trait BoardArtyA735T extends EstiveParams {    
   // ******************************
   //            COMMON
   // ****************************** 
@@ -29,7 +29,7 @@ trait BoardNexysA7100T extends EstiveParams {
   //            GLOBAL
   // ------------------------------
   def isSim: Boolean = false
-  def hasSimMem : Boolean = false
+  def hasSimMem: Boolean = false
   
   def pcBoot: String = "h04000000"
 
@@ -37,8 +37,8 @@ trait BoardNexysA7100T extends EstiveParams {
   //          CORE MAPPING
   // ------------------------------
   def nIOCoreAddrBase: String = "h10000000"
-  def nScratchAddrBase: String = "h14000000"
-  def nScratchByte: String = "h00000040"
+  def nScratchMemAddrBase: String = "h14000000"
+  def nScratchMemByte: String = "h00000040"
   def nUnCacheAddrBase: String = "h18000000"
   def nUnCacheByte: String = "h08000000"
 
@@ -50,7 +50,7 @@ trait BoardNexysA7100T extends EstiveParams {
   // ******************************
   //              DMA
   // ******************************
-  def useDma: Boolean = false
+  def useDma: Boolean = true
   def nDmaAddrBase: String = "h1f000000"
   def nDmaByte: Int = 4
   def nDmaMilkDepth: Int = 4
@@ -111,6 +111,9 @@ trait BoardNexysA7100T extends EstiveParams {
       "h04012800"
     )                                             ,
     nI2cFifoDepth         = 8                     ,
+    nI2cChannel           = Array(
+      1
+    )                                             ,
     nScan7sOffset         = Array(
       "h04013000"
     )                                             ,
@@ -121,12 +124,11 @@ trait BoardNexysA7100T extends EstiveParams {
     nEthMacOffset         = Array(
       "h04080000"
     )                                             ,
-//    nEthMacOffset         = Array()               ,
-    hasEthMacFormat       = Array("RMII")         ,     
-    nEthMacTxFlowDepth    = 8                     ,    
+    hasEthMacFormat       = Array("MII")          ,     
+    nEthMacTxFlowDepth    = 32                    ,    
     nEthMacTxBuffer       = 4                     ,    
     nEthMacTxBufferDepth  = 1024                  ,    
-    nEthMacRxFlowDepth    = 8                     ,    
+    nEthMacRxFlowDepth    = 32                    ,    
     nEthMacRxBuffer       = 4                     ,    
     nEthMacRxBufferDepth  = 1024                  ,    
     nD32Offset            = Array()               ,    
@@ -136,7 +138,7 @@ trait BoardNexysA7100T extends EstiveParams {
   // ******************************
   //            DISPLAY
   // ******************************
-  def useDisplay: Boolean = true
+  def useDisplay: Boolean = false
   def nDisplayAddrBase: String = "h1e000000"
   def nDisplayDataByte: Int = 16
   def nDisplayMilkDepth: Int = 16
@@ -168,7 +170,7 @@ trait BoardNexysA7100T extends EstiveParams {
   // ------------------------------
   //              MIG
   // ------------------------------
-  def useMig: Boolean = true
+  def useMig: Boolean = false
   def nMigAddrBase: String = "h80000000"
   def nMigByte: String = "h08000000"
   def nMigDataByte: Int = 16

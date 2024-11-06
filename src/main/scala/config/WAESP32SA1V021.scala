@@ -1,9 +1,9 @@
 /*
- * File: WAESP32AU1V010F.scala                                                 *
+ * File: WAESP32SA1V021.scala                                                  *
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2024-08-21 09:34:13 am                                       *
+ * Last Modified: 2024-11-06 04:39:26 pm                                       *
  * Modified By: Mathieu Escouteloup                                            *
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
@@ -20,12 +20,10 @@ import chisel3.util._
 
 import herd.core.aubrac.{AubracParams,AubracConfig}
 import herd.core.salers.{SalersParams,SalersConfig}
-import herd.core.abondance.{AbondanceParams,AbondanceConfig}
-import herd.core.abondance.int.{IntUnitIntf}
 import herd.io.pltf.{IOPltfParams,IOPltfConfig}
 
 
-trait WAESP32AU1V010F extends EstiveParams {
+trait WAESP32SA1V021 extends EstiveParams {
   // ******************************
   //            COMMON
   // ****************************** 
@@ -33,7 +31,7 @@ trait WAESP32AU1V010F extends EstiveParams {
   //            GLOBAL
   // ------------------------------
   def isSim: Boolean 
-  def hasSimMem : Boolean  
+  def hasSimMem: Boolean  
 
   def pcBoot: String
 
@@ -41,8 +39,8 @@ trait WAESP32AU1V010F extends EstiveParams {
   //          CORE MAPPING
   // ------------------------------
   def nIOCoreAddrBase: String
-  def nScratchAddrBase: String
-  def nScratchByte: String
+  def nScratchMemAddrBase: String
+  def nScratchMemByte: String
   def nUnCacheAddrBase: String
   def nUnCacheByte: String
 
@@ -51,7 +49,8 @@ trait WAESP32AU1V010F extends EstiveParams {
   // ******************************
   def pCheptel: Array[CheptelParams] = Array(
     new CheptelConfig(
-      pAubrac = Array[AubracParams](new AubracConfig(
+      pAubrac = Array[AubracParams](),
+      pSalers = Array[SalersParams](new SalersConfig(
         // ------------------------------
         //            GLOBAL
         // ------------------------------
@@ -69,11 +68,11 @@ trait WAESP32AU1V010F extends EstiveParams {
         // ------------------------------
         //           FRONT END
         // ------------------------------
-        nFetchBit = 32,
-        usePcBranchReg = true,
+        nFetchBit = 64,
+        usePcBranchReg = false,
         useIf1Stage = false,
         useIf2Stage = false,
-        nFetchBufferDepth = 2,
+        nFetchBufferDepth = 8,  
         usePreJal = false,
         usePreBr = false,
 
@@ -81,7 +80,7 @@ trait WAESP32AU1V010F extends EstiveParams {
         //       NEXT-LINE PREDICTOR
         // ------------------------------
         useNlp = true,
-        nBtbLine = 8,
+        nBtbLine = 32,
         useBht = true,
         nBhtSet = 8,
         nBhtSetEntry = 128,
@@ -90,25 +89,30 @@ trait WAESP32AU1V010F extends EstiveParams {
         useRsbSpec = true,
         useRsbSpecReg = true,
         nRsbDepth = 32,
-        useNlpInfoReg = true,
-        useNlpBack = true,
+        useNlpInfoReg = false,
+        useNlpBack = false,
 
         // ------------------------------
         //           BACK END
         // ------------------------------
         usePriv = Array("M"),
-        useExt = Array("M", "Zifencei"),
-        nExStage = 1,
-        useMemStage = true,
-        useMulMode = "MUL1H3L3",
+        useExt = Array("M", "B", "C", "Zifencei", "Zicond"),
+        nBackPort = 2,
+        nExStage = 2, 
+        nAlu = 2,
+        nMul = 0,
+        nMulDiv = 1,
+        isBAlu = Array(true, false),
+        isCondAlu = Array(false, true),
+        isClMul = Array(true),
+        useMulMode = "MUL1H1L1",
         nMulAddLevel = 3,
         nClMulXorLevel = 3,
         useMulDivReg = true,
         useBruBranchReg = true,
-        useDMemReqBack = true,
-        useDMemReqReg = true,
-        useDMemReadReg = true,
-        useDMemWriteReg = true,
+        nLsuMemDepth = 2,
+        nGprReadPhy = 4,
+        nGprWritePhy = 2,
         useGprBypass = true,
 
         // ------------------------------
@@ -127,13 +131,15 @@ trait WAESP32AU1V010F extends EstiveParams {
         nHpmOffset = "h00010000",
         isHpmAct = Array("ALL"),
         hasHpmMap = Array(),
+        nScratchRegOffset = "h00018000",
+        nScratchReg = 8,
         nIrqBusBit = 32,
         nIrqBusMap = Array(),
-
-        useScratch = true,
-        nScratchAddrBase = nScratchAddrBase,
-        nScratchByte = nScratchByte,
-
+        
+        useScratchMem = true,
+        nScratchMemAddrBase = nScratchMemAddrBase,
+        nScratchMemByte = nScratchMemByte,
+    
         nUnCacheBase = nUnCacheAddrBase,
         nUnCacheByte = nUnCacheByte,
 
@@ -207,9 +213,7 @@ trait WAESP32AU1V010F extends EstiveParams {
         nL2Set = 4,
         nL2Line = 4,
         nL2Data = 4
-      )),
-      pSalers = Array[SalersParams](),
-      pAbondance = Array[AbondanceParams]()
+      ))
     )    
   )
 
@@ -288,38 +292,3 @@ trait WAESP32AU1V010F extends EstiveParams {
   def niRamAddrBase: String
   def niRamByte: String
 }
-
-class WAESP32AU1V010FNexysA7100T extends WAESP32AU1V010F
-                                with BoardNexysA7100T
-
-object WAESP32AU1V010FNexysA7100T extends App {
-  _root_.circt.stage.ChiselStage.emitSystemVerilog(
-    new Estive(new WAESP32AU1V010FNexysA7100T()),
-    firtoolOpts = Array.concat(
-      Array(
-        "--disable-all-randomization",
-        "--strip-debug-info",
-        "--split-verilog"
-      ),
-      args
-    )      
-  )
-}
-
-class WAESP32AU1V010FNexysA7100TCore extends WAESP32AU1V010F
-                                with BoardNexysA7100TCore
-
-object WAESP32AU1V010FNexysA7100TCore extends App {
-  _root_.circt.stage.ChiselStage.emitSystemVerilog(
-    new Estive(new WAESP32AU1V010FNexysA7100TCore()),
-    firtoolOpts = Array.concat(
-      Array(
-        "--disable-all-randomization",
-        "--strip-debug-info",
-        "--split-verilog"
-      ),
-      args
-    )      
-  )
-}
-

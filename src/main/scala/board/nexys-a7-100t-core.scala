@@ -3,7 +3,7 @@
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2024-08-21 09:33:37 am                                       *
+ * Last Modified: 2024-11-06 04:38:09 pm                                       *
  * Modified By: Mathieu Escouteloup                                            *
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
@@ -29,7 +29,7 @@ trait BoardNexysA7100TCore extends EstiveParams {
   //            GLOBAL
   // ------------------------------
   def isSim: Boolean = false
-  def hasSimMem : Boolean = false
+  def hasSimMem: Boolean = false
   
   def pcBoot: String = "h04000000"
 
@@ -37,8 +37,8 @@ trait BoardNexysA7100TCore extends EstiveParams {
   //          CORE MAPPING
   // ------------------------------
   def nIOCoreAddrBase: String = "h10000000"
-  def nScratchAddrBase: String = "h14000000"
-  def nScratchByte: String = "h00000040"
+  def nScratchMemAddrBase: String = "h14000000"
+  def nScratchMemByte: String = "h00000040"
   def nUnCacheAddrBase: String = "h18000000"
   def nUnCacheByte: String = "h08000000"
 
@@ -95,6 +95,7 @@ trait BoardNexysA7100TCore extends EstiveParams {
     nUartFifoDepth        = 8                     ,
     nI2cOffset            = Array()               ,
     nI2cFifoDepth         = 8                     ,
+    nI2cChannel           = Array()               ,
     nScan7sOffset         = Array()               ,
     nPs2KeyboardOffset    = Array()               ,
     nPs2KeyboardFifoDepth = 8                     ,

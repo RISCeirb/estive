@@ -3,7 +3,7 @@
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2024-06-03 10:33:38 am
+ * Last Modified: 2024-07-19 12:09:36 pm
  * Modified By: Mathieu Escouteloup
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
@@ -26,7 +26,6 @@
   #define CORE_MAIN aubrac
   #define CORE_AUBRAC 1
   #define CORE_SALERS 0
-  #define CORE_ABONDANCE 0
   #define NHART 1
   #define NDATABIT 32
   #define NCOMMIT 1
@@ -38,7 +37,6 @@
   #define CORE_MAIN aubrac
   #define CORE_AUBRAC 1
   #define CORE_SALERS 0
-  #define CORE_ABONDANCE 0
   #define NHART 1
   #define NDATABIT 32
   #define NCOMMIT 1
@@ -46,11 +44,10 @@
 // ------------------------------
 //         WAESP32AU1V210
 // ------------------------------
-#elif defined(HW_WAESP32AU1V210)
+#elif defined(HW_WAESP32AU1V210) || defined(HW_WAESP32AU1V210F)
   #define CORE_MAIN aubrac
   #define CORE_AUBRAC 1
   #define CORE_SALERS 0
-  #define CORE_ABONDANCE 0
   #define NHART 1
   #define NDATABIT 32
   #define NCOMMIT 1
@@ -62,7 +59,6 @@
   #define CORE_MAIN aubrac
   #define CORE_AUBRAC 1
   #define CORE_SALERS 0
-  #define CORE_ABONDANCE 0
   #define NHART 1
   #define NDATABIT 32
   #define NCOMMIT 1
@@ -74,7 +70,6 @@
   #define CORE_MAIN salers
   #define CORE_AUBRAC 0
   #define CORE_SALERS 1
-  #define CORE_ABONDANCE 0
   #define NHART 1
   #define NDATABIT 32
   #define NCOMMIT 2
@@ -86,43 +81,6 @@
   #define CORE_MAIN salers
   #define CORE_AUBRAC 0
   #define CORE_SALERS 1
-  #define CORE_ABONDANCE 0
-  #define NHART 1
-  #define NDATABIT 32
-  #define NCOMMIT 2
-  #define NCORECOMMIT 2
-// ------------------------------
-//         WAESP32AB1V000
-// ------------------------------
-#elif defined(HW_WAESP32AB1V000)
-  #define CORE_MAIN abondance
-  #define CORE_AUBRAC 0
-  #define CORE_SALERS 0
-  #define CORE_ABONDANCE 1
-  #define NHART 1
-  #define NDATABIT 32
-  #define NCOMMIT 2
-  #define NCORECOMMIT 2
-// ------------------------------
-//         WAESP32AB1V200
-// ------------------------------
-#elif defined(HW_WAESP32AB1V200)
-  #define CORE_MAIN abondance
-  #define CORE_AUBRAC 0
-  #define CORE_SALERS 0
-  #define CORE_ABONDANCE 1
-  #define NHART 1
-  #define NDATABIT 32
-  #define NCOMMIT 2
-  #define NCORECOMMIT 2
-// ------------------------------
-//         WAESP32AB1V201
-// ------------------------------
-#elif defined(HW_WAESP32AB1V201)
-  #define CORE_MAIN abondance
-  #define CORE_AUBRAC 0
-  #define CORE_SALERS 0
-  #define CORE_ABONDANCE 1
   #define NHART 1
   #define NDATABIT 32
   #define NCOMMIT 2
@@ -134,7 +92,6 @@
   #define CORE_MAIN none
   #define CORE_AUBRAC 0
   #define CORE_SALERS 0
-  #define CORE_ABONDANCE 0
   #define NHART 0
   #define NDATABIT 32
   #define NCOMMIT 0

@@ -1,9 +1,9 @@
 /*
- * File: genesys-2.scala                                                       *
+ * File: sim.scala                                                             *
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2024-08-21 09:33:34 am                                       *
+ * Last Modified: 2024-11-06 04:37:48 pm                                       *
  * Modified By: Mathieu Escouteloup                                            *
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
@@ -21,15 +21,15 @@ import chisel3.util._
 import herd.io.pltf.{IOPltfParams,IOPltfConfig}
 
 
-trait BoardGenesys2 extends EstiveParams {    
+trait BoardSim extends EstiveParams {    
   // ******************************
   //            COMMON
   // ****************************** 
   // ------------------------------
   //            GLOBAL
   // ------------------------------
-  def isSim: Boolean = false
-  def hasSimMem : Boolean = false
+  def isSim: Boolean = true
+  def hasSimMem: Boolean = false
   
   def pcBoot: String = "h04000000"
 
@@ -37,8 +37,8 @@ trait BoardGenesys2 extends EstiveParams {
   //          CORE MAPPING
   // ------------------------------
   def nIOCoreAddrBase: String = "h10000000"
-  def nScratchAddrBase: String = "h14000000"
-  def nScratchByte: String = "h00000040"
+  def nScratchMemAddrBase: String = "h14000000"
+  def nScratchMemByte: String = "h00000040"
   def nUnCacheAddrBase: String = "h18000000"
   def nUnCacheByte: String = "h08000000"
 
@@ -108,9 +108,13 @@ trait BoardGenesys2 extends EstiveParams {
     )                                             ,
     nUartFifoDepth        = 8                     ,
     nI2cOffset            = Array(
-      "h04012800"
+      "h04012800",
+      "h04012880"
     )                                             ,
     nI2cFifoDepth         = 8                     ,
+    nI2cChannel           = Array(
+      1, 2
+    )                                             ,
     nScan7sOffset         = Array(
       "h04013000"
     )                                             ,
@@ -121,21 +125,25 @@ trait BoardGenesys2 extends EstiveParams {
     nEthMacOffset         = Array(
       "h04080000"
     )                                             ,
-    hasEthMacFormat       = Array("RGMII")        ,     
+    hasEthMacFormat       = Array(
+      "MII", "RMII", "RGMII"
+    )                                             ,     
     nEthMacTxFlowDepth    = 32                    ,    
     nEthMacTxBuffer       = 4                     ,    
     nEthMacTxBufferDepth  = 1024                  ,    
     nEthMacRxFlowDepth    = 32                    ,    
     nEthMacRxBuffer       = 4                     ,    
     nEthMacRxBufferDepth  = 1024                  ,    
-    nD32Offset            = Array()               ,    
+    nD32Offset            = Array(
+      "h04800000"
+    )                                             ,    
     nD32FifoDepth         = 8             
   ))
 
   // ******************************
   //            DISPLAY
   // ******************************
-  def useDisplay: Boolean = false
+  def useDisplay: Boolean = true
   def nDisplayAddrBase: String = "h1e000000"
   def nDisplayDataByte: Int = 16
   def nDisplayMilkDepth: Int = 16
@@ -167,7 +175,7 @@ trait BoardGenesys2 extends EstiveParams {
   // ------------------------------
   //              MIG
   // ------------------------------
-  def useMig: Boolean = false
+  def useMig = true
   def nMigAddrBase: String = "h80000000"
   def nMigByte: String = "h08000000"
   def nMigDataByte: Int = 16
@@ -182,19 +190,19 @@ trait BoardGenesys2 extends EstiveParams {
   //             BOOT
   // ------------------------------
   def nBootAddrBase: String = "h04000000"
-  def nBootByte: String = "h00002000"
+  def nBootByte: String = "h00040000"
 
   // ------------------------------
   //             iROM
   // ------------------------------
   def useiRom: Boolean = true
   def niRomAddrBase: String = "h08000000"
-  def niRomByte: String = "h00018000"
+  def niRomByte: String = "h00040000"
 
   // ------------------------------
   //             iRAM
   // ------------------------------
   def useiRam: Boolean = true
   def niRamAddrBase: String = "h0c000000"
-  def niRamByte: String = "h00010000" 
+  def niRamByte: String = "h00040000" 
 }

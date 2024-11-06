@@ -1,9 +1,9 @@
 /*
- * File: cw305-a7-100t.scala                                                   *
+ * File: genesys-2.scala                                                       *
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2024-08-21 09:47:55 am                                       *
+ * Last Modified: 2024-11-06 04:38:06 pm                                       *
  * Modified By: Mathieu Escouteloup                                            *
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
@@ -21,7 +21,7 @@ import chisel3.util._
 import herd.io.pltf.{IOPltfParams,IOPltfConfig}
 
 
-trait BoardCW305A7100T extends EstiveParams {    
+trait BoardGenesys2 extends EstiveParams {    
   // ******************************
   //            COMMON
   // ****************************** 
@@ -29,7 +29,7 @@ trait BoardCW305A7100T extends EstiveParams {
   //            GLOBAL
   // ------------------------------
   def isSim: Boolean = false
-  def hasSimMem : Boolean = false
+  def hasSimMem: Boolean = false
   
   def pcBoot: String = "h04000000"
 
@@ -37,8 +37,8 @@ trait BoardCW305A7100T extends EstiveParams {
   //          CORE MAPPING
   // ------------------------------
   def nIOCoreAddrBase: String = "h10000000"
-  def nScratchAddrBase: String = "h14000000"
-  def nScratchByte: String = "h00000040"
+  def nScratchMemAddrBase: String = "h14000000"
+  def nScratchMemByte: String = "h00000040"
   def nUnCacheAddrBase: String = "h18000000"
   def nUnCacheByte: String = "h08000000"
 
@@ -50,7 +50,7 @@ trait BoardCW305A7100T extends EstiveParams {
   // ******************************
   //              DMA
   // ******************************
-  def useDma: Boolean = false
+  def useDma: Boolean = true
   def nDmaAddrBase: String = "h1f000000"
   def nDmaByte: Int = 4
   def nDmaMilkDepth: Int = 4
@@ -77,16 +77,24 @@ trait BoardCW305A7100T extends EstiveParams {
     nSwIrqOffset          = "h04000000"           ,
     nPAdvTimerOffset      = Array(
       "h04010000",
-      "h04010080"
+      "h04010080",
+      "h04010100",
+      "h04010180",
+      "h04010200",
+      "h04010280"
     )                                             ,
     nPAdvTimerIrqBus      = Array(
-      1, 2
+      1, 2, 3, 4, 5, 6
     )                                             ,
-    nPTimerOffset         = Array()               ,
+    nPTimerOffset         = Array(
+      "h04010c00",
+      "h04010c40"
+    )                                             ,
     nGpio32Offset         = Array(
       "h04011000",
       "h04011080",
-      "h04011100"
+      "h04011100",
+      "h04011180"
     )                                             ,
     nSpiOffset            = Array(
       "h04012000"
@@ -99,17 +107,28 @@ trait BoardCW305A7100T extends EstiveParams {
       "h04012400"
     )                                             ,
     nUartFifoDepth        = 8                     ,
-    nI2cOffset            = Array()               ,
+    nI2cOffset            = Array(
+      "h04012800"
+    )                                             ,
     nI2cFifoDepth         = 8                     ,
-    nScan7sOffset         = Array()               ,
-    nPs2KeyboardOffset    = Array()               ,
+    nI2cChannel           = Array(
+      1
+    )                                             ,
+    nScan7sOffset         = Array(
+      "h04013000"
+    )                                             ,
+    nPs2KeyboardOffset    = Array(
+      "h04013400"
+    )                                             ,
     nPs2KeyboardFifoDepth = 8                     ,
-    nEthMacOffset         = Array()               ,
-    hasEthMacFormat       = Array("RMII")         ,     
-    nEthMacTxFlowDepth    = 8                     ,    
+    nEthMacOffset         = Array(
+      "h04080000"
+    )                                             ,
+    hasEthMacFormat       = Array("RGMII")        ,     
+    nEthMacTxFlowDepth    = 32                    ,    
     nEthMacTxBuffer       = 4                     ,    
     nEthMacTxBufferDepth  = 1024                  ,    
-    nEthMacRxFlowDepth    = 8                     ,    
+    nEthMacRxFlowDepth    = 32                    ,    
     nEthMacRxBuffer       = 4                     ,    
     nEthMacRxBufferDepth  = 1024                  ,    
     nD32Offset            = Array()               ,    
@@ -173,7 +192,7 @@ trait BoardCW305A7100T extends EstiveParams {
   // ------------------------------
   def useiRom: Boolean = true
   def niRomAddrBase: String = "h08000000"
-  def niRomByte: String = "h00020000"
+  def niRomByte: String = "h00018000"
 
   // ------------------------------
   //             iRAM

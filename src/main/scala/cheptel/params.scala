@@ -23,7 +23,6 @@ import herd.common.gen._
 import herd.common.mem.milk._
 import herd.core.aubrac._
 import herd.core.salers._
-import herd.core.abondance._
 
 
 trait CheptelParams extends GenParams {      
@@ -32,12 +31,8 @@ trait CheptelParams extends GenParams {
   // ******************************
   def pAubrac: Array[AubracParams]
   def pSalers: Array[SalersParams]
-  def pAbondance: Array[AbondanceParams]
   def pCore: Array[CoreParams] = {
     var a: Array[CoreParams] = Array()
-    for (pa <- pAbondance) {
-      a = a :+ pa
-    }
     for (ps <- pSalers) {
       a = a :+ ps
     }
@@ -58,7 +53,6 @@ trait CheptelParams extends GenParams {
   
   def nAubrac: Int = pAubrac.size
   def nSalers: Int = pSalers.size
-  def nAbondance: Int = pAbondance.size
   def nCore: Int = pCore.size
   def nHart: Int = pHart.size
   def nContext: Int = {
@@ -155,6 +149,5 @@ case class CheptelConfig (
   //             CORE
   // ******************************
   pAubrac: Array[AubracParams],
-  pSalers: Array[SalersParams],
-  pAbondance: Array[AbondanceParams]
+  pSalers: Array[SalersParams]
 ) extends CheptelParams

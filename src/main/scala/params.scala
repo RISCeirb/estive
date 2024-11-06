@@ -3,7 +3,7 @@
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2024-08-21 10:05:22 am                                       *
+ * Last Modified: 2024-11-06 04:38:33 pm                                       *
  * Modified By: Mathieu Escouteloup                                            *
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
@@ -28,7 +28,6 @@ import herd.common.mem.mig._
 import herd.common.mem.ram._
 import herd.core.aubrac._
 import herd.core.salers._
-import herd.core.abondance._
 import herd.io.pltf._
 import herd.io.dma._
 import herd.io.display._
@@ -42,7 +41,7 @@ trait EstiveParams extends GenParams {
   //            GLOBAL
   // ------------------------------
   def isSim: Boolean  
-  def hasSimMem : Boolean
+  def hasSimMem: Boolean
 
   def pcBoot: String
 
@@ -50,8 +49,8 @@ trait EstiveParams extends GenParams {
   //          CORE MAPPING
   // ------------------------------
   def nIOCoreAddrBase: String
-  def nScratchAddrBase: String
-  def nScratchByte: String
+  def nScratchMemAddrBase: String
+  def nScratchMemByte: String
   def nUnCacheAddrBase: String
   def nUnCacheByte: String
 
@@ -213,8 +212,8 @@ trait EstiveParams extends GenParams {
     useReqReg = true,
     nVdmaMemFifoDepth = nDisplayMilkDepth,
     hasVgaRes = hasDisplayVgaRes,
-    nVgaFifoDepth = nDisplayVgaDepth,
-    nVgaFifoSync = 2
+    nVgaBufferDepth = nDisplayVgaDepth,
+    nVgaBufferSync = 2
   ) 
 
   // ******************************
@@ -342,6 +341,18 @@ trait EstiveParams extends GenParams {
     }
 
     return i
+  }
+  
+  def nI2cChannel: Array[Int] = {
+    var target: Array[Int] = Array()
+
+    for (pio <- pIOPltf) {
+      for (i <- 0 until pio.nI2c) {
+        target = target :+ pio.nI2cChannel(i)
+      }
+    }
+
+    return target
   }
   
   def nScan7s: Int = {
@@ -583,7 +594,7 @@ case class EstiveConfig (
   //            GLOBAL
   // ------------------------------
   isSim: Boolean,  
-  hasSimMem : Boolean,
+  hasSimMem: Boolean,
 
   pcBoot: String,
 
@@ -591,8 +602,8 @@ case class EstiveConfig (
   //          CORE MAPPING
   // ------------------------------
   nIOCoreAddrBase: String,
-  nScratchAddrBase: String,
-  nScratchByte: String,
+  nScratchMemAddrBase: String,
+  nScratchMemByte: String,
   nUnCacheAddrBase: String,
   nUnCacheByte: String,
 

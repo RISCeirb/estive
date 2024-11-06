@@ -1,9 +1,9 @@
 /*
- * File: WAESP32AB1V000.scala                                                  *
+ * File: WAESP32AU1V211.scala                                                  *
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2024-08-21 09:33:55 am                                       *
+ * Last Modified: 2024-11-06 04:39:22 pm                                       *
  * Modified By: Mathieu Escouteloup                                            *
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
@@ -20,12 +20,10 @@ import chisel3.util._
 
 import herd.core.aubrac.{AubracParams,AubracConfig}
 import herd.core.salers.{SalersParams,SalersConfig}
-import herd.core.abondance.{AbondanceParams,AbondanceConfig}
-import herd.core.abondance.int.{IntUnitIntf}
 import herd.io.pltf.{IOPltfParams,IOPltfConfig}
 
 
-trait WAESP32AB1V000 extends EstiveParams {
+trait WAESP32AU1V211 extends EstiveParams {
   // ******************************
   //            COMMON
   // ****************************** 
@@ -33,7 +31,7 @@ trait WAESP32AB1V000 extends EstiveParams {
   //            GLOBAL
   // ------------------------------
   def isSim: Boolean 
-  def hasSimMem : Boolean 
+  def hasSimMem: Boolean  
 
   def pcBoot: String
 
@@ -41,8 +39,8 @@ trait WAESP32AB1V000 extends EstiveParams {
   //          CORE MAPPING
   // ------------------------------
   def nIOCoreAddrBase: String
-  def nScratchAddrBase: String
-  def nScratchByte: String
+  def nScratchMemAddrBase: String
+  def nScratchMemByte: String
   def nUnCacheAddrBase: String
   def nUnCacheByte: String
 
@@ -51,17 +49,15 @@ trait WAESP32AB1V000 extends EstiveParams {
   // ******************************
   def pCheptel: Array[CheptelParams] = Array(
     new CheptelConfig(
-      pAubrac = Array[AubracParams](),
-      pSalers = Array[SalersParams](),
-      pAbondance = Array[AbondanceParams](new AbondanceConfig(
+      pAubrac = Array[AubracParams](new AubracConfig(
         // ------------------------------
         //            GLOBAL
         // ------------------------------
         isSim = isSim,
-
+        
         pcBoot = pcBoot,
         nAddrBit = 32,
-        nDataBit = 32,    
+        nDataBit = 32, 
         
         // ------------------------------
         //            GENERIC
@@ -74,10 +70,10 @@ trait WAESP32AB1V000 extends EstiveParams {
         nFetchBit = 64,
         usePcBranchReg = false,
         useIf1Stage = false,
-        useIf2Stage = true,
-        nFetchBufferDepth = 8,  
-        usePreJal = true,
-        usePreBr = true,
+        useIf2Stage = false,
+        nFetchBufferDepth = 8,
+        usePreJal = false,
+        usePreBr = false,
     
         // ------------------------------
         //       NEXT-LINE PREDICTOR
@@ -99,59 +95,25 @@ trait WAESP32AB1V000 extends EstiveParams {
         //           BACK END
         // ------------------------------
         usePriv = Array("M"),
-        nBackPort = 2,
-        nCommit = 2,
-        nRobEntry = 32,
-        nSpecBranch = 2,
-        useIdStage = true,
-    
-        nIntQueue = 16,
-        iIntUnit = Array(
-          new IntUnitIntf (
-            useAlu = true,
-            useBAlu = false,
-            useCondAlu = false,
-            useAluBypass = true,
-            useBru = true,
-            useFencei = true,
-            useCbo = false,
-            useMul = true,
-            useClMul = false,
-            nMulAddLvl = 4,
-            useDiv = false,
-            useCsr = false      
-          ),
-          new IntUnitIntf (
-            useAlu = true,
-            useBAlu = false,
-            useCondAlu = false,
-            useAluBypass = false,
-            useBru = false,
-            useFencei = false,
-            useCbo = false,
-            useMul = false,
-            useClMul = false,
-            nMulAddLvl = 3,
-            useDiv = true,
-            useCsr = true      
-          ),
-        ),
-        useExt = Array("M", "Zifencei"),
-    
-        nLoadQueue = 8,
-        useSpecLoad = true,
-        nStoreQueue = 8,
-        nMemQueue = 4,
-    
-        nGprPhy = 64,
-        nGprReadPhy = 4,
-        nGprWritePhy = 2,
+        useExt = Array("M", "A", "B", "C", "Zifencei", "Zicbo", "Zicond"),
+        nExStage = 1,
+        useMemStage = true,
+        useMulMode = "MUL1H1L1",
+        nMulAddLevel = 3,
+        nClMulXorLevel = 3,
+        useMulDivReg = true,
+        useBruBranchReg = true,
+        useDMemReqBack = false,
+        useDMemReqReg = false,
+        useDMemReadReg = false,
+        useDMemWriteReg = false,
+        useGprBypass = true,
     
         // ------------------------------
-        //              CORE
+        //              I/Os
         // ------------------------------
         nIOAddrBase = nIOCoreAddrBase,
-        useIOReqReg = true,
+        useIOReqReg = false,
         nMTimerOffset = "h00000000",
         nCTimerOffset = Array(
           "h00000200",
@@ -163,12 +125,14 @@ trait WAESP32AB1V000 extends EstiveParams {
         nHpmOffset = "h00010000",
         isHpmAct = Array("ALL"),
         hasHpmMap = Array(),
+        nScratchRegOffset = "h00018000",
+        nScratchReg = 8,
         nIrqBusBit = 32,
         nIrqBusMap = Array(),
         
-        useScratch = true,
-        nScratchAddrBase = nScratchAddrBase,
-        nScratchByte = nScratchByte,
+        useScratchMem = true,
+        nScratchMemAddrBase = nScratchMemAddrBase,
+        nScratchMemByte = nScratchMemByte,
     
         nUnCacheBase = nUnCacheAddrBase,
         nUnCacheByte = nUnCacheByte,
@@ -176,7 +140,7 @@ trait WAESP32AB1V000 extends EstiveParams {
         // ------------------------------
         //           L1I CACHE
         // ------------------------------
-        useL1I = false,
+        useL1I = true,
         nL1INextDataByte = 8,
         nL1INextLatency = 1,
     
@@ -187,7 +151,7 @@ trait WAESP32AB1V000 extends EstiveParams {
         nL1IPftchMemWrite = 1,
     
         nL1IMem = 1,
-        nL1IMemReadPort = 2,
+        nL1IMemReadPort = 1,
         nL1IMemWritePort = 1,
     
         slctL1IPolicy = "BitPLRU",
@@ -198,7 +162,7 @@ trait WAESP32AB1V000 extends EstiveParams {
         // ------------------------------
         //           L1D CACHE
         // ------------------------------
-        useL1D = false,
+        useL1D = true,
         nL1DNextDataByte = 8,
         nL1DNextLatency = 1,
     
@@ -209,7 +173,7 @@ trait WAESP32AB1V000 extends EstiveParams {
         nL1DPftchMemWrite = 1,
     
         nL1DMem = 1,
-        nL1DMemReadPort = 2,
+        nL1DMemReadPort = 1,
         nL1DMemWritePort = 1,
     
         slctL1DPolicy = "BitPLRU",
@@ -220,7 +184,7 @@ trait WAESP32AB1V000 extends EstiveParams {
         // ------------------------------
         //           L2 CACHE
         // ------------------------------
-        useL2 = false,
+        useL2 = true,
         nL2NextDataByte = 8,
         useL2ReqReg = true,
         useL2AccReg = false,
@@ -243,7 +207,8 @@ trait WAESP32AB1V000 extends EstiveParams {
         nL2Set = 4,
         nL2Line = 4,
         nL2Data = 4
-      ))
+      )),
+      pSalers = Array[SalersParams]()
     )    
   )
 
@@ -321,4 +286,21 @@ trait WAESP32AB1V000 extends EstiveParams {
   def useiRam: Boolean
   def niRamAddrBase: String
   def niRamByte: String
+}
+
+class WAESP32AU1V211CmodA735T extends WAESP32AU1V211
+                                with BoardCmodA735T
+
+object WAESP32AU1V211CmodA735T extends App {
+  _root_.circt.stage.ChiselStage.emitSystemVerilog(
+    new Estive(new WAESP32AU1V211CmodA735T()),
+    firtoolOpts = Array.concat(
+      Array(
+        "--disable-all-randomization",
+        "--strip-debug-info",
+        "--split-verilog"
+      ),
+      args
+    )      
+  )
 }
