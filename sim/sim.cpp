@@ -3,7 +3,7 @@
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2024-08-21 08:25:09 am
+ * Last Modified: 2024-10-30 08:20:26 am
  * Modified By: Mathieu Escouteloup
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
@@ -63,6 +63,7 @@ int clk_cnt[CLK_N] = {
 };
 int clk_main = 1;   
 
+ofstream f_log;
 ofstream f_csv;
 
 int main(int argc, char **argv) {
@@ -73,6 +74,7 @@ int main(int argc, char **argv) {
   char* iromfile;   // .hex format
   char* vcdfile;    // .vcd format
   char* uartfile;   // .hex format
+  char* logfile;    // .yaml format
   char* sbefile;    // .sbe format
   char* csvfile;    // .csv format
   char* exec_name;  // string
@@ -86,6 +88,7 @@ int main(int argc, char **argv) {
   bool has_name = false;
   bool use_irom = false;
   bool use_vcd = false;
+  bool use_log = false;
   bool use_trigger = false;
   bool use_ninst = false;
   bool use_reset = false;
@@ -165,6 +168,11 @@ int main(int argc, char **argv) {
       vcdfile = val;
       a++;
     }
+    if (cmd == "--log") {
+      use_log = true;
+      logfile = val;
+      a++;
+    }
     if (cmd == "--sbe") {
       use_sbe = true;
       sbefile = val;
@@ -234,7 +242,6 @@ int main(int argc, char **argv) {
     dut->ext_readmemh_data(bootfile);
   }
   
-
   // iROM
   if (use_irom) {
     // Call task to initialize memory
@@ -438,21 +445,21 @@ int main(int argc, char **argv) {
   bool check_ninst = true;
   bool check_trigger = true;
 
-  if (use_uart_out) {    
-    cout << endl;
-  }
-
-  // ------------------------------
-  //              TEST
-  // ------------------------------
   if (mode == "test") {
     check_result = (result == 0);
     check_ninst = !use_ninst || ((instret >= ninst) && (instret < ninst + NCORECOMMIT));
     check_trigger = !use_trigger || (cycle == ntrigger);
+  }
 
-    if (has_name) {
-      cout << "EXEC NAME: " << exec_name << endl;
-    }    
+  // ------------------------------
+  //            DISPLAY
+  // ------------------------------
+  if (has_name) {
+    cout << "\033[1;34m";
+    cout << "EXEC NAME: " << exec_name; 
+    cout << "\033[0m" << endl; 
+  }
+  if (mode == "test") {
     if (check_result && check_trigger && check_ninst) {
       cout << "\033[1;32m";
       cout << "TEST REPORT: SUCCESS.";
@@ -469,42 +476,75 @@ int main(int argc, char **argv) {
       cout << "\033[1;31m";
       cout << "TEST REPORT: FAILED.";
       cout << "\033[0m" << endl;
-    }    
-
+    } 
     if (!check_trigger) {
       cout << "Expected cycles: " << ntrigger << endl;
+      cout << "Real cycles: " << cycle << endl;  
     }
-    cout << "Real cycles: " << cycle << endl;   
     if (!check_ninst) {
       cout << "Expected instructions: " << ninst << endl;
+      cout << "Real instructions: " << instret << endl;
     }
-    cout << "Real instructions: " << instret << endl;
-  // ------------------------------
-  //              SIM
-  // ------------------------------
-  } else {
-    //cout << "\033[1;37m";
-    //cout << "\033[0m";    
-  }
-
-  // ------------------------------
-  //            COMMON
-  // ------------------------------
-  //cout << "\033[1;37m";
-  cout << "BOOT file: " << bootfile << endl;
-  if (use_irom) {
-    cout << "iROM file: " << iromfile << endl;
-  }
+  }  
+//  cout << "BOOT file: " << bootfile << endl;
+//  if (use_irom) {
+//    cout << "iROM file: " << iromfile << endl;
+//  }
   if (use_vcd) {
     cout << "VCD file: " << vcdfile << endl;
   }
   if (use_sbe) {
     cout << "SBE file: " << sbefile << endl;
+  } 
+//  cout << "Simulation fast clock cycles (/" << clk_div[0] << "): " << CLK_CYCLE(0) << endl;  
+//  cout << "Simulation main clock cycles (/" << clk_div[clk_main] << "): " << CLK_CYCLE(clk_main) << endl;  
+  cout << "Main clock cycles: " << CLK_CYCLE(clk_main) << endl;  
+
+  // ------------------------------
+  //              LOG
+  // ------------------------------
+  if (use_log) {
+    f_log.open(logfile, ofstream::app);
+
+    if (has_name) {
+      f_log << "- name: \"" << exec_name << "\"" << endl;
+    } else {
+      f_log << "- name: \"simulation\"" << endl;
+    }
+    if (check_result && check_trigger && check_ninst) {
+      f_log << "  status: \"SUCCESS\"" << endl;
+    } else if (check_result) {
+      f_log << "  status: \"WRONG INFO\"" << endl;
+    } else if (use_trigger && ((clk_edge) >= ((ntrigger + TRIGGER_DELAY) * 2))) {
+      f_log << "  status: \"TIMEOUT\"" << endl;
+    } else {
+      f_log << "  status: \"FAILED\"" << endl;
+    }
+    if (!check_trigger) {
+      f_log << "  cycle_exp: " << ntrigger << endl;
+    }
+    f_log << "  cycle_real: " << cycle << endl;  
+    if (!check_ninst) {
+      f_log << "  instr_exp: " << ninst << endl;
+    }
+    f_log << "  instr_real: " << instret << endl;
+    f_log << "  file_boot: \"" << bootfile << "\""  << endl;
+    if (use_irom) {
+      f_log << "  file_irom: \"" << iromfile << "\""  << endl;
+    }
+    if (use_vcd) {
+      f_log << "  file_vcd: \"" << vcdfile << "\""  << endl;
+    }
+    if (use_sbe) {
+      f_log << "  file_sbe: \"" << sbefile << "\""  << endl;
+    }
+    f_log << "  clk_fast_div: " << clk_div[0] << endl; 
+    f_log << "  clk_main_div: " << clk_div[clk_main] << endl; 
+    f_log << "  clk_fast_cycle: " << CLK_CYCLE(0) << endl; 
+    f_log << "  clk_main_cycle: " << CLK_CYCLE(clk_main) << endl; 
+
+    f_log.close();
   }
-  cout << "Simulation fast clock cycles (/" << clk_div[0] << "): " << CLK_CYCLE(0) << endl;  
-  cout << "Simulation main clock cycles (/" << clk_div[clk_main] << "): " << CLK_CYCLE(clk_main) << endl;  
-  //cout << "\033[0m"; 
-  cout << endl;
 
   // ------------------------------
   //             HPC
