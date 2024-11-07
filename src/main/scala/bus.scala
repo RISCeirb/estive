@@ -20,7 +20,6 @@ import chisel3.util._
 
 import herd.common.core.{HartSimBus}
 import herd.core.aubrac.{AubracSimBus}
-import herd.core.abondance.{AbondanceSimBus}
 import herd.core.salers.{SalersSimBus}
 
 

@@ -3,7 +3,7 @@
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2024-06-21 09:42:01 am                                       *
+ * Last Modified: 2024-11-07 09:57:57 am                                       *
  * Modified By: Mathieu Escouteloup                                            *
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
@@ -23,7 +23,6 @@ import herd.common.gen._
 import herd.common.mem.milk._
 import herd.core.aubrac._
 import herd.core.salers._
-import herd.core.abondance._
 
 
 trait CheptelParams extends GenParams {      
@@ -32,12 +31,8 @@ trait CheptelParams extends GenParams {
   // ******************************
   def pAubrac: Array[AubracParams]
   def pSalers: Array[SalersParams]
-  def pAbondance: Array[AbondanceParams]
   def pCore: Array[CoreParams] = {
     var a: Array[CoreParams] = Array()
-    for (pa <- pAbondance) {
-      a = a :+ pa
-    }
     for (ps <- pSalers) {
       a = a :+ ps
     }
@@ -58,9 +53,15 @@ trait CheptelParams extends GenParams {
   
   def nAubrac: Int = pAubrac.size
   def nSalers: Int = pSalers.size
-  def nAbondance: Int = pAbondance.size
   def nCore: Int = pCore.size
   def nHart: Int = pHart.size
+  def nContext: Int = {
+    var x: Int = 0
+    for (c <- 0 until nCore) {
+      x = x + pCore(c).nContext
+    }
+    return x
+  }
   def pMPort: Array[MilkParams] = {
     var pcp: Array[MilkParams] = Array()
     for (c <- 0 until nCore) {
@@ -118,6 +119,15 @@ trait CheptelParams extends GenParams {
       co = co + pCore(c).nCommit
     }
     return co
+  }  
+  def nIrqBusBit: Int = {
+    var bit: Int = 0
+    for (c <- 0 until nCore) {
+      if (pCore(c).nIrqBusBit > bit) {
+        bit = pCore(c).nIrqBusBit
+      }
+    }
+    return bit
   }
 
   // ******************************
@@ -140,6 +150,5 @@ case class CheptelConfig (
   //             CORE
   // ******************************
   pAubrac: Array[AubracParams],
-  pSalers: Array[SalersParams],
-  pAbondance: Array[AbondanceParams]
+  pSalers: Array[SalersParams]
 ) extends CheptelParams

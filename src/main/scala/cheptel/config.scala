@@ -1,9 +1,9 @@
 /*
- * File: configs.scala                                                         *
+ * File: config.scala                                                          *
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2024-06-21 09:42:22 am                                       *
+ * Last Modified: 2024-11-07 09:57:54 am                                       *
  * Modified By: Mathieu Escouteloup                                            *
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
@@ -20,8 +20,6 @@ import chisel3.util._
 
 import herd.core.aubrac.{AubracParams,AubracConfig}
 import herd.core.salers.{SalersParams,SalersConfig}
-import herd.core.abondance.{AbondanceParams,AbondanceConfig}
-import herd.core.abondance.int.{IntUnitIntf}
 
 
 object CheptelConfigBase extends CheptelConfig (
@@ -47,6 +45,7 @@ object CheptelConfigBase extends CheptelConfig (
     //           FRONT END
     // ------------------------------
     nFetchBit = 32,
+    usePcBranchReg = false,
     useIf1Stage = false,
     useIf2Stage = false,
     nFetchBufferDepth = 2,
@@ -58,11 +57,15 @@ object CheptelConfigBase extends CheptelConfig (
     // ------------------------------
     useNlp = true,
     nBtbLine = 8,
+    useBht = true,
     nBhtSet = 8,
     nBhtSetEntry = 128,
     nBhtBit = 2,
+    useRsb = true,
     useRsbSpec = true,
+    useRsbSpecReg = true,
     nRsbDepth = 8,
+    useNlpInfoReg = false,
     useNlpBack = false,
 
     // ------------------------------
@@ -76,7 +79,8 @@ object CheptelConfigBase extends CheptelConfig (
     nMulAddLevel = 3,
     nClMulXorLevel = 3,
     useMulDivReg = true,
-    useBranchReg = true,
+    useBruBranchReg = true,
+    useDMemReqBack = false,
     useDMemReqReg = false,
     useDMemReadReg = true,
     useDMemWriteReg = true,
@@ -92,16 +96,19 @@ object CheptelConfigBase extends CheptelConfig (
       "h00000200",
       "h00000240"
     ),
-    nCTimerIrqId = Array(
+    nCTimerIrqMap = Array(
       16, 17
     ),
     nHpmOffset = "h00010000",
     isHpmAct = Array("ALL"),
     hasHpmMap = Array(),
-    nPltfIrqId = Array(),
-    useScratch = true,
-    nScratchAddrBase = "h14000000",
-    nScratchByte = "h00000040",
+    nScratchRegOffset = "h00018000",
+    nScratchReg = 8,
+    nIrqBusBit = 32,
+    nIrqBusMap = Array(),
+    useScratchMem = true,
+    nScratchMemAddrBase = "h14000000",
+    nScratchMemByte = "h00000040",
 
     nUnCacheBase = "h18000000",
     nUnCacheByte = "h08000000",
@@ -177,6 +184,5 @@ object CheptelConfigBase extends CheptelConfig (
     nL2Line = 4,
     nL2Data = 4
   )),
-  pSalers = Array[SalersParams](),
-  pAbondance = Array[AbondanceParams]()
+  pSalers = Array[SalersParams]()
 )
