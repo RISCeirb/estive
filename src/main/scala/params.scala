@@ -3,7 +3,7 @@
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2024-11-07 12:14:19 pm                                       *
+ * Last Modified: 2024-12-04 03:57:31 pm                                       *
  * Modified By: Mathieu Escouteloup                                            *
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
@@ -26,8 +26,6 @@ import herd.common.mem.axi4._
 import herd.common.mem.asram._
 import herd.common.mem.mig._
 import herd.common.mem.ram._
-import herd.core.aubrac._
-import herd.core.salers._
 import herd.io.pltf._
 import herd.io.dma._
 import herd.io.display._

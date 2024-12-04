@@ -1,9 +1,9 @@
 /*
- * File: nexys-a7-100t-core.scala                                              *
+ * File: cw305-a7-100t-lite.scala                                              *
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2024-11-07 09:57:32 am                                       *
+ * Last Modified: 2024-12-04 03:33:41 pm                                       *
  * Modified By: Mathieu Escouteloup                                            *
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
@@ -21,7 +21,7 @@ import chisel3.util._
 import herd.io.pltf.{IOPltfParams,IOPltfConfig}
 
 
-trait BoardNexysA7100TCore extends EstiveParams {    
+trait BoardCW305A7100TLite extends EstiveParams {    
   // ******************************
   //            COMMON
   // ****************************** 
@@ -68,9 +68,6 @@ trait BoardNexysA7100TCore extends EstiveParams {
     nAddrBit              = nAddrBit              ,
     nAddrBase             = "h18000000"           ,
 
-    useHw                 = useHw                 ,
-    hasPlow               = hasPlow               ,
-
     useReqReg             = true                  ,
     nIrqBusBit            = nIrqBusBit            ,
     nPlicOffset           = "h00000000"           ,
@@ -85,10 +82,16 @@ trait BoardNexysA7100TCore extends EstiveParams {
     )                                             ,
     nPTimerOffset         = Array()               ,
     nGpio32Offset         = Array(
-      "h04011000"
+      "h04011000",
+      "h04011080",
+      "h04011100"
     )                                             ,
-    nSpiOffset            = Array()               ,
-    nSpiSlave             = Array()               ,
+    nSpiOffset            = Array(
+      "h04012000"
+    )                                             ,
+    nSpiSlave             = Array(
+      1
+    )                                             ,
     nSpiFifoDepth         = 8                     ,
     nUartOffset           = Array(
       "h04012400"
@@ -102,10 +105,10 @@ trait BoardNexysA7100TCore extends EstiveParams {
     nPs2KeyboardFifoDepth = 8                     ,
     nEthMacOffset         = Array()               ,
     hasEthMacFormat       = Array("RMII")         ,     
-    nEthMacTxFlowDepth    = 32                    ,    
+    nEthMacTxFlowDepth    = 8                     ,    
     nEthMacTxBuffer       = 4                     ,    
     nEthMacTxBufferDepth  = 1024                  ,    
-    nEthMacRxFlowDepth    = 32                    ,    
+    nEthMacRxFlowDepth    = 8                     ,    
     nEthMacRxBuffer       = 4                     ,    
     nEthMacRxBufferDepth  = 1024                  ,    
     nD32Offset            = Array()               ,    
@@ -162,19 +165,19 @@ trait BoardNexysA7100TCore extends EstiveParams {
   //             BOOT
   // ------------------------------
   def nBootAddrBase: String = "h04000000"
-  def nBootByte: String = "h00002000"
+  def nBootByte: String = "h00001000"
 
   // ------------------------------
   //             iROM
   // ------------------------------
   def useiRom: Boolean = true
   def niRomAddrBase: String = "h08000000"
-  def niRomByte: String = "h00018000"
+  def niRomByte: String = "h00008000"
 
   // ------------------------------
   //             iRAM
   // ------------------------------
   def useiRam: Boolean = true
   def niRamAddrBase: String = "h0c000000"
-  def niRamByte: String = "h00010000" 
+  def niRamByte: String = "h00005000" 
 }

@@ -3,7 +3,7 @@
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2024-11-07 09:57:57 am                                       *
+ * Last Modified: 2024-12-04 03:56:54 pm                                       *
  * Modified By: Mathieu Escouteloup                                            *
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
@@ -21,6 +21,7 @@ import chisel3.util._
 import herd.common.core._
 import herd.common.gen._
 import herd.common.mem.milk._
+import herd.core.betizu._
 import herd.core.aubrac._
 import herd.core.salers._
 
@@ -29,6 +30,7 @@ trait CheptelParams extends GenParams {
   // ******************************
   //             CORE
   // ******************************
+  def pBetizu: Array[BetizuParams]
   def pAubrac: Array[AubracParams]
   def pSalers: Array[SalersParams]
   def pCore: Array[CoreParams] = {
@@ -38,6 +40,9 @@ trait CheptelParams extends GenParams {
     }
     for (pa <- pAubrac) {
       a = a :+ pa
+    }
+    for (pb <- pBetizu) {
+      a = a :+ pb
     }
     return a
   }
@@ -51,6 +56,7 @@ trait CheptelParams extends GenParams {
     return a
   }
   
+  def nBetizu: Int = pBetizu.size
   def nAubrac: Int = pAubrac.size
   def nSalers: Int = pSalers.size
   def nCore: Int = pCore.size
@@ -149,6 +155,7 @@ case class CheptelConfig (
   // ******************************
   //             CORE
   // ******************************
+  pBetizu: Array[BetizuParams],
   pAubrac: Array[AubracParams],
   pSalers: Array[SalersParams]
 ) extends CheptelParams

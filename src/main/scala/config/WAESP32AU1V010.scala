@@ -3,7 +3,7 @@
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2024-11-07 09:58:03 am                                       *
+ * Last Modified: 2024-12-04 03:57:04 pm                                       *
  * Modified By: Mathieu Escouteloup                                            *
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
@@ -18,6 +18,7 @@ package herd.pltf.estive
 import chisel3._
 import chisel3.util._
 
+import herd.core.betizu.{BetizuParams,BetizuConfig}
 import herd.core.aubrac.{AubracParams,AubracConfig}
 import herd.core.salers.{SalersParams,SalersConfig}
 import herd.io.pltf.{IOPltfParams,IOPltfConfig}
@@ -49,6 +50,7 @@ trait WAESP32AU1V010 extends EstiveParams {
   // ******************************
   def pCheptel: Array[CheptelParams] = Array(
     new CheptelConfig(
+      pBetizu = Array[BetizuParams](),
       pAubrac = Array[AubracParams](new AubracConfig(
         // ------------------------------
         //            GLOBAL
@@ -80,9 +82,10 @@ trait WAESP32AU1V010 extends EstiveParams {
         //       NEXT-LINE PREDICTOR
         // ------------------------------
         useNlp = true,
-        nBtbLine = 32,
+        nBtbSet = 16,
+        nBtbSetLine = 4,
         useBht = true,
-        nBhtSet = 8,
+        nBhtSet = 16,
         nBhtSetEntry = 128,
         nBhtBit = 2,
         useRsb = true,
@@ -340,6 +343,23 @@ object WAESP32AU1V010NexysA7100T extends App {
   )
 }
 
+class WAESP32AU1V010NexysA7100TLite extends WAESP32AU1V010
+                                with BoardNexysA7100TLite
+
+object WAESP32AU1V010NexysA7100TLite extends App {
+  _root_.circt.stage.ChiselStage.emitSystemVerilog(
+    new Estive(new WAESP32AU1V010NexysA7100TLite()),
+    firtoolOpts = Array.concat(
+      Array(
+        "--disable-all-randomization",
+        "--strip-debug-info",
+        "--split-verilog"
+      ),
+      args
+    )      
+  )
+}
+
 class WAESP32AU1V010Genesys2 extends WAESP32AU1V010
                                 with BoardGenesys2
 
@@ -374,12 +394,12 @@ object WAESP32AU1V010CW305A7100T extends App {
   )
 }
 
-class WAESP32AU1V010NexysA7100TCore extends WAESP32AU1V010
-                                with BoardNexysA7100TCore
+class WAESP32AU1V010CW305A7100TLite extends WAESP32AU1V010
+                                with BoardCW305A7100TLite
 
-object WAESP32AU1V010NexysA7100TCore extends App {
+object WAESP32AU1V010CW305A7100TLite extends App {
   _root_.circt.stage.ChiselStage.emitSystemVerilog(
-    new Estive(new WAESP32AU1V010NexysA7100TCore()),
+    new Estive(new WAESP32AU1V010CW305A7100TLite()),
     firtoolOpts = Array.concat(
       Array(
         "--disable-all-randomization",
@@ -390,4 +410,3 @@ object WAESP32AU1V010NexysA7100TCore extends App {
     )      
   )
 }
-

@@ -3,7 +3,7 @@
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2024-11-07 09:58:21 am                                       *
+ * Last Modified: 2024-12-04 03:57:11 pm                                       *
  * Modified By: Mathieu Escouteloup                                            *
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
@@ -18,6 +18,7 @@ package herd.pltf.estive
 import chisel3._
 import chisel3.util._
 
+import herd.core.betizu.{BetizuParams,BetizuConfig}
 import herd.core.aubrac.{AubracParams,AubracConfig}
 import herd.core.salers.{SalersParams,SalersConfig}
 import herd.io.pltf.{IOPltfParams,IOPltfConfig}
@@ -49,6 +50,7 @@ trait WAESP32AU1V210F extends EstiveParams {
   // ******************************
   def pCheptel: Array[CheptelParams] = Array(
     new CheptelConfig(
+      pBetizu = Array[BetizuParams](),
       pAubrac = Array[AubracParams](new AubracConfig(
         // ------------------------------
         //            GLOBAL
@@ -80,7 +82,8 @@ trait WAESP32AU1V210F extends EstiveParams {
         //       NEXT-LINE PREDICTOR
         // ------------------------------
         useNlp = true,
-        nBtbLine = 32,
+        nBtbSet = 8,
+        nBtbSetLine = 4,
         useBht = true,
         nBhtSet = 8,
         nBhtSetEntry = 128,
@@ -289,12 +292,12 @@ trait WAESP32AU1V210F extends EstiveParams {
   def niRamByte: String
 }
 
-class WAESP32AU1V210FNexysA7100TCore extends WAESP32AU1V210F
-                                with BoardNexysA7100TCore
+class WAESP32AU1V210FNexysA7100TLite extends WAESP32AU1V210F
+                                with BoardNexysA7100TLite
 
-object WAESP32AU1V210FNexysA7100TCore extends App {
+object WAESP32AU1V210FNexysA7100TLite extends App {
   _root_.circt.stage.ChiselStage.emitSystemVerilog(
-    new Estive(new WAESP32AU1V210FNexysA7100TCore()),
+    new Estive(new WAESP32AU1V210FNexysA7100TLite()),
     firtoolOpts = Array.concat(
       Array(
         "--disable-all-randomization",
