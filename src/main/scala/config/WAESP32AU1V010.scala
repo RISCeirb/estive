@@ -3,7 +3,7 @@
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2024-12-04 09:27:47 am                                       *
+ * Last Modified: 2024-12-04 03:34:13 pm                                       *
  * Modified By: Mathieu Escouteloup                                            *
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
@@ -337,6 +337,23 @@ object WAESP32AU1V010NexysA7100T extends App {
   )
 }
 
+class WAESP32AU1V010NexysA7100TLite extends WAESP32AU1V010
+                                with BoardNexysA7100TLite
+
+object WAESP32AU1V010NexysA7100TLite extends App {
+  _root_.circt.stage.ChiselStage.emitSystemVerilog(
+    new Estive(new WAESP32AU1V010NexysA7100TLite()),
+    firtoolOpts = Array.concat(
+      Array(
+        "--disable-all-randomization",
+        "--strip-debug-info",
+        "--split-verilog"
+      ),
+      args
+    )      
+  )
+}
+
 class WAESP32AU1V010Genesys2 extends WAESP32AU1V010
                                 with BoardGenesys2
 
@@ -371,12 +388,12 @@ object WAESP32AU1V010CW305A7100T extends App {
   )
 }
 
-class WAESP32AU1V010NexysA7100TCore extends WAESP32AU1V010
-                                with BoardNexysA7100TCore
+class WAESP32AU1V010CW305A7100TLite extends WAESP32AU1V010
+                                with BoardCW305A7100TLite
 
-object WAESP32AU1V010NexysA7100TCore extends App {
+object WAESP32AU1V010CW305A7100TLite extends App {
   _root_.circt.stage.ChiselStage.emitSystemVerilog(
-    new Estive(new WAESP32AU1V010NexysA7100TCore()),
+    new Estive(new WAESP32AU1V010CW305A7100TLite()),
     firtoolOpts = Array.concat(
       Array(
         "--disable-all-randomization",
@@ -387,4 +404,3 @@ object WAESP32AU1V010NexysA7100TCore extends App {
     )      
   )
 }
-

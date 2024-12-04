@@ -3,7 +3,7 @@
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2024-12-04 09:28:08 am                                       *
+ * Last Modified: 2024-12-04 03:32:02 pm                                       *
  * Modified By: Mathieu Escouteloup                                            *
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
@@ -286,12 +286,12 @@ trait WAESP32AU1V210F extends EstiveParams {
   def niRamByte: String
 }
 
-class WAESP32AU1V210FNexysA7100TCore extends WAESP32AU1V210F
-                                with BoardNexysA7100TCore
+class WAESP32AU1V210FNexysA7100TLite extends WAESP32AU1V210F
+                                with BoardNexysA7100TLite
 
-object WAESP32AU1V210FNexysA7100TCore extends App {
+object WAESP32AU1V210FNexysA7100TLite extends App {
   _root_.circt.stage.ChiselStage.emitSystemVerilog(
-    new Estive(new WAESP32AU1V210FNexysA7100TCore()),
+    new Estive(new WAESP32AU1V210FNexysA7100TLite()),
     firtoolOpts = Array.concat(
       Array(
         "--disable-all-randomization",

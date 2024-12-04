@@ -3,7 +3,7 @@
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2024-12-04 09:27:53 am                                       *
+ * Last Modified: 2024-12-04 03:31:53 pm                                       *
  * Modified By: Mathieu Escouteloup                                            *
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
@@ -303,12 +303,12 @@ object WAESP32AU1V010FNexysA7100T extends App {
   )
 }
 
-class WAESP32AU1V010FNexysA7100TCore extends WAESP32AU1V010F
-                                with BoardNexysA7100TCore
+class WAESP32AU1V010FNexysA7100TLite extends WAESP32AU1V010F
+                                with BoardNexysA7100TLite
 
-object WAESP32AU1V010FNexysA7100TCore extends App {
+object WAESP32AU1V010FNexysA7100TLite extends App {
   _root_.circt.stage.ChiselStage.emitSystemVerilog(
-    new Estive(new WAESP32AU1V010FNexysA7100TCore()),
+    new Estive(new WAESP32AU1V010FNexysA7100TLite()),
     firtoolOpts = Array.concat(
       Array(
         "--disable-all-randomization",
