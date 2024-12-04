@@ -3,7 +3,7 @@
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2024-10-30 08:20:26 am
+ * Last Modified: 2024-11-05 03:26:10 pm
  * Modified By: Mathieu Escouteloup
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
@@ -542,6 +542,10 @@ int main(int argc, char **argv) {
     f_log << "  clk_main_div: " << clk_div[clk_main] << endl; 
     f_log << "  clk_fast_cycle: " << CLK_CYCLE(0) << endl; 
     f_log << "  clk_main_cycle: " << CLK_CYCLE(clk_main) << endl; 
+
+    if (use_hpc) {
+      HPC_LOG_N(NHART)
+    }
 
     f_log.close();
   }

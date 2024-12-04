@@ -3,7 +3,7 @@
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2024-10-11 06:53:59 am                                       *
+ * Last Modified: 2024-12-04 09:28:23 am                                       *
  * Modified By: Mathieu Escouteloup                                            *
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
@@ -18,6 +18,7 @@ package herd.pltf.estive
 import chisel3._
 import chisel3.util._
 
+import herd.core.betizu.{BetizuParams,BetizuConfig}
 import herd.core.aubrac.{AubracParams,AubracConfig}
 import herd.core.salers.{SalersParams,SalersConfig}
 import herd.io.pltf.{IOPltfParams,IOPltfConfig}
@@ -49,6 +50,7 @@ trait WAESP32SA1V021 extends EstiveParams {
   // ******************************
   def pCheptel: Array[CheptelParams] = Array(
     new CheptelConfig(
+      pBetizu = Array[BetizuParams](),
       pAubrac = Array[AubracParams](),
       pSalers = Array[SalersParams](new SalersConfig(
         // ------------------------------
@@ -75,7 +77,8 @@ trait WAESP32SA1V021 extends EstiveParams {
         //       NEXT-LINE PREDICTOR
         // ------------------------------
         useNlp = true,
-        nBtbLine = 32,
+        nBtbSet = 8,
+        nBtbSetLine = 4,
         useBht = true,
         nBhtSet = 8,
         nBhtSetEntry = 128,

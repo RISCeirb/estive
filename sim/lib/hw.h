@@ -3,7 +3,7 @@
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2024-07-19 12:09:36 pm
+ * Last Modified: 2024-12-04 09:15:52 am
  * Modified By: Mathieu Escouteloup
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
@@ -24,6 +24,7 @@
 // ------------------------------
 #if defined(HW_WAESP32AU1V010) || defined(HW_WAESP32AU1V010F) || defined(HW_WAESP32AU1V011)
   #define CORE_MAIN aubrac
+  #define CORE_BETIZU 0
   #define CORE_AUBRAC 1
   #define CORE_SALERS 0
   #define NHART 1
@@ -35,6 +36,7 @@
 // ------------------------------
 #elif defined(HW_WAESP32AU1V030)
   #define CORE_MAIN aubrac
+  #define CORE_BETIZU 0
   #define CORE_AUBRAC 1
   #define CORE_SALERS 0
   #define NHART 1
@@ -46,6 +48,7 @@
 // ------------------------------
 #elif defined(HW_WAESP32AU1V210) || defined(HW_WAESP32AU1V210F)
   #define CORE_MAIN aubrac
+  #define CORE_BETIZU 0
   #define CORE_AUBRAC 1
   #define CORE_SALERS 0
   #define NHART 1
@@ -57,6 +60,7 @@
 // ------------------------------
 #elif defined(HW_WAESP32AU1V211)
   #define CORE_MAIN aubrac
+  #define CORE_BETIZU 0
   #define CORE_AUBRAC 1
   #define CORE_SALERS 0
   #define NHART 1
@@ -64,10 +68,35 @@
   #define NCOMMIT 1
   #define NCORECOMMIT 1
 // ------------------------------
+//         WAESP32BE1V000
+// ------------------------------
+#elif defined(HW_WAESP32BE1V000)
+  #define CORE_MAIN betizu
+  #define CORE_BETIZU 1
+  #define CORE_AUBRAC 0
+  #define CORE_SALERS 0
+  #define NHART 1
+  #define NDATABIT 32
+  #define NCOMMIT 2
+  #define NCORECOMMIT 2
+// ------------------------------
+//         WAESP32BE1V020
+// ------------------------------
+#elif defined(HW_WAESP32BE1V020)
+  #define CORE_MAIN betizu
+  #define CORE_BETIZU 1
+  #define CORE_AUBRAC 0
+  #define CORE_SALERS 0
+  #define NHART 1
+  #define NDATABIT 32
+  #define NCOMMIT 2
+  #define NCORECOMMIT 2
+// ------------------------------
 //         WAESP32SA1V020
 // ------------------------------
 #elif defined(HW_WAESP32SA1V020) || defined(HW_WAESP32SA1V021)
   #define CORE_MAIN salers
+  #define CORE_BETIZU 0
   #define CORE_AUBRAC 0
   #define CORE_SALERS 1
   #define NHART 1
@@ -79,6 +108,7 @@
 // ------------------------------
 #elif defined(HW_WAESP32SA1V030)
   #define CORE_MAIN salers
+  #define CORE_BETIZU 0
   #define CORE_AUBRAC 0
   #define CORE_SALERS 1
   #define NHART 1
@@ -90,6 +120,7 @@
 // ------------------------------
 #else
   #define CORE_MAIN none
+  #define CORE_BETIZU 0
   #define CORE_AUBRAC 0
   #define CORE_SALERS 0
   #define NHART 0

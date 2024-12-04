@@ -3,7 +3,7 @@
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2024-07-26 07:30:52 am                                       *
+ * Last Modified: 2024-12-04 09:29:55 am                                       *
  * Modified By: Mathieu Escouteloup                                            *
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
@@ -22,6 +22,7 @@ import herd.common.gen._
 import herd.common.bus._
 import herd.common.core._
 import herd.common.mem.milk._
+import herd.core.betizu.{Betizu}
 import herd.core.aubrac.{Aubrac}
 import herd.core.salers.{Salers}
 
@@ -56,44 +57,68 @@ class Cheptel (p: CheptelParams) extends Module {
     val m_aubrac = Module(new Aubrac(pa))
     m_aubrac
   } 
+  val m_betizu = for (pb <- p.pBetizu) yield {
+    val m_betizu = Module(new Betizu(pb))
+    m_betizu
+  } 
   
   // ******************************
   //             MEMORY
   // ******************************  
-  var m: Int = 0
+  var v_m: Int = 0
   for (s <- 0 until p.nSalers) {
     if (p.pSalers(s).nIPort > 0) {
-      m_salers(s).io.b_imem.get <> io.b_mem(m)
-      m = m + 1
+      m_salers(s).io.b_imem.get <> io.b_mem(v_m)
+      v_m = v_m + 1
     }
     if (p.pSalers(s).nDPort > 0) {
       for (dp <- 0 until p.pSalers(s).nDPort) {
-        m_salers(s).io.b_dmem.get(dp) <> io.b_mem(m)
-        m = m + 1
+        m_salers(s).io.b_dmem.get(dp) <> io.b_mem(v_m)
+        v_m = v_m + 1
       }      
     }
     if (p.pSalers(s).nMPort > 0) {
       for (mp <- 0 until p.pSalers(s).nMPort) {
-        m_salers(s).io.b_mem.get(mp) <> io.b_mem(m)
-        m = m + 1
+        m_salers(s).io.b_mem.get(mp) <> io.b_mem(v_m)
+        v_m = v_m + 1
       }      
     }    
   }
+
   for (a <- 0 until p.nAubrac) {
     if (p.pAubrac(a).nIPort > 0) {
-      m_aubrac(a).io.b_imem.get <> io.b_mem(m)
-      m = m + 1
+      m_aubrac(a).io.b_imem.get <> io.b_mem(v_m)
+      v_m = v_m + 1
     }
     if (p.pAubrac(a).nDPort > 0) {
       for (dp <- 0 until p.pAubrac(a).nDPort) {
-        m_aubrac(a).io.b_dmem.get(dp) <> io.b_mem(m)
-        m = m + 1
+        m_aubrac(a).io.b_dmem.get(dp) <> io.b_mem(v_m)
+        v_m = v_m + 1
       }      
     }
     if (p.pAubrac(a).nMPort > 0) {
       for (mp <- 0 until p.pAubrac(a).nMPort) {
-        m_aubrac(a).io.b_mem.get(mp) <> io.b_mem(m)
-        m = m + 1
+        m_aubrac(a).io.b_mem.get(mp) <> io.b_mem(v_m)
+        v_m = v_m + 1
+      }      
+    }    
+  }
+
+  for (b <- 0 until p.nBetizu) {
+    if (p.pBetizu(b).nIPort > 0) {
+      m_betizu(b).io.b_imem.get <> io.b_mem(v_m)
+      v_m = v_m + 1
+    }
+    if (p.pBetizu(b).nDPort > 0) {
+      for (dp <- 0 until p.pBetizu(b).nDPort) {
+        m_betizu(b).io.b_dmem.get(dp) <> io.b_mem(v_m)
+        v_m = v_m + 1
+      }      
+    }
+    if (p.pBetizu(b).nMPort > 0) {
+      for (mp <- 0 until p.pBetizu(b).nMPort) {
+        m_betizu(b).io.b_mem.get(mp) <> io.b_mem(v_m)
+        v_m = v_m + 1
       }      
     }    
   }
@@ -109,11 +134,19 @@ class Cheptel (p: CheptelParams) extends Module {
     m_salers(s).io.i_irq_bus := io.i_irq_bus
     v_xirq = v_xirq + p.pSalers(s).nContext
   }
+
   for (a <- 0 until p.nAubrac) {
     m_aubrac(a).io.i_irq_sw := io.i_irq_sw(v_xirq + p.pAubrac(a).nContext - 1, v_xirq)
     m_aubrac(a).io.i_irq_ext := io.i_irq_ext(v_xirq + p.pAubrac(a).nContext - 1, v_xirq)
     m_aubrac(a).io.i_irq_bus := io.i_irq_bus
     v_xirq = v_xirq + p.pAubrac(a).nContext
+  }
+
+  for (b <- 0 until p.nBetizu) {
+    m_betizu(b).io.i_irq_sw := io.i_irq_sw(v_xirq + p.pBetizu(b).nContext - 1, v_xirq)
+    m_betizu(b).io.i_irq_ext := io.i_irq_ext(v_xirq + p.pBetizu(b).nContext - 1, v_xirq)
+    m_betizu(b).io.i_irq_bus := io.i_irq_bus
+    v_xirq = v_xirq + p.pBetizu(b).nContext
   }
 
   // ******************************
@@ -129,28 +162,39 @@ class Cheptel (p: CheptelParams) extends Module {
     for (a <- 0 until p.nAubrac) {
       m_aubrac(a).report(a + p.nSalers)
     }
+    for (b <- 0 until p.nBetizu) {
+      m_betizu(b).report(b + p.nSalers + p.nAubrac)
+    }
   }
 
   // ******************************
   //           SIMULATION
   // ******************************  
   if (p.isSim) {
-    var h: Int = 0
-    var c: Int = 0
+    var v_h: Int = 0
+    var v_c: Int = 0
     for (s <- 0 until p.nSalers) {
-      io.o_sim.get(h) := m_salers(s).io.o_sim.get
-      h = h + 1      
+      io.o_sim.get(v_h) := m_salers(s).io.o_sim.get
+      v_h = v_h + 1      
       for (cs <- 0 until p.pSalers(s).nCommit) {
-        io.o_sbe.get(c) := m_salers(s).io.o_sbe.get(cs)
-        c = c + 1
+        io.o_sbe.get(v_c) := m_salers(s).io.o_sbe.get(cs)
+        v_c = v_c + 1
       }
     }
     for (a <- 0 until p.nAubrac) {
-      io.o_sim.get(h) := m_aubrac(a).io.o_sim.get
-      h = h + 1
+      io.o_sim.get(v_h) := m_aubrac(a).io.o_sim.get
+      v_h = v_h + 1
       for (ca <- 0 until p.pAubrac(a).nCommit) {
-        io.o_sbe.get(c) := m_aubrac(a).io.o_sbe.get(ca)
-        c = c + 1
+        io.o_sbe.get(v_c) := m_aubrac(a).io.o_sbe.get(ca)
+        v_c = v_c + 1
+      }
+    }
+    for (b <- 0 until p.nBetizu) {
+      io.o_sim.get(v_h) := m_betizu(b).io.o_sim.get
+      v_h = v_h + 1
+      for (cb <- 0 until p.pBetizu(b).nCommit) {
+        io.o_sbe.get(v_c) := m_betizu(b).io.o_sbe.get(cb)
+        v_c = v_c + 1
       }
     }
   }
