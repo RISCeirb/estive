@@ -3,7 +3,7 @@
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2024-11-06 02:52:16 pm                                       *
+ * Last Modified: 2024-12-04 09:23:59 am                                       *
  * Modified By: Mathieu Escouteloup                                            *
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
@@ -18,6 +18,7 @@ package herd.pltf.estive
 import chisel3._
 import chisel3.util._
 
+import herd.core.betizu.{BetizuParams,BetizuConfig}
 import herd.core.aubrac.{AubracParams,AubracConfig}
 import herd.core.salers.{SalersParams,SalersConfig}
 
@@ -26,6 +27,7 @@ object CheptelConfigBase extends CheptelConfig (
   // ******************************
   //             CORE
   // ******************************
+  pBetizu = Array[BetizuParams](),
   pAubrac = Array(new AubracConfig(
     // ------------------------------
     //            GLOBAL
