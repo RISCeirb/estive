@@ -3,7 +3,7 @@
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2024-12-04 03:57:31 pm                                       *
+ * Last Modified: 2024-12-08 08:22:00 am                                       *
  * Modified By: Mathieu Escouteloup                                            *
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
@@ -140,7 +140,19 @@ trait EstiveParams extends GenParams {
     }
     return use 
   }
-  def hasPlow: String = "NO"
+  def hasPlow: String = {
+    var has: String = "NO"
+    for (c <- 0 until nCore) {
+      if ((has == "NOPIPE") || (pCore(c).hasPlow == "NOPIPE")) {
+        has = "NOPIPE"
+      } else if ((has == "DUAL") || (pCore(c).hasPlow == "DUAL")) {
+        has = "DUAL"
+      } else {
+        has = "NO"
+      }
+    }
+    has
+  }
 
   // ******************************
   //              DMA
