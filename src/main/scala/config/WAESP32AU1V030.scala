@@ -3,7 +3,7 @@
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2024-12-04 03:57:09 pm                                       *
+ * Last Modified: 2024-12-11 03:45:51 pm                                       *
  * Modified By: Mathieu Escouteloup                                            *
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
@@ -82,7 +82,7 @@ trait WAESP32AU1V030 extends EstiveParams {
         //       NEXT-LINE PREDICTOR
         // ------------------------------
         useNlp = true,
-        nBtbSet = 8,
+        nBtbSet = 16,
         nBtbSetLine = 4,
         useBht = true,
         nBhtSet = 8,
@@ -102,7 +102,7 @@ trait WAESP32AU1V030 extends EstiveParams {
         useExt = Array("M", "Zifencei"),
         nExStage = 3,
         useMemStage = true,
-        useMulMode = "MUL1H1L1",
+        useMulMode = "MUL1H3L3",
         nMulAddLevel = 3,
         nClMulXorLevel = 3,
         useMulDivReg = true,
@@ -131,6 +131,7 @@ trait WAESP32AU1V030 extends EstiveParams {
         hasHpmMap = Array(),
         nScratchRegOffset = "h00018000",
         nScratchReg = 8,
+        nPlowOffset = "h00018800",
         nIrqBusBit = 32,
         nIrqBusMap = Array(),
         

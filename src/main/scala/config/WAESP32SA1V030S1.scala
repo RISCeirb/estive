@@ -3,7 +3,7 @@
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2024-12-04 04:14:57 pm                                       *
+ * Last Modified: 2024-12-09 05:48:51 pm                                       *
  * Modified By: Mathieu Escouteloup                                            *
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
@@ -137,6 +137,7 @@ trait WAESP32SA1V030S1 extends EstiveParams {
         hasHpmMap = Array(),
         nScratchRegOffset = "h00018000",
         nScratchReg = 8,
+        nPlowOffset = "h00018800",
         nIrqBusBit = 32,
         nIrqBusMap = Array(),
         
