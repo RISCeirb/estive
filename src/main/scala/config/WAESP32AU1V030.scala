@@ -3,7 +3,7 @@
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2024-12-04 12:16:21 pm                                       *
+ * Last Modified: 2024-12-11 03:37:04 pm                                       *
  * Modified By: Mathieu Escouteloup                                            *
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
@@ -96,7 +96,7 @@ trait WAESP32AU1V030 extends EstiveParams {
         useExt = Array("M", "Zifencei"),
         nExStage = 3,
         useMemStage = true,
-        useMulMode = "MUL1H1L1",
+        useMulMode = "MUL1H3L3",
         nMulAddLevel = 3,
         nClMulXorLevel = 3,
         useMulDivReg = true,
