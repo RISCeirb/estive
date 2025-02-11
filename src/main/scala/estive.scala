@@ -3,11 +3,11 @@
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2024-10-24 08:51:35 am                                       *
+ * Last Modified: 2025-02-10 04:48:43 pm                                       *
  * Modified By: Mathieu Escouteloup                                            *
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
- * Copyright (c) 2024 HerdWare                                                 *
+ * Copyright (c) 2024 - 2025 HerdWare                                          *
  * -----                                                                       *
  * Description:                                                                *
  */
@@ -125,10 +125,10 @@ class Estive (p: EstiveParams) extends Module {
     m_cheptel(ce).io.i_irq_ext := 0.U
     for (iop <- 0 until p.nIOPltf) {
       if (p.pIOPltf(iop).useSwIrq) {
-        m_cheptel(ce).io.i_irq_sw := m_io(0).io.o_irq_sw.get(v_xirq + p.pCheptel(ce).nContext - 1, v_xirq)
+        m_cheptel(ce).io.i_irq_sw := m_io(iop).io.o_irq_sw.get(v_xirq + p.pCheptel(ce).nContext - 1, v_xirq)
       } 
       if (p.pIOPltf(iop).usePlic) {
-        m_cheptel(ce).io.i_irq_ext := m_io(0).io.o_irq_ext.get(v_xirq + p.pCheptel(ce).nContext - 1, v_xirq)
+        m_cheptel(ce).io.i_irq_ext := m_io(iop).io.o_irq_ext.get(v_xirq + p.pCheptel(ce).nContext - 1, v_xirq)
       }      
     }
 

@@ -3,11 +3,11 @@
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2024-12-04 09:25:21 am                                       *
+ * Last Modified: 2025-02-10 04:50:30 pm                                       *
  * Modified By: Mathieu Escouteloup                                            *
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
- * Copyright (c) 2024 HerdWare                                                 *
+ * Copyright (c) 2025 HerdWare                                                 *
  * -----                                                                       *
  * Description:                                                                *
  */
@@ -34,26 +34,26 @@ trait CheptelParams extends GenParams {
   def pAubrac: Array[AubracParams]
   def pSalers: Array[SalersParams]
   def pCore: Array[CoreParams] = {
-    var a: Array[CoreParams] = Array()
+    var pc: Array[CoreParams] = Array()
     for (ps <- pSalers) {
-      a = a :+ ps
+      pc = pc :+ ps
     }
     for (pa <- pAubrac) {
-      a = a :+ pa
+      pc = pc :+ pa
     }
     for (pb <- pBetizu) {
-      a = a :+ pb
+      pc = pc :+ pb
     }
-    return a
+    return pc
   }
   def pHart: Array[CoreParams] = {
-    var a: Array[CoreParams] = Array()
+    var ph: Array[CoreParams] = Array()
     for (pc <- pCore) {
       for (h <- 0 until pc.nHart) {
-        a = a :+ pc
+        ph = ph :+ pc
       }      
     }
-    return a
+    return ph
   }
   
   def nBetizu: Int = pBetizu.size
@@ -69,13 +69,13 @@ trait CheptelParams extends GenParams {
     return x
   }
   def pMPort: Array[MilkParams] = {
-    var pcp: Array[MilkParams] = Array()
+    var pmp: Array[MilkParams] = Array()
     for (c <- 0 until nCore) {
-      if (pCore(c).nIPort > 0) pcp = Array.concat(pcp, pCore(c).pIPort)
-      if (pCore(c).nDPort > 0) pcp = Array.concat(pcp, pCore(c).pDPort)
-      if (pCore(c).nMPort > 0) pcp = Array.concat(pcp, pCore(c).pMPort)  
+      if (pCore(c).nIPort > 0) pmp = Array.concat(pmp, pCore(c).pIPort)
+      if (pCore(c).nDPort > 0) pmp = Array.concat(pmp, pCore(c).pDPort)
+      if (pCore(c).nMPort > 0) pmp = Array.concat(pmp, pCore(c).pMPort)  
     }
-    return pcp
+    return pmp
   }
   def nMPort: Int = pMPort.size
 
