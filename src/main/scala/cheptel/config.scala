@@ -3,11 +3,11 @@
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2024-12-04 09:23:59 am                                       *
+ * Last Modified: 2025-02-22 07:34:48 am                                       *
  * Modified By: Mathieu Escouteloup                                            *
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
- * Copyright (c) 2024 HerdWare                                                 *
+ * Copyright (c) 2025 HerdWare                                                 *
  * -----                                                                       *
  * Description:                                                                *
  */
@@ -21,6 +21,7 @@ import chisel3.util._
 import herd.core.betizu.{BetizuParams,BetizuConfig}
 import herd.core.aubrac.{AubracParams,AubracConfig}
 import herd.core.salers.{SalersParams,SalersConfig}
+import herd.io.core.pma.{PmaInitParams,PmaInitConfig}
 
 
 object CheptelConfigBase extends CheptelConfig (
@@ -96,6 +97,17 @@ object CheptelConfigBase extends CheptelConfig (
     nCTimerIrqMap = Array(
       16, 17
     ),
+    nPmaOffset = "h00000400",
+    nPma = 4,
+    pPmaInit = Array[PmaInitParams](
+      new PmaInitConfig(
+        nBase = "h18000000",
+        nByte = "h08000000",
+        isFixed = true,
+        useCache = false
+      )
+    ),
+    nPmaLowBit = 16,
     nHpmOffset = "h00010000",
     isHpmAct = Array("ALL"),
     hasHpmMap = Array(),
@@ -106,9 +118,6 @@ object CheptelConfigBase extends CheptelConfig (
     useScratchMem = true,
     nScratchMemAddrBase = "h14000000",
     nScratchMemByte = "h00000040",
-
-    nUnCacheBase = "h18000000",
-    nUnCacheByte = "h08000000",
 
     // ------------------------------
     //           L1I CACHE

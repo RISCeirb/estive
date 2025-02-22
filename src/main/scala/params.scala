@@ -3,11 +3,11 @@
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2024-12-04 09:28:54 am                                       *
+ * Last Modified: 2025-02-22 07:35:00 am                                       *
  * Modified By: Mathieu Escouteloup                                            *
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
- * Copyright (c) 2024 HerdWare                                                 *
+ * Copyright (c) 2025 HerdWare                                                 *
  * -----                                                                       *
  * Description:                                                                *
  */
@@ -26,6 +26,7 @@ import herd.common.mem.axi4._
 import herd.common.mem.asram._
 import herd.common.mem.mig._
 import herd.common.mem.ram._
+import herd.io.core.pma.{PmaInitParams,PmaInitConfig}
 import herd.io.pltf._
 import herd.io.dma._
 import herd.io.display._
@@ -49,8 +50,7 @@ trait EstiveParams extends GenParams {
   def nIOCoreAddrBase: String
   def nScratchMemAddrBase: String
   def nScratchMemByte: String
-  def nUnCacheAddrBase: String
-  def nUnCacheByte: String
+  def pPmaInit: Array[PmaInitParams]
 
   // ******************************
   //            CHEPTEL            
@@ -571,8 +571,7 @@ case class EstiveConfig (
   nIOCoreAddrBase: String,
   nScratchMemAddrBase: String,
   nScratchMemByte: String,
-  nUnCacheAddrBase: String,
-  nUnCacheByte: String,
+  pPmaInit: Array[PmaInitParams],
 
   // ******************************
   //            CHEPTEL            

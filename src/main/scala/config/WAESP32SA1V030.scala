@@ -3,11 +3,11 @@
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2024-12-04 09:28:19 am                                       *
+ * Last Modified: 2025-02-21 04:47:46 pm                                       *
  * Modified By: Mathieu Escouteloup                                            *
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
- * Copyright (c) 2024 HerdWare                                                 *
+ * Copyright (c) 2025 HerdWare                                                 *
  * -----                                                                       *
  * Description:                                                                *
  */
@@ -21,6 +21,7 @@ import chisel3.util._
 import herd.core.betizu.{BetizuParams,BetizuConfig}
 import herd.core.aubrac.{AubracParams,AubracConfig}
 import herd.core.salers.{SalersParams,SalersConfig}
+import herd.io.core.pma.{PmaInitParams,PmaInitConfig}
 import herd.io.pltf.{IOPltfParams,IOPltfConfig}
 
 
@@ -42,8 +43,7 @@ trait WAESP32SA1V030 extends EstiveParams {
   def nIOCoreAddrBase: String
   def nScratchMemAddrBase: String
   def nScratchMemByte: String
-  def nUnCacheAddrBase: String
-  def nUnCacheByte: String
+  def pPmaInit: Array[PmaInitParams]
 
   // ******************************
   //            CHEPTEL
@@ -126,6 +126,10 @@ trait WAESP32SA1V030 extends EstiveParams {
         nCTimerIrqMap = Array(
           16, 17
         ),
+        nPmaOffset = "h00000400",
+        nPma = 4,
+        pPmaInit = pPmaInit,
+        nPmaLowBit = 16,
         nHpmOffset = "h00010000",
         isHpmAct = Array("ALL"),
         hasHpmMap = Array(),
@@ -137,9 +141,6 @@ trait WAESP32SA1V030 extends EstiveParams {
         useScratchMem = true,
         nScratchMemAddrBase = nScratchMemAddrBase,
         nScratchMemByte = nScratchMemByte,
-    
-        nUnCacheBase = nUnCacheAddrBase,
-        nUnCacheByte = nUnCacheByte,
 
         // ------------------------------
         //           L1I CACHE

@@ -3,11 +3,11 @@
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2024-10-24 08:50:49 am                                       *
+ * Last Modified: 2025-02-21 04:43:46 pm                                       *
  * Modified By: Mathieu Escouteloup                                            *
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
- * Copyright (c) 2024 HerdWare                                                 *
+ * Copyright (c) 2025 HerdWare                                                 *
  * -----                                                                       *
  * Description:                                                                *
  */
@@ -18,6 +18,7 @@ package herd.pltf.estive
 import chisel3._
 import chisel3.util._
 
+import herd.io.core.pma.{PmaInitParams,PmaInitConfig}
 import herd.io.pltf.{IOPltfParams,IOPltfConfig}
 
 
@@ -39,8 +40,14 @@ trait BoardArtyA735T extends EstiveParams {
   def nIOCoreAddrBase: String = "h10000000"
   def nScratchMemAddrBase: String = "h14000000"
   def nScratchMemByte: String = "h00000040"
-  def nUnCacheAddrBase: String = "h18000000"
-  def nUnCacheByte: String = "h08000000"
+  def pPmaInit: Array[PmaInitParams] = Array[PmaInitParams](
+    new PmaInitConfig(
+      nBase = "h18000000",
+      nByte = "h08000000",
+      isFixed = true,
+      useCache = false
+    )
+  )
 
   // ******************************
   //            CHEPTEL            
