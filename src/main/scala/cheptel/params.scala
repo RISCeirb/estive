@@ -3,11 +3,11 @@
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2024-12-04 09:25:21 am                                       *
+ * Last Modified: 2025-02-22 06:42:42 pm                                       *
  * Modified By: Mathieu Escouteloup                                            *
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
- * Copyright (c) 2024 HerdWare                                                 *
+ * Copyright (c) 2025 HerdWare                                                 *
  * -----                                                                       *
  * Description:                                                                *
  */
@@ -60,6 +60,13 @@ trait CheptelParams extends GenParams {
   def nAubrac: Int = pAubrac.size
   def nSalers: Int = pSalers.size
   def nCore: Int = pCore.size
+  def nHartId: Array[String] = {
+    var a: Array[String] = Array()
+    for (pc <- pCore) {
+      a = Array.concat(a, pc.nHartId)     
+    }
+    return a
+  }
   def nHart: Int = pHart.size
   def nContext: Int = {
     var x: Int = 0

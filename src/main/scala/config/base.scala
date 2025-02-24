@@ -3,7 +3,7 @@
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2025-02-21 04:46:44 pm                                       *
+ * Last Modified: 2025-02-23 03:31:37 pm                                       *
  * Modified By: Mathieu Escouteloup                                            *
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
@@ -65,6 +65,9 @@ class EstiveConfigBase extends EstiveParams {
         isSim = isSim,
 
         pcBoot = pcBoot,
+        nVendorId = "h00000000",
+        nImpId = "h00000000",
+        nHartId = Array("h00000000"),
         nAddrBit = 32,
         nDataBit = 32, 
 

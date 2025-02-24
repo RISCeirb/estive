@@ -3,7 +3,7 @@
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2025-02-22 07:34:48 am                                       *
+ * Last Modified: 2025-02-23 03:31:30 pm                                       *
  * Modified By: Mathieu Escouteloup                                            *
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
@@ -35,6 +35,9 @@ object CheptelConfigBase extends CheptelConfig (
     // ------------------------------
     isSim = true,
     pcBoot = "h04000000",
+    nVendorId = "h00000000",
+    nImpId = "h00000000",
+    nHartId = Array("h00000000"),
     nAddrBit = 32,
     nDataBit = 32, 
 

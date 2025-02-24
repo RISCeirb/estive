@@ -3,11 +3,11 @@
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2024-10-24 08:51:35 am                                       *
+ * Last Modified: 2025-02-22 07:04:11 pm                                       *
  * Modified By: Mathieu Escouteloup                                            *
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
- * Copyright (c) 2024 HerdWare                                                 *
+ * Copyright (c) 2025 HerdWare                                                 *
  * -----                                                                       *
  * Description:                                                                *
  */
@@ -41,6 +41,13 @@ class Estive (p: EstiveParams) extends Module {
   require ((p.nCheptel == 1), "Only one cheptel is possible.")
   require ((!p.useDisplay || p.useMig), "MIG interface is necesary to use Display.")
   require ((p.nPlic == 1), "Only one PLIC is possible.")
+  for (n0 <- 0 until p.nHartId.size) {
+    for (n1 <- 0 until p.nHartId.size) {
+      if (n0 != n1) {
+        require((p.nHartId(n0) != p.nHartId(n1)), "Each hart ID must be unique.")
+      }
+    }
+  }
   
   val io = IO(new Bundle {
     val o_pwm = Vec(p.nPAdvTimer, Output(Bool()))
