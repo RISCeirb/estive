@@ -40,3 +40,4 @@ riscv32-i-app-loop:         { ninstr: 414,    ntrigger: 0     } #
 riscv32-i-app-hcf:          { ninstr: 356,    ntrigger: 0     } #
 riscv32-i-app-br-now:       { ninstr: 58 ,    ntrigger: 0     } #
 riscv32-i-app-array:        { ninstr: 567,    ntrigger: 0     } #
+riscv32-i-app-mem:          { ninstr: 64 ,    ntrigger: 0     } #

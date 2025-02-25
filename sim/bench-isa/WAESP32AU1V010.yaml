@@ -40,6 +40,7 @@ riscv32-i-app-loop:         { ninstr: 414,    ntrigger: 674   } #
 riscv32-i-app-hcf:          { ninstr: 356,    ntrigger: 538   } #
 riscv32-i-app-br-now:       { ninstr: 58 ,    ntrigger: 98    } #
 riscv32-i-app-array:        { ninstr: 567,    ntrigger: 740   } #
+riscv32-i-app-mem:          { ninstr: 1000  ,    ntrigger: 1000  } #
 riscv32-m-mul:              { ninstr: 299,    ntrigger: 359   } #
 riscv32-m-mulh:             { ninstr: 297,    ntrigger: 377   } #
 riscv32-m-mulhsu:           { ninstr: 298,    ntrigger: 382   } #
