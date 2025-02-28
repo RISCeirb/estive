@@ -3,7 +3,7 @@
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2025-02-22 06:42:45 pm                                       *
+ * Last Modified: 2025-02-28 04:42:21 pm                                       *
  * Modified By: Mathieu Escouteloup                                            *
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
@@ -133,6 +133,35 @@ trait EstiveParams extends GenParams {
       co = co + pCheptel(ce).nCommit
     }
     return co
+  }
+
+  def nIhcInHart: Array[Int] = {
+    var a: Array[Int] = Array()
+    for (ce <- pCheptel) {
+      a = Array.concat(a, ce.nIhcInHart)
+    }
+    return a
+  }
+  def pIhcIn: Array[Array[IhcLinkParams]] = {
+    var a: Array[Array[IhcLinkParams]] = Array()
+    for (ce <- pCheptel) {
+      a = Array.concat(a, ce.pIhcIn)
+    }
+    return a
+  }
+  def nIhcOutHart: Array[Int] = {
+    var a: Array[Int] = Array()
+    for (ce <- pCheptel) {
+      a = Array.concat(a, ce.nIhcOutHart)
+    }
+    return a
+  }
+  def pIhcOut: Array[Array[IhcLinkParams]] = {
+    var a: Array[Array[IhcLinkParams]] = Array()
+    for (ce <- pCheptel) {
+      a = Array.concat(a, ce.pIhcOut)
+    }
+    return a
   }
 
   // ******************************

@@ -3,7 +3,7 @@
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2025-02-23 03:31:37 pm                                       *
+ * Last Modified: 2025-02-28 03:58:09 pm                                       *
  * Modified By: Mathieu Escouteloup                                            *
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
@@ -139,11 +139,14 @@ class EstiveConfigBase extends EstiveParams {
         hasHpmMap = Array(),
         nScratchRegOffset = "h00018000",
         nScratchReg = 8,
-        nIrqBusBit = 32,
-        nIrqBusMap = Array(),
         useScratchMem = true,
         nScratchMemAddrBase = nScratchMemAddrBase,
         nScratchMemByte = nScratchMemByte,
+        nIhcOffset = "h00020000",
+        hasIhcIn = Array(Array()), 
+        hasIhcOut = Array(Array()),
+        nIrqBusBit = 32,
+        nIrqBusMap = Array(),
 
         // ------------------------------
         //           L1I CACHE

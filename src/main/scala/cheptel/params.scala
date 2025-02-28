@@ -3,7 +3,7 @@
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2025-02-22 06:42:42 pm                                       *
+ * Last Modified: 2025-02-28 04:40:28 pm                                       *
  * Modified By: Mathieu Escouteloup                                            *
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
@@ -133,6 +133,36 @@ trait CheptelParams extends GenParams {
     }
     return co
   }  
+
+  def nIhcInHart: Array[Int] = {
+    var a: Array[Int] = Array()
+    for (pc <- pCore) {
+      a = Array.concat(a, pc.nIhcInHart)
+    }
+    return a
+  }
+  def pIhcIn: Array[Array[IhcLinkParams]] = {
+    var a: Array[Array[IhcLinkParams]] = Array()
+    for (pc <- pCore) {
+      a = Array.concat(a, pc.pIhcIn)
+    }
+    return a
+  }
+  def nIhcOutHart: Array[Int] = {
+    var a: Array[Int] = Array()
+    for (pc <- pCore) {
+      a = Array.concat(a, pc.nIhcOutHart)
+    }
+    return a
+  }
+  def pIhcOut: Array[Array[IhcLinkParams]] = {
+    var a: Array[Array[IhcLinkParams]] = Array()
+    for (pc <- pCore) {
+      a = Array.concat(a, pc.pIhcOut)
+    }
+    return a
+  }
+  
   def nIrqBusBit: Int = {
     var bit: Int = 0
     for (c <- 0 until nCore) {

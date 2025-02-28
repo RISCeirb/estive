@@ -3,11 +3,11 @@
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2024-12-04 09:29:55 am                                       *
+ * Last Modified: 2025-02-28 08:06:15 am                                       *
  * Modified By: Mathieu Escouteloup                                            *
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
- * Copyright (c) 2024 HerdWare                                                 *
+ * Copyright (c) 2025 HerdWare                                                 *
  * -----                                                                       *
  * Description:                                                                *
  */
@@ -122,6 +122,30 @@ class Cheptel (p: CheptelParams) extends Module {
       }      
     }    
   }
+
+  // ******************************
+  //              IHC
+  // ******************************  
+  for (s <- 0 until p.nSalers) {
+    m_salers(s).io.b_ihc_in := DontCare
+    dontTouch(m_salers(s).io.b_ihc_in)
+    m_salers(s).io.b_ihc_out := DontCare
+    dontTouch(m_salers(s).io.b_ihc_out)
+  }  
+
+  for (a <- 0 until p.nAubrac) {
+    m_aubrac(a).io.b_ihc_in := DontCare
+    dontTouch(m_aubrac(a).io.b_ihc_in)
+    m_aubrac(a).io.b_ihc_out := DontCare
+    dontTouch(m_aubrac(a).io.b_ihc_out)
+  }  
+
+  for (b <- 0 until p.nBetizu) {
+    m_betizu(b).io.b_ihc_in := DontCare
+    dontTouch(m_betizu(b).io.b_ihc_in)
+    m_betizu(b).io.b_ihc_out := DontCare
+    dontTouch(m_betizu(b).io.b_ihc_out)
+  }  
 
   // ******************************
   //           INTERRUPTS
