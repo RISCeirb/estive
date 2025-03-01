@@ -3,7 +3,7 @@
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2025-02-22 07:04:11 pm                                       *
+ * Last Modified: 2025-02-28 05:03:00 pm                                       *
  * Modified By: Mathieu Escouteloup                                            *
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
@@ -116,6 +116,30 @@ class Estive (p: EstiveParams) extends Module {
   val m_axi4 = if (p.useAxi4) Some(Module(new MilkAxi4(p.pMilkAxi4))) else None 
   val m_mig = if (p.useMig) Some(Module(new MilkMig(p.pMilkMig))) else None 
 
+  // ******************************
+  //              IHC
+  // ******************************  
+  for (ce <- 0 until p.nCheptel) {
+    m_cheptel(ce).io.b_ihc_in := DontCare
+    m_cheptel(ce).io.b_ihc_out := DontCare
+  }  
+
+  for (ce0 <- 0 until p.nCheptel) {
+    for (h00 <- 0 until p.pCheptel(ce0).nHart) {
+      for (h01 <- 0 until p.pCheptel(ce0).nIhcInHart(h00)) {
+        for (ce1 <- 0 until p.nCheptel) {
+          for (h10 <- 0 until p.pCheptel(ce1).nHart) {
+            for (h11 <- 0 until p.pCheptel(ce1).nIhcOutHart(h10)) {
+              if ((p.pCheptel(ce1).nHartId(h10) == p.pCheptel(ce0).pIhcIn(h00)(h01).nHartId) && (p.pCheptel(ce0).nHartId(h00) == p.pCheptel(ce1).pIhcOut(h10)(h11).nHartId)) {
+                m_cheptel(ce0).io.b_ihc_in(h00)(h01) <> m_cheptel(ce1).io.b_ihc_out(h10)(h11)
+              }
+            }
+          }
+        }
+      }
+    }
+  } 
+  
   // ******************************
   //           INTERRUPTS
   // ******************************  
