@@ -3,7 +3,7 @@
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2025-03-03 09:40:18 am                                       *
+ * Last Modified: 2025-03-03 11:13:45 am                                       *
  * Modified By: Mathieu Escouteloup                                            *
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
@@ -49,8 +49,6 @@ class EstiveConfigBase extends EstiveParams {
   def nCRamAddrBase: String = "h16000000"
   def nCRamByte: String = "h00000040"
   def isCRamType: Array[String] = Array("D")
-  def nScratchMemAddrBase: String = "h14000000"
-  def nScratchMemByte: String = "h00000040"
   def pPmaInit: Array[PmaInitParams] = Array[PmaInitParams](
     new PmaInitConfig(
       nBase = "h18000000",
@@ -145,11 +143,8 @@ class EstiveConfigBase extends EstiveParams {
         nHpmOffset = "h00010000",
         isHpmAct = Array("ALL"),
         hasHpmMap = Array(),
-        nScratchRegOffset = "h00018000",
-        nScratchReg = 8,
-        useScratchMem = false,
-        nScratchMemAddrBase = nScratchMemAddrBase,
-        nScratchMemByte = nScratchMemByte,
+        nMemRegOffset = "h00018000",
+        nMemReg = 8,
         nIhcOffset = "h00020000",
         hasIhcIn = Array(Array()), 
         hasIhcOut = Array(Array()),
@@ -159,11 +154,11 @@ class EstiveConfigBase extends EstiveParams {
         useCRom = useCRom,
         nCRomAddrBase = nCRomAddrBase,
         nCRomByte = nCRomByte,
-        isCRomType = Array("I", "D"),
+        isCRomType = isCRomType,
         useCRam = useCRam,
         nCRamAddrBase = nCRamAddrBase,
         nCRamByte = nCRamByte,
-        isCRamType = Array("D"),
+        isCRamType = isCRamType,
 
         // ------------------------------
         //           L1I CACHE

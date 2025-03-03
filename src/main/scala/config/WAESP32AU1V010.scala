@@ -3,7 +3,7 @@
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2025-03-03 09:41:18 am                                       *
+ * Last Modified: 2025-03-03 11:13:27 am                                       *
  * Modified By: Mathieu Escouteloup                                            *
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
@@ -41,8 +41,6 @@ trait WAESP32AU1V010 extends EstiveParams {
   //          CORE MAPPING
   // ------------------------------
   def nIOCoreAddrBase: String
-  def nScratchMemAddrBase: String
-  def nScratchMemByte: String
   def useCRom: Boolean
   def nCRomAddrBase: String
   def nCRomByte: String
@@ -138,25 +136,22 @@ trait WAESP32AU1V010 extends EstiveParams {
         nHpmOffset = "h00010000",
         isHpmAct = Array("ALL"),
         hasHpmMap = Array(),
-        nScratchRegOffset = "h00018000",
-        nScratchReg = 8,
+        nMemRegOffset = "h00018000",
+        nMemReg = 8,
         nIhcOffset = "h00020000",
         hasIhcIn = Array(Array()), 
         hasIhcOut = Array(Array()),
         nIrqBusBit = 32,
         nIrqBusMap = Array(),
 
-        useScratchMem = false,
-        nScratchMemAddrBase = nScratchMemAddrBase,
-        nScratchMemByte = nScratchMemByte,
         useCRom = useCRom,
         nCRomAddrBase = nCRomAddrBase,
         nCRomByte = nCRomByte,
-        isCRomType = Array("I", "D"),
+        isCRomType = isCRomType,
         useCRam = useCRam,
         nCRamAddrBase = nCRamAddrBase,
         nCRamByte = nCRamByte,
-        isCRamType = Array("D"),
+        isCRamType = isCRamType,
 
         // ------------------------------
         //           L1I CACHE

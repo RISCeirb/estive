@@ -3,7 +3,7 @@
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2025-03-03 09:39:48 am                                       *
+ * Last Modified: 2025-03-03 10:33:28 am                                       *
  * Modified By: Mathieu Escouteloup                                            *
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
@@ -46,8 +46,6 @@ trait BoardNexysA7100T extends EstiveParams {
   def nCRamAddrBase: String = "h16000000"
   def nCRamByte: String = "h00000040"
   def isCRamType: Array[String] = Array("D")
-  def nScratchMemAddrBase: String = "h14000000"
-  def nScratchMemByte: String = "h00000040"
   def pPmaInit: Array[PmaInitParams] = Array[PmaInitParams](
     new PmaInitConfig(
       nBase = "h18000000",
