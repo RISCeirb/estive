@@ -3,7 +3,7 @@
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2025-02-28 04:42:21 pm                                       *
+ * Last Modified: 2025-03-03 09:47:59 am                                       *
  * Modified By: Mathieu Escouteloup                                            *
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
@@ -48,6 +48,14 @@ trait EstiveParams extends GenParams {
   //          CORE MAPPING
   // ------------------------------
   def nIOCoreAddrBase: String
+  def useCRom: Boolean
+  def nCRomAddrBase: String
+  def nCRomByte: String
+  def isCRomType: Array[String]
+  def useCRam: Boolean
+  def nCRamAddrBase: String
+  def nCRamByte: String
+  def isCRamType: Array[String]
   def nScratchMemAddrBase: String
   def nScratchMemByte: String
   def pPmaInit: Array[PmaInitParams]
@@ -607,6 +615,14 @@ case class EstiveConfig (
   nIOCoreAddrBase: String,
   nScratchMemAddrBase: String,
   nScratchMemByte: String,
+  useCRom: Boolean,
+  nCRomAddrBase: String,
+  nCRomByte: String,
+  isCRomType: Array[String],
+  useCRam: Boolean,
+  nCRamAddrBase: String,
+  nCRamByte: String,
+  isCRamType: Array[String],
   pPmaInit: Array[PmaInitParams],
 
   // ******************************

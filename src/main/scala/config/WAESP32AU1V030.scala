@@ -3,7 +3,7 @@
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2025-02-28 03:58:38 pm                                       *
+ * Last Modified: 2025-03-03 09:46:25 am                                       *
  * Modified By: Mathieu Escouteloup                                            *
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
@@ -43,6 +43,14 @@ trait WAESP32AU1V030 extends EstiveParams {
   def nIOCoreAddrBase: String
   def nScratchMemAddrBase: String
   def nScratchMemByte: String
+  def useCRom: Boolean
+  def nCRomAddrBase: String
+  def nCRomByte: String
+  def isCRomType: Array[String]
+  def useCRam: Boolean
+  def nCRamAddrBase: String
+  def nCRamByte: String
+  def isCRamType: Array[String]
   def pPmaInit: Array[PmaInitParams]
 
   // ******************************
@@ -138,9 +146,17 @@ trait WAESP32AU1V030 extends EstiveParams {
         nIrqBusBit = 32,
         nIrqBusMap = Array(),
         
-        useScratchMem = true,
+        useScratchMem = false,
         nScratchMemAddrBase = nScratchMemAddrBase,
         nScratchMemByte = nScratchMemByte,
+        useCRom = useCRom,
+        nCRomAddrBase = nCRomAddrBase,
+        nCRomByte = nCRomByte,
+        isCRomType = isCRomType,
+        useCRam = useCRam,
+        nCRamAddrBase = nCRamAddrBase,
+        nCRamByte = nCRamByte,
+        isCRamType = isCRamType,
         
         // ------------------------------
         //           L1I CACHE

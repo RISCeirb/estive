@@ -3,7 +3,7 @@
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2025-02-28 03:58:09 pm                                       *
+ * Last Modified: 2025-03-03 09:40:18 am                                       *
  * Modified By: Mathieu Escouteloup                                            *
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
@@ -41,6 +41,14 @@ class EstiveConfigBase extends EstiveParams {
   //          CORE MAPPING
   // ------------------------------
   def nIOCoreAddrBase: String = "h10000000"
+  def useCRom: Boolean = true
+  def nCRomAddrBase: String = "h14000000"
+  def nCRomByte: String = "h00000040"
+  def isCRomType: Array[String] = Array("I", "D")
+  def useCRam: Boolean = true
+  def nCRamAddrBase: String = "h16000000"
+  def nCRamByte: String = "h00000040"
+  def isCRamType: Array[String] = Array("D")
   def nScratchMemAddrBase: String = "h14000000"
   def nScratchMemByte: String = "h00000040"
   def pPmaInit: Array[PmaInitParams] = Array[PmaInitParams](
@@ -139,7 +147,7 @@ class EstiveConfigBase extends EstiveParams {
         hasHpmMap = Array(),
         nScratchRegOffset = "h00018000",
         nScratchReg = 8,
-        useScratchMem = true,
+        useScratchMem = false,
         nScratchMemAddrBase = nScratchMemAddrBase,
         nScratchMemByte = nScratchMemByte,
         nIhcOffset = "h00020000",
@@ -147,6 +155,15 @@ class EstiveConfigBase extends EstiveParams {
         hasIhcOut = Array(Array()),
         nIrqBusBit = 32,
         nIrqBusMap = Array(),
+        
+        useCRom = useCRom,
+        nCRomAddrBase = nCRomAddrBase,
+        nCRomByte = nCRomByte,
+        isCRomType = Array("I", "D"),
+        useCRam = useCRam,
+        nCRamAddrBase = nCRamAddrBase,
+        nCRamByte = nCRamByte,
+        isCRamType = Array("D"),
 
         // ------------------------------
         //           L1I CACHE

@@ -3,7 +3,7 @@
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2025-02-21 04:43:46 pm                                       *
+ * Last Modified: 2025-03-03 09:39:03 am                                       *
  * Modified By: Mathieu Escouteloup                                            *
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
@@ -38,6 +38,14 @@ trait BoardArtyA735T extends EstiveParams {
   //          CORE MAPPING
   // ------------------------------
   def nIOCoreAddrBase: String = "h10000000"
+  def useCRom: Boolean = true
+  def nCRomAddrBase: String = "h14000000"
+  def nCRomByte: String = "h00000040"
+  def isCRomType: Array[String] = Array("I", "D")
+  def useCRam: Boolean = true
+  def nCRamAddrBase: String = "h16000000"
+  def nCRamByte: String = "h00000040"
+  def isCRamType: Array[String] = Array("D")
   def nScratchMemAddrBase: String = "h14000000"
   def nScratchMemByte: String = "h00000040"
   def pPmaInit: Array[PmaInitParams] = Array[PmaInitParams](
