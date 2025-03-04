@@ -3,7 +3,7 @@
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2025-02-28 05:03:00 pm                                       *
+ * Last Modified: 2025-03-04 10:34:15 am                                       *
  * Modified By: Mathieu Escouteloup                                            *
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
@@ -104,9 +104,9 @@ class Estive (p: EstiveParams) extends Module {
   } 
   val m_dma = if (p.useDma) Some(Module(new Dma(p.pDma))) else None
   val m_bus = Module(new MilkCrossbar(p.pBusCross))
-  val m_boot = Module(new MilkByteRam(p.pBoot))
-  val m_irom = if (p.useiRom) Some(Module(new MilkByteRam(p.piRom))) else None 
-  val m_iram = if (p.useiRam) Some(Module(new MilkByteRam(p.piRam))) else None 
+  val m_boot = if (p.useBoot) Some(Module(new MilkByteRam(p.pBoot))) else None 
+  val m_prom = if (p.usePRom) Some(Module(new MilkByteRam(p.pPRom))) else None 
+  val m_pram = if (p.usePRam) Some(Module(new MilkByteRam(p.pPRam))) else None 
   val m_io = for (pio <- p.pIOPltf) yield {
     val m_io = Module(new IOPltf(pio))
     m_io
@@ -188,30 +188,32 @@ class Estive (p: EstiveParams) extends Module {
   }
 
   // ******************************
-  //        iROM, iRAM & I/Os
+  //        MEMORIES & I/Os
   // ******************************
   // ------------------------------
   //              BOOT
   // ------------------------------
-  m_boot.io.b_port(0) <> m_bus.io.b_s(sp + 0)
-  m_boot.io.b_port(1) <> m_bus.io.b_s(sp + 1)
-  sp = sp + 2  
+  if (p.useBoot) {
+    m_boot.get.io.b_port(0) <> m_bus.io.b_s(sp + 0)
+    m_boot.get.io.b_port(1) <> m_bus.io.b_s(sp + 1)
+    sp = sp + 2  
+  }
 
   // ------------------------------
-  //             iROM
+  //             PROM
   // ------------------------------
-  if (p.useiRom) {
-    m_irom.get.io.b_port(0) <> m_bus.io.b_s(sp + 0)
-    m_irom.get.io.b_port(1) <> m_bus.io.b_s(sp + 1)
+  if (p.usePRom) {
+    m_prom.get.io.b_port(0) <> m_bus.io.b_s(sp + 0)
+    m_prom.get.io.b_port(1) <> m_bus.io.b_s(sp + 1)
     sp = sp + 2
   }
 
   // ------------------------------
-  //             iRAM
+  //             PRAM
   // ------------------------------
-  if (p.useiRam) {
-    m_iram.get.io.b_port(0) <> m_bus.io.b_s(sp + 0)
-    m_iram.get.io.b_port(1) <> m_bus.io.b_s(sp + 1)
+  if (p.usePRam) {
+    m_pram.get.io.b_port(0) <> m_bus.io.b_s(sp + 0)
+    m_pram.get.io.b_port(1) <> m_bus.io.b_s(sp + 1)
     sp = sp + 2
   }
 
@@ -430,9 +432,9 @@ class Estive (p: EstiveParams) extends Module {
   println("******************************")
   println("Platform: Estive" )
   m_bus.report("PLATFORM LAST-LEVEL")
-  m_boot.report("BOOT")  
-  if (p.useiRom) m_irom.get.report("iROM") 
-  if (p.useiRam) m_iram.get.report("iRAM") 
+  if (p.useBoot) m_boot.get.report("Platform BOOT (BOOT)")  
+  if (p.usePRom) m_prom.get.report("Platform ROM (PROM)") 
+  if (p.usePRam) m_pram.get.report("Platform RAM (PRAM)") 
   for (iop <- 0 until p.nIOPltf) {
     m_io(iop).report(iop)
   }  

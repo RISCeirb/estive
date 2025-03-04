@@ -3,7 +3,7 @@
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2025-03-03 11:13:31 am                                       *
+ * Last Modified: 2025-03-04 09:46:49 am                                       *
  * Modified By: Mathieu Escouteloup                                            *
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
@@ -285,22 +285,23 @@ trait WAESP32AU1V010F extends EstiveParams {
   // ------------------------------
   //             BOOT
   // ------------------------------
+  def useBoot: Boolean
   def nBootAddrBase: String
   def nBootByte: String
 
   // ------------------------------
-  //             iROM
+  //             PROM
   // ------------------------------
-  def useiRom: Boolean
-  def niRomAddrBase: String
-  def niRomByte: String
+  def usePRom: Boolean
+  def nPRomAddrBase: String
+  def nPRomByte: String
 
   // ------------------------------
-  //             iRAM
+  //             PRAM
   // ------------------------------
-  def useiRam: Boolean
-  def niRamAddrBase: String
-  def niRamByte: String
+  def usePRam: Boolean
+  def nPRamAddrBase: String
+  def nPRamByte: String
 }
 
 class WAESP32AU1V010FNexysA7100T extends WAESP32AU1V010F

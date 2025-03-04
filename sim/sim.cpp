@@ -3,11 +3,11 @@
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2024-12-20 03:48:24 pm
+ * Last Modified: 2025-03-04 09:05:54 am
  * Modified By: Mathieu Escouteloup
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
- * Copyright (c) 2024 HerdWare
+ * Copyright (c) 2025 HerdWare
  * -----                                                                       *
  * Description:                                                                *
  */
@@ -71,7 +71,7 @@ int main(int argc, char **argv) {
   //           ARGUMENTS
   // ******************************
   char* bootfile;   // .hex format
-  char* iromfile;   // .hex format
+  char* promfile;   // .hex format
   char* vcdfile;    // .vcd format
   char* uartfile;   // .hex format
   char* logfile;    // .yaml format
@@ -86,7 +86,8 @@ int main(int argc, char **argv) {
 
   string mode = "exec";
   bool has_name = false;
-  bool use_irom = false;
+  bool use_boot = false;
+  bool use_prom = false;
   bool use_vcd = false;
   bool use_log = false;
   bool use_trigger = false;
@@ -96,6 +97,7 @@ int main(int argc, char **argv) {
   bool use_uart_out = false;
   bool use_sbe = false;
   bool use_hpc = false;
+  bool use_mem_scope = false;
   bool hex_byte = true;
   bool sbe_full = true;
 
@@ -107,12 +109,13 @@ int main(int argc, char **argv) {
       hex_byte = false;
     }
     if (cmd == "--boot") {
+      use_boot = true;
       bootfile = val;
       a++;
     }
-    if (cmd == "--irom") {
-      use_irom = true;
-      iromfile = val;
+    if (cmd == "--prom") {
+      use_prom = true;
+      promfile = val;
       a++;
     }
     if (cmd == "--name") {
@@ -194,6 +197,9 @@ int main(int argc, char **argv) {
       }
       a++;
     }
+    if (cmd == "--mem-scope") {
+      use_mem_scope = true;
+    }
   }
 
   // ******************************
@@ -232,25 +238,32 @@ int main(int argc, char **argv) {
   // ------------------------------
   //            MEMORY
   // ------------------------------
-  // BOOT
-  // Call task to initialize memory
-  svSetScope(svGetScopeFromName("TOP.Sim.m_estive.m_boot.m_ram.m_ram"));
-  // Verilated::scopesDump();
-  if (hex_byte) {
-    dut->ext_readmemh_byte(bootfile);
-  } else {
-    dut->ext_readmemh_data(bootfile);
+  // Memory scopes
+  if (use_mem_scope) {
+    Verilated::scopesDump();
+  }
+
+  // Platform BOOT
+  if (use_boot) {
+    // Call task to initialize memory
+    svSetScope(svGetScopeFromName("TOP.Sim.m_estive.m_boot.m_ram.m_ram"));
+
+    if (hex_byte) {
+      dut->ext_readmemh_byte(bootfile);
+    } else {
+      dut->ext_readmemh_data(bootfile);
+    }
   }
   
-  // iROM
-  if (use_irom) {
+  // Platform ROM
+  if (use_prom) {
     // Call task to initialize memory
-    svSetScope(svGetScopeFromName("TOP.Sim.m_estive.m_irom.m_ram.m_ram"));
-    // Verilated::scopesDump();
+    svSetScope(svGetScopeFromName("TOP.Sim.m_estive.m_prom.m_ram.m_ram"));
+
     if (hex_byte) {
-      dut->ext_readmemh_byte(iromfile);
+      dut->ext_readmemh_byte(promfile);
     } else {
-      dut->ext_readmemh_data(iromfile);
+      dut->ext_readmemh_data(promfile);
     }
   }
 
@@ -486,10 +499,7 @@ int main(int argc, char **argv) {
       cout << "Real instructions: " << instret << endl;
     }
   }  
-//  cout << "BOOT file: " << bootfile << endl;
-//  if (use_irom) {
-//    cout << "iROM file: " << iromfile << endl;
-//  }
+
   if (use_vcd) {
     cout << "VCD file: " << vcdfile << endl;
   }
@@ -528,9 +538,11 @@ int main(int argc, char **argv) {
       f_log << "  instr_exp: " << ninstr << endl;
     }
     f_log << "  instr_real: " << instret << endl;
-    f_log << "  file_boot: \"" << bootfile << "\""  << endl;
-    if (use_irom) {
-      f_log << "  file_irom: \"" << iromfile << "\""  << endl;
+    if (use_boot) {
+      f_log << "  file_boot: \"" << bootfile << "\""  << endl;
+    }
+    if (use_prom) {
+      f_log << "  file_prom: \"" << promfile << "\""  << endl;
     }
     if (use_vcd) {
       f_log << "  file_vcd: \"" << vcdfile << "\""  << endl;

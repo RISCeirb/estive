@@ -3,7 +3,7 @@
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2025-03-03 10:33:18 am                                       *
+ * Last Modified: 2025-03-04 09:45:41 am                                       *
  * Modified By: Mathieu Escouteloup                                            *
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
@@ -177,20 +177,21 @@ trait BoardCW305A7100T extends EstiveParams {
   // ------------------------------
   //             BOOT
   // ------------------------------
+  def useBoot: Boolean = true
   def nBootAddrBase: String = "h04000000"
   def nBootByte: String = "h00002000"
 
   // ------------------------------
-  //             iROM
+  //             PROM
   // ------------------------------
-  def useiRom: Boolean = true
-  def niRomAddrBase: String = "h08000000"
-  def niRomByte: String = "h00028000"
+  def usePRom: Boolean = true
+  def nPRomAddrBase: String = "h08000000"
+  def nPRomByte: String = "h00028000"
 
   // ------------------------------
-  //             iRAM
+  //             PRAM
   // ------------------------------
-  def useiRam: Boolean = true
-  def niRamAddrBase: String = "h0c000000"
-  def niRamByte: String = "h00010000" 
+  def usePRam: Boolean = true
+  def nPRamAddrBase: String = "h0c000000"
+  def nPRamByte: String = "h00010000" 
 }

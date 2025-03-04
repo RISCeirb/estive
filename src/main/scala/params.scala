@@ -3,7 +3,7 @@
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2025-03-03 10:33:57 am                                       *
+ * Last Modified: 2025-03-04 09:43:53 am                                       *
  * Modified By: Mathieu Escouteloup                                            *
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
@@ -491,6 +491,7 @@ trait EstiveParams extends GenParams {
   // ------------------------------
   //             BOOT
   // ------------------------------
+  def useBoot: Boolean
   def nBootAddrBase: String
   def nBootByte: String
 
@@ -508,33 +509,33 @@ trait EstiveParams extends GenParams {
   ) 
 
   // ------------------------------
-  //             iROM
+  //             PROM
   // ------------------------------
-  def useiRom: Boolean
-  def niRomAddrBase: String
-  def niRomByte: String
+  def usePRom: Boolean
+  def nPRomAddrBase: String
+  def nPRomByte: String
 
-  def piRom: MilkRamParams = new MilkRamConfig (
+  def pPRom: MilkRamParams = new MilkRamConfig (
     pPort     = Array(pBus, pBus)       ,
 
     isSim     = isSim                   ,
     hasSimRam = hasSimMem               ,
 
-    initFile  = "irom.mem"              ,
+    initFile  = "prom.mem"              ,
     isRom     = true                    ,
-    nAddrBase = niRomAddrBase           ,
+    nAddrBase = nPRomAddrBase           ,
     useReqReg = false                   ,
-    nByte     = niRomByte
+    nByte     = nPRomByte
   )  
 
   // ------------------------------
-  //             iRAM
+  //             PRAM
   // ------------------------------
-  def useiRam: Boolean
-  def niRamAddrBase: String
-  def niRamByte: String
+  def usePRam: Boolean
+  def nPRamAddrBase: String
+  def nPRamByte: String
 
-  def piRam: MilkRamParams = new MilkRamConfig (
+  def pPRam: MilkRamParams = new MilkRamConfig (
     pPort     = Array(pBus, pBus)       ,
 
     isSim     = isSim                   ,
@@ -542,9 +543,9 @@ trait EstiveParams extends GenParams {
 
     initFile  = ""                      ,
     isRom     = false                   ,
-    nAddrBase = niRamAddrBase           ,
+    nAddrBase = nPRamAddrBase           ,
     useReqReg = false                   ,  
-    nByte     = niRamByte               
+    nByte     = nPRamByte               
   )
 
   // ******************************
@@ -555,15 +556,17 @@ trait EstiveParams extends GenParams {
     useMem = true                       ,
     pMem        = {
       var pmem = Array[MilkMemParams]()
-      pmem = pmem :+ pBoot
-      pmem = pmem :+ pBoot
-      if (useiRom) {
-        pmem = pmem :+ piRom
-        pmem = pmem :+ piRom
+      if (useBoot) {
+        pmem = pmem :+ pBoot
+        pmem = pmem :+ pBoot
       }
-      if (useiRam) {
-        pmem = pmem :+ piRam
-        pmem = pmem :+ piRam
+      if (usePRom) {
+        pmem = pmem :+ pPRom
+        pmem = pmem :+ pPRom
+      }
+      if (usePRam) {
+        pmem = pmem :+ pPRam
+        pmem = pmem :+ pPRam
       }
       for (pio <- pIOPltf) {
         pmem = pmem :+ pio
@@ -684,20 +687,21 @@ case class EstiveConfig (
   // ------------------------------
   //             BOOT
   // ------------------------------
+  useBoot: Boolean,
   nBootAddrBase: String,
   nBootByte: String,
 
   // ------------------------------
-  //             iROM
+  //             PROM
   // ------------------------------
-  useiRom: Boolean,
-  niRomAddrBase: String,
-  niRomByte: String,
+  usePRom: Boolean,
+  nPRomAddrBase: String,
+  nPRomByte: String,
 
   // ------------------------------
-  //             iRAM
+  //             PRAM
   // ------------------------------
-  useiRam: Boolean,
-  niRamAddrBase: String,
-  niRamByte: String
+  usePRam: Boolean,
+  nPRamAddrBase: String,
+  nPRamByte: String
 ) extends EstiveParams
