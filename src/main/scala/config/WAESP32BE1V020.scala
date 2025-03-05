@@ -3,7 +3,7 @@
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2025-03-04 09:47:09 am                                       *
+ * Last Modified: 2025-03-05 09:23:14 am                                       *
  * Modified By: Mathieu Escouteloup                                            *
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
@@ -113,7 +113,10 @@ trait WAESP32BE1V020 extends EstiveParams {
         useCRam = useCRam,
         nCRamAddrBase = nCRamAddrBase,
         nCRamByte = nCRamByte,
-        isCRamType = isCRamType
+        isCRamType = isCRamType,
+
+        useIPort = true,
+        useDPort = true
       )),
       pAubrac = Array[AubracParams](),
       pSalers = Array[SalersParams]()

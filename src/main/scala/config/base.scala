@@ -3,7 +3,7 @@
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2025-03-04 09:46:11 am                                       *
+ * Last Modified: 2025-03-05 08:47:30 am                                       *
  * Modified By: Mathieu Escouteloup                                            *
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
@@ -159,6 +159,9 @@ class EstiveConfigBase extends EstiveParams {
         nCRamAddrBase = nCRamAddrBase,
         nCRamByte = nCRamByte,
         isCRamType = isCRamType,
+
+        useIPort = true,
+        useDPort = true,
 
         // ------------------------------
         //           L1I CACHE

@@ -3,11 +3,11 @@
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2024-12-04 09:15:52 am
+ * Last Modified: 2025-03-05 01:50:56 pm
  * Modified By: Mathieu Escouteloup
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
- * Copyright (c) 2024 HerdWare
+ * Copyright (c) 2025 HerdWare
  * -----                                                                       *
  * Description:                                                                *
  */
@@ -27,6 +27,7 @@
   #define CORE_BETIZU 0
   #define CORE_AUBRAC 1
   #define CORE_SALERS 0
+  #define NCORE 1
   #define NHART 1
   #define NDATABIT 32
   #define NCOMMIT 1
@@ -39,6 +40,7 @@
   #define CORE_BETIZU 0
   #define CORE_AUBRAC 1
   #define CORE_SALERS 0
+  #define NCORE 1
   #define NHART 1
   #define NDATABIT 32
   #define NCOMMIT 1
@@ -51,6 +53,7 @@
   #define CORE_BETIZU 0
   #define CORE_AUBRAC 1
   #define CORE_SALERS 0
+  #define NCORE 1
   #define NHART 1
   #define NDATABIT 32
   #define NCOMMIT 1
@@ -63,6 +66,7 @@
   #define CORE_BETIZU 0
   #define CORE_AUBRAC 1
   #define CORE_SALERS 0
+  #define NCORE 1
   #define NHART 1
   #define NDATABIT 32
   #define NCOMMIT 1
@@ -75,6 +79,7 @@
   #define CORE_BETIZU 1
   #define CORE_AUBRAC 0
   #define CORE_SALERS 0
+  #define NCORE 1
   #define NHART 1
   #define NDATABIT 32
   #define NCOMMIT 2
@@ -87,6 +92,7 @@
   #define CORE_BETIZU 1
   #define CORE_AUBRAC 0
   #define CORE_SALERS 0
+  #define NCORE 1
   #define NHART 1
   #define NDATABIT 32
   #define NCOMMIT 2
@@ -99,6 +105,7 @@
   #define CORE_BETIZU 0
   #define CORE_AUBRAC 0
   #define CORE_SALERS 1
+  #define NCORE 1
   #define NHART 1
   #define NDATABIT 32
   #define NCOMMIT 2
@@ -111,6 +118,7 @@
   #define CORE_BETIZU 0
   #define CORE_AUBRAC 0
   #define CORE_SALERS 1
+  #define NCORE 1
   #define NHART 1
   #define NDATABIT 32
   #define NCOMMIT 2
@@ -123,6 +131,7 @@
   #define CORE_BETIZU 0
   #define CORE_AUBRAC 0
   #define CORE_SALERS 0
+  #define NCORE 0
   #define NHART 0
   #define NDATABIT 32
   #define NCOMMIT 0

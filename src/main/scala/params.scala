@@ -3,7 +3,7 @@
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2025-03-04 09:43:53 am                                       *
+ * Last Modified: 2025-03-05 08:44:16 am                                       *
  * Modified By: Mathieu Escouteloup                                            *
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
@@ -541,7 +541,7 @@ trait EstiveParams extends GenParams {
     isSim     = isSim                   ,
     hasSimRam = hasSimMem               ,
 
-    initFile  = ""                      ,
+    initFile  = "pram.mem"             ,
     isRom     = false                   ,
     nAddrBase = nPRamAddrBase           ,
     useReqReg = false                   ,  

@@ -3,7 +3,7 @@
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2025-03-04 09:47:12 am                                       *
+ * Last Modified: 2025-03-05 09:22:36 am                                       *
  * Modified By: Mathieu Escouteloup                                            *
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
@@ -158,6 +158,9 @@ trait WAESP32SA1V020 extends EstiveParams {
         nCRamAddrBase = nCRamAddrBase,
         nCRamByte = nCRamByte,
         isCRamType = isCRamType,
+
+        useIPort = true,
+        useDPort = true,
     
         // ------------------------------
         //           L1I CACHE

@@ -3,7 +3,7 @@
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2025-03-03 11:13:22 am                                       *
+ * Last Modified: 2025-03-05 08:47:42 am                                       *
  * Modified By: Mathieu Escouteloup                                            *
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
@@ -130,6 +130,9 @@ object CheptelConfigBase extends CheptelConfig (
     nCRamAddrBase = "h16000000",
     nCRamByte = "h00000040",
     isCRamType = Array("D"),
+
+    useIPort = true,
+    useDPort = true,
 
     // ------------------------------
     //           L1I CACHE
