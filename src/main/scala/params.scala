@@ -3,7 +3,7 @@
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2024-11-06 04:38:33 pm                                       *
+ * Last Modified: 2024-12-08 08:22:00 am                                       *
  * Modified By: Mathieu Escouteloup                                            *
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
@@ -26,8 +26,6 @@ import herd.common.mem.axi4._
 import herd.common.mem.asram._
 import herd.common.mem.mig._
 import herd.common.mem.ram._
-import herd.core.aubrac._
-import herd.core.salers._
 import herd.io.pltf._
 import herd.io.dma._
 import herd.io.display._
@@ -142,6 +140,19 @@ trait EstiveParams extends GenParams {
     }
     return use 
   }
+  def hasPlow: String = {
+    var has: String = "NO"
+    for (c <- 0 until nCore) {
+      if ((has == "NOPIPE") || (pCore(c).hasPlow == "NOPIPE")) {
+        has = "NOPIPE"
+      } else if ((has == "DUAL") || (pCore(c).hasPlow == "DUAL")) {
+        has = "DUAL"
+      } else {
+        has = "NO"
+      }
+    }
+    has
+  }
 
   // ******************************
   //              DMA
@@ -161,7 +172,8 @@ trait EstiveParams extends GenParams {
     useAmo = false,
     nDataByte = nDmaByte,
 
-    useHw = useHw
+    useHw = useHw,
+    hasPlow = hasPlow
   )
 
   def pDma: DmaParams = new DmaConfig (
@@ -171,6 +183,7 @@ trait EstiveParams extends GenParams {
     nAddrBase = nDmaAddrBase,
 
     useHw = useHw,
+    hasPlow = hasPlow,
 
     useReqReg = true,
     nSpi = nSpi,
@@ -198,7 +211,8 @@ trait EstiveParams extends GenParams {
     useAmo = false,
     nDataByte = nDisplayDataByte,
 
-    useHw = false
+    useHw = false,
+    hasPlow = "NO"
   )
 
   def pDisplay: DisplayParams = new DisplayConfig (
@@ -412,6 +426,7 @@ trait EstiveParams extends GenParams {
     nByte = nASramByte,
 
     useHw = useHw,
+    hasPlow = hasPlow,
 
     nASramDataBit = 8,
     nASramReqDepth = 2,
@@ -435,6 +450,7 @@ trait EstiveParams extends GenParams {
     nByte = nAxi4Byte         ,
 
     useHw = useHw             ,
+    hasPlow = hasPlow         ,
 
     nDepth = 4
   )
@@ -464,6 +480,7 @@ trait EstiveParams extends GenParams {
     nDataByte = nMigDataByte            ,
 
     useHw = useHw                       ,
+    hasPlow = hasPlow                   ,
 
     nReqFifoDepth = nMigReqFifoDepth    ,
     nAckFifoDepth = nMigAckFifoDepth    ,
@@ -488,6 +505,8 @@ trait EstiveParams extends GenParams {
     hasSimRam = hasSimMem               ,
 
     useHw     = useHw                   ,
+    hasPlow   = hasPlow                 ,
+
     initFile  = "boot.mem"              ,
     isRom     = true                    ,
     nAddrBase = nBootAddrBase           ,
@@ -509,6 +528,8 @@ trait EstiveParams extends GenParams {
     hasSimRam = hasSimMem               ,
 
     useHw     = useHw                   ,
+    hasPlow   = hasPlow                 ,
+
     initFile  = "irom.mem"              ,
     isRom     = true                    ,
     nAddrBase = niRomAddrBase           ,
@@ -530,6 +551,8 @@ trait EstiveParams extends GenParams {
     hasSimRam = hasSimMem               ,
 
     useHw     = useHw                   ,
+    hasPlow   = hasPlow                 ,
+
     initFile  = ""                      ,
     isRom     = false                   ,
     nAddrBase = niRamAddrBase           ,
@@ -581,6 +604,8 @@ trait EstiveParams extends GenParams {
     isSim = isSim                       ,  
 
     useHw = useHw                       ,
+    hasPlow = hasPlow                   ,
+
     nDepth = 4                          ,
     useDirect = false
   )

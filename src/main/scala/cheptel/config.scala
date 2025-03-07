@@ -3,7 +3,7 @@
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2024-11-06 04:38:49 pm                                       *
+ * Last Modified: 2024-12-09 05:47:53 pm                                       *
  * Modified By: Mathieu Escouteloup                                            *
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
@@ -18,6 +18,7 @@ package herd.pltf.estive
 import chisel3._
 import chisel3.util._
 
+import herd.core.betizu.{BetizuParams,BetizuConfig}
 import herd.core.aubrac.{AubracParams,AubracConfig}
 import herd.core.salers.{SalersParams,SalersConfig}
 
@@ -26,6 +27,7 @@ object CheptelConfigBase extends CheptelConfig (
   // ******************************
   //             CORE
   // ******************************
+  pBetizu = Array[BetizuParams](),
   pAubrac = Array(new AubracConfig(
     // ------------------------------
     //            GLOBAL
@@ -39,6 +41,7 @@ object CheptelConfigBase extends CheptelConfig (
     //            GENERIC
     // ------------------------------
     useHw = true,
+    hasPlow = "NO",
 
     // ------------------------------
     //           FRONT END
@@ -55,7 +58,8 @@ object CheptelConfigBase extends CheptelConfig (
     //       NEXT-LINE PREDICTOR
     // ------------------------------
     useNlp = true,
-    nBtbLine = 8,
+    nBtbSet = 16,
+    nBtbSetLine = 4,
     useBht = true,
     nBhtSet = 8,
     nBhtSetEntry = 128,
@@ -103,6 +107,7 @@ object CheptelConfigBase extends CheptelConfig (
     hasHpmMap = Array(),
     nScratchRegOffset = "h00018000",
     nScratchReg = 8,
+    nPlowOffset = "h00018800",
     nIrqBusBit = 32,
     nIrqBusMap = Array(),
     useScratchMem = true,

@@ -3,7 +3,7 @@
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2024-11-06 04:38:54 pm                                       *
+ * Last Modified: 2024-12-09 05:48:08 pm                                       *
  * Modified By: Mathieu Escouteloup                                            *
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
@@ -18,6 +18,7 @@ package herd.pltf.estive
 import chisel3._
 import chisel3.util._
 
+import herd.core.betizu.{BetizuParams,BetizuConfig}
 import herd.core.aubrac.{AubracParams,AubracConfig}
 import herd.core.salers.{SalersParams,SalersConfig}
 import herd.io.pltf.{IOPltfParams,IOPltfConfig}
@@ -49,6 +50,7 @@ class EstiveConfigBase extends EstiveParams {
   // ******************************
   def pCheptel: Array[CheptelParams] = Array(
     new CheptelConfig(
+      pBetizu = Array[BetizuParams](),
       pAubrac = Array[AubracParams](new AubracConfig(
         // ------------------------------
         //            GLOBAL
@@ -63,6 +65,7 @@ class EstiveConfigBase extends EstiveParams {
         //            GENERIC
         // ------------------------------
         useHw = false,
+        hasPlow = "NO",
 
         // ------------------------------
         //           FRONT END
@@ -79,7 +82,8 @@ class EstiveConfigBase extends EstiveParams {
         //       NEXT-LINE PREDICTOR
         // ------------------------------
         useNlp = true,
-        nBtbLine = 16,
+        nBtbSet = 8,
+        nBtbSetLine = 4,
         useBht = true,
         nBhtSet = 8,
         nBhtSetEntry = 128,
@@ -127,6 +131,7 @@ class EstiveConfigBase extends EstiveParams {
         hasHpmMap = Array(),
         nScratchRegOffset = "h00018000",
         nScratchReg = 8,
+        nPlowOffset = "h00018800",
         nIrqBusBit = 32,
         nIrqBusMap = Array(),
         useScratchMem = true,
@@ -233,6 +238,7 @@ class EstiveConfigBase extends EstiveParams {
     nAddrBase             = "h18000000"           ,
 
     useHw                 = useHw                 ,
+    hasPlow               = hasPlow               ,
 
     useReqReg             = true                  ,
     nIrqBusBit            = nIrqBusBit            ,

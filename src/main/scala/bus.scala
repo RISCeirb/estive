@@ -3,11 +3,11 @@
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2024-01-17 04:20:57 pm                                       *
+ * Last Modified: 2024-12-04 09:16:15 am                                       *
  * Modified By: Mathieu Escouteloup                                            *
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
- * Copyright (c) 2023 HerdWare                                                 *
+ * Copyright (c) 2024 HerdWare                                                 *
  * -----                                                                       *
  * Description:                                                                *
  */
@@ -19,8 +19,6 @@ import chisel3._
 import chisel3.util._
 
 import herd.common.core.{HartSimBus}
-import herd.core.aubrac.{AubracSimBus}
-import herd.core.salers.{SalersSimBus}
 
 
 // ******************************
