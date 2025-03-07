@@ -3,7 +3,7 @@
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2024-11-05 03:26:10 pm
+ * Last Modified: 2024-12-20 03:48:24 pm
  * Modified By: Mathieu Escouteloup
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
@@ -82,7 +82,7 @@ int main(int argc, char **argv) {
   int nuartcycle = 5;
   int ntrigger = 0;
   int nreset = 0;
-  int ninst = 0;
+  int ninstr = 0;
 
   string mode = "exec";
   bool has_name = false;
@@ -90,7 +90,7 @@ int main(int argc, char **argv) {
   bool use_vcd = false;
   bool use_log = false;
   bool use_trigger = false;
-  bool use_ninst = false;
+  bool use_ninstr = false;
   bool use_reset = false;
   bool use_uart_in = false;
   bool use_uart_out = false;
@@ -138,11 +138,11 @@ int main(int argc, char **argv) {
       }
       a++;
     }
-    if (cmd == "--ninst") {
-      use_ninst = true;
-      ninst = atoi(val);
-      if (ninst == 0) {
-        use_ninst = false;
+    if (cmd == "--ninstr") {
+      use_ninstr = true;
+      ninstr = atoi(val);
+      if (ninstr == 0) {
+        use_ninstr = false;
       }
       a++;
     }
@@ -442,12 +442,12 @@ int main(int argc, char **argv) {
   //             REPORT
   // ******************************
   bool check_result = true;
-  bool check_ninst = true;
+  bool check_ninstr = true;
   bool check_trigger = true;
 
   if (mode == "test") {
     check_result = (result == 0);
-    check_ninst = !use_ninst || ((instret >= ninst) && (instret < ninst + NCORECOMMIT));
+    check_ninstr = !use_ninstr || ((instret >= ninstr) && (instret < ninstr + NCORECOMMIT));
     check_trigger = !use_trigger || (cycle == ntrigger);
   }
 
@@ -460,7 +460,7 @@ int main(int argc, char **argv) {
     cout << "\033[0m" << endl; 
   }
   if (mode == "test") {
-    if (check_result && check_trigger && check_ninst) {
+    if (check_result && check_trigger && check_ninstr) {
       cout << "\033[1;32m";
       cout << "TEST REPORT: SUCCESS.";
       cout << "\033[0m" << endl;
@@ -481,8 +481,8 @@ int main(int argc, char **argv) {
       cout << "Expected cycles: " << ntrigger << endl;
       cout << "Real cycles: " << cycle << endl;  
     }
-    if (!check_ninst) {
-      cout << "Expected instructions: " << ninst << endl;
+    if (!check_ninstr) {
+      cout << "Expected instructions: " << ninstr << endl;
       cout << "Real instructions: " << instret << endl;
     }
   }  
@@ -511,7 +511,7 @@ int main(int argc, char **argv) {
     } else {
       f_log << "- name: \"simulation\"" << endl;
     }
-    if (check_result && check_trigger && check_ninst) {
+    if (check_result && check_trigger && check_ninstr) {
       f_log << "  status: \"SUCCESS\"" << endl;
     } else if (check_result) {
       f_log << "  status: \"WRONG INFO\"" << endl;
@@ -524,8 +524,8 @@ int main(int argc, char **argv) {
       f_log << "  cycle_exp: " << ntrigger << endl;
     }
     f_log << "  cycle_real: " << cycle << endl;  
-    if (!check_ninst) {
-      f_log << "  instr_exp: " << ninst << endl;
+    if (!check_ninstr) {
+      f_log << "  instr_exp: " << ninstr << endl;
     }
     f_log << "  instr_real: " << instret << endl;
     f_log << "  file_boot: \"" << bootfile << "\""  << endl;

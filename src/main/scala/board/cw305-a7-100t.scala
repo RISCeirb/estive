@@ -3,7 +3,7 @@
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2024-11-07 09:57:15 am                                       *
+ * Last Modified: 2025-03-07 03:43:00 pm                                       *
  * Modified By: Mathieu Escouteloup                                            *
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
@@ -175,7 +175,7 @@ trait BoardCW305A7100T extends EstiveParams {
   // ------------------------------
   def useiRom: Boolean = true
   def niRomAddrBase: String = "h08000000"
-  def niRomByte: String = "h00020000"
+  def niRomByte: String = "h00028000"
 
   // ------------------------------
   //             iRAM

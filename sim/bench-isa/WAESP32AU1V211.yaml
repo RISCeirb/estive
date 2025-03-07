@@ -1,0 +1,116 @@
+riscv32-i-lui:              { ninstr: 85 ,    ntrigger: 273   } #
+riscv32-i-auipc:            { ninstr: 236,    ntrigger: 683   } #
+riscv32-i-jal:              { ninstr: 144,    ntrigger: 613   } #
+riscv32-i-jalr:             { ninstr: 247,    ntrigger: 1013  } #
+riscv32-i-beq:              { ninstr: 318,    ntrigger: 986   } #
+riscv32-i-bne:              { ninstr: 319,    ntrigger: 985   } #
+riscv32-i-bge:              { ninstr: 318,    ntrigger: 986   } #
+riscv32-i-bgeu:             { ninstr: 319,    ntrigger: 983   } #
+riscv32-i-blt:              { ninstr: 319,    ntrigger: 985   } #
+riscv32-i-bltu:             { ninstr: 324,    ntrigger: 989   } #
+riscv32-i-lb:               { ninstr: 243,    ntrigger: 724   } #
+riscv32-i-lbu:              { ninstr: 243,    ntrigger: 724   } #
+riscv32-i-lh:               { ninstr: 254,    ntrigger: 743   } #
+riscv32-i-lhu:              { ninstr: 262,    ntrigger: 759   } #
+riscv32-i-lw:               { ninstr: 270,    ntrigger: 776   } #
+riscv32-i-sb:               { ninstr: 398,    ntrigger: 1136  } #
+riscv32-i-sh:               { ninstr: 444,    ntrigger: 1236  } #
+riscv32-i-sw:               { ninstr: 456,    ntrigger: 1249  } #
+riscv32-i-addi:             { ninstr: 243,    ntrigger: 706   } # 703
+riscv32-i-slli:             { ninstr: 239,    ntrigger: 683   } #
+riscv32-i-slti:             { ninstr: 239,    ntrigger: 683   } #
+riscv32-i-sltiu:            { ninstr: 239,    ntrigger: 683   } #
+riscv32-i-xori:             { ninstr: 243,    ntrigger: 707   } # 703
+riscv32-i-srli:             { ninstr: 239,    ntrigger: 683   } #
+riscv32-i-srai:             { ninstr: 241,    ntrigger: 703   } # 702
+riscv32-i-ori:              { ninstr: 240,    ntrigger: 687   } #
+riscv32-i-andi:             { ninstr: 240,    ntrigger: 685   } #
+riscv32-i-add:              { ninstr: 295,    ntrigger: 823   } #
+riscv32-i-sll:              { ninstr: 284,    ntrigger: 802   } #
+riscv32-i-slt:              { ninstr: 297,    ntrigger: 843   } # 840
+riscv32-i-sltu:             { ninstr: 297,    ntrigger: 843   } # 840
+riscv32-i-sub:              { ninstr: 293,    ntrigger: 829   } #
+riscv32-i-xor:              { ninstr: 330,    ntrigger: 922   } # 920
+riscv32-i-srl:              { ninstr: 288,    ntrigger: 805   } #
+riscv32-i-sra:              { ninstr: 291,    ntrigger: 821   } #
+riscv32-i-or:               { ninstr: 331,    ntrigger: 920   } #
+riscv32-i-and:              { ninstr: 327,    ntrigger: 904   } #
+riscv32-i-app-empty:        { ninstr: 10 ,    ntrigger: 92    } # 89
+riscv32-i-app-loop:         { ninstr: 414,    ntrigger: 869   } # 786 
+riscv32-i-app-hcf:          { ninstr: 356,    ntrigger: 813   } # 812
+riscv32-i-app-br-now:       { ninstr: 58 ,    ntrigger: 225   } # 241
+riscv32-i-app-array:        { ninstr: 567,    ntrigger: 1188  } # 1175
+riscv32-m-mul:              { ninstr: 299,    ntrigger: 844   } #
+riscv32-m-mulh:             { ninstr: 297,    ntrigger: 865   } #
+riscv32-m-mulhsu:           { ninstr: 298,    ntrigger: 862   } #
+riscv32-m-mulhu:            { ninstr: 298,    ntrigger: 862   } #
+riscv32-m-div:              { ninstr: 294,    ntrigger: 1200  } # 928
+riscv32-m-divu:             { ninstr: 295,    ntrigger: 1200  } # 975
+riscv32-m-rem:              { ninstr: 293,    ntrigger: 1200  } # 948
+riscv32-m-remu:             { ninstr: 294,    ntrigger: 1200  } # 983
+riscv32-a-lr-sc-w:          { ninstr: 488,    ntrigger: 1230  } #
+riscv32-a-amoswap-w:        { ninstr: 374,    ntrigger: 1061  } #         
+riscv32-a-amoadd-w:         { ninstr: 401,    ntrigger: 1118  } # 
+riscv32-a-amoxor-w:         { ninstr: 393,    ntrigger: 1092  } # 
+riscv32-a-amoand-w:         { ninstr: 421,    ntrigger: 1173  } # 
+riscv32-a-amoor-w:          { ninstr: 394,    ntrigger: 1121  } #           
+riscv32-a-amomin-w:         { ninstr: 390,    ntrigger: 1073  } # 
+riscv32-a-amomax-w:         { ninstr: 387,    ntrigger: 1097  } #           
+riscv32-a-amominu-w:        { ninstr: 392,    ntrigger: 1107  } # 
+riscv32-a-amomaxu-w:        { ninstr: 391,    ntrigger: 1098  } # 
+riscv32-c-caddi4spn:        { ninstr: 0  ,    ntrigger: 1000  } #
+riscv32-c-clw:              { ninstr: 0  ,    ntrigger: 1000  } #
+riscv32-c-csw:              { ninstr: 0  ,    ntrigger: 1000  } #
+riscv32-c-caddi:            { ninstr: 0  ,    ntrigger: 1000  } #
+riscv32-c-cjal:             { ninstr: 0  ,    ntrigger: 1000  } #
+riscv32-c-cli:              { ninstr: 0  ,    ntrigger: 1000  } #
+riscv32-c-caddi16sp:        { ninstr: 0  ,    ntrigger: 1000  } #
+riscv32-c-clui:             { ninstr: 0  ,    ntrigger: 1000  } #
+riscv32-c-csrli:            { ninstr: 0  ,    ntrigger: 1000  } #
+riscv32-c-csrai:            { ninstr: 0  ,    ntrigger: 1000  } #
+riscv32-c-candi:            { ninstr: 0  ,    ntrigger: 1000  } #
+riscv32-c-csub:             { ninstr: 0  ,    ntrigger: 1000  } #
+riscv32-c-cxor:             { ninstr: 0  ,    ntrigger: 1000  } #
+riscv32-c-cor:              { ninstr: 0  ,    ntrigger: 1000  } #
+riscv32-c-cand:             { ninstr: 0  ,    ntrigger: 1000  } #
+riscv32-c-cbeqz:            { ninstr: 0  ,    ntrigger: 1000  } #
+riscv32-c-cbnez:            { ninstr: 0  ,    ntrigger: 1000  } #
+riscv32-c-cslli:            { ninstr: 0  ,    ntrigger: 1000  } #
+riscv32-c-clwsp:            { ninstr: 0  ,    ntrigger: 1000  } #
+riscv32-c-cswsp:            { ninstr: 0  ,    ntrigger: 1000  } #
+riscv32-c-cjalr:            { ninstr: 0  ,    ntrigger: 1000  } #
+riscv32-c-cjr:              { ninstr: 0  ,    ntrigger: 1000  } #
+riscv32-c-cadd:             { ninstr: 0  ,    ntrigger: 1000  } #
+riscv32-c-cmv:              { ninstr: 0  ,    ntrigger: 1000  } #
+riscv32-zba-sh1add:         { ninstr: 0  ,    ntrigger: 1000  } #
+riscv32-zba-sh2add:         { ninstr: 0  ,    ntrigger: 1000  } #
+riscv32-zba-sh3add:         { ninstr: 0  ,    ntrigger: 1000  } #
+riscv32-zbb-andn:           { ninstr: 0  ,    ntrigger: 1000  } #
+riscv32-zbb-orn:            { ninstr: 0  ,    ntrigger: 1000  } #
+riscv32-zbb-xnor:           { ninstr: 0  ,    ntrigger: 1000  } #
+riscv32-zbb-clz:            { ninstr: 0  ,    ntrigger: 1000  } #
+riscv32-zbb-ctz:            { ninstr: 0  ,    ntrigger: 1000  } #
+riscv32-zbb-cpop:           { ninstr: 0  ,    ntrigger: 1000  } #
+riscv32-zbb-max:            { ninstr: 0  ,    ntrigger: 1000  } #
+riscv32-zbb-maxu:           { ninstr: 0  ,    ntrigger: 1000  } #
+riscv32-zbb-min:            { ninstr: 0  ,    ntrigger: 1000  } #
+riscv32-zbb-minu:           { ninstr: 0  ,    ntrigger: 1000  } #
+riscv32-zbb-sextb:          { ninstr: 0  ,    ntrigger: 1000  } #
+riscv32-zbb-sexth:          { ninstr: 0  ,    ntrigger: 1000  } #
+riscv32-zbb-zexth:          { ninstr: 0  ,    ntrigger: 1000  } #
+riscv32-zbb-rol:            { ninstr: 0  ,    ntrigger: 1000  } #
+riscv32-zbb-ror:            { ninstr: 0  ,    ntrigger: 1000  } #
+riscv32-zbb-rori:           { ninstr: 0  ,    ntrigger: 1000  } #
+riscv32-zbb-orcb:           { ninstr: 0  ,    ntrigger: 1000  } #
+riscv32-zbb-rev8:           { ninstr: 0  ,    ntrigger: 1000  } #
+riscv32-zbs-bclr:           { ninstr: 0  ,    ntrigger: 1000  } #
+riscv32-zbs-bext:           { ninstr: 0  ,    ntrigger: 1000  } #
+riscv32-zbs-binv:           { ninstr: 0  ,    ntrigger: 1000  } #
+riscv32-zbs-bset:           { ninstr: 0  ,    ntrigger: 1000  } #
+riscv32-zbs-bclri:          { ninstr: 0  ,    ntrigger: 1000  } #
+riscv32-zbs-bexti:          { ninstr: 0  ,    ntrigger: 1000  } #
+riscv32-zbs-binvi:          { ninstr: 0  ,    ntrigger: 1000  } #
+riscv32-zbs-bseti:          { ninstr: 0  ,    ntrigger: 1000  } #
+riscv32-zicond-czeroeqz:    { ninstr: 0  ,    ntrigger: 1000  } #
+riscv32-zicond-czeronez:    { ninstr: 0  ,    ntrigger: 1000  } #
+riscv32-zifencei-fencei:    { ninstr: 0  ,    ntrigger: 2000  } #
