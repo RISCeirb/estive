@@ -3,7 +3,7 @@
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2025-03-05 08:44:16 am                                       *
+ * Last Modified: 2025-03-17 12:24:14 pm                                       *
  * Modified By: Mathieu Escouteloup                                            *
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
@@ -64,11 +64,11 @@ trait EstiveParams extends GenParams {
   def pCheptel: Array[CheptelParams]
   def nCheptel: Int = pCheptel.size
   def pCore: Array[CoreParams] = {
-    var a: Array[CoreParams] = Array()
+    var pc: Array[CoreParams] = Array()
     for (ce <- 0 until nCheptel) {
-      a = Array.concat(a, pCheptel(ce).pCore)
+      pc = Array.concat(pc, pCheptel(ce).pCore)
     }
-    return a
+    return pc
   }
   def nCore: Int = pCore.size
   def nHartId: Array[String] = {
@@ -79,11 +79,11 @@ trait EstiveParams extends GenParams {
     return a
   }
   def pHart: Array[CoreParams] = {
-    var a: Array[CoreParams] = Array()
+    var ph: Array[CoreParams] = Array()
     for (ce <- 0 until nCheptel) {
-      a = Array.concat(a, pCheptel(ce).pHart)
+      ph = Array.concat(ph, pCheptel(ce).pHart)
     }
-    return a
+    return ph
   }  
   def nHart: Int = pHart.size
   def nContext: Int = {
@@ -95,11 +95,11 @@ trait EstiveParams extends GenParams {
   }
   
   def pMPort: Array[MilkParams] = {
-    var php: Array[MilkParams] = Array()
+    var pmp: Array[MilkParams] = Array()
     for (ce <- 0 until nCheptel) {
-      php = Array.concat(php, pCheptel(ce).pMPort)
+      pmp = Array.concat(pmp, pCheptel(ce).pMPort)
     }
-    return php
+    return pmp
   }
   def nMPort: Int = pMPort.size
 
