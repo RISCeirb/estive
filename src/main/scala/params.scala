@@ -3,7 +3,7 @@
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2025-03-17 12:24:14 pm                                       *
+ * Last Modified: 2025-04-26 04:13:21 pm                                       *
  * Modified By: Mathieu Escouteloup                                            *
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
@@ -553,6 +553,7 @@ trait EstiveParams extends GenParams {
   // ******************************
   def pBusCross: MilkCrossbarParams = new MilkCrossbarConfig (
     pMaster = pBPort                    ,
+    useRound = true                     ,
     useMem = true                       ,
     pMem        = {
       var pmem = Array[MilkMemParams]()
