@@ -3,11 +3,11 @@
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2024-12-04 09:28:23 am                                       *
+ * Last Modified: 2025-05-12 04:56:16 pm                                       *
  * Modified By: Mathieu Escouteloup                                            *
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
- * Copyright (c) 2024 HerdWare                                                 *
+ * Copyright (c) 2025 HerdWare                                                 *
  * -----                                                                       *
  * Description:                                                                *
  */
@@ -94,7 +94,7 @@ trait WAESP32SA1V021 extends EstiveParams {
         //           BACK END
         // ------------------------------
         usePriv = Array("M"),
-        useExt = Array("M", "B", "C", "Zifencei", "Zicond"),
+        useExt = Array("M", "B", "C", "Zifencei", "Zicond", "Zbc"),
         nBackPort = 2,
         nExStage = 2, 
         nAlu = 2,
