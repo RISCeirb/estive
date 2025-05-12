@@ -40,10 +40,10 @@ riscv32-i-app-loop:         { ninstr: 414,    ntrigger: 0     } #
 riscv32-i-app-hcf:          { ninstr: 356,    ntrigger: 0     } #
 riscv32-i-app-br-now:       { ninstr: 58 ,    ntrigger: 0     } #
 riscv32-i-app-array:        { ninstr: 567,    ntrigger: 0     } #
-riscv32-m-mul:              { ninstr: 299,    ntrigger: 0     } #
-riscv32-m-mulh:             { ninstr: 297,    ntrigger: 0     } #
-riscv32-m-mulhsu:           { ninstr: 298,    ntrigger: 0     } #
-riscv32-m-mulhu:            { ninstr: 298,    ntrigger: 0     } #
+riscv32-zmmul-mul:          { ninstr: 299,    ntrigger: 0     } #
+riscv32-zmmul-mulh:         { ninstr: 297,    ntrigger: 0     } #
+riscv32-zmmul-mulhsu:       { ninstr: 298,    ntrigger: 0     } #
+riscv32-zmmul-mulhu:        { ninstr: 298,    ntrigger: 0     } #
 riscv32-m-div:              { ninstr: 294,    ntrigger: 0     } # 
 riscv32-m-divu:             { ninstr: 295,    ntrigger: 0     } # 
 riscv32-m-rem:              { ninstr: 293,    ntrigger: 0     } # 

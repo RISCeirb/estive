@@ -40,24 +40,24 @@ riscv32-i-app-loop:         { ninstr: 414,    ntrigger: 869   } # 786
 riscv32-i-app-hcf:          { ninstr: 356,    ntrigger: 813   } # 812
 riscv32-i-app-br-now:       { ninstr: 58 ,    ntrigger: 225   } # 241
 riscv32-i-app-array:        { ninstr: 567,    ntrigger: 1188  } # 1175
-riscv32-m-mul:              { ninstr: 299,    ntrigger: 844   } #
-riscv32-m-mulh:             { ninstr: 297,    ntrigger: 865   } #
-riscv32-m-mulhsu:           { ninstr: 298,    ntrigger: 862   } #
-riscv32-m-mulhu:            { ninstr: 298,    ntrigger: 862   } #
+riscv32-zmmul-mul:          { ninstr: 299,    ntrigger: 844   } #
+riscv32-zmmul-mulh:         { ninstr: 297,    ntrigger: 865   } #
+riscv32-zmmul-mulhsu:       { ninstr: 298,    ntrigger: 862   } #
+riscv32-zmmul-mulhu:        { ninstr: 298,    ntrigger: 862   } #
 riscv32-m-div:              { ninstr: 294,    ntrigger: 1200  } # 928
 riscv32-m-divu:             { ninstr: 295,    ntrigger: 1200  } # 975
 riscv32-m-rem:              { ninstr: 293,    ntrigger: 1200  } # 948
 riscv32-m-remu:             { ninstr: 294,    ntrigger: 1200  } # 983
-riscv32-a-lr-sc-w:          { ninstr: 488,    ntrigger: 1230  } #
-riscv32-a-amoswap-w:        { ninstr: 374,    ntrigger: 1061  } #         
-riscv32-a-amoadd-w:         { ninstr: 401,    ntrigger: 1118  } # 
-riscv32-a-amoxor-w:         { ninstr: 393,    ntrigger: 1092  } # 
-riscv32-a-amoand-w:         { ninstr: 421,    ntrigger: 1173  } # 
-riscv32-a-amoor-w:          { ninstr: 394,    ntrigger: 1121  } #           
-riscv32-a-amomin-w:         { ninstr: 390,    ntrigger: 1073  } # 
-riscv32-a-amomax-w:         { ninstr: 387,    ntrigger: 1097  } #           
-riscv32-a-amominu-w:        { ninstr: 392,    ntrigger: 1107  } # 
-riscv32-a-amomaxu-w:        { ninstr: 391,    ntrigger: 1098  } # 
+riscv32-zalrsc-lr-sc-w:     { ninstr: 488,    ntrigger: 1230  } #
+riscv32-zaamo-amoswap-w:    { ninstr: 374,    ntrigger: 1061  } #         
+riscv32-zaamo-amoadd-w:     { ninstr: 401,    ntrigger: 1118  } # 
+riscv32-zaamo-amoxor-w:     { ninstr: 393,    ntrigger: 1092  } # 
+riscv32-zaamo-amoand-w:     { ninstr: 421,    ntrigger: 1173  } # 
+riscv32-zaamo-amoor-w:      { ninstr: 394,    ntrigger: 1121  } #           
+riscv32-zaamo-amomin-w:     { ninstr: 390,    ntrigger: 1073  } # 
+riscv32-zaamo-amomax-w:     { ninstr: 387,    ntrigger: 1097  } #           
+riscv32-zaamo-amominu-w:    { ninstr: 392,    ntrigger: 1107  } # 
+riscv32-zaamo-amomaxu-w:    { ninstr: 391,    ntrigger: 1098  } # 
 riscv32-c-caddi4spn:        { ninstr: 0  ,    ntrigger: 1000  } #
 riscv32-c-clw:              { ninstr: 0  ,    ntrigger: 1000  } #
 riscv32-c-csw:              { ninstr: 0  ,    ntrigger: 1000  } #
