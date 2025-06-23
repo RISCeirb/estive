@@ -3,7 +3,7 @@
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2025-02-28 05:04:14 pm                                       *
+ * Last Modified: 2025-06-16 01:58:32 pm                                       *
  * Modified By: Mathieu Escouteloup                                            *
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
@@ -28,8 +28,6 @@ import herd.core.salers.{Salers}
 
 
 class Cheptel (p: CheptelParams) extends Module {
-  require ((p.nCore == 1), "Only one core is possible.")
-
   val io = IO(new Bundle {
     val b_mem = MixedVec(
       for (mp <- p.pMPort) yield {

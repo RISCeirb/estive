@@ -3,7 +3,7 @@
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2025-04-26 04:13:21 pm                                       *
+ * Last Modified: 2025-06-16 01:46:42 pm                                       *
  * Modified By: Mathieu Escouteloup                                            *
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
@@ -31,32 +31,86 @@ import herd.io.pltf._
 import herd.io.dma._
 import herd.io.display._
 
+trait IOListParams {
+  def isSim: Boolean
+
+  def nAddrBase: String
+
+  def useReqReg: Boolean
+  def nIrqBusBit: Int
+  def nPlicOffset: String
+  def nPlicPrio: Int
+  def nSwIrqOffset: String
+  def nPAdvTimerOffset: Array[String]
+  def nPAdvTimerIrqBus: Array[Int]
+  def nPTimerOffset: Array[String]
+  def nGpio32Offset: Array[String]
+  def nSpiOffset: Array[String]
+  def nSpiSlave: Array[Int]
+  def nSpiFifoDepth: Int
+  def nUartOffset: Array[String]
+  def nUartFifoDepth: Int
+  def nI2cOffset: Array[String]
+  def nI2cFifoDepth: Int
+  def nI2cChannel: Array[Int]
+  def nScan7sOffset: Array[String]
+  def nPs2KeyboardOffset: Array[String]
+  def nPs2KeyboardFifoDepth: Int
+  def nEthMacOffset: Array[String]
+  def hasEthMacFormat: Array[String]
+  def nEthMacTxFlowDepth: Int
+  def nEthMacTxBuffer: Int
+  def nEthMacTxBufferDepth: Int
+  def nEthMacRxFlowDepth: Int
+  def nEthMacRxBuffer: Int
+  def nEthMacRxBufferDepth: Int
+  def nD32Offset: Array[String]
+  def nD32FifoDepth: Int
+}
+
+case class IOListConfig (
+  isSim: Boolean,
+
+  nAddrBase: String,
+
+  useReqReg: Boolean,
+  nIrqBusBit: Int,
+  nPlicOffset: String,
+  nPlicPrio: Int,
+  nSwIrqOffset: String,
+  nPAdvTimerOffset: Array[String],
+  nPAdvTimerIrqBus: Array[Int],
+  nPTimerOffset: Array[String],
+  nGpio32Offset: Array[String],
+  nSpiOffset: Array[String],
+  nSpiSlave: Array[Int],
+  nSpiFifoDepth: Int,
+  nUartOffset: Array[String],
+  nUartFifoDepth: Int,
+  nI2cOffset: Array[String],
+  nI2cFifoDepth: Int,
+  nI2cChannel: Array[Int],
+  nScan7sOffset: Array[String],
+  nPs2KeyboardOffset: Array[String],
+  nPs2KeyboardFifoDepth: Int,
+  nEthMacOffset: Array[String],
+  hasEthMacFormat: Array[String],
+  nEthMacTxFlowDepth: Int,
+  nEthMacTxBuffer: Int,
+  nEthMacTxBufferDepth: Int,
+  nEthMacRxFlowDepth: Int,
+  nEthMacRxBuffer: Int,
+  nEthMacRxBufferDepth: Int,
+  nD32Offset: Array[String],
+  nD32FifoDepth: Int
+) extends IOListParams
 
 trait EstiveParams extends GenParams {    
   // ******************************
   //            COMMON
   // ****************************** 
-  // ------------------------------
-  //            GLOBAL
-  // ------------------------------
   def isSim: Boolean  
   def hasSimMem: Boolean
-
-  def pcBoot: String
-
-  // ------------------------------
-  //          CORE MAPPING
-  // ------------------------------
-  def nIOCoreAddrBase: String
-  def useCRom: Boolean
-  def nCRomAddrBase: String
-  def nCRomByte: String
-  def isCRomType: Array[String]
-  def useCRam: Boolean
-  def nCRamAddrBase: String
-  def nCRamByte: String
-  def isCRamType: Array[String]
-  def pPmaInit: Array[PmaInitParams]
 
   // ******************************
   //            CHEPTEL            
@@ -255,7 +309,53 @@ trait EstiveParams extends GenParams {
   // ******************************
   //              I/Os
   // ******************************
-  def pIOPltf: Array[IOPltfParams]
+  def pIOList: Array[IOListParams]
+  def pIOPltf: Array[IOPltfParams] = {
+    var v_pio: Array[IOPltfParams] = Array()
+    for (iolist <- pIOList) {
+      v_pio = v_pio :+ new IOPltfConfig (
+        pPort = Array(pBus),
+
+        isSim = iolist.isSim,
+
+        nContext = nContext,
+        nAddrBit = nAddrBit,
+        nAddrBase = iolist.nAddrBase,
+
+        useReqReg = iolist.useReqReg,
+        nIrqBusBit = iolist.nIrqBusBit,
+        nPlicOffset = iolist.nPlicOffset,
+        nPlicPrio = iolist.nPlicPrio,
+        nSwIrqOffset = iolist.nSwIrqOffset,
+        nPAdvTimerOffset = iolist.nPAdvTimerOffset,
+        nPAdvTimerIrqBus = iolist.nPAdvTimerIrqBus,
+        nPTimerOffset = iolist.nPTimerOffset,
+        nGpio32Offset = iolist.nGpio32Offset,
+        nSpiOffset = iolist.nSpiOffset,
+        nSpiSlave = iolist.nSpiSlave,
+        nSpiFifoDepth = iolist.nSpiFifoDepth,
+        nUartOffset = iolist.nUartOffset,
+        nUartFifoDepth = iolist.nUartFifoDepth,
+        nI2cOffset = iolist.nI2cOffset,
+        nI2cFifoDepth = iolist.nI2cFifoDepth,
+        nI2cChannel = iolist.nI2cChannel,
+        nScan7sOffset = iolist.nScan7sOffset,
+        nPs2KeyboardOffset = iolist.nPs2KeyboardOffset,
+        nPs2KeyboardFifoDepth = iolist.nPs2KeyboardFifoDepth,
+        nEthMacOffset = iolist.nEthMacOffset,
+        hasEthMacFormat = iolist.hasEthMacFormat,
+        nEthMacTxFlowDepth = iolist.nEthMacTxFlowDepth,
+        nEthMacTxBuffer = iolist.nEthMacTxBuffer,
+        nEthMacTxBufferDepth = iolist.nEthMacTxBufferDepth,
+        nEthMacRxFlowDepth = iolist.nEthMacRxFlowDepth,
+        nEthMacRxBuffer = iolist.nEthMacRxBuffer,
+        nEthMacRxBufferDepth = iolist.nEthMacRxBufferDepth,
+        nD32Offset = iolist.nD32Offset,
+        nD32FifoDepth = iolist.nD32FifoDepth
+      )
+    }
+    return v_pio
+  }
   def nIOPltf: Int = pIOPltf.size
 
   def nIrqBusBit: Int = {
@@ -603,27 +703,8 @@ case class EstiveConfig (
   // ******************************
   //            COMMON
   // ****************************** 
-  // ------------------------------
-  //            GLOBAL
-  // ------------------------------
   isSim: Boolean,  
   hasSimMem: Boolean,
-
-  pcBoot: String,
-
-  // ------------------------------
-  //          CORE MAPPING
-  // ------------------------------
-  nIOCoreAddrBase: String,
-  useCRom: Boolean,
-  nCRomAddrBase: String,
-  nCRomByte: String,
-  isCRomType: Array[String],
-  useCRam: Boolean,
-  nCRamAddrBase: String,
-  nCRamByte: String,
-  isCRamType: Array[String],
-  pPmaInit: Array[PmaInitParams],
 
   // ******************************
   //            CHEPTEL            
@@ -652,7 +733,7 @@ case class EstiveConfig (
   // ******************************
   //              I/Os
   // ******************************
-  pIOPltf: Array[IOPltfParams],
+  pIOList: Array[IOListParams],
 
   // ******************************
   //           INTERFACE
