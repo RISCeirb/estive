@@ -3,7 +3,7 @@
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2025-03-17 12:24:09 pm                                       *
+ * Last Modified: 2025-06-25 06:11:49 pm                                       *
  * Modified By: Mathieu Escouteloup                                            *
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
@@ -98,19 +98,19 @@ class Estive (p: EstiveParams) extends Module {
     val o_dbg = if (p.nEthMac > 0) Some(Output(new EthMacDebug())) else None
   })  
 
-  val m_cheptel = for (pc <- p.pCheptel) yield {
-    val m_cheptel = Module(new Cheptel(pc))
+  val m_cheptel = Seq.tabulate(p.nCheptel) { ce =>
+    val m_cheptel = Module(new Cheptel(p.pCheptel(ce)))
     m_cheptel
-  } 
+  }
   val m_dma = if (p.useDma) Some(Module(new Dma(p.pDma))) else None
   val m_bus = Module(new MilkCrossbar(p.pBusCross))
   val m_boot = if (p.useBoot) Some(Module(new MilkByteRam(p.pBoot))) else None 
   val m_prom = if (p.usePRom) Some(Module(new MilkByteRam(p.pPRom))) else None 
   val m_pram = if (p.usePRam) Some(Module(new MilkByteRam(p.pPRam))) else None 
-  val m_io = for (pio <- p.pIOPltf) yield {
-    val m_io = Module(new IOPltf(pio))
+  val m_io = Seq.tabulate(p.nIOPltf) { i =>
+    val m_io = Module(new IOPltf(p.pIOPltf(i)))
     m_io
-  } 
+  }
   val m_display = if (p.useDisplay) Some(Module(new Display(p.pDisplay))) else None
   val m_asram = if (p.useASram) Some(Module(new MilkASram(p.pMilkASram))) else None 
   val m_axi4 = if (p.useAxi4) Some(Module(new MilkAxi4(p.pMilkAxi4))) else None 
