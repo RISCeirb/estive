@@ -3,7 +3,7 @@
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2025-03-17 12:23:45 pm                                       *
+ * Last Modified: 2025-07-02 04:30:02 pm                                       *
  * Modified By: Mathieu Escouteloup                                            *
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
@@ -87,7 +87,7 @@ trait CheptelParams extends GenParams {
   def nMPort: Int = pMPort.size
 
   // ******************************
-  //            GLOBAL
+  //             GLOBAL
   // ******************************
   def isSim: Boolean = {
     var sim: Boolean = false
