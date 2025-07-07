@@ -22,9 +22,9 @@ import herd.common.gen._
 import herd.common.bus._
 import herd.common.core._
 import herd.common.mem.milk._
-import herd.core.betizu.{Betizu}
-import herd.core.aubrac.{Aubrac}
-import herd.core.salers.{Salers}
+import herd.core.betizu.{Betizu, BetizuParams}
+import herd.core.aubrac.{Aubrac, AubracParams}
+import herd.core.salers.{Salers, SalersParams}
 
 
 class Cheptel (p: CheptelParams) extends Module {
@@ -58,16 +58,33 @@ class Cheptel (p: CheptelParams) extends Module {
     val o_sbe = if (p.isSim) Some(Output(Vec(p.nCommit, new SbeBus(p.nHart, p.nAddrBit, p.nInstrBit, p.nDataBit)))) else None    
   })
 
-  val m_core = Seq.tabulate(p.nSalers) { s =>
-    val m_salers = Module(new Salers(p.pSalers(s)))
-    m_salers
-  } ++ Seq.tabulate(p.nAubrac) { a =>
-    val m_aubrac = Module(new Aubrac(p.pAubrac(a)))
-    m_aubrac
-  } ++ Seq.tabulate(p.nBetizu) { b =>
-    val m_betizu = Module(new Betizu(p.pBetizu(b)))
-    m_betizu
+  val m_core = Seq.tabulate(p.nCore) { c =>
+    p.pCore(c).name match {
+      case "Aubrac" => {
+        val m_core = Module(new Aubrac(p.pCore(c).asInstanceOf[AubracParams]))
+        m_core
+      }
+      case "Betizu" => {
+        val m_core = Module(new Betizu(p.pCore(c).asInstanceOf[BetizuParams]))
+        m_core
+      }
+      case "Salers" => {
+        val m_core = Module(new Salers(p.pCore(c).asInstanceOf[SalersParams]))
+        m_core
+      }
+    }
   }
+
+//  val m_core = Seq.tabulate(p.nSalers) { s =>
+//    val m_salers = Module(new Salers(p.pSalers(s)))
+//    m_salers
+//  } ++ Seq.tabulate(p.nAubrac) { a =>
+//    val m_aubrac = Module(new Aubrac(p.pAubrac(a)))
+//    m_aubrac
+//  } ++ Seq.tabulate(p.nBetizu) { b =>
+//    val m_betizu = Module(new Betizu(p.pBetizu(b)))
+//    m_betizu
+//  }
   
   // ******************************
   //             MEMORY

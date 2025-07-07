@@ -28,8 +28,7 @@ object CheptelConfigBase extends CheptelConfig (
   // ******************************
   //             CORE
   // ******************************
-  pBetizu = Array[BetizuParams](),
-  pAubrac = Array(new AubracConfig(
+  pCore = Array(new AubracConfig(
     // ------------------------------
     //            GLOBAL
     // ------------------------------
@@ -208,6 +207,5 @@ object CheptelConfigBase extends CheptelConfig (
     nL2Set = 4,
     nL2Line = 4,
     nL2Data = 4
-  )),
-  pSalers = Array[SalersParams]()
+  ))
 )
