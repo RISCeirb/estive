@@ -3,11 +3,11 @@
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2024-10-24 08:50:52 am                                       *
+ * Last Modified: 2025-03-16 11:16:43 am                                       *
  * Modified By: Mathieu Escouteloup                                            *
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
- * Copyright (c) 2024 HerdWare                                                 *
+ * Copyright (c) 2024 - 2025 HerdWare                                          *
  * -----                                                                       *
  * Description:                                                                *
  */
@@ -50,7 +50,7 @@ trait BoardCmodA735T extends EstiveParams {
   // ******************************
   //              DMA
   // ******************************
-  def useDma: Boolean = true
+  def useDma: Boolean = false
   def nDmaAddrBase: String = "h1f000000"
   def nDmaByte: Int = 4
   def nDmaMilkDepth: Int = 4
@@ -84,12 +84,9 @@ trait BoardCmodA735T extends EstiveParams {
     nGpio32Offset         = Array(
       "h04011000",
       "h04011080",
-      "h04011100",
-      "h04011180"
+      "h04011100"
     )                                             ,
-    nSpiOffset            = Array(
-      "h04012000"
-    )                                             ,
+    nSpiOffset            = Array()               ,
     nSpiSlave             = Array(
       1
     )                                             ,
@@ -98,16 +95,10 @@ trait BoardCmodA735T extends EstiveParams {
       "h04012400"
     )                                             ,
     nUartFifoDepth        = 8                     ,
-    nI2cOffset            = Array(
-      "h04012800"
-    )                                             ,
+    nI2cOffset            = Array()               ,
     nI2cFifoDepth         = 8                     ,
-    nI2cChannel           = Array(
-      1
-    )                                             ,
-    nScan7sOffset         = Array(
-      "h04013000"
-    )                                             ,
+    nI2cChannel           = Array()               ,
+    nScan7sOffset         = Array()               ,
     nPs2KeyboardOffset    = Array()               ,
     nPs2KeyboardFifoDepth = 8                     ,
     nEthMacOffset         = Array()               ,
@@ -179,12 +170,12 @@ trait BoardCmodA735T extends EstiveParams {
   // ------------------------------
   def useiRom: Boolean = true
   def niRomAddrBase: String = "h08000000"
-  def niRomByte: String = "h00018000"
+  def niRomByte: String = "h00008000"
 
   // ------------------------------
   //             iRAM
   // ------------------------------
   def useiRam: Boolean = true
   def niRamAddrBase: String = "h0c000000"
-  def niRamByte: String = "h00010000" 
+  def niRamByte: String = "h00008000" 
 }
