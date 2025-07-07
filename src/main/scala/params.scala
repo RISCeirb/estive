@@ -3,7 +3,7 @@
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2025-06-16 01:46:42 pm                                       *
+ * Last Modified: 2025-07-02 04:29:48 pm                                       *
  * Modified By: Mathieu Escouteloup                                            *
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
@@ -158,7 +158,7 @@ trait EstiveParams extends GenParams {
   def nMPort: Int = pMPort.size
 
   // ******************************
-  //            GLOBAL
+  //             GLOBAL
   // ******************************
   def nAddrBit: Int = {
     var bit: Int = 0

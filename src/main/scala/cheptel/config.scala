@@ -3,7 +3,7 @@
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2025-03-05 08:47:42 am                                       *
+ * Last Modified: 2025-07-02 04:29:23 pm                                       *
  * Modified By: Mathieu Escouteloup                                            *
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
@@ -28,8 +28,7 @@ object CheptelConfigBase extends CheptelConfig (
   // ******************************
   //             CORE
   // ******************************
-  pBetizu = Array[BetizuParams](),
-  pAubrac = Array(new AubracConfig(
+  pCore = Array(new AubracConfig(
     // ------------------------------
     //            GLOBAL
     // ------------------------------
@@ -38,8 +37,14 @@ object CheptelConfigBase extends CheptelConfig (
     nVendorId = "h00000000",
     nImpId = "h00000000",
     nHartId = Array("h00000000"),
+
+    // ------------------------------
+    //              ISA
+    // ------------------------------
+    useExt = Array("M", "Zifencei"),
     nAddrBit = 32,
     nDataBit = 32, 
+    usePriv = Array("M"),
 
     // ------------------------------
     //           FRONT END
@@ -72,8 +77,6 @@ object CheptelConfigBase extends CheptelConfig (
     // ------------------------------
     //           BACK END
     // ------------------------------
-    usePriv = Array("M"),
-    useExt = Array("M", "Zifencei"),
     nExStage = 1,
     useMemStage = true,
     useMulMode = "MUL1H1L1",
@@ -204,6 +207,5 @@ object CheptelConfigBase extends CheptelConfig (
     nL2Set = 4,
     nL2Line = 4,
     nL2Data = 4
-  )),
-  pSalers = Array[SalersParams]()
+  ))
 )
