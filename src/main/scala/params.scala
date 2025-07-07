@@ -30,6 +30,8 @@ import herd.io.core.pma.{PmaInitParams,PmaInitConfig}
 import herd.io.pltf._
 import herd.io.dma._
 import herd.io.display._
+import herd.io.periph._
+import herd.io.periph.uart._
 
 trait IOListParams {
   def isSim: Boolean
@@ -38,6 +40,7 @@ trait IOListParams {
 
   def useReqReg: Boolean
   def nIrqBusBit: Int
+  def pPeriph: Array[PeriphList]
   def nPlicOffset: String
   def nPlicPrio: Int
   def nSwIrqOffset: String
@@ -48,8 +51,6 @@ trait IOListParams {
   def nSpiOffset: Array[String]
   def nSpiSlave: Array[Int]
   def nSpiFifoDepth: Int
-  def nUartOffset: Array[String]
-  def nUartFifoDepth: Int
   def nI2cOffset: Array[String]
   def nI2cFifoDepth: Int
   def nI2cChannel: Array[Int]
@@ -75,6 +76,7 @@ case class IOListConfig (
 
   useReqReg: Boolean,
   nIrqBusBit: Int,
+  pPeriph: Array[PeriphList],
   nPlicOffset: String,
   nPlicPrio: Int,
   nSwIrqOffset: String,
@@ -85,8 +87,6 @@ case class IOListConfig (
   nSpiOffset: Array[String],
   nSpiSlave: Array[Int],
   nSpiFifoDepth: Int,
-  nUartOffset: Array[String],
-  nUartFifoDepth: Int,
   nI2cOffset: Array[String],
   nI2cFifoDepth: Int,
   nI2cChannel: Array[Int],
@@ -324,6 +324,7 @@ trait EstiveParams extends GenParams {
 
         useReqReg = iolist.useReqReg,
         nIrqBusBit = iolist.nIrqBusBit,
+        pPeriph = iolist.pPeriph,
         nPlicOffset = iolist.nPlicOffset,
         nPlicPrio = iolist.nPlicPrio,
         nSwIrqOffset = iolist.nSwIrqOffset,
@@ -334,8 +335,6 @@ trait EstiveParams extends GenParams {
         nSpiOffset = iolist.nSpiOffset,
         nSpiSlave = iolist.nSpiSlave,
         nSpiFifoDepth = iolist.nSpiFifoDepth,
-        nUartOffset = iolist.nUartOffset,
-        nUartFifoDepth = iolist.nUartFifoDepth,
         nI2cOffset = iolist.nI2cOffset,
         nI2cFifoDepth = iolist.nI2cFifoDepth,
         nI2cChannel = iolist.nI2cChannel,
