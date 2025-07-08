@@ -3,7 +3,7 @@
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2025-07-02 04:29:48 pm                                       *
+ * Last Modified: 2025-07-07 08:57:37 pm                                       *
  * Modified By: Mathieu Escouteloup                                            *
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
@@ -32,6 +32,7 @@ import herd.io.dma._
 import herd.io.display._
 import herd.io.periph._
 import herd.io.periph.uart._
+import herd.io.periph.d32._
 
 trait IOListParams {
   def isSim: Boolean
@@ -40,7 +41,7 @@ trait IOListParams {
 
   def useReqReg: Boolean
   def nIrqBusBit: Int
-  def pPeriph: Array[PeriphList]
+  def aPeriph: Array[PeriphAbs]
   def nPlicOffset: String
   def nPlicPrio: Int
   def nSwIrqOffset: String
@@ -65,8 +66,6 @@ trait IOListParams {
   def nEthMacRxFlowDepth: Int
   def nEthMacRxBuffer: Int
   def nEthMacRxBufferDepth: Int
-  def nD32Offset: Array[String]
-  def nD32FifoDepth: Int
 }
 
 case class IOListConfig (
@@ -76,7 +75,7 @@ case class IOListConfig (
 
   useReqReg: Boolean,
   nIrqBusBit: Int,
-  pPeriph: Array[PeriphList],
+  aPeriph: Array[PeriphAbs],
   nPlicOffset: String,
   nPlicPrio: Int,
   nSwIrqOffset: String,
@@ -100,9 +99,7 @@ case class IOListConfig (
   nEthMacTxBufferDepth: Int,
   nEthMacRxFlowDepth: Int,
   nEthMacRxBuffer: Int,
-  nEthMacRxBufferDepth: Int,
-  nD32Offset: Array[String],
-  nD32FifoDepth: Int
+  nEthMacRxBufferDepth: Int
 ) extends IOListParams
 
 trait EstiveParams extends GenParams {    
@@ -324,7 +321,7 @@ trait EstiveParams extends GenParams {
 
         useReqReg = iolist.useReqReg,
         nIrqBusBit = iolist.nIrqBusBit,
-        pPeriph = iolist.pPeriph,
+        aPeriph = iolist.aPeriph,
         nPlicOffset = iolist.nPlicOffset,
         nPlicPrio = iolist.nPlicPrio,
         nSwIrqOffset = iolist.nSwIrqOffset,
@@ -348,9 +345,7 @@ trait EstiveParams extends GenParams {
         nEthMacTxBufferDepth = iolist.nEthMacTxBufferDepth,
         nEthMacRxFlowDepth = iolist.nEthMacRxFlowDepth,
         nEthMacRxBuffer = iolist.nEthMacRxBuffer,
-        nEthMacRxBufferDepth = iolist.nEthMacRxBufferDepth,
-        nD32Offset = iolist.nD32Offset,
-        nD32FifoDepth = iolist.nD32FifoDepth
+        nEthMacRxBufferDepth = iolist.nEthMacRxBufferDepth
       )
     }
     return v_pio
