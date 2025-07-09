@@ -3,7 +3,7 @@
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2025-07-07 08:57:37 pm                                       *
+ * Last Modified: 2025-07-08 05:36:33 pm                                       *
  * Modified By: Mathieu Escouteloup                                            *
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
@@ -34,73 +34,6 @@ import herd.io.periph._
 import herd.io.periph.uart._
 import herd.io.periph.d32._
 
-trait IOListParams {
-  def isSim: Boolean
-
-  def nAddrBase: String
-
-  def useReqReg: Boolean
-  def nIrqBusBit: Int
-  def aPeriph: Array[PeriphAbs]
-  def nPlicOffset: String
-  def nPlicPrio: Int
-  def nSwIrqOffset: String
-  def nPAdvTimerOffset: Array[String]
-  def nPAdvTimerIrqBus: Array[Int]
-  def nPTimerOffset: Array[String]
-  def nGpio32Offset: Array[String]
-  def nSpiOffset: Array[String]
-  def nSpiSlave: Array[Int]
-  def nSpiFifoDepth: Int
-  def nI2cOffset: Array[String]
-  def nI2cFifoDepth: Int
-  def nI2cChannel: Array[Int]
-  def nScan7sOffset: Array[String]
-  def nPs2KeyboardOffset: Array[String]
-  def nPs2KeyboardFifoDepth: Int
-  def nEthMacOffset: Array[String]
-  def hasEthMacFormat: Array[String]
-  def nEthMacTxFlowDepth: Int
-  def nEthMacTxBuffer: Int
-  def nEthMacTxBufferDepth: Int
-  def nEthMacRxFlowDepth: Int
-  def nEthMacRxBuffer: Int
-  def nEthMacRxBufferDepth: Int
-}
-
-case class IOListConfig (
-  isSim: Boolean,
-
-  nAddrBase: String,
-
-  useReqReg: Boolean,
-  nIrqBusBit: Int,
-  aPeriph: Array[PeriphAbs],
-  nPlicOffset: String,
-  nPlicPrio: Int,
-  nSwIrqOffset: String,
-  nPAdvTimerOffset: Array[String],
-  nPAdvTimerIrqBus: Array[Int],
-  nPTimerOffset: Array[String],
-  nGpio32Offset: Array[String],
-  nSpiOffset: Array[String],
-  nSpiSlave: Array[Int],
-  nSpiFifoDepth: Int,
-  nI2cOffset: Array[String],
-  nI2cFifoDepth: Int,
-  nI2cChannel: Array[Int],
-  nScan7sOffset: Array[String],
-  nPs2KeyboardOffset: Array[String],
-  nPs2KeyboardFifoDepth: Int,
-  nEthMacOffset: Array[String],
-  hasEthMacFormat: Array[String],
-  nEthMacTxFlowDepth: Int,
-  nEthMacTxBuffer: Int,
-  nEthMacTxBufferDepth: Int,
-  nEthMacRxFlowDepth: Int,
-  nEthMacRxBuffer: Int,
-  nEthMacRxBufferDepth: Int
-) extends IOListParams
 
 trait EstiveParams extends GenParams {    
   // ******************************
@@ -306,51 +239,25 @@ trait EstiveParams extends GenParams {
   // ******************************
   //              I/Os
   // ******************************
-  def pIOList: Array[IOListParams]
+  def aIOPltf: Array[IOPltfAbs]
+  def nIOPltf: Int = aIOPltf.size
   def pIOPltf: Array[IOPltfParams] = {
-    var v_pio: Array[IOPltfParams] = Array()
-    for (iolist <- pIOList) {
-      v_pio = v_pio :+ new IOPltfConfig (
+    var v_piop: Array[IOPltfParams] = Array()
+
+    for (iop <- 0 until nIOPltf) {
+      v_piop = v_piop :+ IOPltfConfig (
         pPort = Array(pBus),
 
-        isSim = iolist.isSim,
+        isSim = isSim,
 
         nContext = nContext,
         nAddrBit = nAddrBit,
-        nAddrBase = iolist.nAddrBase,
 
-        useReqReg = iolist.useReqReg,
-        nIrqBusBit = iolist.nIrqBusBit,
-        aPeriph = iolist.aPeriph,
-        nPlicOffset = iolist.nPlicOffset,
-        nPlicPrio = iolist.nPlicPrio,
-        nSwIrqOffset = iolist.nSwIrqOffset,
-        nPAdvTimerOffset = iolist.nPAdvTimerOffset,
-        nPAdvTimerIrqBus = iolist.nPAdvTimerIrqBus,
-        nPTimerOffset = iolist.nPTimerOffset,
-        nGpio32Offset = iolist.nGpio32Offset,
-        nSpiOffset = iolist.nSpiOffset,
-        nSpiSlave = iolist.nSpiSlave,
-        nSpiFifoDepth = iolist.nSpiFifoDepth,
-        nI2cOffset = iolist.nI2cOffset,
-        nI2cFifoDepth = iolist.nI2cFifoDepth,
-        nI2cChannel = iolist.nI2cChannel,
-        nScan7sOffset = iolist.nScan7sOffset,
-        nPs2KeyboardOffset = iolist.nPs2KeyboardOffset,
-        nPs2KeyboardFifoDepth = iolist.nPs2KeyboardFifoDepth,
-        nEthMacOffset = iolist.nEthMacOffset,
-        hasEthMacFormat = iolist.hasEthMacFormat,
-        nEthMacTxFlowDepth = iolist.nEthMacTxFlowDepth,
-        nEthMacTxBuffer = iolist.nEthMacTxBuffer,
-        nEthMacTxBufferDepth = iolist.nEthMacTxBufferDepth,
-        nEthMacRxFlowDepth = iolist.nEthMacRxFlowDepth,
-        nEthMacRxBuffer = iolist.nEthMacRxBuffer,
-        nEthMacRxBufferDepth = iolist.nEthMacRxBufferDepth
+        pAbs = aIOPltf(iop)
       )
     }
-    return v_pio
+    return v_piop
   }
-  def nIOPltf: Int = pIOPltf.size
 
   def nIrqBusBit: Int = {
     var bit: Int = 0
@@ -395,23 +302,13 @@ trait EstiveParams extends GenParams {
   }
   
   def nGpio32: Int = {
-    var g32: Int = 0
+    var v_g32: Int = 0
 
     for (pio <- pIOPltf) {
-      g32 = g32 + pio.nGpio32
+      v_g32 = v_g32 + pio.nGpio32
     }
 
-    return g32
-  }
-  
-  def nGpio: Int = {
-    var g: Int = 0
-
-    for (pio <- pIOPltf) {
-      g = g + pio.nGpio
-    }
-
-    return g
+    return v_g32
   }
   
   def nSpi: Int = {
@@ -437,13 +334,13 @@ trait EstiveParams extends GenParams {
   }
   
   def nUart: Int = {
-    var u: Int = 0
+    var v_u: Int = 0
 
     for (pio <- pIOPltf) {
-      u = u + pio.nUart
+      v_u = v_u + pio.nUart
     }
 
-    return u
+    return v_u
   }
   
   def nI2c: Int = {
@@ -499,13 +396,13 @@ trait EstiveParams extends GenParams {
   }
   
   def nD32: Int = {
-    var d32: Int = 0
+    var v_d32: Int = 0
 
     for (pio <- pIOPltf) {
-      d32 = d32 + pio.nD32
+      v_d32 = v_d32 + pio.nD32
     }
 
-    return d32
+    return v_d32
   }
 
   // ******************************
@@ -727,7 +624,7 @@ case class EstiveConfig (
   // ******************************
   //              I/Os
   // ******************************
-  pIOList: Array[IOListParams],
+  aIOPltf: Array[IOPltfAbs],
 
   // ******************************
   //           INTERFACE

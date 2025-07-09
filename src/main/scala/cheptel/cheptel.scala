@@ -3,7 +3,7 @@
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2025-06-16 01:58:32 pm                                       *
+ * Last Modified: 2025-07-08 10:09:21 pm                                       *
  * Modified By: Mathieu Escouteloup                                            *
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
@@ -29,11 +29,9 @@ import herd.core.salers.{Salers, SalersParams}
 
 class Cheptel (p: CheptelParams) extends Module {
   val io = IO(new Bundle {
-    val b_mem = MixedVec(
-      for (mp <- p.pMPort) yield {
-        new MilkIO(mp)
-      }
-    )
+    val b_mem = MixedVec((0 until p.nMPort) map {
+      m => new MilkIO(p.pMPort(m))
+    })
 
     val b_ihc_in = MixedVec((0 until p.nHart) map { 
       h0 => MixedVec((0 until p.nIhcInHart(h0)) map { 
@@ -50,11 +48,9 @@ class Cheptel (p: CheptelParams) extends Module {
     val i_irq_ext = Input(UInt(p.nContext.W))
     val i_irq_bus = Input(Vec(p.nIrqBusBit, Bool()))
 
-    val o_sim = if (p.isSim) Some(MixedVec(
-      for (h <- p.pHart) yield {        
-        Output(new HartSimBus(h))
-      }
-    )) else None
+    val o_sim = if (p.isSim) Some(MixedVec((0 until p.nHart) map {
+      h => Output(new HartSimBus(p.pHart(h)))
+    })) else None
     val o_sbe = if (p.isSim) Some(Output(Vec(p.nCommit, new SbeBus(p.nHart, p.nAddrBit, p.nInstrBit, p.nDataBit)))) else None    
   })
 
