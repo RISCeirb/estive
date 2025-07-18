@@ -3,7 +3,7 @@
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2025-03-17 12:23:45 pm                                       *
+ * Last Modified: 2025-07-02 04:30:02 pm                                       *
  * Modified By: Mathieu Escouteloup                                            *
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
@@ -21,31 +21,13 @@ import chisel3.util._
 import herd.common.core._
 import herd.common.gen._
 import herd.common.mem.milk._
-import herd.core.betizu._
-import herd.core.aubrac._
-import herd.core.salers._
 
 
 trait CheptelParams extends GenParams {      
   // ******************************
   //             CORE
   // ******************************
-  def pBetizu: Array[BetizuParams]
-  def pAubrac: Array[AubracParams]
-  def pSalers: Array[SalersParams]
-  def pCore: Array[CoreParams] = {
-    var pc: Array[CoreParams] = Array()
-    for (ps <- pSalers) {
-      pc = pc :+ ps
-    }
-    for (pa <- pAubrac) {
-      pc = pc :+ pa
-    }
-    for (pb <- pBetizu) {
-      pc = pc :+ pb
-    }
-    return pc
-  }
+  def pCore: Array[CoreParams]
   def pHart: Array[CoreParams] = {
     var ph: Array[CoreParams] = Array()
     for (pc <- pCore) {
@@ -56,9 +38,33 @@ trait CheptelParams extends GenParams {
     return ph
   }
   
-  def nBetizu: Int = pBetizu.size
-  def nAubrac: Int = pAubrac.size
-  def nSalers: Int = pSalers.size
+  def nBetizu: Int = {
+    var n: Int = 0
+    for (pc <- pCore) {
+      if (pc.name == "Betizu") {
+        n = n + 1
+      }
+    }
+    return n
+  }
+  def nAubrac: Int = {
+    var n: Int = 0
+    for (pc <- pCore) {
+      if (pc.name == "Aubrac") {
+        n = n + 1
+      }
+    }
+    return n
+  }
+  def nSalers: Int = {
+    var n: Int = 0
+    for (pc <- pCore) {
+      if (pc.name == "Salers") {
+        n = n + 1
+      }
+    }
+    return n
+  }
   def nCore: Int = pCore.size
   def nHartId: Array[String] = {
     var a: Array[String] = Array()
@@ -87,7 +93,7 @@ trait CheptelParams extends GenParams {
   def nMPort: Int = pMPort.size
 
   // ******************************
-  //            GLOBAL
+  //             GLOBAL
   // ******************************
   def isSim: Boolean = {
     var sim: Boolean = false
@@ -178,7 +184,5 @@ case class CheptelConfig (
   // ******************************
   //             CORE
   // ******************************
-  pBetizu: Array[BetizuParams],
-  pAubrac: Array[AubracParams],
-  pSalers: Array[SalersParams]
+  pCore: Array[CoreParams]
 ) extends CheptelParams

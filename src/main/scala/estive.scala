@@ -3,7 +3,7 @@
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2025-03-17 12:24:09 pm                                       *
+ * Last Modified: 2025-07-08 05:26:03 pm                                       *
  * Modified By: Mathieu Escouteloup                                            *
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
@@ -52,7 +52,6 @@ class Estive (p: EstiveParams) extends Module {
   val io = IO(new Bundle {
     val o_pwm = Vec(p.nPAdvTimer, Output(Bool()))
     val b_gpio32 = Vec(p.nGpio32, new BiDirectIO(UInt(32.W)))
-//    val b_gpio = new BiDirectIO(UInt(p.nGpio.W))
     val b_spi = MixedVec(
       for (s <- 0 until p.nSpi) yield {
         new SpiIO(p.nSpiSlave(s))
@@ -98,19 +97,19 @@ class Estive (p: EstiveParams) extends Module {
     val o_dbg = if (p.nEthMac > 0) Some(Output(new EthMacDebug())) else None
   })  
 
-  val m_cheptel = for (pc <- p.pCheptel) yield {
-    val m_cheptel = Module(new Cheptel(pc))
+  val m_cheptel = Seq.tabulate(p.nCheptel) { ce =>
+    val m_cheptel = Module(new Cheptel(p.pCheptel(ce)))
     m_cheptel
-  } 
+  }
   val m_dma = if (p.useDma) Some(Module(new Dma(p.pDma))) else None
   val m_bus = Module(new MilkCrossbar(p.pBusCross))
   val m_boot = if (p.useBoot) Some(Module(new MilkByteRam(p.pBoot))) else None 
   val m_prom = if (p.usePRom) Some(Module(new MilkByteRam(p.pPRom))) else None 
   val m_pram = if (p.usePRam) Some(Module(new MilkByteRam(p.pPRam))) else None 
-  val m_io = for (pio <- p.pIOPltf) yield {
-    val m_io = Module(new IOPltf(pio))
+  val m_io = Seq.tabulate(p.nIOPltf) { i =>
+    val m_io = Module(new IOPltf(p.pIOPltf(i)))
     m_io
-  } 
+  }
   val m_display = if (p.useDisplay) Some(Module(new Display(p.pDisplay))) else None
   val m_asram = if (p.useASram) Some(Module(new MilkASram(p.pMilkASram))) else None 
   val m_axi4 = if (p.useAxi4) Some(Module(new MilkAxi4(p.pMilkAxi4))) else None 
@@ -238,28 +237,7 @@ class Estive (p: EstiveParams) extends Module {
     if (p.pIOPltf(iop).usePlic) {
       m_io(iop).io.i_irq_bus.get := w_irq_bus
     }
-  }
-
-//  // GPIO
-//  val w_gpio_eno = Wire(Vec(p.nGpio, Bool()))
-//  val w_gpio_out = Wire(Vec(p.nGpio, Bool()))
-//
-//  for (iop <- 0 until p.nIOPltf) {
-//    var g: Int = 0
-//    
-//    if (p.pIOPltf(iop).nGpio > 0) {
-//      for (iop_g <- 0 until p.pIOPltf(iop).nGpio) {
-//        w_gpio_eno(g + iop_g) := m_io(iop).io.b_gpio.eno(iop_g)
-//        w_gpio_out(g + iop_g) := m_io(iop).io.b_gpio.out(iop_g)
-//      }
-//
-//      io.b_gpio.eno := w_gpio_eno.asUInt
-//      io.b_gpio.out := w_gpio_out.asUInt
-//      m_io(iop).io.b_gpio.in := io.b_gpio.in(g + p.pIOPltf(iop).nGpio - 1, g)
-//
-//      g = g + p.pIOPltf(iop).nGpio
-//    }
-//  }  
+  } 
 
   // GPIO32
   for (iop <- 0 until p.nIOPltf) {

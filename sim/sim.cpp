@@ -3,7 +3,7 @@
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2025-03-05 01:49:19 pm
+ * Last Modified: 2025-06-17 03:44:49 pm
  * Modified By: Mathieu Escouteloup
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
@@ -465,7 +465,7 @@ int main(int argc, char **argv) {
 
   if (mode == "test") {
     check_result = (result == 0);
-    check_ninstr = !use_ninstr || ((instret >= ninstr) && (instret < ninstr + NCORECOMMIT));
+    check_ninstr = !use_ninstr || (instret >= ninstr);
     check_trigger = !use_trigger || (cycle == ntrigger);
   }
 

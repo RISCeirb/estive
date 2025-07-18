@@ -3,7 +3,7 @@
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2025-02-28 05:04:14 pm                                       *
+ * Last Modified: 2025-07-08 10:09:21 pm                                       *
  * Modified By: Mathieu Escouteloup                                            *
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
@@ -22,20 +22,16 @@ import herd.common.gen._
 import herd.common.bus._
 import herd.common.core._
 import herd.common.mem.milk._
-import herd.core.betizu.{Betizu}
-import herd.core.aubrac.{Aubrac}
-import herd.core.salers.{Salers}
+import herd.core.betizu.{Betizu, BetizuParams}
+import herd.core.aubrac.{Aubrac, AubracParams}
+import herd.core.salers.{Salers, SalersParams}
 
 
 class Cheptel (p: CheptelParams) extends Module {
-  require ((p.nCore == 1), "Only one core is possible.")
-
   val io = IO(new Bundle {
-    val b_mem = MixedVec(
-      for (mp <- p.pMPort) yield {
-        new MilkIO(mp)
-      }
-    )
+    val b_mem = MixedVec((0 until p.nMPort) map {
+      m => new MilkIO(p.pMPort(m))
+    })
 
     val b_ihc_in = MixedVec((0 until p.nHart) map { 
       h0 => MixedVec((0 until p.nIhcInHart(h0)) map { 
@@ -52,24 +48,39 @@ class Cheptel (p: CheptelParams) extends Module {
     val i_irq_ext = Input(UInt(p.nContext.W))
     val i_irq_bus = Input(Vec(p.nIrqBusBit, Bool()))
 
-    val o_sim = if (p.isSim) Some(MixedVec(
-      for (h <- p.pHart) yield {        
-        Output(new HartSimBus(h))
-      }
-    )) else None
+    val o_sim = if (p.isSim) Some(MixedVec((0 until p.nHart) map {
+      h => Output(new HartSimBus(p.pHart(h)))
+    })) else None
     val o_sbe = if (p.isSim) Some(Output(Vec(p.nCommit, new SbeBus(p.nHart, p.nAddrBit, p.nInstrBit, p.nDataBit)))) else None    
   })
 
-  val m_core = Seq.tabulate(p.nSalers) { s =>
-    val m_salers = Module(new Salers(p.pSalers(s)))
-    m_salers
-  } ++ Seq.tabulate(p.nAubrac) { a =>
-    val m_aubrac = Module(new Aubrac(p.pAubrac(a)))
-    m_aubrac
-  } ++ Seq.tabulate(p.nBetizu) { b =>
-    val m_betizu = Module(new Betizu(p.pBetizu(b)))
-    m_betizu
+  val m_core = Seq.tabulate(p.nCore) { c =>
+    p.pCore(c).name match {
+      case "Aubrac" => {
+        val m_core = Module(new Aubrac(p.pCore(c).asInstanceOf[AubracParams]))
+        m_core
+      }
+      case "Betizu" => {
+        val m_core = Module(new Betizu(p.pCore(c).asInstanceOf[BetizuParams]))
+        m_core
+      }
+      case "Salers" => {
+        val m_core = Module(new Salers(p.pCore(c).asInstanceOf[SalersParams]))
+        m_core
+      }
+    }
   }
+
+//  val m_core = Seq.tabulate(p.nSalers) { s =>
+//    val m_salers = Module(new Salers(p.pSalers(s)))
+//    m_salers
+//  } ++ Seq.tabulate(p.nAubrac) { a =>
+//    val m_aubrac = Module(new Aubrac(p.pAubrac(a)))
+//    m_aubrac
+//  } ++ Seq.tabulate(p.nBetizu) { b =>
+//    val m_betizu = Module(new Betizu(p.pBetizu(b)))
+//    m_betizu
+//  }
   
   // ******************************
   //             MEMORY

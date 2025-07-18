@@ -3,7 +3,7 @@
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2025-04-26 04:13:21 pm                                       *
+ * Last Modified: 2025-07-08 05:36:33 pm                                       *
  * Modified By: Mathieu Escouteloup                                            *
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
@@ -30,33 +30,17 @@ import herd.io.core.pma.{PmaInitParams,PmaInitConfig}
 import herd.io.pltf._
 import herd.io.dma._
 import herd.io.display._
+import herd.io.periph._
+import herd.io.periph.uart._
+import herd.io.periph.d32._
 
 
 trait EstiveParams extends GenParams {    
   // ******************************
   //            COMMON
   // ****************************** 
-  // ------------------------------
-  //            GLOBAL
-  // ------------------------------
   def isSim: Boolean  
   def hasSimMem: Boolean
-
-  def pcBoot: String
-
-  // ------------------------------
-  //          CORE MAPPING
-  // ------------------------------
-  def nIOCoreAddrBase: String
-  def useCRom: Boolean
-  def nCRomAddrBase: String
-  def nCRomByte: String
-  def isCRomType: Array[String]
-  def useCRam: Boolean
-  def nCRamAddrBase: String
-  def nCRamByte: String
-  def isCRamType: Array[String]
-  def pPmaInit: Array[PmaInitParams]
 
   // ******************************
   //            CHEPTEL            
@@ -104,7 +88,7 @@ trait EstiveParams extends GenParams {
   def nMPort: Int = pMPort.size
 
   // ******************************
-  //            GLOBAL
+  //             GLOBAL
   // ******************************
   def nAddrBit: Int = {
     var bit: Int = 0
@@ -255,8 +239,25 @@ trait EstiveParams extends GenParams {
   // ******************************
   //              I/Os
   // ******************************
-  def pIOPltf: Array[IOPltfParams]
-  def nIOPltf: Int = pIOPltf.size
+  def aIOPltf: Array[IOPltfAbs]
+  def nIOPltf: Int = aIOPltf.size
+  def pIOPltf: Array[IOPltfParams] = {
+    var v_piop: Array[IOPltfParams] = Array()
+
+    for (iop <- 0 until nIOPltf) {
+      v_piop = v_piop :+ IOPltfConfig (
+        pPort = Array(pBus),
+
+        isSim = isSim,
+
+        nContext = nContext,
+        nAddrBit = nAddrBit,
+
+        pAbs = aIOPltf(iop)
+      )
+    }
+    return v_piop
+  }
 
   def nIrqBusBit: Int = {
     var bit: Int = 0
@@ -301,23 +302,13 @@ trait EstiveParams extends GenParams {
   }
   
   def nGpio32: Int = {
-    var g32: Int = 0
+    var v_g32: Int = 0
 
     for (pio <- pIOPltf) {
-      g32 = g32 + pio.nGpio32
+      v_g32 = v_g32 + pio.nGpio32
     }
 
-    return g32
-  }
-  
-  def nGpio: Int = {
-    var g: Int = 0
-
-    for (pio <- pIOPltf) {
-      g = g + pio.nGpio
-    }
-
-    return g
+    return v_g32
   }
   
   def nSpi: Int = {
@@ -343,13 +334,13 @@ trait EstiveParams extends GenParams {
   }
   
   def nUart: Int = {
-    var u: Int = 0
+    var v_u: Int = 0
 
     for (pio <- pIOPltf) {
-      u = u + pio.nUart
+      v_u = v_u + pio.nUart
     }
 
-    return u
+    return v_u
   }
   
   def nI2c: Int = {
@@ -405,13 +396,13 @@ trait EstiveParams extends GenParams {
   }
   
   def nD32: Int = {
-    var d32: Int = 0
+    var v_d32: Int = 0
 
     for (pio <- pIOPltf) {
-      d32 = d32 + pio.nD32
+      v_d32 = v_d32 + pio.nD32
     }
 
-    return d32
+    return v_d32
   }
 
   // ******************************
@@ -603,27 +594,8 @@ case class EstiveConfig (
   // ******************************
   //            COMMON
   // ****************************** 
-  // ------------------------------
-  //            GLOBAL
-  // ------------------------------
   isSim: Boolean,  
   hasSimMem: Boolean,
-
-  pcBoot: String,
-
-  // ------------------------------
-  //          CORE MAPPING
-  // ------------------------------
-  nIOCoreAddrBase: String,
-  useCRom: Boolean,
-  nCRomAddrBase: String,
-  nCRomByte: String,
-  isCRomType: Array[String],
-  useCRam: Boolean,
-  nCRamAddrBase: String,
-  nCRamByte: String,
-  isCRamType: Array[String],
-  pPmaInit: Array[PmaInitParams],
 
   // ******************************
   //            CHEPTEL            
@@ -652,7 +624,7 @@ case class EstiveConfig (
   // ******************************
   //              I/Os
   // ******************************
-  pIOPltf: Array[IOPltfParams],
+  aIOPltf: Array[IOPltfAbs],
 
   // ******************************
   //           INTERFACE

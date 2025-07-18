@@ -37,6 +37,7 @@ class Sim (p: EstiveParams) extends Module {
     isSim = true,
     nDataByte = 8,
     useMMap = false,
+    nMMapOffset = "",
     nBufferDepth = 8
   )
 
