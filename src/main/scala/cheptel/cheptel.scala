@@ -3,7 +3,7 @@
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2025-07-08 10:09:21 pm                                       *
+ * Last Modified: 2025-07-20 03:43:51 pm                                       *
  * Modified By: Mathieu Escouteloup                                            *
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
@@ -70,17 +70,6 @@ class Cheptel (p: CheptelParams) extends Module {
       }
     }
   }
-
-//  val m_core = Seq.tabulate(p.nSalers) { s =>
-//    val m_salers = Module(new Salers(p.pSalers(s)))
-//    m_salers
-//  } ++ Seq.tabulate(p.nAubrac) { a =>
-//    val m_aubrac = Module(new Aubrac(p.pAubrac(a)))
-//    m_aubrac
-//  } ++ Seq.tabulate(p.nBetizu) { b =>
-//    val m_betizu = Module(new Betizu(p.pBetizu(b)))
-//    m_betizu
-//  }
   
   // ******************************
   //             MEMORY
