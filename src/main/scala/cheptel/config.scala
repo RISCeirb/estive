@@ -145,8 +145,8 @@ object CheptelConfigBase extends CheptelConfig (
     nL1INextLatency = 1,
 
     useL1IPftch = false,
-    nL1IPftchEntry = 4,
-    nL1IPftchEntryAcc = 1,
+    nL1IPftchLine = 4,
+    nL1IPftchLineAcc = 1,
     nL1IPftchMemRead = 1,
     nL1IPftchMemWrite = 1,
 
@@ -167,8 +167,8 @@ object CheptelConfigBase extends CheptelConfig (
     nL1DNextLatency = 1,
 
     useL1DPftch = false,
-    nL1DPftchEntry = 4,
-    nL1DPftchEntryAcc = 1,
+    nL1DPftchLine = 4,
+    nL1DPftchLineAcc = 1,
     nL1DPftchMemRead = 1,
     nL1DPftchMemWrite = 1,
 
@@ -194,8 +194,8 @@ object CheptelConfigBase extends CheptelConfig (
     nL2NextLatency = 1,
 
     useL2Pftch = false,
-    nL2PftchEntry = 4,
-    nL2PftchEntryAcc = 1,
+    nL2PftchLine = 4,
+    nL2PftchLineAcc = 1,
     nL2PftchMemRead = 1,
     nL2PftchMemWrite = 1,
 
