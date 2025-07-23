@@ -486,13 +486,13 @@ int main(int argc, char **argv) {
       cout << "\033[1;33m";
       cout << "TEST REPORT: WRONG INFOS.";
       cout << "\033[0m" << endl;
-    } else if (use_trigger && ((clk_edge) >= ((ntrigger + TRIGGER_DELAY) * 2))) {
+    } else if (!use_trigger || ((clk_edge) < ((ntrigger + TRIGGER_DELAY) * 2))) {
       cout << "\033[1;31m";
-      cout << "TEST REPORT: TIMEOUT.";
+      cout << "TEST REPORT: FAILED.";
       cout << "\033[0m" << endl;
     } else {
       cout << "\033[1;31m";
-      cout << "TEST REPORT: FAILED.";
+      cout << "TEST REPORT: TIMEOUT.";
       cout << "\033[0m" << endl;
     } 
     if (!check_trigger) {
