@@ -3,7 +3,7 @@
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2025-06-17 03:44:49 pm
+ * Last Modified: 2025-07-23 05:28:16 pm
  * Modified By: Mathieu Escouteloup
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
@@ -52,6 +52,7 @@ int main(int argc, char **argv) {
   int ntrigger = 0;
   int nreset = 0;
   int ninstr = 0;
+  int nvcdstart = 0;
 
   string mode = "exec";
   bool has_name = false;
@@ -158,6 +159,10 @@ int main(int argc, char **argv) {
     if (cmd == "--vcd") {
       use_vcd = true;
       vcdfile = val;
+      a = a + 1;
+    }
+    if (cmd == "--vcd-start") {
+      nvcdstart = atoi(val);
       a = a + 1;
     }
     if (cmd == "--log") {
@@ -323,7 +328,7 @@ int main(int argc, char **argv) {
     //             UPDATE
     // ------------------------------ 
   	dut->eval();
-    if (use_vcd) {
+    if (use_vcd && (CLK_CYCLE(clk_main) >= nvcdstart)) {
       dut_trace->dump(clk_edge);
     }   
     
@@ -442,7 +447,7 @@ int main(int argc, char **argv) {
     //             UPDATE
     // ------------------------------ 
   	dut->eval();
-    if (use_vcd) {
+    if (use_vcd && (CLK_CYCLE(clk_main) >= nvcdstart)) {
       dut_trace->dump(clk_edge);
     }   
     
