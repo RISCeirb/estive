@@ -89,9 +89,16 @@ object CheptelConfigBase extends CheptelConfig (
     useDMemReadReg = true,
     useDMemWriteReg = true,
     useGprBypass = true,
+  
+    // ------------------------------
+    //             CACHE
+    // ------------------------------
+    aL1I = null,
+    aL1D = null,
+    aL2 = null,
 
     // ------------------------------
-    //              I/Os
+    //              CORE
     // ------------------------------
     nIOAddrBase = "h10000000",
     useIOReqReg = true,
@@ -135,77 +142,6 @@ object CheptelConfigBase extends CheptelConfig (
     isCRamType = Array("D"),
 
     useIPort = true,
-    useDPort = true,
-
-    // ------------------------------
-    //           L1I CACHE
-    // ------------------------------
-    useL1I = false,
-    nL1INextDataByte = 8,
-    nL1INextLatency = 1,
-
-    useL1IPftch = false,
-    nL1IPftchLine = 4,
-    nL1IPftchLineAcc = 1,
-    nL1IPftchMemRead = 1,
-    nL1IPftchMemWrite = 1,
-
-    nL1IMem = 1,
-    nL1IMemReadPort = 1,
-    nL1IMemWritePort = 1,
-
-    slctL1IPolicy = "BitPLRU",
-    nL1ISet = 4,
-    nL1ILine = 4,
-    nL1IData = 4,
-
-    // ------------------------------
-    //           L1D CACHE
-    // ------------------------------
-    useL1D = false,
-    nL1DNextDataByte = 8,
-    nL1DNextLatency = 1,
-
-    useL1DPftch = false,
-    nL1DPftchLine = 4,
-    nL1DPftchLineAcc = 1,
-    nL1DPftchMemRead = 1,
-    nL1DPftchMemWrite = 1,
-
-    nL1DMem = 1,
-    nL1DMemReadPort = 1,
-    nL1DMemWritePort = 1,
-
-    slctL1DPolicy = "BitPLRU",
-    nL1DSet = 4,
-    nL1DLine = 4,
-    nL1DData = 4,
-
-    // ------------------------------
-    //           L2 CACHE
-    // ------------------------------
-    useL2 = false,
-    nL2NextDataByte = 8,
-    useL2ReqReg = true,
-    useL2AccReg = false,
-    useL2AckReg = false,
-    nL2WriteFifoDepth = 2,
-    nL2NextFifoDepth = 2,
-    nL2NextLatency = 1,
-
-    useL2Pftch = false,
-    nL2PftchLine = 4,
-    nL2PftchLineAcc = 1,
-    nL2PftchMemRead = 1,
-    nL2PftchMemWrite = 1,
-
-    nL2Mem = 2,
-    nL2MemReadPort = 2,
-    nL2MemWritePort = 1,
-
-    slctL2Policy = "BitPLRU",
-    nL2Set = 4,
-    nL2Line = 4,
-    nL2Data = 4
+    useDPort = true
   ))
 )

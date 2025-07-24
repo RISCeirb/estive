@@ -217,6 +217,7 @@ int main(int argc, char **argv) {
 
 	// Test variables
   bool end = false;   // Test end
+  bool swend = false;   // Test end
   int d32 = 0;
   int result = -1;    // SW result
   int cycle = 0;      // Cycles
@@ -436,6 +437,7 @@ int main(int argc, char **argv) {
     // SW Trigger
     if (dut->io_b_gpio32_2_out & (1 << GPIOC_PIN_END)) {
       end = true;
+      swend = true;
     }
 
     // Test trigger
@@ -491,7 +493,7 @@ int main(int argc, char **argv) {
       cout << "\033[1;33m";
       cout << "TEST REPORT: WRONG INFOS.";
       cout << "\033[0m" << endl;
-    } else if (!use_trigger || ((clk_edge) < ((ntrigger + TRIGGER_DELAY) * 2))) {
+    } else if (swend || !use_trigger || ((clk_edge) < ((ntrigger + TRIGGER_DELAY) * 2))) {
       cout << "\033[1;31m";
       cout << "TEST REPORT: FAILED.";
       cout << "\033[0m" << endl;
