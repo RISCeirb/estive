@@ -3,7 +3,7 @@
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2025-07-08 05:36:33 pm                                       *
+ * Last Modified: 2025-07-22 07:28:53 am                                       *
  * Modified By: Mathieu Escouteloup                                            *
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
@@ -312,25 +312,24 @@ trait EstiveParams extends GenParams {
   }
   
   def nSpi: Int = {
-    var s: Int = 0
+    var v_s: Int = 0
 
     for (pio <- pIOPltf) {
-      s = s + pio.nSpi
+      v_s = v_s + pio.nSpi
     }
 
-    return s
-  }
-  
+    return v_s
+  }  
   def nSpiSlave: Array[Int] = {
-    var slave: Array[Int] = Array()
+    var v_slave: Array[Int] = Array()
 
     for (pio <- pIOPltf) {
-      for (s <- 0 until pio.nSpi) {
-        slave = slave :+ pio.nSpiSlave(s)
+      for (ps <- pio.pSpi) {
+        v_slave = v_slave :+ ps.nSlave
       }
     }
 
-    return slave
+    return v_slave
   }
   
   def nUart: Int = {
@@ -344,45 +343,44 @@ trait EstiveParams extends GenParams {
   }
   
   def nI2c: Int = {
-    var i: Int = 0
+    var v_i: Int = 0
 
     for (pio <- pIOPltf) {
-      i = i + pio.nI2c
+      v_i = v_i + pio.nI2c
     }
 
-    return i
-  }
-  
+    return v_i
+  }  
   def nI2cChannel: Array[Int] = {
-    var target: Array[Int] = Array()
+    var v_ic: Array[Int] = Array()
 
     for (pio <- pIOPltf) {
-      for (i <- 0 until pio.nI2c) {
-        target = target :+ pio.nI2cChannel(i)
+      for (pi <- pio.pI2c) {
+        v_ic = v_ic :+ pi.nChannel
       }
     }
 
-    return target
+    return v_ic
   }
   
   def nScan7s: Int = {
-    var s7: Int = 0
+    var v_s7: Int = 0
 
     for (pio <- pIOPltf) {
-      s7 = s7 + pio.nScan7s
+      v_s7 = v_s7 + pio.nScan7s
     }
 
-    return s7
+    return v_s7
   }
   
   def nPs2Keyboard: Int = {
-    var pk: Int = 0
+    var v_pk: Int = 0
 
     for (pio <- pIOPltf) {
-      pk = pk + pio.nPs2Keyboard
+      v_pk = v_pk + pio.nPs2Keyboard
     }
 
-    return pk
+    return v_pk
   }
   
   def nEthMac: Int = {

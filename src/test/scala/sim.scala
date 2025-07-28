@@ -3,12 +3,12 @@
  * Created Date: 2024-03-28 07:46:20 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2024-09-04 08:30:59 pm                                       *
+ * Last Modified: 2025-07-22 07:41:44 am                                       *
  * Modified By: Mathieu Escouteloup                                            *
  * Email: mathieu.escouteloup@ims-bordeaux.com                                 *
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
- * Copyright (c) 2024 HerdWare                                                 *
+ * Copyright (c) 2025 HerdWare                                                 *
  * -----                                                                       *
  * Description:                                                                *
  */
@@ -33,12 +33,16 @@ import herd.io.display.vga.{VgaIO, RES}
 
 
 class Sim (p: EstiveParams) extends Module {
-  def pHostUart: UartParams = new UartConfig (
+  def pHostUart: UartParams = UartConfig (
     isSim = true,
+    
     nDataByte = 8,
+
     useMMap = false,
     nMMapOffset = "",
-    nBufferDepth = 8
+
+    nBufferDepth = 8,
+    nFilter = 0
   )
 
   val io = IO(new Bundle {

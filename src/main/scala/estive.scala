@@ -3,7 +3,7 @@
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2025-07-08 05:26:03 pm                                       *
+ * Last Modified: 2025-07-22 07:28:18 am                                       *
  * Modified By: Mathieu Escouteloup                                            *
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
@@ -52,17 +52,13 @@ class Estive (p: EstiveParams) extends Module {
   val io = IO(new Bundle {
     val o_pwm = Vec(p.nPAdvTimer, Output(Bool()))
     val b_gpio32 = Vec(p.nGpio32, new BiDirectIO(UInt(32.W)))
-    val b_spi = MixedVec(
-      for (s <- 0 until p.nSpi) yield {
-        new SpiIO(p.nSpiSlave(s))
-      }
-    )
+    val b_spi = MixedVec((0 until p.nSpi) map {
+      s => new SpiIO(p.nSpiSlave(s))
+    })
     val b_uart = Vec(p.nUart, new UartIO())
-    val b_i2c = MixedVec(
-      for (i <- 0 until p.nI2c) yield {
-        Vec(p.nI2cChannel(i) ,new I2cIO())
-      }
-    )
+    val b_i2c = MixedVec((0 until p.nI2c) map {
+      i => Vec(p.nI2cChannel(i), new I2cIO())
+    })
     val o_seg7 = Vec(p.nScan7s, Output(Vec(8, Output(UInt(9.W)))))
     val b_ps2_kb = Vec(p.nPs2Keyboard, new Ps2IO())
 
@@ -170,19 +166,19 @@ class Estive (p: EstiveParams) extends Module {
   // ******************************
   //        BUS INTERCONNECT
   // ******************************  
-  var mp: Int = 0
-  var sp: Int = 0
+  var v_mp: Int = 0
+  var v_sp: Int = 0
 
   if (p.useDma) {
-    m_bus.io.b_m(mp + 0) <> m_dma.get.io.b_mmilk
-    m_bus.io.b_m(mp + 1) <> m_dma.get.io.b_smilk
-    mp = mp + 2
+    m_bus.io.b_m(v_mp + 0) <> m_dma.get.io.b_mmilk
+    m_bus.io.b_m(v_mp + 1) <> m_dma.get.io.b_smilk
+    v_mp = v_mp + 2
   }
 
   for (ce <- 0 until p.nCheptel) {
     for (cmp <- 0 until p.pCheptel(ce).nMPort) {
-      m_bus.io.b_m(mp) <> m_cheptel(ce).io.b_mem(cmp)
-      mp = mp + 1
+      m_bus.io.b_m(v_mp) <> m_cheptel(ce).io.b_mem(cmp)
+      v_mp = v_mp + 1
     }
   }
 
@@ -193,36 +189,36 @@ class Estive (p: EstiveParams) extends Module {
   //              BOOT
   // ------------------------------
   if (p.useBoot) {
-    m_boot.get.io.b_port(0) <> m_bus.io.b_s(sp + 0)
-    m_boot.get.io.b_port(1) <> m_bus.io.b_s(sp + 1)
-    sp = sp + 2  
+    m_boot.get.io.b_port(0) <> m_bus.io.b_s(v_sp + 0)
+    m_boot.get.io.b_port(1) <> m_bus.io.b_s(v_sp + 1)
+    v_sp = v_sp + 2
   }
 
   // ------------------------------
   //             PROM
   // ------------------------------
   if (p.usePRom) {
-    m_prom.get.io.b_port(0) <> m_bus.io.b_s(sp + 0)
-    m_prom.get.io.b_port(1) <> m_bus.io.b_s(sp + 1)
-    sp = sp + 2
+    m_prom.get.io.b_port(0) <> m_bus.io.b_s(v_sp + 0)
+    m_prom.get.io.b_port(1) <> m_bus.io.b_s(v_sp + 1)
+    v_sp = v_sp + 2
   }
 
   // ------------------------------
   //             PRAM
   // ------------------------------
   if (p.usePRam) {
-    m_pram.get.io.b_port(0) <> m_bus.io.b_s(sp + 0)
-    m_pram.get.io.b_port(1) <> m_bus.io.b_s(sp + 1)
-    sp = sp + 2
+    m_pram.get.io.b_port(0) <> m_bus.io.b_s(v_sp + 0)
+    m_pram.get.io.b_port(1) <> m_bus.io.b_s(v_sp + 1)
+    v_sp = v_sp + 2
   }
 
   // ------------------------------
   //             I/Os
   // ------------------------------
   for (iop <- 0 until p.nIOPltf) {
-    m_io(iop).io.b_port <> m_bus.io.b_s(sp)
-    sp = sp + 1  
-  } 
+    m_io(iop).io.b_port <> m_bus.io.b_s(v_sp)
+    v_sp = v_sp + 1
+  }
 
   // PLIC / IRQ
   for (ib <- 0 until p.nIrqBusBit) {
@@ -241,51 +237,51 @@ class Estive (p: EstiveParams) extends Module {
 
   // GPIO32
   for (iop <- 0 until p.nIOPltf) {
-    var g32: Int = 0
+    var v_g32: Int = 0
 
     for (iop_g32 <- 0 until p.pIOPltf(iop).nGpio32) {
-      m_io(iop).io.b_gpio32(iop_g32) <> io.b_gpio32(g32)
-      g32 = g32 + 1
+      m_io(iop).io.b_gpio32(iop_g32) <> io.b_gpio32(v_g32)
+      v_g32 = v_g32 + 1
     }
   }  
 
   // PS/2
   for (iop <- 0 until p.nIOPltf) {
-    var pk: Int = 0
+    var v_pk: Int = 0
 
     for (iop_pk <- 0 until p.pIOPltf(iop).nPs2Keyboard) {
-      m_io(iop).io.b_ps2_kb(iop_pk) <> io.b_ps2_kb(pk)
-      pk = pk + 1
+      m_io(iop).io.b_ps2_kb(iop_pk) <> io.b_ps2_kb(v_pk)
+      v_pk = v_pk + 1
     }
   } 
 
   // UART
   for (iop <- 0 until p.nIOPltf) {
-    var u: Int = 0
+    var v_u: Int = 0
 
     for (iop_u <- 0 until p.pIOPltf(iop).nUart) {
-      m_io(iop).io.b_uart(iop_u) <> io.b_uart(u)
-      u = u + 1
+      m_io(iop).io.b_uart(iop_u) <> io.b_uart(v_u)
+      v_u = v_u + 1
     }
   } 
 
   // SPI Master
   for (iop <- 0 until p.nIOPltf) {
-    var s: Int = 0
+    var v_s: Int = 0
 
     for (iop_s <- 0 until p.pIOPltf(iop).nSpi) {
-      m_io(iop).io.b_spi(iop_s) <> io.b_spi(s)
-      s = s + 1
+      m_io(iop).io.b_spi(iop_s) <> io.b_spi(v_s)
+      v_s = v_s + 1
     }
   } 
 
   // I2C Master
   for (iop <- 0 until p.nIOPltf) {
-    var i: Int = 0
+    var v_i: Int = 0
 
     for (iop_i <- 0 until p.pIOPltf(iop).nI2c) {
-      m_io(iop).io.b_i2c(iop_i) <> io.b_i2c(i)
-      i = i + 1
+      m_io(iop).io.b_i2c(iop_i) <> io.b_i2c(v_i)
+      v_i = v_i + 1
     }
   } 
 
@@ -317,21 +313,21 @@ class Estive (p: EstiveParams) extends Module {
 
   // Scan7s
   for (iop <- 0 until p.nIOPltf) {
-    var s7: Int = 0
+    var v_s7: Int = 0
 
     for (iop_s7 <- 0 until p.pIOPltf(iop).nScan7s) {
-      io.o_seg7(s7) := m_io(iop).io.o_seg7(iop_s7)
-      s7 = s7 + 1
+      io.o_seg7(v_s7) := m_io(iop).io.o_seg7(iop_s7)
+      v_s7 = v_s7 + 1
     }
   } 
 
   // Data 32
   for (iop <- 0 until p.nIOPltf) {
-    var d32: Int = 0
+    var v_d32: Int = 0
 
     for (iop_d32 <- 0 until p.pIOPltf(iop).nD32) {
-      m_io(iop).io.b_d32(iop_d32) <> io.b_d32(d32)
-      d32 = d32 + 1
+      m_io(iop).io.b_d32(iop_d32) <> io.b_d32(v_d32)
+      v_d32 = v_d32 + 1
     }
   } 
 
@@ -339,8 +335,8 @@ class Estive (p: EstiveParams) extends Module {
   //            DISPLAY
   // ******************************  
   if (p.useDisplay) {
-    m_display.get.io.b_port <> m_bus.io.b_s(sp)
-    sp = sp + 1
+    m_display.get.io.b_port <> m_bus.io.b_s(v_sp)
+    v_sp = v_sp + 1
 
     m_display.get.io.clk_vdma := io.clk_vdma.get
     m_display.get.io.rst_vdma := io.rst_vdma.get
@@ -356,8 +352,8 @@ class Estive (p: EstiveParams) extends Module {
   // ****************************** 
   if (p.useDma) {
 //    m_io.io.i_dma_irq.get := m_dma.get.io.o_irq
-    m_dma.get.io.b_port <> m_bus.io.b_s(sp)
-    sp = sp + 1
+    m_dma.get.io.b_port <> m_bus.io.b_s(v_sp)
+    v_sp = v_sp + 1
   }
 
   // ******************************
@@ -366,19 +362,19 @@ class Estive (p: EstiveParams) extends Module {
   // ------------------------------
   //             ASRAM
   // ------------------------------
-  if (p.useASram) {  
-    m_asram.get.io.b_milk <> m_bus.io.b_s(sp)
+  if (p.useASram) {
+    m_asram.get.io.b_milk <> m_bus.io.b_s(v_sp)
     m_asram.get.io.b_asram <> io.b_asram.get
-    sp = sp + 1
+    v_sp = v_sp + 1
   }
 
   // ------------------------------
   //              AXI
   // ------------------------------
   if (p.useAxi4) {
-    m_axi4.get.io.b_milk <> m_bus.io.b_s(sp)
+    m_axi4.get.io.b_milk <> m_bus.io.b_s(v_sp)
     m_axi4.get.io.b_axi4 <> io.b_axi4.get
-    sp = sp + 1
+    v_sp = v_sp + 1
   }
 
   // ------------------------------
@@ -387,7 +383,7 @@ class Estive (p: EstiveParams) extends Module {
   if (p.useMig) {
     m_mig.get.io.clk_milk(0) := clock
     m_mig.get.io.rst_milk(0) := reset
-    m_mig.get.io.b_milk(0) <> m_bus.io.b_s(sp)
+    m_mig.get.io.b_milk(0) <> m_bus.io.b_s(v_sp)
 
     if (p.useDisplay) {
       m_mig.get.io.clk_milk(1) := io.clk_vdma.get
@@ -398,7 +394,7 @@ class Estive (p: EstiveParams) extends Module {
     m_mig.get.io.clk_mig := io.clk_mig.get
     m_mig.get.io.rst_mig := io.rst_mig.get
     m_mig.get.io.b_mig <> io.b_mig.get
-    sp = sp + 1
+    v_sp = v_sp + 1
   }
 
   // ******************************
@@ -431,11 +427,11 @@ class Estive (p: EstiveParams) extends Module {
     // ------------------------------
     //            SIGNALS
     // ------------------------------
-    var ha: Int = 0
+    var v_ha: Int = 0
     for (ce <- 0 until p.nCheptel) {
       for (ch <- 0 until p.pCheptel(ce).nHart) {
-        io.o_sim.get.hart(ha) := m_cheptel(ce).io.o_sim.get(ch)
-        ha = ha + 1
+        io.o_sim.get.hart(v_ha) := m_cheptel(ce).io.o_sim.get(ch)
+        v_ha = v_ha + 1
       }
     }
 
@@ -445,12 +441,12 @@ class Estive (p: EstiveParams) extends Module {
     // ------------------------------
     //       EXECUTION TRACKER
     // ------------------------------
-    var c: Int = 0
+    var v_c: Int = 0
 
     for (ce <- 0 until p.nCheptel) {
       for (cc <- 0 until p.pCheptel(ce).nCommit) {
-        io.o_sbe.get(c) := m_cheptel(ce).io.o_sbe.get(cc)
-        c = c + 1
+        io.o_sbe.get(v_c) := m_cheptel(ce).io.o_sbe.get(cc)
+        v_c = v_c + 1
       }
     }
   } 
