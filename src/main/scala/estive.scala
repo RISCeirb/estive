@@ -3,7 +3,7 @@
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2025-07-22 07:28:18 am                                       *
+ * Last Modified: 2025-07-29 10:41:45 am                                       *
  * Modified By: Mathieu Escouteloup                                            *
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
@@ -450,4 +450,18 @@ class Estive (p: EstiveParams) extends Module {
       }
     }
   } 
+}
+
+object Estive extends App {
+  _root_.circt.stage.ChiselStage.emitSystemVerilog(
+    new Estive(EstiveConfig.Default),
+    firtoolOpts = Array.concat(
+      Array(
+        "--disable-all-randomization",
+        "--strip-debug-info",
+        "--split-verilog"
+      ),
+      args
+    )      
+  )
 }

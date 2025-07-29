@@ -3,7 +3,7 @@
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2025-07-02 04:30:02 pm                                       *
+ * Last Modified: 2025-07-29 11:21:51 am                                       *
  * Modified By: Mathieu Escouteloup                                            *
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
@@ -21,12 +21,18 @@ import chisel3.util._
 import herd.common.core._
 import herd.common.gen._
 import herd.common.mem.milk._
+import herd.core.aubrac._
+import herd.core.betizu._
+import herd.core.salers._
 
 
+// ******************************
+//           PARAMETERS
+// ******************************
 trait CheptelParams extends GenParams {      
-  // ******************************
-  //             CORE
-  // ******************************
+  // ------------------------------
+  //              CORE
+  // ------------------------------
   def pCore: Array[CoreParams]
   def pHart: Array[CoreParams] = {
     var ph: Array[CoreParams] = Array()
@@ -92,9 +98,9 @@ trait CheptelParams extends GenParams {
   }
   def nMPort: Int = pMPort.size
 
-  // ******************************
+  // ------------------------------
   //             GLOBAL
-  // ******************************
+  // ------------------------------
   def isSim: Boolean = {
     var sim: Boolean = false
     for (c <- 0 until nCore) {
@@ -180,9 +186,27 @@ trait CheptelParams extends GenParams {
   }
 }
 
+// ******************************
+//             CONFIG
+// ******************************
 case class CheptelConfig (  
-  // ******************************
-  //             CORE
-  // ******************************
+  // ------------------------------
+  //              CORE
+  // ------------------------------
   pCore: Array[CoreParams]
 ) extends CheptelParams
+
+// ******************************
+//             OBJECT
+// ******************************
+object CheptelConfig {
+  def apply(
+    pCore: Array[CoreParams] = Array(
+      AubracConfig.Default
+    )
+  ): CheptelConfig = new CheptelConfig(
+    pCore = pCore
+  )
+
+  def Default: CheptelParams = CheptelConfig()
+}

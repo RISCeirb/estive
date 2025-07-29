@@ -3,7 +3,7 @@
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2025-07-20 03:43:51 pm                                       *
+ * Last Modified: 2025-07-29 10:41:20 am                                       *
  * Modified By: Mathieu Escouteloup                                            *
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
@@ -162,7 +162,7 @@ class Cheptel (p: CheptelParams) extends Module {
 
 object Cheptel extends App {
   _root_.circt.stage.ChiselStage.emitSystemVerilog(
-    new Cheptel(CheptelConfigBase),
+    new Cheptel(CheptelConfig.Default),
     firtoolOpts = Array.concat(
       Array(
         "--disable-all-randomization",

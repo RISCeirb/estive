@@ -3,7 +3,7 @@
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2025-07-22 07:28:53 am                                       *
+ * Last Modified: 2025-07-29 11:22:58 am                                       *
  * Modified By: Mathieu Escouteloup                                            *
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
@@ -31,20 +31,32 @@ import herd.io.pltf._
 import herd.io.dma._
 import herd.io.display._
 import herd.io.periph._
-import herd.io.periph.uart._
-import herd.io.periph.d32._
+import herd.io.periph.advtimer.{AdvTimerAbs}
+import herd.io.periph.eth.{EthMacAbs}
+import herd.io.periph.gpio32.{Gpio32Abs}
+import herd.io.periph.i2c.{I2cAbs}
+import herd.io.periph.ps2.{Ps2KeyboardAbs}
+import herd.io.periph.rorng.{RORngAbs}
+import herd.io.periph.scan7s.{Scan7sAbs}
+import herd.io.periph.spi.{SpiAbs}
+import herd.io.periph.timer.{TimerAbs}
+import herd.io.periph.uart.{UartAbs}
+import herd.io.periph.d32.{D32Abs}
 
 
+// ******************************
+//           PARAMETERS
+// ****************************** 
 trait EstiveParams extends GenParams {    
-  // ******************************
-  //            COMMON
-  // ****************************** 
+  // ------------------------------
+  //             COMMON
+  // ------------------------------ 
   def isSim: Boolean  
   def hasSimMem: Boolean
 
-  // ******************************
+  // ------------------------------
   //            CHEPTEL            
-  // ******************************
+  // ------------------------------
   def pCheptel: Array[CheptelParams]
   def nCheptel: Int = pCheptel.size
   def pCore: Array[CoreParams] = {
@@ -87,9 +99,9 @@ trait EstiveParams extends GenParams {
   }
   def nMPort: Int = pMPort.size
 
-  // ******************************
+  // ------------------------------
   //             GLOBAL
-  // ******************************
+  // ------------------------------
   def nAddrBit: Int = {
     var bit: Int = 0
     for (ce <- 0 until nCheptel) {
@@ -154,9 +166,9 @@ trait EstiveParams extends GenParams {
     return a
   }
 
-  // ******************************
+  // ------------------------------
   //              DMA
-  // ******************************
+  // ------------------------------
   def useDma: Boolean
   def nDmaAddrBase: String
   def nDmaByte: Int
@@ -185,9 +197,9 @@ trait EstiveParams extends GenParams {
     nBufferDepth = nDmaBufferDepth
   ) 
 
-  // ******************************
+  // ------------------------------
   //            DISPLAY
-  // ******************************
+  // ------------------------------
   def useDisplay: Boolean
   def nDisplayAddrBase: String
   def nDisplayDataByte: Int
@@ -219,9 +231,9 @@ trait EstiveParams extends GenParams {
     nVgaBufferSync = 2
   ) 
 
-  // ******************************
+  // ------------------------------
   //              BUS
-  // ******************************
+  // ------------------------------
   def pBPort: Array[MilkParams] = {
     var pb = Array[MilkParams]()
 
@@ -236,9 +248,9 @@ trait EstiveParams extends GenParams {
   def nBPort: Int = pBPort.size
   def pBus: MilkParams = MILK.node(pBPort)
 
-  // ******************************
+  // ------------------------------
   //              I/Os
-  // ******************************
+  // ------------------------------
   def aIOPltf: Array[IOPltfAbs]
   def nIOPltf: Int = aIOPltf.size
   def pIOPltf: Array[IOPltfParams] = {
@@ -403,12 +415,12 @@ trait EstiveParams extends GenParams {
     return v_d32
   }
 
-  // ******************************
+  // ------------------------------
   //           INTERFACE
-  // ******************************
   // ------------------------------
+  // ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
   //             ASRAM
-  // ------------------------------
+  // ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
   def useASram: Boolean
   def nASramAddrBase: String
   def nASramByte: String
@@ -427,9 +439,9 @@ trait EstiveParams extends GenParams {
 
   def pASram: ASramParams = pMilkASram.pASram
 
-  // ------------------------------
+  // ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
   //             AXI4
-  // ------------------------------
+  // ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
   def useAxi4: Boolean
   def nAxi4AddrBase: String
   def nAxi4Byte: String
@@ -445,9 +457,9 @@ trait EstiveParams extends GenParams {
 
   def pAxi4: Axi4Params = pMilkAxi4.pAxi4
 
-  // ------------------------------
+  // ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
   //              MIG
-  // ------------------------------
+  // ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
   def useMig: Boolean
   def nMigAddrBase: String
   def nMigByte: String
@@ -474,12 +486,12 @@ trait EstiveParams extends GenParams {
 
   def pMig: MigParams = pMilkMig.pMig
 
-  // ******************************
+  // ------------------------------
   //            MEMORY
-  // ******************************
   // ------------------------------
+  // ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
   //             BOOT
-  // ------------------------------
+  // ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
   def useBoot: Boolean
   def nBootAddrBase: String
   def nBootByte: String
@@ -497,9 +509,9 @@ trait EstiveParams extends GenParams {
     nByte     = nBootByte
   ) 
 
-  // ------------------------------
+  // ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
   //             PROM
-  // ------------------------------
+  // ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
   def usePRom: Boolean
   def nPRomAddrBase: String
   def nPRomByte: String
@@ -517,9 +529,9 @@ trait EstiveParams extends GenParams {
     nByte     = nPRomByte
   )  
 
-  // ------------------------------
+  // ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
   //             PRAM
-  // ------------------------------
+  // ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
   def usePRam: Boolean
   def nPRamAddrBase: String
   def nPRamByte: String
@@ -537,9 +549,9 @@ trait EstiveParams extends GenParams {
     nByte     = nPRamByte               
   )
 
-  // ******************************
+  // ------------------------------
   //          INTERCONNECT
-  // ******************************
+  // ------------------------------
   def pBusCross: MilkCrossbarParams = new MilkCrossbarConfig (
     pMaster = pBPort                    ,
     useRound = true                     ,
@@ -588,30 +600,34 @@ trait EstiveParams extends GenParams {
   )
 }
 
+
+// ******************************
+//             CONFIG
+// ******************************
 case class EstiveConfig (  
-  // ******************************
+  // ------------------------------
   //            COMMON
-  // ****************************** 
+  // ------------------------------ 
   isSim: Boolean,  
   hasSimMem: Boolean,
 
-  // ******************************
+  // ------------------------------
   //            CHEPTEL            
-  // ******************************
+  // ------------------------------
   pCheptel: Array[CheptelParams],
 
-  // ******************************
+  // ------------------------------
   //              DMA
-  // ******************************
+  // ------------------------------
   useDma: Boolean,
   nDmaAddrBase: String,
   nDmaByte: Int,
   nDmaMilkDepth: Int,
   nDmaBufferDepth: Int,
 
-  // ******************************
+  // ------------------------------
   //            DISPLAY
-  // ******************************
+  // ------------------------------
   useDisplay: Boolean,
   nDisplayAddrBase: String,
   nDisplayDataByte: Int,
@@ -619,31 +635,31 @@ case class EstiveConfig (
   hasDisplayVgaRes: Array[String],
   nDisplayVgaDepth: Int,
 
-  // ******************************
+  // ------------------------------
   //              I/Os
-  // ******************************
+  // ------------------------------
   aIOPltf: Array[IOPltfAbs],
 
-  // ******************************
+  // ------------------------------
   //           INTERFACE
-  // ******************************
   // ------------------------------
+  // ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
   //             ASRAM
-  // ------------------------------
+  // ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
   useASram: Boolean,
   nASramAddrBase: String,
   nASramByte: String,
 
-  // ------------------------------
+  // ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
   //             AXI4
-  // ------------------------------
+  // ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
   useAxi4: Boolean,
   nAxi4AddrBase: String,
   nAxi4Byte: String,
 
-  // ------------------------------
+  // ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
   //              MIG
-  // ------------------------------
+  // ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
   useMig: Boolean,
   nMigAddrBase: String,
   nMigByte: String,
@@ -652,27 +668,206 @@ case class EstiveConfig (
   nMigAckFifoDepth: Int,
   nMigReadFifoDepth: Int,
 
-  // ******************************
+  // ------------------------------
   //             MEMORY
-  // ******************************
   // ------------------------------
+  // ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
   //             BOOT
-  // ------------------------------
+  // ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
   useBoot: Boolean,
   nBootAddrBase: String,
   nBootByte: String,
 
-  // ------------------------------
+  // ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
   //             PROM
-  // ------------------------------
+  // ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
   usePRom: Boolean,
   nPRomAddrBase: String,
   nPRomByte: String,
 
-  // ------------------------------
+  // ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
   //             PRAM
-  // ------------------------------
+  // ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
   usePRam: Boolean,
   nPRamAddrBase: String,
   nPRamByte: String
 ) extends EstiveParams
+
+// ******************************
+//             OBJECT
+// ******************************
+object EstiveConfig {
+  def apply(
+    // ------------------------------
+    //            COMMON
+    // ------------------------------ 
+    isSim: Boolean = true,
+    hasSimMem: Boolean = true,
+
+    // ------------------------------
+    //            CHEPTEL
+    // ------------------------------
+    pCheptel: Array[CheptelParams] = Array(
+      CheptelConfig.Default
+    ),
+
+    // ------------------------------
+    //              DMA
+    // ------------------------------
+    useDma: Boolean = false,
+    nDmaAddrBase: String = "h1f000000",
+    nDmaByte: Int = 4,
+    nDmaMilkDepth: Int = 4,
+    nDmaBufferDepth: Int = 8,
+
+    // ------------------------------
+    //            DISPLAY
+    // ------------------------------
+    useDisplay: Boolean = false,
+    nDisplayAddrBase: String = "h1e000000",
+    nDisplayDataByte: Int = 16,
+    nDisplayMilkDepth: Int = 16,
+    hasDisplayVgaRes: Array[String] = Array(
+      "640x480p 60Hz"
+    ),
+    nDisplayVgaDepth: Int = 16,
+
+    // ------------------------------
+    //              I/Os
+    // ------------------------------
+    aIOPltf: Array[IOPltfAbs] = Array(
+      new IOPltfAbs (
+        nAddrBase = "h18000000",
+        useReqReg = true,
+        nIrqBusBit = 32,
+        aPeriph = Array(
+          new AdvTimerAbs (
+            nMMapOffset = "h04010000",
+            nIrqMap = 1,
+          ),
+          new AdvTimerAbs (
+            nMMapOffset = "h04010080",
+            nIrqMap = 2,
+          ),
+          new Gpio32Abs (
+            nMMapOffset = "h04011000",
+          ),
+          new UartAbs (
+            nMMapOffset = "h04012400",
+            nBufferDepth = 8,
+            nFilter = 0,
+          ),
+          new D32Abs (
+            nMMapOffset = "h04800000",
+            nBufferDepth = 8,
+          ),
+        ),
+        nPlicOffset = "h00000000",
+        nPlicPrio = 8,
+        nSwIrqOffset = "h04000000",
+      ),
+    ),
+
+    // ------------------------------
+    //           INTERFACE
+    // ------------------------------
+    // ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    //             ASRAM
+    // ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    useASram: Boolean = false,
+    nASramAddrBase: String = "h80000000",
+    nASramByte: String = "h00080000",
+
+    // ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    //             AXI4
+    // ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    useAxi4: Boolean = false,
+    nAxi4AddrBase: String = "h80000000",
+    nAxi4Byte: String = "h00080000",
+
+    // ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    //              MIG
+    // ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    useMig: Boolean = false,
+    nMigAddrBase: String = "h80000000",
+    nMigByte: String = "h08000000",
+    nMigDataByte: Int = 16,
+    nMigReqFifoDepth: Int = 8,
+    nMigAckFifoDepth: Int = 8,
+    nMigReadFifoDepth: Int = 8,
+
+    // ------------------------------
+    //             MEMORY
+    // ------------------------------
+    // ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    //             BOOT
+    // ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    useBoot: Boolean = true,
+    nBootAddrBase: String = "h04000000",
+    nBootByte: String = "h00040000",
+
+    // ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    //             PROM
+    // ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    usePRom: Boolean = true,
+    nPRomAddrBase: String = "h08000000",
+    nPRomByte: String = "h00040000",
+
+    // ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    //             PRAM
+    // ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    usePRam: Boolean = true,
+    nPRamAddrBase: String = "h0c000000",
+    nPRamByte: String = "h00040000"
+  ): EstiveConfig = new EstiveConfig(
+    isSim = isSim,
+    hasSimMem = hasSimMem,
+
+    pCheptel = pCheptel,
+
+    useDma = useDma,
+    nDmaAddrBase = nDmaAddrBase,
+    nDmaByte = nDmaByte,
+    nDmaMilkDepth = nDmaMilkDepth,
+    nDmaBufferDepth = nDmaBufferDepth,
+
+    useDisplay = useDisplay,
+    nDisplayAddrBase = nDisplayAddrBase,
+    nDisplayDataByte = nDisplayDataByte,
+    nDisplayMilkDepth = nDisplayMilkDepth,
+    hasDisplayVgaRes = hasDisplayVgaRes,
+    nDisplayVgaDepth = nDisplayVgaDepth,
+
+    aIOPltf = aIOPltf,
+
+    useASram = useASram,
+    nASramAddrBase = nASramAddrBase,
+    nASramByte = nASramByte,
+
+    useAxi4 = useAxi4,
+    nAxi4AddrBase = nAxi4AddrBase,
+    nAxi4Byte = nAxi4Byte,
+
+    useMig = useMig,
+    nMigAddrBase = nMigAddrBase,
+    nMigByte = nMigByte,
+    nMigDataByte = nMigDataByte,
+    nMigReqFifoDepth = nMigReqFifoDepth,
+    nMigAckFifoDepth = nMigAckFifoDepth,
+    nMigReadFifoDepth = nMigReadFifoDepth,
+
+    useBoot = useBoot,
+    nBootAddrBase = nBootAddrBase,
+    nBootByte = nBootByte,
+
+    usePRom = usePRom,
+    nPRomAddrBase = nPRomAddrBase,
+    nPRomByte = nPRomByte,
+
+    usePRam = usePRam,
+    nPRamAddrBase = nPRamAddrBase,
+    nPRamByte = nPRamByte
+  )
+
+  def Default: EstiveParams = EstiveConfig()
+}
