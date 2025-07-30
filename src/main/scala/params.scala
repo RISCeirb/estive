@@ -3,7 +3,7 @@
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2025-07-29 05:51:25 pm                                       *
+ * Last Modified: 2025-07-30 09:57:55 am                                       *
  * Modified By: Mathieu Escouteloup                                            *
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
@@ -28,6 +28,8 @@ import herd.common.mem.mig._
 import herd.common.mem.ram._
 import herd.io.core.pma.{PmaInitParams,PmaInitConfig}
 import herd.io.pltf._
+import herd.io.pltf.plic._
+import herd.io.pltf.swirq._
 import herd.io.dma._
 import herd.io.display._
 import herd.io.periph._
@@ -740,6 +742,13 @@ object EstiveConfig {
         nAddrBase = "h18000000",
         useReqReg = true,
         nIrqBusBit = 32,
+        aPlic = new PlicAbs(
+          nMMapOffset = "h00000000",
+          nPrio = 8
+        ),
+        aSwIrq = new SwIrqAbs(
+          nMMapOffset = "h04000000"
+        ),
         aPeriph = Array(
           new AdvTimerAbs (
             nMMapOffset = "h04010000",
@@ -761,10 +770,7 @@ object EstiveConfig {
             nMMapOffset = "h04800000",
             nBufferDepth = 8,
           ),
-        ),
-        nPlicOffset = "h00000000",
-        nPlicPrio = 8,
-        nSwIrqOffset = "h04000000",
+        )
       ),
     ),
 
