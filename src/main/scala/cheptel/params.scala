@@ -3,7 +3,7 @@
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2025-07-29 11:21:51 am                                       *
+ * Last Modified: 2025-07-29 05:50:59 pm                                       *
  * Modified By: Mathieu Escouteloup                                            *
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
@@ -72,10 +72,10 @@ trait CheptelParams extends GenParams {
     return n
   }
   def nCore: Int = pCore.size
-  def nHartId: Array[String] = {
+  def nIdHart: Array[String] = {
     var a: Array[String] = Array()
     for (pc <- pCore) {
-      a = Array.concat(a, pc.nHartId)     
+      a = Array.concat(a, pc.nIdHart)     
     }
     return a
   }

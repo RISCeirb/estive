@@ -3,7 +3,7 @@
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2025-07-29 10:41:45 am                                       *
+ * Last Modified: 2025-07-29 05:51:18 pm                                       *
  * Modified By: Mathieu Escouteloup                                            *
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
@@ -41,10 +41,10 @@ class Estive (p: EstiveParams) extends Module {
   require ((p.nCheptel == 1), "Only one cheptel is possible.")
   require ((!p.useDisplay || p.useMig), "MIG interface is necesary to use Display.")
   require ((p.nPlic == 1), "Only one PLIC is possible.")
-  for (n0 <- 0 until p.nHartId.size) {
-    for (n1 <- 0 until p.nHartId.size) {
+  for (n0 <- 0 until p.nIdHart.size) {
+    for (n1 <- 0 until p.nIdHart.size) {
       if (n0 != n1) {
-        require((p.nHartId(n0) != p.nHartId(n1)), "Each hart ID must be unique.")
+        require((p.nIdHart(n0) != p.nIdHart(n1)), "Each hart ID must be unique.")
       }
     }
   }
@@ -125,7 +125,7 @@ class Estive (p: EstiveParams) extends Module {
         for (ce1 <- 0 until p.nCheptel) {
           for (h10 <- 0 until p.pCheptel(ce1).nHart) {
             for (h11 <- 0 until p.pCheptel(ce1).nIhcOutHart(h10)) {
-              if ((p.pCheptel(ce1).nHartId(h10) == p.pCheptel(ce0).pIhcIn(h00)(h01).nHartId) && (p.pCheptel(ce0).nHartId(h00) == p.pCheptel(ce1).pIhcOut(h10)(h11).nHartId)) {
+              if ((p.pCheptel(ce1).nIdHart(h10) == p.pCheptel(ce0).pIhcIn(h00)(h01).nIdHart) && (p.pCheptel(ce0).nIdHart(h00) == p.pCheptel(ce1).pIhcOut(h10)(h11).nIdHart)) {
                 m_cheptel(ce0).io.b_ihc_in(h00)(h01) <> m_cheptel(ce1).io.b_ihc_out(h10)(h11)
               }
             }

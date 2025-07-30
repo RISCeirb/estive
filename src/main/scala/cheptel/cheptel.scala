@@ -3,7 +3,7 @@
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2025-07-29 10:41:20 am                                       *
+ * Last Modified: 2025-07-29 05:51:08 pm                                       *
  * Modified By: Mathieu Escouteloup                                            *
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
@@ -108,7 +108,7 @@ class Cheptel (p: CheptelParams) extends Module {
         for (c1 <- 0 until p.nCore) {
           for (h10 <- 0 until p.pCore(c1).nHart) {
             for (h11 <- 0 until p.pCore(c1).nIhcOutHart(h10)) {
-              if ((p.pCore(c1).nHartId(h10) == p.pCore(c0).pIhcIn(h00)(h01).nHartId) && (p.pCore(c0).nHartId(h00) == p.pCore(c1).pIhcOut(h10)(h11).nHartId)) {
+              if ((p.pCore(c1).nIdHart(h10) == p.pCore(c0).pIhcIn(h00)(h01).nIdHart) && (p.pCore(c0).nIdHart(h00) == p.pCore(c1).pIhcOut(h10)(h11).nIdHart)) {
                 m_core(c0).io.b_ihc_in(h00)(h01) <> m_core(c1).io.b_ihc_out(h10)(h11)
               }
             }

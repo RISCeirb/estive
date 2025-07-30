@@ -3,7 +3,7 @@
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2025-07-29 11:22:58 am                                       *
+ * Last Modified: 2025-07-29 05:51:25 pm                                       *
  * Modified By: Mathieu Escouteloup                                            *
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
@@ -67,10 +67,10 @@ trait EstiveParams extends GenParams {
     return pc
   }
   def nCore: Int = pCore.size
-  def nHartId: Array[String] = {
+  def nIdHart: Array[String] = {
     var a: Array[String] = Array()
     for (pc <- pCore) {
-      a = Array.concat(a, pc.nHartId)     
+      a = Array.concat(a, pc.nIdHart)     
     }
     return a
   }
