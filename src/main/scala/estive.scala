@@ -3,7 +3,7 @@
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2025-07-29 05:51:18 pm                                       *
+ * Last Modified: 2025-07-30 03:38:34 pm                                       *
  * Modified By: Mathieu Escouteloup                                            *
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
@@ -97,7 +97,10 @@ class Estive (p: EstiveParams) extends Module {
     val m_cheptel = Module(new Cheptel(p.pCheptel(ce)))
     m_cheptel
   }
-  val m_dma = if (p.useDma) Some(Module(new Dma(p.pDma))) else None
+  val m_dma = Seq.tabulate(p.nDma) { d =>
+    val m_dma = Module(new Dma(p.pDma(d), p.pBus))
+    m_dma
+  }
   val m_bus = Module(new MilkCrossbar(p.pBusCross))
   val m_boot = if (p.useBoot) Some(Module(new MilkByteRam(p.pBoot))) else None 
   val m_prom = if (p.usePRom) Some(Module(new MilkByteRam(p.pPRom))) else None 
@@ -169,9 +172,9 @@ class Estive (p: EstiveParams) extends Module {
   var v_mp: Int = 0
   var v_sp: Int = 0
 
-  if (p.useDma) {
-    m_bus.io.b_m(v_mp + 0) <> m_dma.get.io.b_mmilk
-    m_bus.io.b_m(v_mp + 1) <> m_dma.get.io.b_smilk
+  for (d <- 0 until p.nDma) {
+    m_bus.io.b_m(v_mp + 0) <> m_dma(d).io.b_mmilk
+    m_bus.io.b_m(v_mp + 1) <> m_dma(d).io.b_smilk
     v_mp = v_mp + 2
   }
 
@@ -350,9 +353,9 @@ class Estive (p: EstiveParams) extends Module {
   // ******************************
   //              DMA
   // ****************************** 
-  if (p.useDma) {
+  for (d <- 0 until p.nDma) {
 //    m_io.io.i_dma_irq.get := m_dma.get.io.o_irq
-    m_dma.get.io.b_port <> m_bus.io.b_s(v_sp)
+    m_dma(d).io.b_port <> m_bus.io.b_s(v_sp)
     v_sp = v_sp + 1
   }
 
@@ -413,7 +416,9 @@ class Estive (p: EstiveParams) extends Module {
     m_io(iop).report(iop)
   }  
   if (p.useDisplay) m_display.get.report()
-  if (p.useDma) m_dma.get.report()
+  for (d <- 0 until p.nDma) {
+    m_dma(d).report(d)
+  }
   if (p.useASram) m_asram.get.report()
   if (p.useAxi4) m_axi4.get.report()
   if (p.useMig) m_mig.get.report()

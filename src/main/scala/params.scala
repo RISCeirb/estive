@@ -3,7 +3,7 @@
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2025-07-30 09:57:55 am                                       *
+ * Last Modified: 2025-07-30 03:36:08 pm                                       *
  * Modified By: Mathieu Escouteloup                                            *
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
@@ -171,33 +171,23 @@ trait EstiveParams extends GenParams {
   // ------------------------------
   //              DMA
   // ------------------------------
-  def useDma: Boolean
-  def nDmaAddrBase: String
-  def nDmaByte: Int
-  def nDmaMilkDepth: Int
-  def nDmaBufferDepth: Int
+  def aDma: Array[DmaAbs]
+  def nDma: Int = aDma.size
+  def pDma: Array[DmaParams] = {
+    var v_pd: Array[DmaParams] = Array()
 
-  def pDmaMilk: MilkParams = new MilkConfig(
-    isSim = isSim,
+    for (pd <- 0 until nDma) {
+      v_pd = v_pd :+ DmaConfig (
+        isSim = isSim,
 
-    readOnly = false,
-    nHart = nHart,
-    nAddrBit = nAddrBit,
-    useAmo = false,
-    nDataByte = nDmaByte
-  )
+        nAddrBit = nAddrBit,
 
-  def pDma: DmaParams = new DmaConfig (
-    pMilk = pDmaMilk,
-    pPort = Array(pBus),
+        pAbs = aDma(pd)
+      )
+    }
 
-    nAddrBase = nDmaAddrBase,
-
-    useReqReg = true,
-    nSpi = nSpi,
-    nMilkDepth = nDmaMilkDepth,
-    nBufferDepth = nDmaBufferDepth
-  ) 
+    return v_pd
+  }
 
   // ------------------------------
   //            DISPLAY
@@ -239,9 +229,10 @@ trait EstiveParams extends GenParams {
   def pBPort: Array[MilkParams] = {
     var pb = Array[MilkParams]()
 
-    if (useDma) {
-      pb = pb :+ pDmaMilk
-      pb = pb :+ pDmaMilk
+    for (d <- 0 until nDma) {
+      pb = pb :+ pDma(d).pMilk
+      pb = pb :+ pDma(d).pMilk
+
     }
     pb = Array.concat(pb, pMPort)
 
@@ -572,15 +563,15 @@ trait EstiveParams extends GenParams {
         pmem = pmem :+ pPRam
         pmem = pmem :+ pPRam
       }
-      for (pio <- pIOPltf) {
-        pmem = pmem :+ pio
-      }     
+      for (iop <- 0 until nIOPltf) {
+        pmem = pmem :+ pIOPltf(iop)
+      }    
       if (useDisplay) {
         pmem = pmem :+ pDisplay
       }  
-      if (useDma) {
-        pmem = pmem :+ pDma
-      }   
+      for (d <- 0 until nDma) {
+        pmem = pmem :+ pDma(d)
+      }
       if (useASram) {
         pmem = pmem :+ pMilkASram
       }
@@ -621,11 +612,7 @@ case class EstiveConfig (
   // ------------------------------
   //              DMA
   // ------------------------------
-  useDma: Boolean,
-  nDmaAddrBase: String,
-  nDmaByte: Int,
-  nDmaMilkDepth: Int,
-  nDmaBufferDepth: Int,
+  aDma: Array[DmaAbs],
 
   // ------------------------------
   //            DISPLAY
@@ -716,11 +703,7 @@ object EstiveConfig {
     // ------------------------------
     //              DMA
     // ------------------------------
-    useDma: Boolean = false,
-    nDmaAddrBase: String = "h1f000000",
-    nDmaByte: Int = 4,
-    nDmaMilkDepth: Int = 4,
-    nDmaBufferDepth: Int = 8,
+    aDma: Array[DmaAbs] = Array(),
 
     // ------------------------------
     //            DISPLAY
@@ -831,11 +814,7 @@ object EstiveConfig {
 
     pCheptel = pCheptel,
 
-    useDma = useDma,
-    nDmaAddrBase = nDmaAddrBase,
-    nDmaByte = nDmaByte,
-    nDmaMilkDepth = nDmaMilkDepth,
-    nDmaBufferDepth = nDmaBufferDepth,
+    aDma = aDma,
 
     useDisplay = useDisplay,
     nDisplayAddrBase = nDisplayAddrBase,
