@@ -3,7 +3,7 @@
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2025-07-30 03:38:34 pm                                       *
+ * Last Modified: 2025-07-31 09:10:46 am                                       *
  * Modified By: Mathieu Escouteloup                                            *
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
@@ -39,7 +39,7 @@ import herd.io.pltf._
 
 class Estive (p: EstiveParams) extends Module {
   require ((p.nCheptel == 1), "Only one cheptel is possible.")
-  require ((!p.useDisplay || p.useMig), "MIG interface is necesary to use Display.")
+  require ((!p.useDisplay || (p.nMilkMig > 0)), "MIG interface is necesary to use Display.")
   require ((p.nPlic == 1), "Only one PLIC is possible.")
   for (n0 <- 0 until p.nIdHart.size) {
     for (n1 <- 0 until p.nIdHart.size) {
@@ -72,12 +72,17 @@ class Estive (p: EstiveParams) extends Module {
     
     val b_d32 = Vec(p.nD32, new D32IO())
 
-    val b_asram = if (p.useASram) Some(new ASramIO(p.pASram)) else None
-    val b_axi4 = if (p.useAxi4) Some(new Axi4IO(p.pAxi4)) else None  
-
-    val clk_mig = if (p.useMig) Some(Input(Clock())) else None
-    val rst_mig = if (p.useMig) Some(Input(Bool())) else None
-    val b_mig = if (p.useMig) Some(new MigIO(p.pMig)) else None   
+    val b_asram = MixedVec((0 until p.nMilkASram) map {
+      as => new ASramIO(p.pASram(as))
+    })
+    val b_axi4 = MixedVec((0 until p.nMilkAxi4) map {
+      a4 => new Axi4IO(p.pAxi4(a4))
+    })
+    val clk_mig = Input(Vec(p.nMilkMig, Clock()))
+    val rst_mig = Input(Vec(p.nMilkMig, Bool()))
+    val b_mig = MixedVec((0 until p.nMilkMig) map {
+      m => new MigIO(p.pMig(m))
+    })
 
     val clk_vdma = if (p.useDisplay) Some(Input(Clock())) else None
     val rst_vdma = if (p.useDisplay) Some(Input(Bool())) else None
@@ -110,9 +115,18 @@ class Estive (p: EstiveParams) extends Module {
     m_io
   }
   val m_display = if (p.useDisplay) Some(Module(new Display(p.pDisplay))) else None
-  val m_asram = if (p.useASram) Some(Module(new MilkASram(p.pMilkASram))) else None 
-  val m_axi4 = if (p.useAxi4) Some(Module(new MilkAxi4(p.pMilkAxi4))) else None 
-  val m_mig = if (p.useMig) Some(Module(new MilkMig(p.pMilkMig))) else None 
+  val m_asram = Seq.tabulate(p.nMilkASram) { as =>
+    val m_asram = Module(new MilkASram(p.pMilkASram(as)))
+    m_asram
+  }
+  val m_axi4 = Seq.tabulate(p.nMilkAxi4) { a4 =>
+    val m_axi4 = Module(new MilkAxi4(p.pMilkAxi4(a4)))
+    m_axi4
+  }
+  val m_mig = Seq.tabulate(p.nMilkMig) { m =>
+    val m_mig = Module(new MilkMig(p.pMilkMig(m)))
+    m_mig
+  }
 
   // ******************************
   //              IHC
@@ -365,39 +379,39 @@ class Estive (p: EstiveParams) extends Module {
   // ------------------------------
   //             ASRAM
   // ------------------------------
-  if (p.useASram) {
-    m_asram.get.io.b_milk <> m_bus.io.b_s(v_sp)
-    m_asram.get.io.b_asram <> io.b_asram.get
+  for (as <- 0 until p.nMilkASram) {
+    m_asram(as).io.b_milk <> m_bus.io.b_s(v_sp)
+    m_asram(as).io.b_asram <> io.b_asram(as)
     v_sp = v_sp + 1
   }
 
   // ------------------------------
   //              AXI
   // ------------------------------
-  if (p.useAxi4) {
-    m_axi4.get.io.b_milk <> m_bus.io.b_s(v_sp)
-    m_axi4.get.io.b_axi4 <> io.b_axi4.get
+  for (a4 <- 0 until p.nMilkAxi4) {
+    m_axi4(a4).io.b_milk <> m_bus.io.b_s(v_sp)
+    m_axi4(a4).io.b_axi4 <> io.b_axi4(a4)
     v_sp = v_sp + 1
   }
 
   // ------------------------------
   //              MIG
   // ------------------------------
-  if (p.useMig) {
-    m_mig.get.io.clk_milk(0) := clock
-    m_mig.get.io.rst_milk(0) := reset
-    m_mig.get.io.b_milk(0) <> m_bus.io.b_s(v_sp)
-
-    if (p.useDisplay) {
-      m_mig.get.io.clk_milk(1) := io.clk_vdma.get
-      m_mig.get.io.rst_milk(1) := io.rst_vdma.get
-      m_mig.get.io.b_milk(1) <> m_display.get.io.b_milk
-    }
-
-    m_mig.get.io.clk_mig := io.clk_mig.get
-    m_mig.get.io.rst_mig := io.rst_mig.get
-    m_mig.get.io.b_mig <> io.b_mig.get
+  for (m <- 0 until p.nMilkMig) {
+    m_mig(m).io.clk_milk(0) := clock
+    m_mig(m).io.rst_milk(0) := reset
+    m_mig(m).io.b_milk(0) <> m_bus.io.b_s(v_sp)
     v_sp = v_sp + 1
+
+    m_mig(m).io.clk_mig := io.clk_mig(m)
+    m_mig(m).io.rst_mig := io.rst_mig(m)
+    m_mig(m).io.b_mig <> io.b_mig(m)
+  }
+
+  if ((p.nMilkMig > 0) && p.useDisplay) {
+    m_mig(0).io.clk_milk(1) := io.clk_vdma.get
+    m_mig(0).io.rst_milk(1) := io.rst_vdma.get
+    m_mig(0).io.b_milk(1) <> m_display.get.io.b_milk
   }
 
   // ******************************
@@ -419,9 +433,15 @@ class Estive (p: EstiveParams) extends Module {
   for (d <- 0 until p.nDma) {
     m_dma(d).report(d)
   }
-  if (p.useASram) m_asram.get.report()
-  if (p.useAxi4) m_axi4.get.report()
-  if (p.useMig) m_mig.get.report()
+  for (as <- 0 until p.nMilkASram) {
+    m_asram(as).report(as)
+  }
+  for (a4 <- 0 until p.nMilkAxi4) {
+    m_axi4(a4).report(a4)
+  }
+  for (m <- 0 until p.nMilkMig) {
+    m_mig(m).report(m)
+  }
   println("******************************")
 
   // ******************************

@@ -3,7 +3,7 @@
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2025-07-30 03:36:08 pm                                       *
+ * Last Modified: 2025-07-31 09:07:38 am                                       *
  * Modified By: Mathieu Escouteloup                                            *
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
@@ -411,73 +411,125 @@ trait EstiveParams extends GenParams {
   // ------------------------------
   //           INTERFACE
   // ------------------------------
+  def aIntf: Array[MilkIntfAbs]
+
   // ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
   //             ASRAM
   // ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-  def useASram: Boolean
-  def nASramAddrBase: String
-  def nASramByte: String
+  def aMilkASram: Array[MilkASramAbs] = {
+    var v_aas = Array[MilkASramAbs]()
 
-  def pMilkASram: MilkASramParams = new MilkASramConfig (
-    pPort = Array(pBus),
+    for (ai <- aIntf) {
+      if (ai.name == "MilkASram") {
+        v_aas = v_aas :+ ai.asInstanceOf[MilkASramAbs]
+      }
+    }
 
-    nAddrBase = nASramAddrBase,
-    nByte = nASramByte,
+    return v_aas
+  }
+  def nMilkASram: Int = aMilkASram.size
+  def pMilkASram: Array[MilkASramParams] = {
+    var v_pas: Array[MilkASramParams] = Array()
 
-    nASramDataBit = 8,
-    nASramReqDepth = 2,
-    nASramOpDepth = 2,
-    nASramReadDepth = 2  
-  )
+    for (as <- 0 until nMilkASram) {
+      v_pas = v_pas :+ MilkASramConfig (
+        pPort = Array(pBus),
 
-  def pASram: ASramParams = pMilkASram.pASram
+        pAbs = aMilkASram(as)
+      )
+    }
+
+    return v_pas
+  }
+  def pASram: Array[ASramParams] = {
+    var v_pas: Array[ASramParams] = Array()
+
+    for (as <- 0 until nMilkASram) {
+      v_pas = v_pas :+ pMilkASram(as).pASram
+    }
+
+    return v_pas
+  }
 
   // ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
   //             AXI4
   // ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-  def useAxi4: Boolean
-  def nAxi4AddrBase: String
-  def nAxi4Byte: String
+  def aMilkAxi4: Array[MilkAxi4Abs] = {
+    var v_aa4 = Array[MilkAxi4Abs]()
 
-  def pMilkAxi4: MilkAxi4Params = new MilkAxi4Config (
-    pPort     = Array(pBus)   ,
+    for (ai <- aIntf) {
+      if (ai.name == "MilkAxi4") {
+        v_aa4 = v_aa4 :+ ai.asInstanceOf[MilkAxi4Abs]
+      }
+    }
 
-    nAddrBase = nAxi4AddrBase ,
-    nByte = nAxi4Byte         ,
+    return v_aa4
+  }
+  def nMilkAxi4: Int = aMilkAxi4.size
+  def pMilkAxi4: Array[MilkAxi4Params] = {
+    var v_pa4: Array[MilkAxi4Params] = Array()
 
-    nDepth = 4
-  )
+    for (a4 <- 0 until nMilkAxi4) {
+      v_pa4 = v_pa4 :+ MilkAxi4Config (
+        pPort = Array(pBus),
 
-  def pAxi4: Axi4Params = pMilkAxi4.pAxi4
+        pAbs = aMilkAxi4(a4)
+      )
+    }
+
+    return v_pa4
+  }
+  def pAxi4: Array[Axi4Params] = {
+    var v_pa4: Array[Axi4Params] = Array()
+
+    for (a4 <- 0 until nMilkAxi4) {
+      v_pa4 = v_pa4 :+ pMilkAxi4(a4).pAxi4
+    }
+
+    return v_pa4
+  }
 
   // ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
   //              MIG
   // ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-  def useMig: Boolean
-  def nMigAddrBase: String
-  def nMigByte: String
-  def nMigDataByte: Int
-  def nMigReqFifoDepth: Int
-  def nMigAckFifoDepth: Int
-  def nMigReadFifoDepth: Int
+  def aMilkMig: Array[MilkMigAbs] = {
+    var v_am = Array[MilkMigAbs]()
 
-  def pMilkMig: MilkMigParams = new MilkMigConfig (
-    pPort = if (useDisplay) {
-      Array(pBus, pDisplayMilk)      
-    } else {
-      Array(pBus)
-    }                                   ,
+    for (ai <- aIntf) {
+      if (ai.name == "MilkMig") {
+        v_am = v_am :+ ai.asInstanceOf[MilkMigAbs]
+      }
+    }
 
-    nAddrBase = nMigAddrBase            ,
-    nByte = nMigByte                    ,
-    nDataByte = nMigDataByte            ,
+    return v_am
+  }
+  def nMilkMig: Int = aMilkMig.size
+  def pMilkMig: Array[MilkMigParams] = {
+    var v_pm: Array[MilkMigParams] = Array()
 
-    nReqFifoDepth = nMigReqFifoDepth    ,
-    nAckFifoDepth = nMigAckFifoDepth    ,
-    nReadFifoDepth = nMigReadFifoDepth
-  )
+    for (m <- 0 until nMilkMig) {
+      v_pm = v_pm :+ MilkMigConfig (
+        pPort = if ((m == 0) && useDisplay) {
+          Array(pBus, pDisplayMilk)
+        } else {
+          Array(pBus)
+        },
 
-  def pMig: MigParams = pMilkMig.pMig
+        pAbs = aMilkMig(m)
+      )
+    }
+
+    return v_pm
+  }
+  def pMig: Array[MigParams] = {
+    var v_pm: Array[MigParams] = Array()
+
+    for (m <- 0 until nMilkMig) {
+      v_pm = v_pm :+ pMilkMig(m).pMig
+    }
+
+    return v_pm
+  }
 
   // ------------------------------
   //            MEMORY
@@ -572,14 +624,14 @@ trait EstiveParams extends GenParams {
       for (d <- 0 until nDma) {
         pmem = pmem :+ pDma(d)
       }
-      if (useASram) {
-        pmem = pmem :+ pMilkASram
+      for (as <- 0 until nMilkASram) {
+        pmem = pmem :+ pMilkASram(as)
       }
-      if (useAxi4) {
-        pmem = pmem :+ pMilkAxi4
+      for (a4 <- 0 until nMilkAxi4) {
+        pmem = pmem :+ pMilkAxi4(a4)
       }
-      if (useMig) {
-        pmem = pmem :+ pMilkMig
+      for (m <- 0 until nMilkMig) {
+        pmem = pmem :+ pMilkMig(m)
       }
       pmem
     }                                   ,
@@ -632,30 +684,7 @@ case class EstiveConfig (
   // ------------------------------
   //           INTERFACE
   // ------------------------------
-  // ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-  //             ASRAM
-  // ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-  useASram: Boolean,
-  nASramAddrBase: String,
-  nASramByte: String,
-
-  // ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-  //             AXI4
-  // ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-  useAxi4: Boolean,
-  nAxi4AddrBase: String,
-  nAxi4Byte: String,
-
-  // ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-  //              MIG
-  // ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-  useMig: Boolean,
-  nMigAddrBase: String,
-  nMigByte: String,
-  nMigDataByte: Int,
-  nMigReqFifoDepth: Int,
-  nMigAckFifoDepth: Int,
-  nMigReadFifoDepth: Int,
+  aIntf: Array[MilkIntfAbs],
 
   // ------------------------------
   //             MEMORY
@@ -760,30 +789,7 @@ object EstiveConfig {
     // ------------------------------
     //           INTERFACE
     // ------------------------------
-    // ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-    //             ASRAM
-    // ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-    useASram: Boolean = false,
-    nASramAddrBase: String = "h80000000",
-    nASramByte: String = "h00080000",
-
-    // ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-    //             AXI4
-    // ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-    useAxi4: Boolean = false,
-    nAxi4AddrBase: String = "h80000000",
-    nAxi4Byte: String = "h00080000",
-
-    // ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-    //              MIG
-    // ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-    useMig: Boolean = false,
-    nMigAddrBase: String = "h80000000",
-    nMigByte: String = "h08000000",
-    nMigDataByte: Int = 16,
-    nMigReqFifoDepth: Int = 8,
-    nMigAckFifoDepth: Int = 8,
-    nMigReadFifoDepth: Int = 8,
+    aIntf: Array[MilkIntfAbs] = Array(),
 
     // ------------------------------
     //             MEMORY
@@ -825,21 +831,7 @@ object EstiveConfig {
 
     aIOPltf = aIOPltf,
 
-    useASram = useASram,
-    nASramAddrBase = nASramAddrBase,
-    nASramByte = nASramByte,
-
-    useAxi4 = useAxi4,
-    nAxi4AddrBase = nAxi4AddrBase,
-    nAxi4Byte = nAxi4Byte,
-
-    useMig = useMig,
-    nMigAddrBase = nMigAddrBase,
-    nMigByte = nMigByte,
-    nMigDataByte = nMigDataByte,
-    nMigReqFifoDepth = nMigReqFifoDepth,
-    nMigAckFifoDepth = nMigAckFifoDepth,
-    nMigReadFifoDepth = nMigReadFifoDepth,
+    aIntf = aIntf,
 
     useBoot = useBoot,
     nBootAddrBase = nBootAddrBase,
