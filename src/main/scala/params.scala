@@ -3,7 +3,7 @@
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2025-07-31 09:07:38 am                                       *
+ * Last Modified: 2025-08-01 08:39:31 am                                       *
  * Modified By: Mathieu Escouteloup                                            *
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
@@ -192,36 +192,24 @@ trait EstiveParams extends GenParams {
   // ------------------------------
   //            DISPLAY
   // ------------------------------
-  def useDisplay: Boolean
-  def nDisplayAddrBase: String
-  def nDisplayDataByte: Int
-  def nDisplayMilkDepth: Int
+  def aDisplay: DisplayAbs
+  def useDisplay: Boolean = (aDisplay != null)
+  def pDisplay: DisplayParams = {
+    if (useDisplay) {
+      DisplayConfig (
+        pPort = Array(pBus),
+
+        isSim = isSim,
+
+        nAddrBit = nAddrBit,
+
+        pAbs = aDisplay
+      )
+    } else {
+      null
+    }
+  }
   def useVga: Boolean = useDisplay
-  def hasDisplayVgaRes: Array[String]
-  def nDisplayVgaDepth: Int
-
-  def pDisplayMilk: MilkParams = new MilkConfig(
-    isSim = isSim,
-
-    readOnly = true,
-    nHart = 1,
-    nAddrBit = nAddrBit,
-    useAmo = false,
-    nDataByte = nDisplayDataByte
-  )
-
-  def pDisplay: DisplayParams = new DisplayConfig (
-    pMilk = pDisplayMilk,
-    pPort = Array(pBus),
-
-    nAddrBase = nDisplayAddrBase,
-
-    useReqReg = true,
-    nVdmaMemFifoDepth = nDisplayMilkDepth,
-    hasVgaRes = hasDisplayVgaRes,
-    nVgaBufferDepth = nDisplayVgaDepth,
-    nVgaBufferSync = 2
-  ) 
 
   // ------------------------------
   //              BUS
@@ -510,7 +498,7 @@ trait EstiveParams extends GenParams {
     for (m <- 0 until nMilkMig) {
       v_pm = v_pm :+ MilkMigConfig (
         pPort = if ((m == 0) && useDisplay) {
-          Array(pBus, pDisplayMilk)
+          Array(pBus, pDisplay.pMilk)
         } else {
           Array(pBus)
         },
@@ -669,12 +657,7 @@ case class EstiveConfig (
   // ------------------------------
   //            DISPLAY
   // ------------------------------
-  useDisplay: Boolean,
-  nDisplayAddrBase: String,
-  nDisplayDataByte: Int,
-  nDisplayMilkDepth: Int,
-  hasDisplayVgaRes: Array[String],
-  nDisplayVgaDepth: Int,
+  aDisplay: DisplayAbs,
 
   // ------------------------------
   //              I/Os
@@ -737,14 +720,7 @@ object EstiveConfig {
     // ------------------------------
     //            DISPLAY
     // ------------------------------
-    useDisplay: Boolean = false,
-    nDisplayAddrBase: String = "h1e000000",
-    nDisplayDataByte: Int = 16,
-    nDisplayMilkDepth: Int = 16,
-    hasDisplayVgaRes: Array[String] = Array(
-      "640x480p 60Hz"
-    ),
-    nDisplayVgaDepth: Int = 16,
+    aDisplay: DisplayAbs = null,
 
     // ------------------------------
     //              I/Os
@@ -822,12 +798,7 @@ object EstiveConfig {
 
     aDma = aDma,
 
-    useDisplay = useDisplay,
-    nDisplayAddrBase = nDisplayAddrBase,
-    nDisplayDataByte = nDisplayDataByte,
-    nDisplayMilkDepth = nDisplayMilkDepth,
-    hasDisplayVgaRes = hasDisplayVgaRes,
-    nDisplayVgaDepth = nDisplayVgaDepth,
+    aDisplay = aDisplay,
 
     aIOPltf = aIOPltf,
 
