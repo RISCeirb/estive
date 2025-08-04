@@ -3,7 +3,7 @@
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2025-08-01 08:39:31 am                                       *
+ * Last Modified: 2025-08-04 09:53:32 am                                       *
  * Modified By: Mathieu Escouteloup                                            *
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
@@ -230,7 +230,7 @@ trait EstiveParams extends GenParams {
   def pBus: MilkParams = MILK.node(pBPort)
 
   // ------------------------------
-  //              I/Os
+  //              I/O
   // ------------------------------
   def aIOPltf: Array[IOPltfAbs]
   def nIOPltf: Int = aIOPltf.size
@@ -522,113 +522,64 @@ trait EstiveParams extends GenParams {
   // ------------------------------
   //            MEMORY
   // ------------------------------
-  // ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-  //             BOOT
-  // ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-  def useBoot: Boolean
-  def nBootAddrBase: String
-  def nBootByte: String
+  def aMem: Array[MilkRamAbs]
+  def nMem: Int = aMem.size
+  def pMem: Array[MilkRamParams] = {
+    var v_pm: Array[MilkRamParams] = Array()
 
-  def pBoot: MilkRamParams = new MilkRamConfig (
-    pPort     = Array(pBus, pBus)       ,
+    for (m <- 0 until nMem) {
+      v_pm = v_pm :+ MilkRamConfig (
+        pPort = Array(pBus, pBus),
 
-    isSim     = isSim                   ,
-    hasSimRam = hasSimMem               ,
+        isSim = isSim,
+        hasSimRam = hasSimMem,
 
-    initFile  = "boot.mem"              ,
-    isRom     = true                    ,
-    nAddrBase = nBootAddrBase           ,
-    useReqReg = false                   ,
-    nByte     = nBootByte
-  ) 
+        pAbs = aMem(m)
+      )
+    }
 
-  // ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-  //             PROM
-  // ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-  def usePRom: Boolean
-  def nPRomAddrBase: String
-  def nPRomByte: String
-
-  def pPRom: MilkRamParams = new MilkRamConfig (
-    pPort     = Array(pBus, pBus)       ,
-
-    isSim     = isSim                   ,
-    hasSimRam = hasSimMem               ,
-
-    initFile  = "prom.mem"              ,
-    isRom     = true                    ,
-    nAddrBase = nPRomAddrBase           ,
-    useReqReg = false                   ,
-    nByte     = nPRomByte
-  )  
-
-  // ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-  //             PRAM
-  // ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-  def usePRam: Boolean
-  def nPRamAddrBase: String
-  def nPRamByte: String
-
-  def pPRam: MilkRamParams = new MilkRamConfig (
-    pPort     = Array(pBus, pBus)       ,
-
-    isSim     = isSim                   ,
-    hasSimRam = hasSimMem               ,
-
-    initFile  = "pram.mem"             ,
-    isRom     = false                   ,
-    nAddrBase = nPRamAddrBase           ,
-    useReqReg = false                   ,  
-    nByte     = nPRamByte               
-  )
+    return v_pm
+  }
 
   // ------------------------------
   //          INTERCONNECT
   // ------------------------------
   def pBusCross: MilkCrossbarParams = new MilkCrossbarConfig (
-    pMaster = pBPort                    ,
-    useRound = true                     ,
-    useMem = true                       ,
-    pMem        = {
-      var pmem = Array[MilkMemParams]()
-      if (useBoot) {
-        pmem = pmem :+ pBoot
-        pmem = pmem :+ pBoot
-      }
-      if (usePRom) {
-        pmem = pmem :+ pPRom
-        pmem = pmem :+ pPRom
-      }
-      if (usePRam) {
-        pmem = pmem :+ pPRam
-        pmem = pmem :+ pPRam
+    pMaster = pBPort,
+    useRound = true,
+    useMem = true,
+    pMem = {
+      var v_pm = Array[MilkMemParams]()
+      for (m <- 0 until nMem) {
+        v_pm = v_pm :+ pMem(m)
+        v_pm = v_pm :+ pMem(m)
       }
       for (iop <- 0 until nIOPltf) {
-        pmem = pmem :+ pIOPltf(iop)
-      }    
+        v_pm = v_pm :+ pIOPltf(iop)
+      }
       if (useDisplay) {
-        pmem = pmem :+ pDisplay
-      }  
+        v_pm = v_pm :+ pDisplay
+      }
       for (d <- 0 until nDma) {
-        pmem = pmem :+ pDma(d)
+        v_pm = v_pm :+ pDma(d)
       }
       for (as <- 0 until nMilkASram) {
-        pmem = pmem :+ pMilkASram(as)
+        v_pm = v_pm :+ pMilkASram(as)
       }
       for (a4 <- 0 until nMilkAxi4) {
-        pmem = pmem :+ pMilkAxi4(a4)
+        v_pm = v_pm :+ pMilkAxi4(a4)
       }
       for (m <- 0 until nMilkMig) {
-        pmem = pmem :+ pMilkMig(m)
+        v_pm = v_pm :+ pMilkMig(m)
       }
-      pmem
-    }                                   ,
-    nDefault = 0                        ,
-    nBus = 0                            ,
-    
-    isSim = isSim                       ,  
+      v_pm
+    },
+    nDefault = 0,
+    nBus = 0,
 
-    nDepth = 4                          ,
+    isSim = isSim,
+
+    nDepth = 4,
     useDirect = false
   )
 }
@@ -660,7 +611,7 @@ case class EstiveConfig (
   aDisplay: DisplayAbs,
 
   // ------------------------------
-  //              I/Os
+  //              I/O
   // ------------------------------
   aIOPltf: Array[IOPltfAbs],
 
@@ -672,26 +623,7 @@ case class EstiveConfig (
   // ------------------------------
   //             MEMORY
   // ------------------------------
-  // ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-  //             BOOT
-  // ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-  useBoot: Boolean,
-  nBootAddrBase: String,
-  nBootByte: String,
-
-  // ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-  //             PROM
-  // ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-  usePRom: Boolean,
-  nPRomAddrBase: String,
-  nPRomByte: String,
-
-  // ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-  //             PRAM
-  // ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-  usePRam: Boolean,
-  nPRamAddrBase: String,
-  nPRamByte: String
+  aMem: Array[MilkRamAbs],
 ) extends EstiveParams
 
 // ******************************
@@ -723,7 +655,7 @@ object EstiveConfig {
     aDisplay: DisplayAbs = null,
 
     // ------------------------------
-    //              I/Os
+    //              I/O
     // ------------------------------
     aIOPltf: Array[IOPltfAbs] = Array(
       new IOPltfAbs (
@@ -770,26 +702,38 @@ object EstiveConfig {
     // ------------------------------
     //             MEMORY
     // ------------------------------
-    // ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-    //             BOOT
-    // ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-    useBoot: Boolean = true,
-    nBootAddrBase: String = "h04000000",
-    nBootByte: String = "h00040000",
+    aMem: Array[MilkRamAbs] = Array(
+      MilkRamAbs (
+        rename = "BOOT",
 
-    // ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-    //             PROM
-    // ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-    usePRom: Boolean = true,
-    nPRomAddrBase: String = "h08000000",
-    nPRomByte: String = "h00040000",
+        initFile = "boot.hex",
+        nAddrBase = "h04000000",
+        hasData = "RX",
+        nByte = "h00040000",
 
-    // ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-    //             PRAM
-    // ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-    usePRam: Boolean = true,
-    nPRamAddrBase: String = "h0c000000",
-    nPRamByte: String = "h00040000"
+        useReqReg = false
+      ),
+      MilkRamAbs (
+        rename = "PROM",
+
+        initFile = "prom.hex",
+        nAddrBase = "h08000000",
+        hasData = "RX",
+        nByte = "h00040000",
+
+        useReqReg = false
+      ),
+      MilkRamAbs (
+        rename = "PRAM",
+
+        initFile = "",
+        nAddrBase = "h0c000000",
+        hasData = "RWX",
+        nByte = "h00040000",
+        
+        useReqReg = false
+      )
+    ),
   ): EstiveConfig = new EstiveConfig(
     isSim = isSim,
     hasSimMem = hasSimMem,
@@ -804,17 +748,7 @@ object EstiveConfig {
 
     aIntf = aIntf,
 
-    useBoot = useBoot,
-    nBootAddrBase = nBootAddrBase,
-    nBootByte = nBootByte,
-
-    usePRom = usePRom,
-    nPRomAddrBase = nPRomAddrBase,
-    nPRomByte = nPRomByte,
-
-    usePRam = usePRam,
-    nPRamAddrBase = nPRamAddrBase,
-    nPRamByte = nPRamByte
+    aMem = aMem
   )
 
   def Default: EstiveParams = EstiveConfig()
