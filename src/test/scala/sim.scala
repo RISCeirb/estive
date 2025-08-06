@@ -3,7 +3,7 @@
  * Created Date: 2024-03-28 07:46:20 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2025-07-31 09:12:54 am                                       *
+ * Last Modified: 2025-08-06 03:09:57 pm                                       *
  * Modified By: Mathieu Escouteloup                                            *
  * Email: mathieu.escouteloup@ims-bordeaux.com                                 *
  * -----                                                                       *
@@ -21,7 +21,7 @@ import chisel3.util._
 import chisel3.util.random._
 
 import herd.common.bus._
-import herd.common.core.{SbeBus}
+import herd.common.core.{T4eBus}
 import herd.io.periph.uart.{UartParams, UartConfig}
 import herd.io.periph.uart.{UartIO, UartStatusBus, UartConfigBus, UartPortIO, Uart}
 import herd.io.periph.ps2.{Ps2IO}
@@ -74,7 +74,7 @@ class Sim (p: EstiveParams) extends Module {
     val b_host_uart_port = Vec(p.nUart, new UartPortIO(p, 8))
 
     val o_sim = Output(new EstiveSimBus(p))
-    val o_sbe = Output(Vec(p.nCommit, new SbeBus(p.nHart, p.nAddrBit, p.nInstrBit, p.nDataBit)))
+    val o_t4e = Output(Vec(p.nCommit, new T4eBus(p.nHart, p.nAddrBit, p.nInstrBit, p.nDataBit)))
   })
 
   // ******************************
@@ -222,5 +222,5 @@ class Sim (p: EstiveParams) extends Module {
   // ------------------------------
   //       EXECUTION TRACKER
   // ------------------------------
-  io.o_sbe := m_estive.io.o_sbe.get  
+  io.o_t4e := m_estive.io.o_t4e.get  
 }

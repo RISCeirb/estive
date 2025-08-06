@@ -3,7 +3,7 @@
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2025-07-23 05:28:16 pm
+ * Last Modified: 2025-08-06 03:06:51 pm
  * Modified By: Mathieu Escouteloup
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
@@ -44,7 +44,7 @@ int main(int argc, char **argv) {
   char* vcdfile;          // .vcd format
   char* uartfile;         // .hex format
   char* logfile;          // .yaml format
-  char* sbefile;          // .sbe format
+  char* t4efile;          // .t4e format
   char* csvfile;          // .csv format
   char* exec_name;        // string
 
@@ -68,11 +68,11 @@ int main(int argc, char **argv) {
   bool use_reset = false;
   bool use_uart_in = false;
   bool use_uart_out = false;
-  bool use_sbe = false;
+  bool use_t4e = false;
   bool use_hpc = false;
   bool use_mem_scope = false;
   bool hex_byte = true;
-  bool sbe_full = true;
+  bool t4e_full = true;
 
   for (int a = 1; a < argc; a = a + 1) {
     string cmd = argv[a];
@@ -170,13 +170,13 @@ int main(int argc, char **argv) {
       logfile = val;
       a = a + 1;
     }
-    if (cmd == "--sbe") {
-      use_sbe = true;
-      sbefile = val;
+    if (cmd == "--t4e") {
+      use_t4e = true;
+      t4efile = val;
       a = a + 1;
     }
-    if (cmd == "--sbe-isa") {
-      sbe_full = false;
+    if (cmd == "--t4e-isa") {
+      t4e_full = false;
     }
     if (cmd == "--hpc") {
       use_hpc = true;
@@ -226,8 +226,8 @@ int main(int argc, char **argv) {
   // ******************************
   //           INITIATION
   // ******************************
-  if (use_sbe) {
-    sbe_init(sbefile, sbe_full);
+  if (use_t4e) {
+    t4e_init(t4efile, t4e_full);
   }
 
   // ------------------------------
@@ -363,16 +363,16 @@ int main(int argc, char **argv) {
     dut->io_i_clk_2 = CLK_LEVEL(2); 
 
     // ------------------------------
-    //             SBE
+    //              T4E
     // ------------------------------ 
     if (CLK_EDGE_FALL(clk_main)) {
-      if (use_sbe) {
-        sbe_write(dut, sbe_full);
+      if (use_t4e) {
+        t4e_write(dut, t4e_full);
       }
     }
 
     // ------------------------------
-    //             UART
+    //              UART
     // ------------------------------
     if (CLK_EDGE_RISE(clk_main)) {
       // ..............................
@@ -515,8 +515,8 @@ int main(int argc, char **argv) {
   if (use_vcd) {
     cout << "VCD file: " << vcdfile << endl;
   }
-  if (use_sbe) {
-    cout << "SBE file: " << sbefile << endl;
+  if (use_t4e) {
+    cout << "T4E file: " << t4efile << endl;
   } 
 //  cout << "Simulation fast clock cycles (/" << clk_div[0] << "): " << CLK_CYCLE(0) << endl;  
 //  cout << "Simulation main clock cycles (/" << clk_div[clk_main] << "): " << CLK_CYCLE(clk_main) << endl;  
@@ -570,8 +570,8 @@ int main(int argc, char **argv) {
     if (use_vcd) {
       f_log << "  file_vcd: \"" << vcdfile << "\""  << endl;
     }
-    if (use_sbe) {
-      f_log << "  file_sbe: \"" << sbefile << "\""  << endl;
+    if (use_t4e) {
+      f_log << "  file_t4e: \"" << t4efile << "\""  << endl;
     }
     f_log << "  clk_fast_div: " << clk_div[0] << endl; 
     f_log << "  clk_main_div: " << clk_div[clk_main] << endl; 
@@ -595,8 +595,8 @@ int main(int argc, char **argv) {
   // ******************************
   //             CLOSE
   // ******************************
-  if (use_sbe) {
-    sbe_close();
+  if (use_t4e) {
+    t4e_close();
   }
   if (mode == "csv") {
     f_csv.close();

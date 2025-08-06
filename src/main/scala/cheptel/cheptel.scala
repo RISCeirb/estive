@@ -3,7 +3,7 @@
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2025-07-29 05:51:08 pm                                       *
+ * Last Modified: 2025-08-06 03:10:35 pm                                       *
  * Modified By: Mathieu Escouteloup                                            *
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
@@ -51,7 +51,7 @@ class Cheptel (p: CheptelParams) extends Module {
     val o_sim = if (p.isSim) Some(MixedVec((0 until p.nHart) map {
       h => Output(new HartSimBus(p.pHart(h)))
     })) else None
-    val o_sbe = if (p.isSim) Some(Output(Vec(p.nCommit, new SbeBus(p.nHart, p.nAddrBit, p.nInstrBit, p.nDataBit)))) else None    
+    val o_t4e = if (p.isSim) Some(Output(Vec(p.nCommit, new T4eBus(p.nHart, p.nAddrBit, p.nInstrBit, p.nDataBit)))) else None
   })
 
   val m_core = Seq.tabulate(p.nCore) { c =>
@@ -153,7 +153,7 @@ class Cheptel (p: CheptelParams) extends Module {
       io.o_sim.get(v_h) := m_core(c).io.o_sim.get
       v_h = v_h + 1      
       for (cc <- 0 until p.pCore(c).nCommit) {
-        io.o_sbe.get(v_c) := m_core(c).io.o_sbe.get(cc)
+        io.o_t4e.get(v_c) := m_core(c).io.o_t4e.get(cc)
         v_c = v_c + 1
       }
     }

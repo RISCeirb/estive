@@ -3,7 +3,7 @@
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2025-08-04 09:18:17 am                                       *
+ * Last Modified: 2025-08-06 03:11:54 pm                                       *
  * Modified By: Mathieu Escouteloup                                            *
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
@@ -19,7 +19,7 @@ import chisel3._
 import chisel3.util._
 
 import herd.common.bus._
-import herd.common.core.{SbeBus}
+import herd.common.core.{T4eBus}
 import herd.common.mem.milk._
 import herd.common.mem.asram._
 import herd.common.mem.axi4._
@@ -93,7 +93,7 @@ class Estive (p: EstiveParams) extends Module {
     val b_vga = if (p.useVga) Some(new VgaIO()) else None
 
     val o_sim = if (p.isSim) Some(Output(new EstiveSimBus(p))) else None
-    val o_sbe = if (p.isSim) Some(Output(Vec(p.nCommit, new SbeBus(p.nHart, p.nAddrBit, p.nInstrBit, p.nDataBit)))) else None
+    val o_t4e = if (p.isSim) Some(Output(Vec(p.nCommit, new T4eBus(p.nHart, p.nAddrBit, p.nInstrBit, p.nDataBit)))) else None
 
     val o_dbg = if (p.nEthMac > 0) Some(Output(new EthMacDebug())) else None
   })  
@@ -453,7 +453,7 @@ class Estive (p: EstiveParams) extends Module {
 
     for (ce <- 0 until p.nCheptel) {
       for (cc <- 0 until p.pCheptel(ce).nCommit) {
-        io.o_sbe.get(v_c) := m_cheptel(ce).io.o_sbe.get(cc)
+        io.o_t4e.get(v_c) := m_cheptel(ce).io.o_t4e.get(cc)
         v_c = v_c + 1
       }
     }
