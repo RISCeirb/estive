@@ -3,11 +3,11 @@
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2024-11-05 05:48:09 pm
+ * Last Modified: 2025-07-24 07:44:56 am
  * Modified By: Mathieu Escouteloup
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
- * Copyright (c) 2024 HerdWare
+ * Copyright (c) 2025 HerdWare
  * -----                                                                       *
  * Description:                                                                *
  */
@@ -27,26 +27,26 @@
 cout << "------------------------------" << endl; \
 cout << "           HART: " #num "" << endl; \
 cout << "------------------------------" << endl; \
-cout << "Cycles: " << dut->io_o_sim_hart_##num##_hpc_cycle << endl; \
+cout << "Cycle: " << dut->io_o_sim_hart_##num##_hpc_cycle << endl; \
 cout << "Time: " << dut->io_o_sim_hart_##num##_hpc_time << endl; \
-cout << "Retired instructions: " << dut->io_o_sim_hart_##num##_hpc_instret << endl; \
-cout << "ALU instructions: " << dut->io_o_sim_hart_##num##_hpc_alu << endl; \
-cout << "BRU instructions: " << dut->io_o_sim_hart_##num##_hpc_bru << endl; \
-cout << "MUL instructions: " << dut->io_o_sim_hart_##num##_hpc_mul << endl; \
-cout << "DIV instructions: " << dut->io_o_sim_hart_##num##_hpc_div << endl; \
-cout << "Load instructions: " << dut->io_o_sim_hart_##num##_hpc_ld << endl; \
-cout << "Store instructions: " << dut->io_o_sim_hart_##num##_hpc_st << endl; \
-cout << "BR instructions: " << dut->io_o_sim_hart_##num##_hpc_br << endl; \
-cout << "BR forward instructions: " << dut->io_o_sim_hart_##num##_hpc_brfor << endl; \
-cout << "BR backward instructions: " << dut->io_o_sim_hart_##num##_hpc_brback << endl; \
-cout << "JAL instructions: " << dut->io_o_sim_hart_##num##_hpc_jal << endl; \
-cout << "JALR instructions: " << dut->io_o_sim_hart_##num##_hpc_jalr << endl; \
-cout << "CALL instructions: " << dut->io_o_sim_hart_##num##_hpc_call << endl; \
-cout << "RET instructions: " << dut->io_o_sim_hart_##num##_hpc_ret << endl; \
-cout << "Read cycle instructions: " << dut->io_o_sim_hart_##num##_hpc_rdcycle << endl; \
-cout << "Cache flush instructions: " << dut->io_o_sim_hart_##num##_hpc_cflush << endl; \
-cout << "16-bit instructions: " << dut->io_o_sim_hart_##num##_hpc_i16 << endl; \
-cout << "32-bit instructions: " << dut->io_o_sim_hart_##num##_hpc_i32 << endl; \
+cout << "Retired instruction: " << dut->io_o_sim_hart_##num##_hpc_instret << endl; \
+cout << "ALU instruction: " << dut->io_o_sim_hart_##num##_hpc_alu << endl; \
+cout << "BRU instruction: " << dut->io_o_sim_hart_##num##_hpc_bru << endl; \
+cout << "MUL instruction: " << dut->io_o_sim_hart_##num##_hpc_mul << endl; \
+cout << "DIV instruction: " << dut->io_o_sim_hart_##num##_hpc_div << endl; \
+cout << "Load instruction: " << dut->io_o_sim_hart_##num##_hpc_ld << endl; \
+cout << "Store instruction: " << dut->io_o_sim_hart_##num##_hpc_st << endl; \
+cout << "BR instruction: " << dut->io_o_sim_hart_##num##_hpc_br << endl; \
+cout << "BR forward instruction: " << dut->io_o_sim_hart_##num##_hpc_brfor << endl; \
+cout << "BR backward instruction: " << dut->io_o_sim_hart_##num##_hpc_brback << endl; \
+cout << "JAL instruction: " << dut->io_o_sim_hart_##num##_hpc_jal << endl; \
+cout << "JALR instruction: " << dut->io_o_sim_hart_##num##_hpc_jalr << endl; \
+cout << "CALL instruction: " << dut->io_o_sim_hart_##num##_hpc_call << endl; \
+cout << "RET instruction: " << dut->io_o_sim_hart_##num##_hpc_ret << endl; \
+cout << "Read cycle instruction: " << dut->io_o_sim_hart_##num##_hpc_rdcycle << endl; \
+cout << "Cache flush instruction: " << dut->io_o_sim_hart_##num##_hpc_cflush << endl; \
+cout << "16-bit instruction: " << dut->io_o_sim_hart_##num##_hpc_i16 << endl; \
+cout << "32-bit instruction: " << dut->io_o_sim_hart_##num##_hpc_i32 << endl; \
 cout << "0 read port: " << dut->io_o_sim_hart_##num##_hpc_rport0 << endl; \
 cout << "1 read port: " << dut->io_o_sim_hart_##num##_hpc_rport1 << endl; \
 cout << "2 read port: " << dut->io_o_sim_hart_##num##_hpc_rport2 << endl; \
@@ -56,7 +56,7 @@ cout << "Taken BR backward: " << dut->io_o_sim_hart_##num##_hpc_brbacktaken << e
 cout << "Not taken BR: " << dut->io_o_sim_hart_##num##_hpc_brnot << endl; \
 cout << "Not taken BR forward: " << dut->io_o_sim_hart_##num##_hpc_brfornot << endl; \
 cout << "Not taken BR backward: " << dut->io_o_sim_hart_##num##_hpc_brbacknot << endl; \
-cout << "Mispredicted instructions: " << dut->io_o_sim_hart_##num##_hpc_mispred << endl; \
+cout << "Mispredicted instruction: " << dut->io_o_sim_hart_##num##_hpc_mispred << endl; \
 cout << "Mispredicted BR: " << dut->io_o_sim_hart_##num##_hpc_misbr << endl; \
 cout << "Mispredicted BR taken: " << dut->io_o_sim_hart_##num##_hpc_misbrtaken << endl; \
 cout << "Mispredicted BR forward taken: " << dut->io_o_sim_hart_##num##_hpc_misbrfortaken << endl; \
@@ -67,7 +67,7 @@ cout << "Mispredicted BR backward not taken: " << dut->io_o_sim_hart_##num##_hpc
 cout << "Mispredicted JALR: " << dut->io_o_sim_hart_##num##_hpc_misjalr << endl; \
 cout << "Mispredicted CALL: " << dut->io_o_sim_hart_##num##_hpc_miscall << endl; \
 cout << "Mispredicted RET: " << dut->io_o_sim_hart_##num##_hpc_misret << endl; \
-cout << "Partial instructions: " << dut->io_o_sim_hart_##num##_hpc_ipart << endl; \
+cout << "Partial instruction: " << dut->io_o_sim_hart_##num##_hpc_ipart << endl; \
 cout << "Instruction buffer full: " << dut->io_o_sim_hart_##num##_hpc_ifull << endl; \
 cout << "Instruction buffer dead: " << dut->io_o_sim_hart_##num##_hpc_idead << endl; \
 cout << "Wait source dependency: " << dut->io_o_sim_hart_##num##_hpc_waitsrc << endl; \
@@ -75,18 +75,18 @@ cout << "Wait MUL unit: " << dut->io_o_sim_hart_##num##_hpc_waitmul << endl; \
 cout << "Wait DIV unit: " << dut->io_o_sim_hart_##num##_hpc_waitdiv << endl; \
 cout << "Wait data request: " << dut->io_o_sim_hart_##num##_hpc_waitdreq << endl; \
 cout << "Wait data acknowledgement: " << dut->io_o_sim_hart_##num##_hpc_waitdack << endl; \
-cout << "Empty buffer for misaligned instructions: " << dut->io_o_sim_hart_##num##_hpc_eimisalign << endl; \
+cout << "Empty buffer for misaligned instruction: " << dut->io_o_sim_hart_##num##_hpc_eimisalign << endl; \
 cout << "Empty fetch port: " << dut->io_o_sim_hart_##num##_hpc_efetch << endl; \
 cout << "Empty commit port: " << dut->io_o_sim_hart_##num##_hpc_ecommit << endl; \
-cout << "L1I hits: " << dut->io_o_sim_hart_##num##_hpc_l1ihit << endl; \
-cout << "L1I misses: " << dut->io_o_sim_hart_##num##_hpc_l1imiss << endl; \
-cout << "L1I prefetches: " << dut->io_o_sim_hart_##num##_hpc_l1ipftch << endl; \
-cout << "L1D hits: " << dut->io_o_sim_hart_##num##_hpc_l1dhit << endl; \
-cout << "L1D misses: " << dut->io_o_sim_hart_##num##_hpc_l1dmiss << endl; \
-cout << "L1D prefetches: " << dut->io_o_sim_hart_##num##_hpc_l1dpftch << endl; \
-cout << "L2 hits: " << dut->io_o_sim_hart_##num##_hpc_l2hit << endl; \
-cout << "L2 misses: " << dut->io_o_sim_hart_##num##_hpc_l2miss << endl; \
-cout << "L2 prefetches: " << dut->io_o_sim_hart_##num##_hpc_l2pftch << endl; \
+cout << "L1I hit: " << dut->io_o_sim_hart_##num##_hpc_l1ihit << endl; \
+cout << "L1I miss: " << dut->io_o_sim_hart_##num##_hpc_l1imiss << endl; \
+cout << "L1I prefetch: " << dut->io_o_sim_hart_##num##_hpc_l1ipftch << endl; \
+cout << "L1D hit: " << dut->io_o_sim_hart_##num##_hpc_l1dhit << endl; \
+cout << "L1D miss: " << dut->io_o_sim_hart_##num##_hpc_l1dmiss << endl; \
+cout << "L1D prefetch: " << dut->io_o_sim_hart_##num##_hpc_l1dpftch << endl; \
+cout << "L2 hit: " << dut->io_o_sim_hart_##num##_hpc_l2hit << endl; \
+cout << "L2 miss: " << dut->io_o_sim_hart_##num##_hpc_l2miss << endl; \
+cout << "L2 prefetch: " << dut->io_o_sim_hart_##num##_hpc_l2pftch << endl; \
 cout << "------------------------------" << endl; \
 cout << endl;
 

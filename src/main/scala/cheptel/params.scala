@@ -3,7 +3,7 @@
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2025-03-07 03:43:05 pm                                       *
+ * Last Modified: 2025-08-10 09:04:42 am                                       *
  * Modified By: Mathieu Escouteloup                                            *
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
@@ -21,31 +21,19 @@ import chisel3.util._
 import herd.common.core._
 import herd.common.gen._
 import herd.common.mem.milk._
-import herd.core.betizu._
 import herd.core.aubrac._
+import herd.core.betizu._
 import herd.core.salers._
 
 
+// ******************************
+//           PARAMETERS
+// ******************************
 trait CheptelParams extends GenParams {      
-  // ******************************
-  //             CORE
-  // ******************************
-  def pBetizu: Array[BetizuParams]
-  def pAubrac: Array[AubracParams]
-  def pSalers: Array[SalersParams]
-  def pCore: Array[CoreParams] = {
-    var pc: Array[CoreParams] = Array()
-    for (ps <- pSalers) {
-      pc = pc :+ ps
-    }
-    for (pa <- pAubrac) {
-      pc = pc :+ pa
-    }
-    for (pb <- pBetizu) {
-      pc = pc :+ pb
-    }
-    return pc
-  }
+  // ------------------------------
+  //              CORE
+  // ------------------------------
+  def pCore: Array[CoreParams]
   def pHart: Array[CoreParams] = {
     var ph: Array[CoreParams] = Array()
     for (pc <- pCore) {
@@ -56,10 +44,41 @@ trait CheptelParams extends GenParams {
     return ph
   }
   
-  def nBetizu: Int = pBetizu.size
-  def nAubrac: Int = pAubrac.size
-  def nSalers: Int = pSalers.size
+  def nBetizu: Int = {
+    var n: Int = 0
+    for (pc <- pCore) {
+      if (pc.name == "Betizu") {
+        n = n + 1
+      }
+    }
+    return n
+  }
+  def nAubrac: Int = {
+    var n: Int = 0
+    for (pc <- pCore) {
+      if (pc.name == "Aubrac") {
+        n = n + 1
+      }
+    }
+    return n
+  }
+  def nSalers: Int = {
+    var n: Int = 0
+    for (pc <- pCore) {
+      if (pc.name == "Salers") {
+        n = n + 1
+      }
+    }
+    return n
+  }
   def nCore: Int = pCore.size
+  def nIdHart: Array[String] = {
+    var a: Array[String] = Array()
+    for (pc <- pCore) {
+      a = Array.concat(a, pc.nIdHart)     
+    }
+    return a
+  }
   def nHart: Int = pHart.size
   def nContext: Int = {
     var x: Int = 0
@@ -79,9 +98,9 @@ trait CheptelParams extends GenParams {
   }
   def nMPort: Int = pMPort.size
 
-  // ******************************
-  //            GLOBAL
-  // ******************************
+  // ------------------------------
+  //             GLOBAL
+  // ------------------------------
   def isSim: Boolean = {
     var sim: Boolean = false
     for (c <- 0 until nCore) {
@@ -126,6 +145,36 @@ trait CheptelParams extends GenParams {
     }
     return co
   }  
+
+  def nIhcInHart: Array[Int] = {
+    var a: Array[Int] = Array()
+    for (pc <- pCore) {
+      a = Array.concat(a, pc.nIhcInHart)
+    }
+    return a
+  }
+  def pIhcIn: Array[Array[IhcLinkParams]] = {
+    var a: Array[Array[IhcLinkParams]] = Array()
+    for (pc <- pCore) {
+      a = Array.concat(a, pc.pIhcIn)
+    }
+    return a
+  }
+  def nIhcOutHart: Array[Int] = {
+    var a: Array[Int] = Array()
+    for (pc <- pCore) {
+      a = Array.concat(a, pc.nIhcOutHart)
+    }
+    return a
+  }
+  def pIhcOut: Array[Array[IhcLinkParams]] = {
+    var a: Array[Array[IhcLinkParams]] = Array()
+    for (pc <- pCore) {
+      a = Array.concat(a, pc.pIhcOut)
+    }
+    return a
+  }
+  
   def nIrqBusBit: Int = {
     var bit: Int = 0
     for (c <- 0 until nCore) {
@@ -140,34 +189,50 @@ trait CheptelParams extends GenParams {
   //            GENERIC
   // ******************************
   def useHw: Boolean = {
-    var use: Boolean = false
+    var v_use: Boolean = false
     for (c <- 0 until nCore) {
       if (pCore(c).useHw) {
-        use = true
+        v_use = true
       }
     }
-    return use 
+    return v_use
   }
   def hasPlow: String = {
-    var has: String = "NO"
+    var v_has: String = "NO"
     for (c <- 0 until nCore) {
-      if ((has == "NOPIPE") || (pCore(c).hasPlow == "NOPIPE")) {
-        has = "NOPIPE"
-      } else if ((has == "DUAL") || (pCore(c).hasPlow == "DUAL")) {
-        has = "DUAL"
+      if ((v_has == "NOPIPE") || (pCore(c).hasPlow == "NOPIPE")) {
+        v_has = "NOPIPE"
+      } else if ((v_has == "DUAL") || (pCore(c).hasPlow == "DUAL")) {
+        v_has = "DUAL"
       } else {
-        has = "NO"
+        v_has = "NO"
       }
     }
-    has
+    return v_has
   }
 }
 
+// ******************************
+//             CONFIG
+// ******************************
 case class CheptelConfig (  
-  // ******************************
-  //             CORE
-  // ******************************
-  pBetizu: Array[BetizuParams],
-  pAubrac: Array[AubracParams],
-  pSalers: Array[SalersParams]
+  // ------------------------------
+  //              CORE
+  // ------------------------------
+  pCore: Array[CoreParams]
 ) extends CheptelParams
+
+// ******************************
+//             OBJECT
+// ******************************
+object CheptelConfig {
+  def apply(
+    pCore: Array[CoreParams] = Array(
+      AubracConfig.Default
+    )
+  ): CheptelConfig = new CheptelConfig(
+    pCore = pCore
+  )
+
+  def Default: CheptelParams = CheptelConfig()
+}

@@ -344,7 +344,6 @@ project/target
 output
 vunit_out
 .bsp
-sim/
 *.elf
 *.hex
 *.list
@@ -356,6 +355,9 @@ fpga/*
 !fpga/src
 fpga/src/gen
 .draft/
+sim/hw/
+src/main/scala/config
+src/test/scala/config
 
 # Visual Code
 .vscode/

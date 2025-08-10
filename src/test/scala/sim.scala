@@ -3,12 +3,12 @@
  * Created Date: 2024-03-28 07:46:20 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2024-09-04 08:30:59 pm                                       *
+ * Last Modified: 2025-08-06 03:09:57 pm                                       *
  * Modified By: Mathieu Escouteloup                                            *
  * Email: mathieu.escouteloup@ims-bordeaux.com                                 *
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
- * Copyright (c) 2024 HerdWare                                                 *
+ * Copyright (c) 2025 HerdWare                                                 *
  * -----                                                                       *
  * Description:                                                                *
  */
@@ -21,7 +21,7 @@ import chisel3.util._
 import chisel3.util.random._
 
 import herd.common.bus._
-import herd.common.core.{SbeBus}
+import herd.common.core.{T4eBus}
 import herd.io.periph.uart.{UartParams, UartConfig}
 import herd.io.periph.uart.{UartIO, UartStatusBus, UartConfigBus, UartPortIO, Uart}
 import herd.io.periph.ps2.{Ps2IO}
@@ -33,11 +33,16 @@ import herd.io.display.vga.{VgaIO, RES}
 
 
 class Sim (p: EstiveParams) extends Module {
-  def pHostUart: UartParams = new UartConfig (
+  def pHostUart: UartParams = UartConfig (
     isSim = true,
+    
     nDataByte = 8,
+
     useMMap = false,
-    nBufferDepth = 8
+    nMMapOffset = "",
+
+    nBufferDepth = 8,
+    nFilter = 0
   )
 
   val io = IO(new Bundle {
@@ -69,7 +74,7 @@ class Sim (p: EstiveParams) extends Module {
     val b_host_uart_port = Vec(p.nUart, new UartPortIO(p, 8))
 
     val o_sim = Output(new EstiveSimBus(p))
-    val o_sbe = Output(Vec(p.nCommit, new SbeBus(p.nHart, p.nAddrBit, p.nInstrBit, p.nDataBit)))
+    val o_t4e = Output(Vec(p.nCommit, new T4eBus(p.nHart, p.nAddrBit, p.nInstrBit, p.nDataBit)))
   })
 
   // ******************************
@@ -124,16 +129,16 @@ class Sim (p: EstiveParams) extends Module {
   // ------------------------------
   //             ASRAM
   // ------------------------------
-  if (p.useASram) {
-    val w_long = LFSR(128, seed= Option(BigInt("fedcba9876543210", 16)))    
+  for (as <- 0 until p.nMilkASram) {
+    val w_long = LFSR(128, seed= Option(BigInt("fedcba9876543210", 16)))   
 
-    m_estive.io.b_asram.get.data.in := w_long
+    m_estive.io.b_asram(as).data.in := w_long
   }
 
   // ------------------------------
   //             AXI4
   // ------------------------------
-  if (p.useAxi4) {
+  for (a4 <- 0 until p.nMilkAxi4) {
     val r_ar_ready = RegInit(0.B)
     val r_aw_ready = RegInit(0.B)
     val r_dw_ready = RegInit(0.B)
@@ -142,38 +147,36 @@ class Sim (p: EstiveParams) extends Module {
 
     w_long := "hfedcba9876543210".U
 
-    r_ar_ready := m_estive.io.b_axi4.get.ar.valid
-    r_aw_ready := m_estive.io.b_axi4.get.aw.valid
-    r_dw_ready := m_estive.io.b_axi4.get.dw.valid
+    r_ar_ready := m_estive.io.b_axi4(a4).ar.valid
+    r_aw_ready := m_estive.io.b_axi4(a4).aw.valid
+    r_dw_ready := m_estive.io.b_axi4(a4).dw.valid
 
-    m_estive.io.b_axi4.get := DontCare
+    m_estive.io.b_axi4(a4) := DontCare
 
-    m_estive.io.b_axi4.get.ar.ready := r_ar_ready
-    m_estive.io.b_axi4.get.dr.valid := true.B
-    m_estive.io.b_axi4.get.dr.data := w_long
-    m_estive.io.b_axi4.get.aw.ready := r_aw_ready
-    m_estive.io.b_axi4.get.dw.ready := r_dw_ready
-    m_estive.io.b_axi4.get.bw.valid := true.B
+    m_estive.io.b_axi4(a4).ar.ready := r_ar_ready
+    m_estive.io.b_axi4(a4).dr.valid := true.B
+    m_estive.io.b_axi4(a4).dr.data := w_long
+    m_estive.io.b_axi4(a4).aw.ready := r_aw_ready
+    m_estive.io.b_axi4(a4).dw.ready := r_dw_ready
+    m_estive.io.b_axi4(a4).bw.valid := true.B
   }
 
   // ------------------------------
   //              MIG
   // ------------------------------
-  if (p.useMig) {
+  for (m <- 0 until p.nMilkMig) {
     val r_mig_read = RegInit(0.U(3.W))
 
-    m_estive.io.clk_mig.get := clock
-    m_estive.io.rst_mig.get := reset
+    m_estive.io.clk_mig(m) := clock
+    m_estive.io.rst_mig(m) := reset
 
-    m_estive.io.b_mig.get.req.ready := true.B
-    m_estive.io.b_mig.get.write.ready := true.B
-    m_estive.io.b_mig.get.read.valid := (r_mig_read === 0.U)
-    m_estive.io.b_mig.get.read.end := true.B
-    m_estive.io.b_mig.get.read.data := "h1010101010101010fedcba9876543210".U
+    m_estive.io.b_mig(m).req.ready := true.B
+    m_estive.io.b_mig(m).write.ready := true.B
+    m_estive.io.b_mig(m).read.valid := (r_mig_read === 0.U)
+    m_estive.io.b_mig(m).read.end := true.B
+    m_estive.io.b_mig(m).read.data := "h1010101010101010fedcba9876543210".U
 
     r_mig_read := r_mig_read + 1.U
-
-    dontTouch(m_estive.io.b_mig.get)
   }
 
   // ******************************
@@ -200,23 +203,24 @@ class Sim (p: EstiveParams) extends Module {
   dontTouch(io.i_clk)
   io.o_sim := m_estive.io.o_sim.get
 
-  // PS/2 Keyboard
   if (p.nPs2Keyboard > 0) {
     dontTouch(m_estive.io.b_ps2_kb)
   }
 
-  // ASRAM
-  if (p.useASram) {
-    dontTouch(m_estive.io.b_asram.get)
+  if (p.nMilkASram > 0) {
+    dontTouch(m_estive.io.b_asram)
   }
 
-  // AXI4
-  if (p.useAxi4) {
-    dontTouch(m_estive.io.b_axi4.get)
+  if (p.nMilkAxi4 > 0) {
+    dontTouch(m_estive.io.b_axi4)
+  }
+
+  if (p.nMilkMig > 0) {
+    dontTouch(m_estive.io.b_mig)
   }
 
   // ------------------------------
   //       EXECUTION TRACKER
   // ------------------------------
-  io.o_sbe := m_estive.io.o_sbe.get  
+  io.o_t4e := m_estive.io.o_t4e.get  
 }

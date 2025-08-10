@@ -3,11 +3,11 @@
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2024-12-04 09:16:15 am                                       *
+ * Last Modified: 2025-07-08 10:07:20 pm                                       *
  * Modified By: Mathieu Escouteloup                                            *
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
- * Copyright (c) 2024 HerdWare                                                 *
+ * Copyright (c) 2025 HerdWare                                                 *
  * -----                                                                       *
  * Description:                                                                *
  */
@@ -25,9 +25,7 @@ import herd.common.core.{HartSimBus}
 //           SIMULATION
 // ******************************
 class EstiveSimBus (p: EstiveParams) extends Bundle {
-  val hart = MixedVec(
-    for (ph <- p.pHart) yield {
-      new HartSimBus(ph)
-    }
-  )
+  val hart = MixedVec((0 until p.nHart) map {
+    h => new HartSimBus(p.pHart(h))
+  })
 }           

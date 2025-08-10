@@ -3,7 +3,7 @@
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2025-03-07 03:43:21 pm                                       *
+ * Last Modified: 2025-08-10 09:04:27 am                                       *
  * Modified By: Mathieu Escouteloup                                            *
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
@@ -26,35 +26,39 @@ import herd.common.mem.axi4._
 import herd.common.mem.asram._
 import herd.common.mem.mig._
 import herd.common.mem.ram._
+import herd.io.core.pma.{PmaInitParams,PmaInitConfig}
 import herd.io.pltf._
+import herd.io.pltf.plic._
+import herd.io.pltf.swirq._
 import herd.io.dma._
 import herd.io.display._
+import herd.io.periph._
+import herd.io.periph.advtimer.{AdvTimerAbs}
+import herd.io.periph.eth.{EthMacAbs}
+import herd.io.periph.gpio32.{Gpio32Abs}
+import herd.io.periph.i2c.{I2cAbs}
+import herd.io.periph.ps2.{Ps2KeyboardAbs}
+import herd.io.periph.rorng.{RORngAbs}
+import herd.io.periph.scan7s.{Scan7sAbs}
+import herd.io.periph.spi.{SpiAbs}
+import herd.io.periph.timer.{TimerAbs}
+import herd.io.periph.uart.{UartAbs}
+import herd.io.periph.d32.{D32Abs}
 
 
+// ******************************
+//           PARAMETERS
+// ****************************** 
 trait EstiveParams extends GenParams {    
-  // ******************************
-  //            COMMON
-  // ****************************** 
   // ------------------------------
-  //            GLOBAL
-  // ------------------------------
+  //             COMMON
+  // ------------------------------ 
   def isSim: Boolean  
   def hasSimMem: Boolean
 
-  def pcBoot: String
-
   // ------------------------------
-  //          CORE MAPPING
-  // ------------------------------
-  def nIOCoreAddrBase: String
-  def nScratchMemAddrBase: String
-  def nScratchMemByte: String
-  def nUnCacheAddrBase: String
-  def nUnCacheByte: String
-
-  // ******************************
   //            CHEPTEL            
-  // ******************************
+  // ------------------------------
   def pCheptel: Array[CheptelParams]
   def nCheptel: Int = pCheptel.size
   def pCore: Array[CoreParams] = {
@@ -65,6 +69,13 @@ trait EstiveParams extends GenParams {
     return pc
   }
   def nCore: Int = pCore.size
+  def nIdHart: Array[String] = {
+    var a: Array[String] = Array()
+    for (pc <- pCore) {
+      a = Array.concat(a, pc.nIdHart)     
+    }
+    return a
+  }
   def pHart: Array[CoreParams] = {
     var ph: Array[CoreParams] = Array()
     for (ce <- 0 until nCheptel) {
@@ -90,9 +101,9 @@ trait EstiveParams extends GenParams {
   }
   def nMPort: Int = pMPort.size
 
-  // ******************************
-  //            GLOBAL
-  // ******************************
+  // ------------------------------
+  //             GLOBAL
+  // ------------------------------
   def nAddrBit: Int = {
     var bit: Int = 0
     for (ce <- 0 until nCheptel) {
@@ -128,117 +139,117 @@ trait EstiveParams extends GenParams {
     return co
   }
 
-  // ******************************
+  def nIhcInHart: Array[Int] = {
+    var a: Array[Int] = Array()
+    for (ce <- pCheptel) {
+      a = Array.concat(a, ce.nIhcInHart)
+    }
+    return a
+  }
+  def pIhcIn: Array[Array[IhcLinkParams]] = {
+    var a: Array[Array[IhcLinkParams]] = Array()
+    for (ce <- pCheptel) {
+      a = Array.concat(a, ce.pIhcIn)
+    }
+    return a
+  }
+  def nIhcOutHart: Array[Int] = {
+    var a: Array[Int] = Array()
+    for (ce <- pCheptel) {
+      a = Array.concat(a, ce.nIhcOutHart)
+    }
+    return a
+  }
+  def pIhcOut: Array[Array[IhcLinkParams]] = {
+    var a: Array[Array[IhcLinkParams]] = Array()
+    for (ce <- pCheptel) {
+      a = Array.concat(a, ce.pIhcOut)
+    }
+    return a
+  }
+
+  // ------------------------------
   //            GENERIC
-  // ******************************
+  // ------------------------------
   def useHw: Boolean = {
-    var use: Boolean = false
+    var v_use: Boolean = false
     for (ce <- 0 until nCheptel) {
       if (pCheptel(ce).useHw) {
-        use = true
+        v_use = true
       }
     }
-    return use 
+    return v_use
   }
   def hasPlow: String = {
-    var has: String = "NO"
+    var v_has: String = "NO"
     for (c <- 0 until nCore) {
-      if ((has == "NOPIPE") || (pCore(c).hasPlow == "NOPIPE")) {
-        has = "NOPIPE"
-      } else if ((has == "DUAL") || (pCore(c).hasPlow == "DUAL")) {
-        has = "DUAL"
+      if ((v_has == "NOPIPE") || (pCore(c).hasPlow == "NOPIPE")) {
+        v_has = "NOPIPE"
+      } else if ((v_has == "DUAL") || (pCore(c).hasPlow == "DUAL")) {
+        v_has = "DUAL"
       } else {
-        has = "NO"
+        v_has = "NO"
       }
     }
-    has
+    return v_has
   }
 
-  // ******************************
+  // ------------------------------
   //              DMA
-  // ******************************
-  def useDma: Boolean
-  def nDmaAddrBase: String
-  def nDmaByte: Int
-  def nDmaMilkDepth: Int
-  def nDmaBufferDepth: Int
+  // ------------------------------
+  def aDma: Array[DmaAbs]
+  def nDma: Int = aDma.size
+  def pDma: Array[DmaParams] = {
+    var v_pd: Array[DmaParams] = Array()
 
-  def pDmaMilk: MilkParams = new MilkConfig(
-    isSim = isSim,
+    for (pd <- 0 until nDma) {
+      v_pd = v_pd :+ DmaConfig (
+        isSim = isSim,
 
-    readOnly = false,
-    nHart = nHart,
-    nAddrBit = nAddrBit,
-    useAmo = false,
-    nDataByte = nDmaByte,
+        nAddrBit = nAddrBit,
 
-    useHw = useHw,
-    hasPlow = hasPlow
-  )
+        useHw = useHw,
+        hasPlow = hasPlow,
 
-  def pDma: DmaParams = new DmaConfig (
-    pMilk = pDmaMilk,
-    pPort = Array(pBus),
+        pAbs = aDma(pd)
+      )
+    }
 
-    nAddrBase = nDmaAddrBase,
+    return v_pd
+  }
 
-    useHw = useHw,
-    hasPlow = hasPlow,
-
-    useReqReg = true,
-    nSpi = nSpi,
-    nMilkDepth = nDmaMilkDepth,
-    nBufferDepth = nDmaBufferDepth
-  ) 
-
-  // ******************************
+  // ------------------------------
   //            DISPLAY
-  // ******************************
-  def useDisplay: Boolean
-  def nDisplayAddrBase: String
-  def nDisplayDataByte: Int
-  def nDisplayMilkDepth: Int
+  // ------------------------------
+  def aDisplay: DisplayAbs
+  def useDisplay: Boolean = (aDisplay != null)
+  def pDisplay: DisplayParams = {
+    if (useDisplay) {
+      DisplayConfig (
+        pPort = Array(pBus),
+
+        isSim = isSim,
+
+        nAddrBit = nAddrBit,
+
+        pAbs = aDisplay
+      )
+    } else {
+      null
+    }
+  }
   def useVga: Boolean = useDisplay
-  def hasDisplayVgaRes: Array[String]
-  def nDisplayVgaDepth: Int
 
-  def pDisplayMilk: MilkParams = new MilkConfig(
-    isSim = isSim,
-
-    readOnly = true,
-    nHart = 1,
-    nAddrBit = nAddrBit,
-    useAmo = false,
-    nDataByte = nDisplayDataByte,
-
-    useHw = false,
-    hasPlow = "NO"
-  )
-
-  def pDisplay: DisplayParams = new DisplayConfig (
-    pMilk = pDisplayMilk,
-    pPort = Array(pBus),
-
-    nAddrBase = nDisplayAddrBase,
-
-    useHw = useHw,
-
-    useReqReg = true,
-    nVdmaMemFifoDepth = nDisplayMilkDepth,
-    hasVgaRes = hasDisplayVgaRes,
-    nVgaBufferDepth = nDisplayVgaDepth,
-    nVgaBufferSync = 2
-  ) 
-
-  // ******************************
+  // ------------------------------
   //              BUS
-  // ******************************
+  // ------------------------------
   def pBPort: Array[MilkParams] = {
     var pb = Array[MilkParams]()
 
-    if (useDma) {
-      pb = pb :+ pDmaMilk
-      pb = pb :+ pDmaMilk
+    for (d <- 0 until nDma) {
+      pb = pb :+ pDma(d).pMilk
+      pb = pb :+ pDma(d).pMilk
+
     }
     pb = Array.concat(pb, pMPort)
 
@@ -247,11 +258,28 @@ trait EstiveParams extends GenParams {
   def nBPort: Int = pBPort.size
   def pBus: MilkParams = MILK.node(pBPort)
 
-  // ******************************
-  //              I/Os
-  // ******************************
-  def pIOPltf: Array[IOPltfParams]
-  def nIOPltf: Int = pIOPltf.size
+  // ------------------------------
+  //              I/O
+  // ------------------------------
+  def aIOPltf: Array[IOPltfAbs]
+  def nIOPltf: Int = aIOPltf.size
+  def pIOPltf: Array[IOPltfParams] = {
+    var v_piop: Array[IOPltfParams] = Array()
+
+    for (iop <- 0 until nIOPltf) {
+      v_piop = v_piop :+ IOPltfConfig (
+        pPort = Array(pBus),
+
+        isSim = isSim,
+
+        nContext = nContext,
+        nAddrBit = nAddrBit,
+
+        pAbs = aIOPltf(iop)
+      )
+    }
+    return v_piop
+  }
 
   def nIrqBusBit: Int = {
     var bit: Int = 0
@@ -296,97 +324,85 @@ trait EstiveParams extends GenParams {
   }
   
   def nGpio32: Int = {
-    var g32: Int = 0
+    var v_g32: Int = 0
 
     for (pio <- pIOPltf) {
-      g32 = g32 + pio.nGpio32
+      v_g32 = v_g32 + pio.nGpio32
     }
 
-    return g32
-  }
-  
-  def nGpio: Int = {
-    var g: Int = 0
-
-    for (pio <- pIOPltf) {
-      g = g + pio.nGpio
-    }
-
-    return g
+    return v_g32
   }
   
   def nSpi: Int = {
-    var s: Int = 0
+    var v_s: Int = 0
 
     for (pio <- pIOPltf) {
-      s = s + pio.nSpi
+      v_s = v_s + pio.nSpi
     }
 
-    return s
-  }
-  
+    return v_s
+  }  
   def nSpiSlave: Array[Int] = {
-    var slave: Array[Int] = Array()
+    var v_slave: Array[Int] = Array()
 
     for (pio <- pIOPltf) {
-      for (s <- 0 until pio.nSpi) {
-        slave = slave :+ pio.nSpiSlave(s)
+      for (ps <- pio.pSpi) {
+        v_slave = v_slave :+ ps.nSlave
       }
     }
 
-    return slave
+    return v_slave
   }
   
   def nUart: Int = {
-    var u: Int = 0
+    var v_u: Int = 0
 
     for (pio <- pIOPltf) {
-      u = u + pio.nUart
+      v_u = v_u + pio.nUart
     }
 
-    return u
+    return v_u
   }
   
   def nI2c: Int = {
-    var i: Int = 0
+    var v_i: Int = 0
 
     for (pio <- pIOPltf) {
-      i = i + pio.nI2c
+      v_i = v_i + pio.nI2c
     }
 
-    return i
-  }
-  
+    return v_i
+  }  
   def nI2cChannel: Array[Int] = {
-    var target: Array[Int] = Array()
+    var v_ic: Array[Int] = Array()
 
     for (pio <- pIOPltf) {
-      for (i <- 0 until pio.nI2c) {
-        target = target :+ pio.nI2cChannel(i)
+      for (pi <- pio.pI2c) {
+        v_ic = v_ic :+ pi.nChannel
       }
     }
 
-    return target
+    return v_ic
   }
   
   def nScan7s: Int = {
-    var s7: Int = 0
+    var v_s7: Int = 0
 
     for (pio <- pIOPltf) {
-      s7 = s7 + pio.nScan7s
+      v_s7 = v_s7 + pio.nScan7s
     }
 
-    return s7
+    return v_s7
   }
   
   def nPs2Keyboard: Int = {
-    var pk: Int = 0
+    var v_pk: Int = 0
 
     for (pio <- pIOPltf) {
-      pk = pk + pio.nPs2Keyboard
+      v_pk = v_pk + pio.nPs2Keyboard
     }
 
-    return pk
+    return v_pk
   }
   
   def nEthMac: Int = {
@@ -400,315 +416,375 @@ trait EstiveParams extends GenParams {
   }
   
   def nD32: Int = {
-    var d32: Int = 0
+    var v_d32: Int = 0
 
     for (pio <- pIOPltf) {
-      d32 = d32 + pio.nD32
+      v_d32 = v_d32 + pio.nD32
     }
 
-    return d32
+    return v_d32
   }
 
-  // ******************************
+  // ------------------------------
   //           INTERFACE
-  // ******************************
   // ------------------------------
+  def aIntf: Array[MilkIntfAbs]
+
+  // ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
   //             ASRAM
+  // ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  def aMilkASram: Array[MilkASramAbs] = {
+    var v_aas = Array[MilkASramAbs]()
+
+    for (ai <- aIntf) {
+      if (ai.name == "MilkASram") {
+        v_aas = v_aas :+ ai.asInstanceOf[MilkASramAbs]
+      }
+    }
+
+    return v_aas
+  }
+  def nMilkASram: Int = aMilkASram.size
+  def pMilkASram: Array[MilkASramParams] = {
+    var v_pas: Array[MilkASramParams] = Array()
+
+    for (as <- 0 until nMilkASram) {
+      v_pas = v_pas :+ MilkASramConfig (
+        pPort = Array(pBus),
+
+        pAbs = aMilkASram(as)
+      )
+    }
+
+    return v_pas
+  }
+  def pASram: Array[ASramParams] = {
+    var v_pas: Array[ASramParams] = Array()
+
+    for (as <- 0 until nMilkASram) {
+      v_pas = v_pas :+ pMilkASram(as).pASram
+    }
+
+    return v_pas
+  }
+
+  // ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  //             AXI4
+  // ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  def aMilkAxi4: Array[MilkAxi4Abs] = {
+    var v_aa4 = Array[MilkAxi4Abs]()
+
+    for (ai <- aIntf) {
+      if (ai.name == "MilkAxi4") {
+        v_aa4 = v_aa4 :+ ai.asInstanceOf[MilkAxi4Abs]
+      }
+    }
+
+    return v_aa4
+  }
+  def nMilkAxi4: Int = aMilkAxi4.size
+  def pMilkAxi4: Array[MilkAxi4Params] = {
+    var v_pa4: Array[MilkAxi4Params] = Array()
+
+    for (a4 <- 0 until nMilkAxi4) {
+      v_pa4 = v_pa4 :+ MilkAxi4Config (
+        pPort = Array(pBus),
+
+        pAbs = aMilkAxi4(a4)
+      )
+    }
+
+    return v_pa4
+  }
+  def pAxi4: Array[Axi4Params] = {
+    var v_pa4: Array[Axi4Params] = Array()
+
+    for (a4 <- 0 until nMilkAxi4) {
+      v_pa4 = v_pa4 :+ pMilkAxi4(a4).pAxi4
+    }
+
+    return v_pa4
+  }
+
+  // ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  //              MIG
+  // ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  def aMilkMig: Array[MilkMigAbs] = {
+    var v_am = Array[MilkMigAbs]()
+
+    for (ai <- aIntf) {
+      if (ai.name == "MilkMig") {
+        v_am = v_am :+ ai.asInstanceOf[MilkMigAbs]
+      }
+    }
+
+    return v_am
+  }
+  def nMilkMig: Int = aMilkMig.size
+  def pMilkMig: Array[MilkMigParams] = {
+    var v_pm: Array[MilkMigParams] = Array()
+
+    for (m <- 0 until nMilkMig) {
+      v_pm = v_pm :+ MilkMigConfig (
+        pPort = if ((m == 0) && useDisplay) {
+          Array(pBus, pDisplay.pMilk)
+        } else {
+          Array(pBus)
+        },
+
+        pAbs = aMilkMig(m)
+      )
+    }
+
+    return v_pm
+  }
+  def pMig: Array[MigParams] = {
+    var v_pm: Array[MigParams] = Array()
+
+    for (m <- 0 until nMilkMig) {
+      v_pm = v_pm :+ pMilkMig(m).pMig
+    }
+
+    return v_pm
+  }
+
   // ------------------------------
-  def useASram: Boolean
-  def nASramAddrBase: String
-  def nASramByte: String
+  //            MEMORY
+  // ------------------------------
+  def aMem: Array[MilkRamAbs]
+  def nMem: Int = aMem.size
+  def pMem: Array[MilkRamParams] = {
+    var v_pm: Array[MilkRamParams] = Array()
 
-  def pMilkASram: MilkASramParams = new MilkASramConfig (
-    pPort = Array(pBus),
+    for (m <- 0 until nMem) {
+      v_pm = v_pm :+ MilkRamConfig (
+        pPort = Array(pBus, pBus),
 
-    nAddrBase = nASramAddrBase,
-    nByte = nASramByte,
+        isSim = isSim,
+        hasSimRam = hasSimMem,
 
+        useHw = useHw,
+        hasPlow = hasPlow,
+
+        pAbs = aMem(m)
+      )
+    }
+
+    return v_pm
+  }
+
+  // ------------------------------
+  //          INTERCONNECT
+  // ------------------------------
+  def pBusCross: MilkCrossbarParams = new MilkCrossbarConfig (
+    pMaster = pBPort,
+    useRound = true,
+    useMem = true,
+    pMem = {
+      var v_pm = Array[MilkMemParams]()
+      for (m <- 0 until nMem) {
+        v_pm = v_pm :+ pMem(m)
+        v_pm = v_pm :+ pMem(m)
+      }
+      for (iop <- 0 until nIOPltf) {
+        v_pm = v_pm :+ pIOPltf(iop)
+      }
+      if (useDisplay) {
+        v_pm = v_pm :+ pDisplay
+      }
+      for (d <- 0 until nDma) {
+        v_pm = v_pm :+ pDma(d)
+      }
+      for (as <- 0 until nMilkASram) {
+        v_pm = v_pm :+ pMilkASram(as)
+      }
+      for (a4 <- 0 until nMilkAxi4) {
+        v_pm = v_pm :+ pMilkAxi4(a4)
+      }
+      for (m <- 0 until nMilkMig) {
+        v_pm = v_pm :+ pMilkMig(m)
+      }
+      v_pm
+    },
+    nDefault = 0,
+    nBus = 0,
+
+    isSim = isSim,
+    
     useHw = useHw,
     hasPlow = hasPlow,
 
-    nASramDataBit = 8,
-    nASramReqDepth = 2,
-    nASramOpDepth = 2,
-    nASramReadDepth = 2  
-  )
-
-  def pASram: ASramParams = pMilkASram.pASram
-
-  // ------------------------------
-  //             AXI4
-  // ------------------------------
-  def useAxi4: Boolean
-  def nAxi4AddrBase: String
-  def nAxi4Byte: String
-
-  def pMilkAxi4: MilkAxi4Params = new MilkAxi4Config (
-    pPort     = Array(pBus)   ,
-
-    nAddrBase = nAxi4AddrBase ,
-    nByte = nAxi4Byte         ,
-
-    useHw = useHw             ,
-    hasPlow = hasPlow         ,
-
-    nDepth = 4
-  )
-
-  def pAxi4: Axi4Params = pMilkAxi4.pAxi4
-
-  // ------------------------------
-  //              MIG
-  // ------------------------------
-  def useMig: Boolean
-  def nMigAddrBase: String
-  def nMigByte: String
-  def nMigDataByte: Int
-  def nMigReqFifoDepth: Int
-  def nMigAckFifoDepth: Int
-  def nMigReadFifoDepth: Int
-
-  def pMilkMig: MilkMigParams = new MilkMigConfig (
-    pPort = if (useDisplay) {
-      Array(pBus, pDisplayMilk)      
-    } else {
-      Array(pBus)
-    }                                   ,
-
-    nAddrBase = nMigAddrBase            ,
-    nByte = nMigByte                    ,
-    nDataByte = nMigDataByte            ,
-
-    useHw = useHw                       ,
-    hasPlow = hasPlow                   ,
-
-    nReqFifoDepth = nMigReqFifoDepth    ,
-    nAckFifoDepth = nMigAckFifoDepth    ,
-    nReadFifoDepth = nMigReadFifoDepth
-  )
-
-  def pMig: MigParams = pMilkMig.pMig
-
-  // ******************************
-  //            MEMORY
-  // ******************************
-  // ------------------------------
-  //             BOOT
-  // ------------------------------
-  def nBootAddrBase: String
-  def nBootByte: String
-
-  def pBoot: MilkRamParams = new MilkRamConfig (
-    pPort     = Array(pBus, pBus)       ,
-
-    isSim     = isSim                   ,
-    hasSimRam = hasSimMem               ,
-
-    useHw     = useHw                   ,
-    hasPlow   = hasPlow                 ,
-
-    initFile  = "boot.mem"              ,
-    isRom     = true                    ,
-    nAddrBase = nBootAddrBase           ,
-    useReqReg = false                   ,
-    nByte     = nBootByte
-  ) 
-
-  // ------------------------------
-  //             iROM
-  // ------------------------------
-  def useiRom: Boolean
-  def niRomAddrBase: String
-  def niRomByte: String
-
-  def piRom: MilkRamParams = new MilkRamConfig (
-    pPort     = Array(pBus, pBus)       ,
-
-    isSim     = isSim                   ,
-    hasSimRam = hasSimMem               ,
-
-    useHw     = useHw                   ,
-    hasPlow   = hasPlow                 ,
-
-    initFile  = "irom.mem"              ,
-    isRom     = true                    ,
-    nAddrBase = niRomAddrBase           ,
-    useReqReg = false                   ,
-    nByte     = niRomByte
-  )  
-
-  // ------------------------------
-  //             iRAM
-  // ------------------------------
-  def useiRam: Boolean
-  def niRamAddrBase: String
-  def niRamByte: String
-
-  def piRam: MilkRamParams = new MilkRamConfig (
-    pPort     = Array(pBus, pBus)       ,
-
-    isSim     = isSim                   ,
-    hasSimRam = hasSimMem               ,
-
-    useHw     = useHw                   ,
-    hasPlow   = hasPlow                 ,
-
-    initFile  = ""                      ,
-    isRom     = false                   ,
-    nAddrBase = niRamAddrBase           ,
-    useReqReg = false                   ,  
-    nByte     = niRamByte               
-  )
-
-  // ******************************
-  //          INTERCONNECT
-  // ******************************
-  def pBusCross: MilkCrossbarParams = new MilkCrossbarConfig (
-    pMaster = pBPort                    ,
-    useMem = true                       ,
-    pMem        = {
-      var pmem = Array[MilkMemParams]()
-      pmem = pmem :+ pBoot
-      pmem = pmem :+ pBoot
-      if (useiRom) {
-        pmem = pmem :+ piRom
-        pmem = pmem :+ piRom
-      }
-      if (useiRam) {
-        pmem = pmem :+ piRam
-        pmem = pmem :+ piRam
-      }
-      for (pio <- pIOPltf) {
-        pmem = pmem :+ pio
-      }     
-      if (useDisplay) {
-        pmem = pmem :+ pDisplay
-      }  
-      if (useDma) {
-        pmem = pmem :+ pDma
-      }   
-      if (useASram) {
-        pmem = pmem :+ pMilkASram
-      }
-      if (useAxi4) {
-        pmem = pmem :+ pMilkAxi4
-      }
-      if (useMig) {
-        pmem = pmem :+ pMilkMig
-      }
-      pmem
-    }                                   ,
-    nDefault = 0                        ,
-    nBus = 0                            ,
-    
-    isSim = isSim                       ,  
-
-    useHw = useHw                       ,
-    hasPlow = hasPlow                   ,
-
-    nDepth = 4                          ,
+    nDepth = 4,
     useDirect = false
   )
 }
 
+
+// ******************************
+//             CONFIG
+// ******************************
 case class EstiveConfig (  
-  // ******************************
+  // ------------------------------
   //            COMMON
-  // ****************************** 
-  // ------------------------------
-  //            GLOBAL
-  // ------------------------------
+  // ------------------------------ 
   isSim: Boolean,  
   hasSimMem: Boolean,
 
-  pcBoot: String,
-
   // ------------------------------
-  //          CORE MAPPING
-  // ------------------------------
-  nIOCoreAddrBase: String,
-  nScratchMemAddrBase: String,
-  nScratchMemByte: String,
-  nUnCacheAddrBase: String,
-  nUnCacheByte: String,
-
-  // ******************************
   //            CHEPTEL            
-  // ******************************
+  // ------------------------------
   pCheptel: Array[CheptelParams],
 
-  // ******************************
+  // ------------------------------
   //              DMA
-  // ******************************
-  useDma: Boolean,
-  nDmaAddrBase: String,
-  nDmaByte: Int,
-  nDmaMilkDepth: Int,
-  nDmaBufferDepth: Int,
+  // ------------------------------
+  aDma: Array[DmaAbs],
 
-  // ******************************
+  // ------------------------------
   //            DISPLAY
-  // ******************************
-  useDisplay: Boolean,
-  nDisplayAddrBase: String,
-  nDisplayDataByte: Int,
-  nDisplayMilkDepth: Int,
-  hasDisplayVgaRes: Array[String],
-  nDisplayVgaDepth: Int,
+  // ------------------------------
+  aDisplay: DisplayAbs,
 
-  // ******************************
-  //              I/Os
-  // ******************************
-  pIOPltf: Array[IOPltfParams],
+  // ------------------------------
+  //              I/O
+  // ------------------------------
+  aIOPltf: Array[IOPltfAbs],
 
-  // ******************************
+  // ------------------------------
   //           INTERFACE
-  // ******************************
   // ------------------------------
-  //             ASRAM
-  // ------------------------------
-  useASram: Boolean,
-  nASramAddrBase: String,
-  nASramByte: String,
+  aIntf: Array[MilkIntfAbs],
 
   // ------------------------------
-  //             AXI4
-  // ------------------------------
-  useAxi4: Boolean,
-  nAxi4AddrBase: String,
-  nAxi4Byte: String,
-
-  // ------------------------------
-  //              MIG
-  // ------------------------------
-  useMig: Boolean,
-  nMigAddrBase: String,
-  nMigByte: String,
-  nMigDataByte: Int,
-  nMigReqFifoDepth: Int,
-  nMigAckFifoDepth: Int,
-  nMigReadFifoDepth: Int,
-
-  // ******************************
   //             MEMORY
-  // ******************************
   // ------------------------------
-  //             BOOT
-  // ------------------------------
-  nBootAddrBase: String,
-  nBootByte: String,
-
-  // ------------------------------
-  //             iROM
-  // ------------------------------
-  useiRom: Boolean,
-  niRomAddrBase: String,
-  niRomByte: String,
-
-  // ------------------------------
-  //             iRAM
-  // ------------------------------
-  useiRam: Boolean,
-  niRamAddrBase: String,
-  niRamByte: String
+  aMem: Array[MilkRamAbs],
 ) extends EstiveParams
+
+// ******************************
+//             OBJECT
+// ******************************
+object EstiveConfig {
+  def apply(
+    // ------------------------------
+    //            COMMON
+    // ------------------------------ 
+    isSim: Boolean = true,
+    hasSimMem: Boolean = true,
+
+    // ------------------------------
+    //            CHEPTEL
+    // ------------------------------
+    pCheptel: Array[CheptelParams] = Array(
+      CheptelConfig.Default
+    ),
+
+    // ------------------------------
+    //              DMA
+    // ------------------------------
+    aDma: Array[DmaAbs] = Array(),
+
+    // ------------------------------
+    //            DISPLAY
+    // ------------------------------
+    aDisplay: DisplayAbs = null,
+
+    // ------------------------------
+    //              I/O
+    // ------------------------------
+    aIOPltf: Array[IOPltfAbs] = Array(
+      new IOPltfAbs (
+        nAddrBase = "h18000000",
+        useReqReg = true,
+        nIrqBusBit = 32,
+        aPlic = new PlicAbs(
+          nMMapOffset = "h00000000",
+          nPrio = 8
+        ),
+        aSwIrq = new SwIrqAbs(
+          nMMapOffset = "h04000000"
+        ),
+        aPeriph = Array(
+          new AdvTimerAbs (
+            nMMapOffset = "h04010000",
+            nIrqMap = 1,
+          ),
+          new AdvTimerAbs (
+            nMMapOffset = "h04010080",
+            nIrqMap = 2,
+          ),
+          new Gpio32Abs (
+            nMMapOffset = "h04011000",
+          ),
+          new UartAbs (
+            nMMapOffset = "h04012400",
+            nBufferDepth = 8,
+            nFilter = 0,
+          ),
+          new D32Abs (
+            nMMapOffset = "h04800000",
+            nBufferDepth = 8,
+          ),
+        )
+      ),
+    ),
+
+    // ------------------------------
+    //           INTERFACE
+    // ------------------------------
+    aIntf: Array[MilkIntfAbs] = Array(),
+
+    // ------------------------------
+    //             MEMORY
+    // ------------------------------
+    aMem: Array[MilkRamAbs] = Array(
+      MilkRamAbs (
+        rename = "BOOT",
+
+        initFile = "boot.hex",
+        nAddrBase = "h04000000",
+        hasData = "RX",
+        nByte = "h00040000",
+
+        useReqReg = false
+      ),
+      MilkRamAbs (
+        rename = "PROM",
+
+        initFile = "prom.hex",
+        nAddrBase = "h08000000",
+        hasData = "RX",
+        nByte = "h00040000",
+
+        useReqReg = false
+      ),
+      MilkRamAbs (
+        rename = "PRAM",
+
+        initFile = "",
+        nAddrBase = "h0c000000",
+        hasData = "RWX",
+        nByte = "h00040000",
+        
+        useReqReg = false
+      )
+    ),
+  ): EstiveConfig = new EstiveConfig(
+    isSim = isSim,
+    hasSimMem = hasSimMem,
+
+    pCheptel = pCheptel,
+
+    aDma = aDma,
+
+    aDisplay = aDisplay,
+
+    aIOPltf = aIOPltf,
+
+    aIntf = aIntf,
+
+    aMem = aMem
+  )
+
+  def Default: EstiveParams = EstiveConfig()
+}

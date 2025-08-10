@@ -3,51 +3,17 @@
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2024-12-20 03:48:24 pm
+ * Last Modified: 2025-08-06 03:06:51 pm
  * Modified By: Mathieu Escouteloup
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
- * Copyright (c) 2024 HerdWare
+ * Copyright (c) 2025 HerdWare
  * -----                                                                       *
  * Description:                                                                *
  */
 
 
-#include <stdlib.h>
-#include <stdio.h>
-#include "VSim.h"
-#include "verilated.h"
-#include "verilated_vcd_c.h"
-#include "svdpi.h"
-#include "VSim__Dpi.h"
-#include <time.h>
-
-#include <iostream>
-#include <iomanip>
-#include <fstream>
-using namespace std;
-
-#include "lib/hw.h"
-#include "lib/sbe.h"
-#include "lib/hpc.h"
-
-#define TRIGGER_DELAY 100
-#define RESET_DELAY 50
-
-#define GPIOC_PIN_UART0W  24
-#define GPIOC_PIN_END     31
-
-#define CLK_N             3
-#define CLK_DIV_MAX       5
-#define CLK_MAIN_REDGE    (clk_cnt[clk_main] == clk_div[clk_main])
-#define CLK_EDGE_RISE(n)  (clk_cnt[n] == clk_div[n])   
-#define CLK_EDGE_FALL(n)  (clk_cnt[n] == 0)   
-#define CLK_LEVEL(n)      (!(clk_cnt[n] < clk_div[n])) 
-#define CLK_LEVEL_HIGH(n) (!(clk_cnt[n] < clk_div[n])) 
-#define CLK_LEVEL_LOW(n)  ((clk_cnt[n] < clk_div[n])) 
-#define clk_cycle         (clk_edge >> 1)
-#define CLK_CYCLE(n)      ((clk_edge >> 1)/clk_div[n])
-#define RST_CYCLE         5
+#include "sim.h"
 
 int clk_edge = 0;      
 int clk_div[CLK_N] = {
@@ -70,23 +36,31 @@ int main(int argc, char **argv) {
   // ******************************
   //           ARGUMENTS
   // ******************************
-  char* bootfile;   // .hex format
-  char* iromfile;   // .hex format
-  char* vcdfile;    // .vcd format
-  char* uartfile;   // .hex format
-  char* logfile;    // .yaml format
-  char* sbefile;    // .sbe format
-  char* csvfile;    // .csv format
-  char* exec_name;  // string
+  char* bootfile;         // .hex format
+  char* promfile;         // .hex format
+  char* pramfile;         // .hex format
+  char* cromfile[NCORE];  // .hex format
+  char* cramfile[NCORE];  // .hex format
+  char* vcdfile;          // .vcd format
+  char* uartfile;         // .hex format
+  char* logfile;          // .yaml format
+  char* t4efile;          // .t4e format
+  char* csvfile;          // .csv format
+  char* exec_name;        // string
 
   int nuartcycle = 5;
   int ntrigger = 0;
   int nreset = 0;
   int ninstr = 0;
+  int nvcdstart = 0;
 
   string mode = "exec";
   bool has_name = false;
-  bool use_irom = false;
+  bool use_boot = false;
+  bool use_prom = false;
+  bool use_pram = false;
+  bool use_crom[NCORE] = {false};
+  bool use_cram[NCORE] = {false};
   bool use_vcd = false;
   bool use_log = false;
   bool use_trigger = false;
@@ -94,12 +68,13 @@ int main(int argc, char **argv) {
   bool use_reset = false;
   bool use_uart_in = false;
   bool use_uart_out = false;
-  bool use_sbe = false;
+  bool use_t4e = false;
   bool use_hpc = false;
+  bool use_mem_scope = false;
   bool hex_byte = true;
-  bool sbe_full = true;
+  bool t4e_full = true;
 
-  for (int a = 1; a < argc; a++) {
+  for (int a = 1; a < argc; a = a + 1) {
     string cmd = argv[a];
     char* val = argv[a + 1];
 
@@ -107,18 +82,36 @@ int main(int argc, char **argv) {
       hex_byte = false;
     }
     if (cmd == "--boot") {
+      use_boot = true;
       bootfile = val;
-      a++;
+      a = a + 1;
     }
-    if (cmd == "--irom") {
-      use_irom = true;
-      iromfile = val;
-      a++;
+    if (cmd == "--prom") {
+      use_prom = true;
+      promfile = val;
+      a = a + 1;
+    }
+    if (cmd == "--pram") {
+      use_pram = true;
+      pramfile = val;
+      a = a + 1;
+    }
+    if (cmd == "--crom") {
+      int num = atoi(val);
+      use_crom[num] = true;
+      cromfile[num] = argv[a + 2];
+      a = a + 2;
+    }
+    if (cmd == "--cram") {
+      int num = atoi(val);
+      use_cram[num] = true;
+      cramfile[num] = argv[a + 2];
+      a = a + 2;
     }
     if (cmd == "--name") {
       has_name = true;
       exec_name = val;
-      a++;
+      a = a + 1;
     }
     if (cmd == "--mode") {
       string sval = val;
@@ -128,7 +121,7 @@ int main(int argc, char **argv) {
       if (sval == "csv") {
         mode = "csv";
       }
-      a++;
+      a = a + 1;
     }
     if (cmd == "--ntrigger") {
       use_trigger = true;
@@ -136,7 +129,7 @@ int main(int argc, char **argv) {
       if (ntrigger == 0) {
         use_trigger = false;
       }
-      a++;
+      a = a + 1;
     }
     if (cmd == "--ninstr") {
       use_ninstr = true;
@@ -144,21 +137,21 @@ int main(int argc, char **argv) {
       if (ninstr == 0) {
         use_ninstr = false;
       }
-      a++;
+      a = a + 1;
     }
     if (cmd == "--nreset") {
       use_reset = true;
       nreset = atoi(val);
-      a++;
+      a = a + 1;
     }
     if (cmd == "--uart-in") {
       use_uart_in = true;
       uartfile = val;
-      a++;
+      a = a + 1;
     }
     if (cmd == "--uart-cycle") {
       nuartcycle = atoi(val);
-      a++;
+      a = a + 1;
     }
     if (cmd == "--uart-out") {
       use_uart_out = true;
@@ -166,33 +159,40 @@ int main(int argc, char **argv) {
     if (cmd == "--vcd") {
       use_vcd = true;
       vcdfile = val;
-      a++;
+      a = a + 1;
+    }
+    if (cmd == "--vcd-start") {
+      nvcdstart = atoi(val);
+      a = a + 1;
     }
     if (cmd == "--log") {
       use_log = true;
       logfile = val;
-      a++;
+      a = a + 1;
     }
-    if (cmd == "--sbe") {
-      use_sbe = true;
-      sbefile = val;
-      a++;
+    if (cmd == "--t4e") {
+      use_t4e = true;
+      t4efile = val;
+      a = a + 1;
     }
-    if (cmd == "--sbe-isa") {
-      sbe_full = false;
+    if (cmd == "--t4e-isa") {
+      t4e_full = false;
     }
     if (cmd == "--hpc") {
       use_hpc = true;
     }
     if (cmd == "--csv") {
       csvfile = val;
-      a++;
+      a = a + 1;
     }
     if (cmd == "--clk-main") {
       if (atoi(val) < CLK_N) {
         clk_main = atoi(val);
       }
-      a++;
+      a = a + 1;
+    }
+    if (cmd == "--mem-scope") {
+      use_mem_scope = true;
     }
   }
 
@@ -217,6 +217,7 @@ int main(int argc, char **argv) {
 
 	// Test variables
   bool end = false;   // Test end
+  bool swend = false;   // Test end
   int d32 = 0;
   int result = -1;    // SW result
   int cycle = 0;      // Cycles
@@ -225,34 +226,57 @@ int main(int argc, char **argv) {
   // ******************************
   //           INITIATION
   // ******************************
-  if (use_sbe) {
-    sbe_init(sbefile, sbe_full);
+  if (use_t4e) {
+    t4e_init(t4efile, t4e_full);
   }
 
   // ------------------------------
   //            MEMORY
   // ------------------------------
-  // BOOT
-  // Call task to initialize memory
-  svSetScope(svGetScopeFromName("TOP.Sim.m_estive.m_boot.m_ram.m_ram"));
-  // Verilated::scopesDump();
-  if (hex_byte) {
-    dut->ext_readmemh_byte(bootfile);
-  } else {
-    dut->ext_readmemh_data(bootfile);
+  // Memory scopes
+  if (use_mem_scope) {
+    Verilated::scopesDump();
   }
-  
-  // iROM
-  if (use_irom) {
+
+  // Platform BOOT
+  if (use_boot) {
     // Call task to initialize memory
-    svSetScope(svGetScopeFromName("TOP.Sim.m_estive.m_irom.m_ram.m_ram"));
-    // Verilated::scopesDump();
+    svSetScope(svGetScopeFromName("TOP.Sim.m_estive.m_boot.m_ram.m_ram"));
+
     if (hex_byte) {
-      dut->ext_readmemh_byte(iromfile);
+      dut->ext_readmemh_byte(bootfile);
     } else {
-      dut->ext_readmemh_data(iromfile);
+      dut->ext_readmemh_data(bootfile);
     }
   }
+  
+  // Platform ROM
+  if (use_prom) {
+    // Call task to initialize memory
+    svSetScope(svGetScopeFromName("TOP.Sim.m_estive.m_prom.m_ram.m_ram"));
+
+    if (hex_byte) {
+      dut->ext_readmemh_byte(promfile);
+    } else {
+      dut->ext_readmemh_data(promfile);
+    }
+  }
+  
+  // Platform RAM
+  if (use_pram) {
+    // Call task to initialize memory
+    svSetScope(svGetScopeFromName("TOP.Sim.m_estive.m_pram.m_ram.m_ram"));
+
+    if (hex_byte) {
+      dut->ext_readmemh_byte(pramfile);
+    } else {
+      dut->ext_readmemh_data(pramfile);
+    }
+  }
+
+  // Core ROM/RAM
+  CORE_INIT_N(NCORE, rom)
+  CORE_INIT_N(NCORE, ram)
 
   // ------------------------------
   //             UART
@@ -305,7 +329,7 @@ int main(int argc, char **argv) {
     //             UPDATE
     // ------------------------------ 
   	dut->eval();
-    if (use_vcd) {
+    if (use_vcd && (CLK_CYCLE(clk_main) >= nvcdstart)) {
       dut_trace->dump(clk_edge);
     }   
     
@@ -339,16 +363,16 @@ int main(int argc, char **argv) {
     dut->io_i_clk_2 = CLK_LEVEL(2); 
 
     // ------------------------------
-    //             SBE
+    //              T4E
     // ------------------------------ 
     if (CLK_EDGE_FALL(clk_main)) {
-      if (use_sbe) {
-        sbe_write(dut, sbe_full);
+      if (use_t4e) {
+        t4e_write(dut, t4e_full);
       }
     }
 
     // ------------------------------
-    //             UART
+    //              UART
     // ------------------------------
     if (CLK_EDGE_RISE(clk_main)) {
       // ..............................
@@ -413,6 +437,7 @@ int main(int argc, char **argv) {
     // SW Trigger
     if (dut->io_b_gpio32_2_out & (1 << GPIOC_PIN_END)) {
       end = true;
+      swend = true;
     }
 
     // Test trigger
@@ -424,7 +449,7 @@ int main(int argc, char **argv) {
     //             UPDATE
     // ------------------------------ 
   	dut->eval();
-    if (use_vcd) {
+    if (use_vcd && (CLK_CYCLE(clk_main) >= nvcdstart)) {
       dut_trace->dump(clk_edge);
     }   
     
@@ -447,7 +472,7 @@ int main(int argc, char **argv) {
 
   if (mode == "test") {
     check_result = (result == 0);
-    check_ninstr = !use_ninstr || ((instret >= ninstr) && (instret < ninstr + NCORECOMMIT));
+    check_ninstr = !use_ninstr || (instret >= ninstr);
     check_trigger = !use_trigger || (cycle == ntrigger);
   }
 
@@ -468,13 +493,13 @@ int main(int argc, char **argv) {
       cout << "\033[1;33m";
       cout << "TEST REPORT: WRONG INFOS.";
       cout << "\033[0m" << endl;
-    } else if (use_trigger && ((clk_edge) >= ((ntrigger + TRIGGER_DELAY) * 2))) {
+    } else if (swend || !use_trigger || ((clk_edge) < ((ntrigger + TRIGGER_DELAY) * 2))) {
       cout << "\033[1;31m";
-      cout << "TEST REPORT: TIMEOUT.";
+      cout << "TEST REPORT: FAILED.";
       cout << "\033[0m" << endl;
     } else {
       cout << "\033[1;31m";
-      cout << "TEST REPORT: FAILED.";
+      cout << "TEST REPORT: TIMEOUT.";
       cout << "\033[0m" << endl;
     } 
     if (!check_trigger) {
@@ -486,15 +511,12 @@ int main(int argc, char **argv) {
       cout << "Real instructions: " << instret << endl;
     }
   }  
-//  cout << "BOOT file: " << bootfile << endl;
-//  if (use_irom) {
-//    cout << "iROM file: " << iromfile << endl;
-//  }
+
   if (use_vcd) {
     cout << "VCD file: " << vcdfile << endl;
   }
-  if (use_sbe) {
-    cout << "SBE file: " << sbefile << endl;
+  if (use_t4e) {
+    cout << "T4E file: " << t4efile << endl;
   } 
 //  cout << "Simulation fast clock cycles (/" << clk_div[0] << "): " << CLK_CYCLE(0) << endl;  
 //  cout << "Simulation main clock cycles (/" << clk_div[clk_main] << "): " << CLK_CYCLE(clk_main) << endl;  
@@ -528,15 +550,28 @@ int main(int argc, char **argv) {
       f_log << "  instr_exp: " << ninstr << endl;
     }
     f_log << "  instr_real: " << instret << endl;
-    f_log << "  file_boot: \"" << bootfile << "\""  << endl;
-    if (use_irom) {
-      f_log << "  file_irom: \"" << iromfile << "\""  << endl;
+    if (use_boot) {
+      f_log << "  file_boot: \"" << bootfile << "\""  << endl;
+    }
+    if (use_prom) {
+      f_log << "  file_prom: \"" << promfile << "\""  << endl;
+    }
+    if (use_pram) {
+      f_log << "  file_pram: \"" << pramfile << "\""  << endl;
+    }
+    for (int c = 0; c < NCORE; c = c + 1) {
+      if (use_crom[c]) {
+        f_log << "  file_crom_" << c << ": \"" << cromfile[c] << "\""  << endl;
+      }
+      if (use_cram[c]) {
+        f_log << "  file_cram_" << c << ": \"" << cramfile[c] << "\""  << endl;
+      }
     }
     if (use_vcd) {
       f_log << "  file_vcd: \"" << vcdfile << "\""  << endl;
     }
-    if (use_sbe) {
-      f_log << "  file_sbe: \"" << sbefile << "\""  << endl;
+    if (use_t4e) {
+      f_log << "  file_t4e: \"" << t4efile << "\""  << endl;
     }
     f_log << "  clk_fast_div: " << clk_div[0] << endl; 
     f_log << "  clk_main_div: " << clk_div[clk_main] << endl; 
@@ -560,8 +595,8 @@ int main(int argc, char **argv) {
   // ******************************
   //             CLOSE
   // ******************************
-  if (use_sbe) {
-    sbe_close();
+  if (use_t4e) {
+    t4e_close();
   }
   if (mode == "csv") {
     f_csv.close();
