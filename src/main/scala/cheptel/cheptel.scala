@@ -3,7 +3,7 @@
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2025-08-10 08:43:42 am                                       *
+ * Last Modified: 2025-08-10 04:15:15 pm                                       *
  * Modified By: Mathieu Escouteloup                                            *
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
@@ -139,13 +139,12 @@ class Cheptel (p: CheptelParams) extends Module {
   // ******************************  
   if (p.useHw) {
     var v_h: Int = 0
-    for (s <- 0 until p.nSalers) {
-      m_salers(s).io.b_hw.get <> io.b_hw.get(v_h)
-      v_h = v_h + 1
-    }
-    for (a <- 0 until p.nAubrac) {
-      m_aubrac(a).io.b_hw.get <> io.b_hw.get(v_h)
-      v_h = v_h + 1
+
+    for (c <- 0 until p.nCore) {
+      for (h <- 0 until p.pCore(c).nHart) {
+        m_core(c).io.b_hw.get <> io.b_hw.get(v_h)
+        v_h = v_h + 1
+      }
     }
   }
 

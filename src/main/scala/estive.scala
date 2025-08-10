@@ -3,7 +3,7 @@
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2025-08-10 08:58:19 am                                       *
+ * Last Modified: 2025-08-10 04:14:13 pm                                       *
  * Modified By: Mathieu Escouteloup                                            *
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
@@ -487,9 +487,9 @@ class Estive (p: EstiveParams) extends Module {
         val w_free = Wire(new Bundle {
           val mem = Vec(p.nMem, Bool())
           val iop = Vec(p.nIOPltf, Bool())
-          val as = Vec(p.nASram, Bool())
-          val a4 = Vec(p.nAxi4, Bool())
-          val mig = Vec(p.nMig, Bool())
+          val as = Vec(p.nMilkASram, Bool())
+          val a4 = Vec(p.nMilkAxi4, Bool())
+          val mig = Vec(p.nMilkMig, Bool())
         })
 
         for (m <- 0 until p.nMem) {
@@ -498,13 +498,13 @@ class Estive (p: EstiveParams) extends Module {
         for (iop <- 0 until p.nIOPltf) {
           w_free.iop(iop) := m_io(iop).io.b_hw.get(v_ha).free
         }
-        for (as <- 0 until p.nASram) {
+        for (as <- 0 until p.nMilkASram) {
           w_free.as(as) := m_asram(as).io.b_hw.get(v_ha).free
         }
-        for (a4 <- 0 until p.nAxi4) {
+        for (a4 <- 0 until p.nMilkAxi4) {
           w_free.a4(a4) := m_axi4(a4).io.b_hw.get(v_ha).free
         }
-        for (m <- 0 until p.nMig) {
+        for (m <- 0 until p.nMilkMig) {
           w_free.mig(m) := m_mig(m).io.b_hw.get(v_ha).free
         }
 
