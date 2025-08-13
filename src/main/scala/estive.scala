@@ -3,7 +3,7 @@
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2025-08-10 04:14:13 pm                                       *
+ * Last Modified: 2025-08-13 10:54:40 pm                                       *
  * Modified By: Mathieu Escouteloup                                            *
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
@@ -132,6 +132,8 @@ class Estive (p: EstiveParams) extends Module {
     m_mig
   }
 
+  val w_prnd = if (p.usePRnd) Some(Wire(UInt(p.nPRndBit.W))) else None
+
   // ******************************
   //              IHC
   // ******************************  
@@ -199,6 +201,7 @@ class Estive (p: EstiveParams) extends Module {
       }
     }
   }
+  if (p.usePRnd) m_bus.io.i_prnd.get := w_prnd.get
 
   for (d <- 0 until p.nDma) {
     m_bus.io.b_m(v_mp + 0) <> m_dma(d).io.b_mmilk
@@ -226,7 +229,8 @@ class Estive (p: EstiveParams) extends Module {
         }
       }
     }
-
+    if (p.usePRnd) m_mem(m).io.i_prnd.get := w_prnd.get
+    
     m_mem(m).io.b_port(0) <> m_bus.io.b_s(v_sp + 0)
     m_mem(m).io.b_port(1) <> m_bus.io.b_s(v_sp + 1)
     v_sp = v_sp + 2
@@ -249,6 +253,15 @@ class Estive (p: EstiveParams) extends Module {
     m_io(iop).io.b_port <> m_bus.io.b_s(v_sp)
     v_sp = v_sp + 1
   }
+
+  if (p.usePRnd) {
+    for (iop <- p.nIOPltf - 1 to 0 by -1) {
+      if (p.pIOPltf(iop).nPPRng > 0) {
+        w_prnd.get := m_io(iop).io.o_prnd.get
+      }
+      m_io(iop).io.i_prnd.get := w_prnd.get
+    }
+  }   
 
   // PLIC / IRQ
   for (ib <- 0 until p.nIrqBusBit) {
@@ -365,7 +378,7 @@ class Estive (p: EstiveParams) extends Module {
   //            DISPLAY
   // ******************************  
   if (p.useDisplay) {
-     if (p.useHw) {
+    if (p.useHw) {
       var v_ha: Int = 0
       for (ce <- 0 until p.nCheptel) {
         for (ch <- 0 until p.pCheptel(ce).nHart) {
@@ -374,6 +387,7 @@ class Estive (p: EstiveParams) extends Module {
         }
       }
     } 
+    if (p.usePRnd) m_display.get.io.i_prnd.get := w_prnd.get
     
     m_display.get.io.b_port <> m_bus.io.b_s(v_sp)
     v_sp = v_sp + 1
@@ -400,6 +414,7 @@ class Estive (p: EstiveParams) extends Module {
         }
       }
     }
+    if (p.usePRnd) m_dma(d).io.i_prnd.get := w_prnd.get
     
 //    m_io.io.i_dma_irq.get := m_dma.get.io.o_irq
     m_dma(d).io.b_port <> m_bus.io.b_s(v_sp)
