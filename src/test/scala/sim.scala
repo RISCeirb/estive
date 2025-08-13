@@ -3,7 +3,7 @@
  * Created Date: 2024-03-28 07:46:20 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2025-08-06 03:09:57 pm                                       *
+ * Last Modified: 2025-08-13 10:18:29 am                                       *
  * Modified By: Mathieu Escouteloup                                            *
  * Email: mathieu.escouteloup@ims-bordeaux.com                                 *
  * -----                                                                       *
@@ -83,7 +83,7 @@ class Sim (p: EstiveParams) extends Module {
   val m_estive = Module(new Estive(p))
 
   // ******************************
-  //              I/Os
+  //              I/O
   // ******************************
   for (g32 <- 0 until p.nGpio32) {
     io.b_gpio32(g32) <> m_estive.io.b_gpio32(g32)
