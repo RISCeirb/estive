@@ -1,13 +1,13 @@
 /*
- * File: params.scala
+ * File: params.scala                                                          *
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2025-08-13 07:50:32 am
- * Modified By: Mathieu Escouteloup
+ * Last Modified: 2025-08-14 04:28:07 pm                                       *
+ * Modified By: Mathieu Escouteloup                                            *
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
- * Copyright (c) 2025 HerdWare
+ * Copyright (c) 2025 HerdWare                                                 *
  * -----                                                                       *
  * Description:                                                                *
  */
@@ -197,18 +197,36 @@ trait CheptelParams extends GenParams {
     }
     return v_use
   }
+  def usePlow: Boolean = {
+    var v_use: Boolean = false
+    for (c <- 0 until nCore) {
+      if (pCore(c).usePlow) {
+        v_use = true
+      }
+    }
+    return v_use
+  }
   def hasPlow: String = {
     var v_has: String = ""
     for (c <- 0 until nCore) {
       if ((v_has == "NOPIPE") || (pCore(c).hasPlow == "NOPIPE")) {
         v_has = "NOPIPE"
-      } else if ((v_has == "DUAL") || (pCore(c).hasPlow == "DUAL")) {
-        v_has = "DUAL"
+      } else if ((v_has == "DUP") || (pCore(c).hasPlow == "DUP")) {
+        v_has = "DUP"
       } else {
         v_has = ""
       }
     }
     return v_has
+  }
+  def isPlowRnd: Boolean = {
+    var v_is: Boolean = false
+    for (c <- 0 until nCore) {
+      if (pCore(c).isPlowRnd) {
+        v_is = true
+      }
+    }
+    return v_is
   }
 }
 
