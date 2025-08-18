@@ -3,7 +3,7 @@
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2025-08-14 04:28:07 pm                                       *
+ * Last Modified: 2025-08-14 10:04:33 pm                                       *
  * Modified By: Mathieu Escouteloup                                            *
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
@@ -206,12 +206,21 @@ trait CheptelParams extends GenParams {
     }
     return v_use
   }
-  def hasPlow: String = {
+  def hasPlowExec: Boolean = {
+    var v_has: Boolean = false
+    for (c <- 0 until nCore) {
+      if (pCore(c).hasPlowExec) {
+        v_has = true
+      }
+    }
+    return v_has
+  }
+  def hasPlowHard: String = {
     var v_has: String = ""
     for (c <- 0 until nCore) {
-      if ((v_has == "NOPIPE") || (pCore(c).hasPlow == "NOPIPE")) {
+      if ((v_has == "NOPIPE") || (pCore(c).hasPlowHard == "NOPIPE")) {
         v_has = "NOPIPE"
-      } else if ((v_has == "DUP") || (pCore(c).hasPlow == "DUP")) {
+      } else if ((v_has == "DUP") || (pCore(c).hasPlowHard == "DUP")) {
         v_has = "DUP"
       } else {
         v_has = ""
@@ -219,10 +228,10 @@ trait CheptelParams extends GenParams {
     }
     return v_has
   }
-  def isPlowRnd: Boolean = {
+  def usePlowRnd: Boolean = {
     var v_is: Boolean = false
     for (c <- 0 until nCore) {
-      if (pCore(c).isPlowRnd) {
+      if (pCore(c).usePlowRnd) {
         v_is = true
       }
     }

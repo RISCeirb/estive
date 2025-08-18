@@ -3,7 +3,7 @@
  * Created Date: 2024-03-28 07:46:20 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2025-08-13 10:18:29 am                                       *
+ * Last Modified: 2025-08-14 10:38:09 pm                                       *
  * Modified By: Mathieu Escouteloup                                            *
  * Email: mathieu.escouteloup@ims-bordeaux.com                                 *
  * -----                                                                       *
@@ -71,7 +71,7 @@ class Sim (p: EstiveParams) extends Module {
 
     val o_host_uart_status = Vec(p.nUart, Output(new UartStatusBus()))
     val i_host_uart_config = Vec(p.nUart, Input(new UartConfigBus()))
-    val b_host_uart_port = Vec(p.nUart, new UartPortIO(p, 8))
+    val b_host_uart_port = Vec(p.nUart, new UartPortIO(pHostUart, 8))
 
     val o_sim = Output(new EstiveSimBus(p))
     val o_t4e = Output(Vec(p.nCommit, new T4eBus(p.nHart, p.nAddrBit, p.nInstrBit, p.nDataBit)))

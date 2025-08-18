@@ -3,7 +3,7 @@
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2025-08-14 04:29:28 pm                                       *
+ * Last Modified: 2025-08-14 10:05:45 pm                                       *
  * Modified By: Mathieu Escouteloup                                            *
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
@@ -189,12 +189,21 @@ trait EstiveParams extends GenParams {
     }
     return v_use
   }
-  def hasPlow: String = {
+  def hasPlowExec: Boolean = {
+    var v_has: Boolean = false
+    for (ce <- 0 until nCheptel) {
+      if (pCheptel(ce).hasPlowExec) {
+        v_has = true
+      }
+    }
+    return v_has
+  }
+  def hasPlowHard: String = {
     var v_has: String = ""
     for (c <- 0 until nCore) {
-      if ((v_has == "NOPIPE") || (pCore(c).hasPlow == "NOPIPE")) {
+      if ((v_has == "NOPIPE") || (pCore(c).hasPlowHard == "NOPIPE")) {
         v_has = "NOPIPE"
-      } else if ((v_has == "DUP") || (pCore(c).hasPlow == "DUP")) {
+      } else if ((v_has == "DUP") || (pCore(c).hasPlowHard == "DUP")) {
         v_has = "DUP"
       } else {
         v_has = ""
@@ -202,10 +211,10 @@ trait EstiveParams extends GenParams {
     }
     return v_has
   }
-  def isPlowRnd: Boolean = {
+  def usePlowRnd: Boolean = {
     var v_is: Boolean = false
     for (ce <- 0 until nCheptel) {
-      if (pCheptel(ce).isPlowRnd) {
+      if (pCheptel(ce).usePlowRnd) {
         v_is = true
       }
     }
@@ -228,8 +237,9 @@ trait EstiveParams extends GenParams {
 
         useHw = useHw,
         usePlow = usePlow,
-        hasPlow = hasPlow,
-        isPlowRnd = isPlowRnd,
+        hasPlowExec = hasPlowExec,
+        hasPlowHard = hasPlowHard,
+        usePlowRnd = usePlowRnd,
 
         pAbs = aDma(pd)
       )
@@ -585,8 +595,9 @@ trait EstiveParams extends GenParams {
 
         useHw = useHw,
         usePlow = usePlow,
-        hasPlow = hasPlow,
-        isPlowRnd = isPlowRnd,
+        hasPlowExec = hasPlowExec,
+        hasPlowHard = hasPlowHard,
+        usePlowRnd = usePlowRnd,
 
         pAbs = aMem(m)
       )
@@ -635,14 +646,14 @@ trait EstiveParams extends GenParams {
     
     useHw = useHw,
     usePlow = usePlow,
-    hasPlow = hasPlow,
-    isPlowRnd = isPlowRnd,
+    hasPlowExec = hasPlowExec,
+    hasPlowHard = hasPlowHard,
+    usePlowRnd = usePlowRnd,
 
     nDepth = 4,
     useDirect = false
   )
 }
-
 
 // ******************************
 //             CONFIG
