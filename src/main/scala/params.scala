@@ -3,7 +3,7 @@
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2025-08-04 09:53:32 am                                       *
+ * Last Modified: 2025-08-14 10:06:15 pm                                       *
  * Modified By: Mathieu Escouteloup                                            *
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
@@ -583,7 +583,6 @@ trait EstiveParams extends GenParams {
     useDirect = false
   )
 }
-
 
 // ******************************
 //             CONFIG
