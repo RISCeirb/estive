@@ -3,7 +3,7 @@
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2025-08-14 10:06:15 pm                                       *
+ * Last Modified: 2025-08-19 11:24:18 am                                       *
  * Modified By: Mathieu Escouteloup                                            *
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
@@ -702,7 +702,7 @@ object EstiveConfig {
     //             MEMORY
     // ------------------------------
     aMem: Array[MilkRamAbs] = Array(
-      MilkRamAbs (
+      new MilkRamAbs (
         rename = "BOOT",
 
         initFile = "boot.hex",
@@ -710,9 +710,10 @@ object EstiveConfig {
         hasData = "RX",
         nByte = "h00040000",
 
-        useReqReg = false
+        useReqReg = false,
+        useWriteReg = false
       ),
-      MilkRamAbs (
+      new MilkRamAbs (
         rename = "PROM",
 
         initFile = "prom.hex",
@@ -720,17 +721,19 @@ object EstiveConfig {
         hasData = "RX",
         nByte = "h00040000",
 
-        useReqReg = false
+        useReqReg = false,
+        useWriteReg = false
       ),
-      MilkRamAbs (
+      new MilkRamAbs (
         rename = "PRAM",
 
         initFile = "",
         nAddrBase = "h0c000000",
         hasData = "RWX",
         nByte = "h00040000",
-        
-        useReqReg = false
+
+        useReqReg = false,
+        useWriteReg = false
       )
     ),
   ): EstiveConfig = new EstiveConfig(
