@@ -3,7 +3,7 @@
  * Created Date: 2024-03-28 07:46:20 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2025-08-14 10:42:12 pm                                       *
+ * Last Modified: 2025-08-20 08:04:10 am                                       *
  * Modified By: Mathieu Escouteloup                                            *
  * Email: mathieu.escouteloup@ims-bordeaux.com                                 *
  * -----                                                                       *
@@ -22,6 +22,7 @@ import chisel3.util.random._
 
 import herd.common.bus._
 import herd.common.core.{T4eBus}
+import herd.common.gen._
 import herd.io.periph.uart.{UartParams, UartConfig}
 import herd.io.periph.uart.{UartIO, UartStatusBus, UartConfigBus, UartPortIO, Uart}
 import herd.io.periph.ps2.{Ps2IO}
@@ -34,8 +35,12 @@ import herd.io.display.vga.{VgaIO, RES}
 
 class Sim (p: EstiveParams) extends Module {
   def pHostUart: UartParams = UartConfig (
-    isSim = true,
-    
+    pGen = new GenConfig (
+      isSim = true,
+
+      nHart = 1
+    ),
+
     nDataByte = 8,
 
     useMMap = false,
@@ -71,7 +76,7 @@ class Sim (p: EstiveParams) extends Module {
 
     val o_host_uart_status = Vec(p.nUart, Output(new UartStatusBus()))
     val i_host_uart_config = Vec(p.nUart, Input(new UartConfigBus()))
-    val b_host_uart_port = Vec(p.nUart, new UartPortIO(pHostUart, 8))
+    val b_host_uart_port = Vec(p.nUart, new UartPortIO(pHostUart.pGen, 8))
 
     val o_sim = Output(new EstiveSimBus(p))
     val o_t4e = Output(Vec(p.nCommit, new T4eBus(p.nHart, p.nAddrBit, p.nInstrBit, p.nDataBit)))

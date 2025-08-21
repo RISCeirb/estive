@@ -3,7 +3,7 @@
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2025-08-06 03:10:35 pm                                       *
+ * Last Modified: 2025-08-20 04:25:41 pm                                       *
  * Modified By: Mathieu Escouteloup                                            *
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
@@ -35,12 +35,12 @@ class Cheptel (p: CheptelParams) extends Module {
 
     val b_ihc_in = MixedVec((0 until p.nHart) map { 
       h0 => MixedVec((0 until p.nIhcInHart(h0)) map { 
-        h1 => Flipped(new GenRVIO(p, UInt(0.W), UInt((p.pIhcIn(h0)(h1).nDataByte * 8).W))) 
+        h1 => Flipped(new GenRVIO(p.pGen, UInt(0.W), UInt((p.pIhcIn(h0)(h1).nDataByte * 8).W))) 
       })
     })
     val b_ihc_out = MixedVec((0 until p.nHart) map { 
       h0 => MixedVec((0 until p.nIhcOutHart(h0)) map { 
-        h1 => new GenRVIO(p, UInt(0.W), UInt((p.pIhcOut(h0)(h1).nDataByte * 8).W)) 
+        h1 => new GenRVIO(p.pGen, UInt(0.W), UInt((p.pIhcOut(h0)(h1).nDataByte * 8).W)) 
       })
     })
 

@@ -3,7 +3,7 @@
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2025-08-06 03:11:54 pm                                       *
+ * Last Modified: 2025-08-20 04:45:29 pm                                       *
  * Modified By: Mathieu Escouteloup                                            *
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
@@ -400,6 +400,7 @@ class Estive (p: EstiveParams) extends Module {
   // ******************************
   //             REPORT
   // ******************************
+  println("SIMULATION: " + p.isSim)
   for (c <- 0 until p.nCheptel) {
     m_cheptel(c).report(c)
   }
