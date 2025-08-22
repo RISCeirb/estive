@@ -3,7 +3,7 @@
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2025-08-20 04:45:29 pm                                       *
+ * Last Modified: 2025-08-21 05:08:48 pm                                       *
  * Modified By: Mathieu Escouteloup                                            *
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
@@ -191,8 +191,8 @@ class Estive (p: EstiveParams) extends Module {
   var v_sp: Int = 0
 
   for (d <- 0 until p.nDma) {
-    m_bus.io.b_m(v_mp + 0) <> m_dma(d).io.b_mmilk
-    m_bus.io.b_m(v_mp + 1) <> m_dma(d).io.b_smilk
+    m_bus.io.b_m(v_mp + 0) <> m_dma(d).io.b_rmilk
+    m_bus.io.b_m(v_mp + 1) <> m_dma(d).io.b_wmilk
     v_mp = v_mp + 2
   }
 
@@ -407,6 +407,9 @@ class Estive (p: EstiveParams) extends Module {
   println("******************************")
   println("Platform: Estive" )
   m_bus.report("PLATFORM LAST-LEVEL")
+  for (d <- 0 until p.nDma) {
+    m_dma(d).report(d)
+  }
   for (m <- 0 until p.nMem) {
     m_mem(m).report(p.aMem(m).rename)
   }
@@ -414,9 +417,6 @@ class Estive (p: EstiveParams) extends Module {
     m_io(iop).report(iop)
   }  
   if (p.useDisplay) m_display.get.report()
-  for (d <- 0 until p.nDma) {
-    m_dma(d).report(d)
-  }
   for (as <- 0 until p.nMilkASram) {
     m_asram(as).report(as)
   }

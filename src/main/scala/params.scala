@@ -3,7 +3,7 @@
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2025-08-20 04:43:42 pm                                       *
+ * Last Modified: 2025-08-21 04:59:59 pm                                       *
  * Modified By: Mathieu Escouteloup                                            *
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
@@ -223,8 +223,8 @@ trait EstiveParams extends GenSeedParams {
     var pb = Array[MilkParams]()
 
     for (d <- 0 until nDma) {
-      pb = pb :+ pDma(d).pMilk
-      pb = pb :+ pDma(d).pMilk
+      pb = pb :+ pDma(d).pRMilk
+      pb = pb :+ pDma(d).pWMilk
 
     }
     pb = Array.concat(pb, pMPort)
