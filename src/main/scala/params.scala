@@ -3,7 +3,7 @@
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2025-08-18 09:31:28 pm                                       *
+ * Last Modified: 2025-08-21 11:30:27 am                                       *
  * Modified By: Mathieu Escouteloup                                            *
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
@@ -49,123 +49,128 @@ import herd.io.periph.d32.{D32Abs}
 // ******************************
 //           PARAMETERS
 // ****************************** 
-trait EstiveParams extends GenParams {    
-  // ------------------------------
-  //             COMMON
-  // ------------------------------ 
-  def isSim: Boolean  
-  def hasSimMem: Boolean
-
+trait EstiveParams extends GenSeedParams {    
   // ------------------------------
   //            CHEPTEL            
   // ------------------------------
   def pCheptel: Array[CheptelParams]
   def nCheptel: Int = pCheptel.size
   def pCore: Array[CoreParams] = {
-    var pc: Array[CoreParams] = Array()
+    var v_pc: Array[CoreParams] = Array()
     for (ce <- 0 until nCheptel) {
-      pc = Array.concat(pc, pCheptel(ce).pCore)
+      v_pc = Array.concat(v_pc, pCheptel(ce).pCore)
     }
-    return pc
+    return v_pc
   }
   def nCore: Int = pCore.size
   def nIdHart: Array[String] = {
-    var a: Array[String] = Array()
+    var v_i: Array[String] = Array()
     for (pc <- pCore) {
-      a = Array.concat(a, pc.nIdHart)     
+      v_i = Array.concat(v_i, pc.nIdHart)
     }
-    return a
+    return v_i
   }
   def pHart: Array[CoreParams] = {
-    var ph: Array[CoreParams] = Array()
+    var v_ph: Array[CoreParams] = Array()
     for (ce <- 0 until nCheptel) {
-      ph = Array.concat(ph, pCheptel(ce).pHart)
+      v_ph = Array.concat(v_ph, pCheptel(ce).pHart)
     }
-    return ph
-  }  
+    return v_ph
+  }
   def nHart: Int = pHart.size
   def nContext: Int = {
-    var x: Int = 0
+    var v_x: Int = 0
     for (ce <- 0 until nCheptel) {
-      x = x + pCheptel(ce).nContext
+      v_x = v_x + pCheptel(ce).nContext
     }
-    return x
+    return v_x
   }
   
   def pMPort: Array[MilkParams] = {
-    var pmp: Array[MilkParams] = Array()
+    var v_pmp: Array[MilkParams] = Array()
     for (ce <- 0 until nCheptel) {
-      pmp = Array.concat(pmp, pCheptel(ce).pMPort)
+      v_pmp = Array.concat(v_pmp, pCheptel(ce).pMPort)
     }
-    return pmp
+    return v_pmp
   }
   def nMPort: Int = pMPort.size
 
   // ------------------------------
   //             GLOBAL
   // ------------------------------
-  def nAddrBit: Int = {
-    var bit: Int = 0
+  def isSim: Boolean = {
+    var v_sim: Boolean = false
     for (ce <- 0 until nCheptel) {
-      if (pCheptel(ce).nAddrBit > bit) {
-        bit = pCheptel(ce).nAddrBit
+      if (pCheptel(ce).isSim) {
+        v_sim = true
       }
     }
-    return bit
+    return v_sim
+  }
+  def hasSimMem: Boolean = false
+
+  def nAddrBit: Int = {
+    var v_a: Int = 0
+    for (ce <- 0 until nCheptel) {
+      if (pCheptel(ce).nAddrBit > v_a) {
+        v_a = pCheptel(ce).nAddrBit
+      }
+    }
+    return v_a
   }
   def nInstrBit: Int = {
-    var bit: Int = 0
+    var v_i: Int = 0
     for (ce <- 0 until nCheptel) {
-      if (pCheptel(ce).nInstrBit > bit) {
-        bit = pCheptel(ce).nInstrBit
+      if (pCheptel(ce).nInstrBit > v_i) {
+        v_i = pCheptel(ce).nInstrBit
       }
     }
-    return bit
+    return v_i
   }
   def nDataBit: Int = {
-    var bit: Int = 0
+    var v_d: Int = 0
     for (ce <- 0 until nCheptel) {
-      if (pCheptel(ce).nDataBit > bit) {
-        bit = pCheptel(ce).nDataBit
+      if (pCheptel(ce).nDataBit > v_d) {
+        v_d = pCheptel(ce).nDataBit
       }
     }
-    return bit
+    return v_d
   }
   def nCommit: Int = {
-    var co: Int = 0
+    var v_co: Int = 0
     for (ce <- 0 until nCheptel) {
-      co = co + pCheptel(ce).nCommit
+      v_co = v_co + pCheptel(ce).nCommit
     }
-    return co
+    return v_co
   }
 
   def nIhcInHart: Array[Int] = {
-    var a: Array[Int] = Array()
+    var v_ihc: Array[Int] = Array()
     for (ce <- pCheptel) {
-      a = Array.concat(a, ce.nIhcInHart)
+      v_ihc = Array.concat(v_ihc, ce.nIhcInHart)
     }
-    return a
+    return v_ihc
   }
   def pIhcIn: Array[Array[IhcLinkParams]] = {
-    var a: Array[Array[IhcLinkParams]] = Array()
+    var v_ihc: Array[Array[IhcLinkParams]] = Array()
     for (ce <- pCheptel) {
-      a = Array.concat(a, ce.pIhcIn)
+      v_ihc = Array.concat(v_ihc, ce.pIhcIn)
     }
-    return a
+    return v_ihc
   }
   def nIhcOutHart: Array[Int] = {
-    var a: Array[Int] = Array()
+    var v_ihc: Array[Int] = Array()
     for (ce <- pCheptel) {
-      a = Array.concat(a, ce.nIhcOutHart)
+      v_ihc = Array.concat(v_ihc, ce.nIhcOutHart)
     }
-    return a
+    return v_ihc
   }
   def pIhcOut: Array[Array[IhcLinkParams]] = {
-    var a: Array[Array[IhcLinkParams]] = Array()
+    var v_ihc: Array[Array[IhcLinkParams]] = Array()
     for (ce <- pCheptel) {
-      a = Array.concat(a, ce.pIhcOut)
+      v_ihc = Array.concat(v_ihc, ce.pIhcOut)
     }
-    return a
+    return v_ihc
   }
 
   // ------------------------------
@@ -231,15 +236,9 @@ trait EstiveParams extends GenParams {
 
     for (pd <- 0 until nDma) {
       v_pd = v_pd :+ DmaConfig (
-        isSim = isSim,
+        pGen = pGen,
 
         nAddrBit = nAddrBit,
-
-        useHw = useHw,
-        usePlow = usePlow,
-        hasPlowExec = hasPlowExec,
-        hasPlowHard = hasPlowHard,
-        usePlowRnd = usePlowRnd,
 
         pAbs = aDma(pd)
       )
@@ -258,7 +257,7 @@ trait EstiveParams extends GenParams {
       DisplayConfig (
         pPort = Array(pBus),
 
-        isSim = isSim,
+        pGen = pGen,
 
         nAddrBit = nAddrBit,
 
@@ -286,7 +285,7 @@ trait EstiveParams extends GenParams {
     return pb
   }
   def nBPort: Int = pBPort.size
-  def pBus: MilkParams = MILK.node(pBPort)
+  def pBus: MilkParams = MILK.merge(pBPort)
 
   // ------------------------------
   //              I/O
@@ -299,8 +298,6 @@ trait EstiveParams extends GenParams {
     for (iop <- 0 until nIOPltf) {
       v_piop = v_piop :+ IOPltfConfig (
         pPort = Array(pBus),
-
-        isSim = isSim,
 
         nContext = nContext,
         nAddrBit = nAddrBit,
@@ -590,14 +587,7 @@ trait EstiveParams extends GenParams {
       v_pm = v_pm :+ MilkRamConfig (
         pPort = Array(pBus, pBus),
 
-        isSim = isSim,
         hasSimRam = hasSimMem,
-
-        useHw = useHw,
-        usePlow = usePlow,
-        hasPlowExec = hasPlowExec,
-        hasPlowHard = hasPlowHard,
-        usePlowRnd = usePlowRnd,
 
         pAbs = aMem(m)
       )
@@ -642,14 +632,6 @@ trait EstiveParams extends GenParams {
     nDefault = 0,
     nBus = 0,
 
-    isSim = isSim,
-    
-    useHw = useHw,
-    usePlow = usePlow,
-    hasPlowExec = hasPlowExec,
-    hasPlowHard = hasPlowHard,
-    usePlowRnd = usePlowRnd,
-
     nDepth = 4,
     useDirect = false
   )
@@ -659,12 +641,6 @@ trait EstiveParams extends GenParams {
 //             CONFIG
 // ******************************
 case class EstiveConfig (  
-  // ------------------------------
-  //            COMMON
-  // ------------------------------ 
-  isSim: Boolean,  
-  hasSimMem: Boolean,
-
   // ------------------------------
   //            CHEPTEL            
   // ------------------------------
@@ -701,12 +677,6 @@ case class EstiveConfig (
 // ******************************
 object EstiveConfig {
   def apply(
-    // ------------------------------
-    //            COMMON
-    // ------------------------------ 
-    isSim: Boolean = true,
-    hasSimMem: Boolean = true,
-
     // ------------------------------
     //            CHEPTEL
     // ------------------------------
@@ -773,7 +743,7 @@ object EstiveConfig {
     //             MEMORY
     // ------------------------------
     aMem: Array[MilkRamAbs] = Array(
-      MilkRamAbs (
+      new MilkRamAbs (
         rename = "BOOT",
 
         initFile = "boot.hex",
@@ -781,9 +751,10 @@ object EstiveConfig {
         hasData = "RX",
         nByte = "h00040000",
 
-        useReqReg = false
+        useReqReg = false,
+        useWriteReg = false
       ),
-      MilkRamAbs (
+      new MilkRamAbs (
         rename = "PROM",
 
         initFile = "prom.hex",
@@ -791,23 +762,22 @@ object EstiveConfig {
         hasData = "RX",
         nByte = "h00040000",
 
-        useReqReg = false
+        useReqReg = false,
+        useWriteReg = false
       ),
-      MilkRamAbs (
+      new MilkRamAbs (
         rename = "PRAM",
 
         initFile = "",
         nAddrBase = "h0c000000",
         hasData = "RWX",
         nByte = "h00040000",
-        
-        useReqReg = false
+
+        useReqReg = false,
+        useWriteReg = false
       )
     ),
   ): EstiveConfig = new EstiveConfig(
-    isSim = isSim,
-    hasSimMem = hasSimMem,
-
     pCheptel = pCheptel,
 
     aDma = aDma,

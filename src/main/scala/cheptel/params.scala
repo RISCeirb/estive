@@ -3,7 +3,7 @@
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2025-08-14 10:04:33 pm                                       *
+ * Last Modified: 2025-08-21 10:20:46 am                                       *
  * Modified By: Mathieu Escouteloup                                            *
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
@@ -29,72 +29,72 @@ import herd.core.salers._
 // ******************************
 //           PARAMETERS
 // ******************************
-trait CheptelParams extends GenParams {      
+trait CheptelParams extends GenSeedParams {      
   // ------------------------------
   //              CORE
   // ------------------------------
   def pCore: Array[CoreParams]
   def pHart: Array[CoreParams] = {
-    var ph: Array[CoreParams] = Array()
+    var v_ph: Array[CoreParams] = Array()
     for (pc <- pCore) {
       for (h <- 0 until pc.nHart) {
-        ph = ph :+ pc
+        v_ph = v_ph :+ pc
       }      
     }
-    return ph
+    return v_ph
   }
   
   def nBetizu: Int = {
-    var n: Int = 0
+    var v_n: Int = 0
     for (pc <- pCore) {
       if (pc.name == "Betizu") {
-        n = n + 1
+        v_n = v_n + 1
       }
     }
-    return n
+    return v_n
   }
   def nAubrac: Int = {
-    var n: Int = 0
+    var v_n: Int = 0
     for (pc <- pCore) {
       if (pc.name == "Aubrac") {
-        n = n + 1
+        v_n = v_n + 1
       }
     }
-    return n
+    return v_n
   }
   def nSalers: Int = {
-    var n: Int = 0
+    var v_n: Int = 0
     for (pc <- pCore) {
       if (pc.name == "Salers") {
-        n = n + 1
+        v_n = v_n + 1
       }
     }
-    return n
+    return v_n
   }
   def nCore: Int = pCore.size
   def nIdHart: Array[String] = {
-    var a: Array[String] = Array()
+    var v_i: Array[String] = Array()
     for (pc <- pCore) {
-      a = Array.concat(a, pc.nIdHart)     
+      v_i = Array.concat(v_i, pc.nIdHart)
     }
-    return a
+    return v_i
   }
   def nHart: Int = pHart.size
   def nContext: Int = {
-    var x: Int = 0
+    var v_x: Int = 0
     for (c <- 0 until nCore) {
-      x = x + pCore(c).nContext
+      v_x = v_x + pCore(c).nContext
     }
-    return x
+    return v_x
   }
   def pMPort: Array[MilkParams] = {
-    var pmp: Array[MilkParams] = Array()
+    var v_pmp: Array[MilkParams] = Array()
     for (c <- 0 until nCore) {
-      if (pCore(c).nIPort > 0) pmp = Array.concat(pmp, pCore(c).pIPort)
-      if (pCore(c).nDPort > 0) pmp = Array.concat(pmp, pCore(c).pDPort)
-      if (pCore(c).nMPort > 0) pmp = Array.concat(pmp, pCore(c).pMPort)  
+      if (pCore(c).nIPort > 0) v_pmp = Array.concat(v_pmp, pCore(c).pIPort)
+      if (pCore(c).nDPort > 0) v_pmp = Array.concat(v_pmp, pCore(c).pDPort)
+      if (pCore(c).nMPort > 0) v_pmp = Array.concat(v_pmp, pCore(c).pMPort)
     }
-    return pmp
+    return v_pmp
   }
   def nMPort: Int = pMPort.size
 
@@ -102,87 +102,90 @@ trait CheptelParams extends GenParams {
   //             GLOBAL
   // ------------------------------
   def isSim: Boolean = {
-    var sim: Boolean = false
+    var v_sim: Boolean = false
     for (c <- 0 until nCore) {
       if (pCore(c).isSim) {
-        sim = true
+        v_sim = true
       }
     }
-    return sim 
+    return v_sim
   }
   
   def nAddrBit: Int = {
-    var bit: Int = 0
+    var v_a: Int = 0
     for (c <- 0 until nCore) {
-      if (pCore(c).nAddrBit > bit) {
-        bit = pCore(c).nAddrBit
+      if (pCore(c).nAddrBit > v_a) {
+        v_a = pCore(c).nAddrBit
       }
     }
-    return bit
+    return v_a
   }
   def nInstrBit: Int = {
-    var bit: Int = 0
+    var v_i: Int = 0
     for (c <- 0 until nCore) {
-      if (pCore(c).nInstrBit > bit) {
-        bit = pCore(c).nInstrBit
+      if (pCore(c).nInstrBit > v_i) {
+        v_i = pCore(c).nInstrBit
       }
     }
-    return bit
+    return v_i
   }
   def nDataBit: Int = {
-    var bit: Int = 0
+    var v_d: Int = 0
     for (c <- 0 until nCore) {
-      if (pCore(c).nDataBit > bit) {
-        bit = pCore(c).nDataBit
+      if (pCore(c).nDataBit > v_d) {
+        v_d = pCore(c).nDataBit
       }
     }
-    return bit
+    return v_d
   }
   def nCommit: Int = {
-    var co: Int = 0
+    var v_co: Int = 0
     for (c <- 0 until nCore) {
-      co = co + pCore(c).nCommit
+      v_co = v_co + pCore(c).nCommit
     }
-    return co
-  }  
+    return v_co
+  }
 
+  // ------------------------------
+  //              I/O
+  // ------------------------------
   def nIhcInHart: Array[Int] = {
-    var a: Array[Int] = Array()
+    var v_ihc: Array[Int] = Array()
     for (pc <- pCore) {
-      a = Array.concat(a, pc.nIhcInHart)
+      v_ihc = Array.concat(v_ihc, pc.nIhcInHart)
     }
-    return a
+    return v_ihc
   }
   def pIhcIn: Array[Array[IhcLinkParams]] = {
-    var a: Array[Array[IhcLinkParams]] = Array()
+    var v_ihc: Array[Array[IhcLinkParams]] = Array()
     for (pc <- pCore) {
-      a = Array.concat(a, pc.pIhcIn)
+      v_ihc = Array.concat(v_ihc, pc.pIhcIn)
     }
-    return a
+    return v_ihc
   }
   def nIhcOutHart: Array[Int] = {
-    var a: Array[Int] = Array()
+    var v_ihc: Array[Int] = Array()
     for (pc <- pCore) {
-      a = Array.concat(a, pc.nIhcOutHart)
+      v_ihc = Array.concat(v_ihc, pc.nIhcOutHart)
     }
-    return a
+    return v_ihc
   }
   def pIhcOut: Array[Array[IhcLinkParams]] = {
-    var a: Array[Array[IhcLinkParams]] = Array()
+    var v_ihc: Array[Array[IhcLinkParams]] = Array()
     for (pc <- pCore) {
-      a = Array.concat(a, pc.pIhcOut)
+      v_ihc = Array.concat(v_ihc, pc.pIhcOut)
     }
-    return a
+    return v_ihc
   }
   
   def nIrqBusBit: Int = {
-    var bit: Int = 0
+    var v_i: Int = 0
     for (c <- 0 until nCore) {
-      if (pCore(c).nIrqBusBit > bit) {
-        bit = pCore(c).nIrqBusBit
+      if (pCore(c).nIrqBusBit > v_i) {
+        v_i = pCore(c).nIrqBusBit
       }
     }
-    return bit
+    return v_i
   }
 
   // ******************************

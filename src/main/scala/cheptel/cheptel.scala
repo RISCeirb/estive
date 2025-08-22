@@ -3,7 +3,7 @@
  * Created Date: 2023-02-26 09:45:59 am                                        *
  * Author: Mathieu Escouteloup                                                 *
  * -----                                                                       *
- * Last Modified: 2025-08-10 04:15:15 pm                                       *
+ * Last Modified: 2025-08-21 11:29:56 am                                       *
  * Modified By: Mathieu Escouteloup                                            *
  * -----                                                                       *
  * License: See LICENSE.md                                                     *
@@ -30,7 +30,7 @@ import herd.core.salers.{Salers, SalersParams}
 class Cheptel (p: CheptelParams) extends Module {
   val io = IO(new Bundle {
     val b_hw = if (p.useHw) Some(MixedVec((0 until p.nHart) map {
-      h => Flipped(new HwCoreIO(p.pHart(h)))
+      h => Flipped(new HwCoreIO(p.pHart(h).pGen))
     })) else None
 
     val b_mem = MixedVec((0 until p.nMPort) map {
@@ -39,12 +39,12 @@ class Cheptel (p: CheptelParams) extends Module {
 
     val b_ihc_in = MixedVec((0 until p.nHart) map { 
       h0 => MixedVec((0 until p.nIhcInHart(h0)) map { 
-        h1 => Flipped(new GenRVIO(p, UInt(0.W), UInt((p.pIhcIn(h0)(h1).nDataByte * 8).W))) 
+        h1 => Flipped(new GenRVIO(p.pGen, UInt(0.W), UInt((p.pIhcIn(h0)(h1).nDataByte * 8).W))) 
       })
     })
     val b_ihc_out = MixedVec((0 until p.nHart) map { 
       h0 => MixedVec((0 until p.nIhcOutHart(h0)) map { 
-        h1 => new GenRVIO(p, UInt(0.W), UInt((p.pIhcOut(h0)(h1).nDataByte * 8).W)) 
+        h1 => new GenRVIO(p.pGen, UInt(0.W), UInt((p.pIhcOut(h0)(h1).nDataByte * 8).W)) 
       })
     })
 
